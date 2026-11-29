@@ -66,8 +66,8 @@ Traced at their 50 % contour, the strokes come out about the bitmap's width (Chi
 pixels, London's 2 and its hairlines 1, the others' 1), but with a little less ink than the bitmap: the pixels'
 corners are rounded and the steps of diagonals cut. Each font's strokes are thickened by as many units a side as give it its bitmap's ink,
 over A–Z, a–z and 0–9 (`LIGHTEN` in `tools/build.py`; `tools/weight.py` measures it): Athens HD and Chicago HD
-by 1, Geneva HD and Toronto HD by 2, Monaco HD by 3, London HD by 5 (its many hairlines and points lose the most), each then
-within 2 % of its bitmap's ink. Boston HD alone came out a little heavier than its bitmap, and is thinned by 1.
+by 1, Geneva HD and Toronto HD by 2, Monaco HD by 3, London HD by 5 (its many hairlines and points lose the
+most), each then within 2 % of its bitmap's ink. Boston HD alone came out a little heavier than its bitmap, and is thinned by 1.
 The upscaling hatched Boston's diagonal strokes, lighter in flecks by their edges, so dents and holes narrower
 than 4 units a side are filled before it is traced (`CLOSE`).
 `specimen/line-<font>.png` ([Athens](specimen/line-athens.png), [Chicago](specimen/line-chicago.png),
@@ -93,7 +93,7 @@ stood for.
 
 Geneva HD and Monaco HD have Chicago's characters, but in place of its menu symbols, a joke of Susan Kare's at
 `Ÿ` (U+0178), as Athens has its paw prints: Geneva's is a rabbit, Monaco's a candle. Toronto HD has Athens's
-characters, but `Ÿ` is a leaf. Ω is at both U+03A9 and
+characters and `§ ¶`, and a leaf at `Ÿ`. Ω is at both U+03A9 and
 U+2126 wherever the bitmap has it.
 
 London HD has ASCII but `` < > ^ ` ~ ``, which are in the bitmap but not on the upscaled sheet, and `– — ‘ ’ “ ”`; at `Ÿ`
