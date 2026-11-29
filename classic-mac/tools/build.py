@@ -31,27 +31,39 @@ import bitmap
 Image.MAX_IMAGE_PIXELS = None
 
 PX = 50                                   # font units per bitmap pixel
-VERSIONS = {'athens': '1.004', 'chicago': '1.004', 'geneva': '1.003', 'monaco': '1.005', 'london': '1.000'}
+VERSIONS = {'athens': '1.004', 'chicago': '1.004', 'geneva': '1.003', 'monaco': '1.005', 'london': '1.000',
+            'boston': '1.000'}
 # the size the Mac's menus gave the bitmap font, in points: its em, at 72 dpi, in pixels (the strike's 22 px are
 # its ascender and descender), so that set at 18 pt Athens HD matches Athens 18
-SIZE = {'athens': 18, 'chicago': 12, 'geneva': 12, 'monaco': 12, 'london': 18}
+SIZE = {'athens': 18, 'chicago': 12, 'geneva': 12, 'monaco': 12, 'london': 18, 'boston': 20}
 NAMES = {'athens': 'Athens HD', 'chicago': 'Chicago HD', 'geneva': 'Geneva HD', 'monaco': 'Monaco HD',
-         'london': 'London HD'}
+         'london': 'London HD', 'boston': 'Boston HD'}
 ORIGINAL = {'athens': ('Athens', 'Susan Kare', 1984), 'chicago': ('Chicago', 'Susan Kare', 1984),
             'geneva': ('Geneva', 'Susan Kare', 1984), 'monaco': ('Monaco', 'Susan Kare', 1984),
-            'london': ('London', 'Susan Kare', 1984)}
+            'london': ('London', 'Susan Kare', 1984), 'boston': ('Boston', 'Charles Maurer', '1984–1985')}
 # Characters the sheet names by their Mac control codes, at their Unicode places: Chicago's command key, check
 # mark, diamond and Apple logo (the logo where Apple's own fonts put it, in the Private Use Area). The OS X
 # .dfont keeps them at Mac OS Roman 0xD9-0xDC instead, in the places of Ÿ ⁄ ¤ ‹.
-CODES = {'chicago': {'<11>': 0x2318, '<12>': 0x2713, '<13>': 0x25C6, '<14>': 0xF8FF}}
+CODES = {'chicago': {'<11>': 0x2318, '<12>': 0x2713, '<13>': 0x25C6, '<14>': 0xF8FF},
+# Boston (from an Icelandic system disk) isn't Mac OS Roman above 0x7F, though its .dfont and the sheet name its
+# characters as if it were: Mac OS Icelandic's Ý Ð ð Þ þ ý, and in places of its own Greek letters, music signs,
+# arrows, fractions, × ≃ ≡. Each is at its own Unicode place (the sheet's name for it, Mac OS Roman's, first)
+         'boston': {'†': 0xDD, '‹': 0xD0, '›': 0xF0, 'ﬁ': 0xDE, 'ﬂ': 0xFE, '‡': 0xFD,
+                    '®': 0x3A6, '∂': 0x3B4, '∫': 0x3B2, '¬': 0x3C8, 'ƒ': 0x3C6, '„': 0x39E, '‰': 0x3B5,
+                    'Ê': 0x3C4, 'Ë': 0x398, 'È': 0x3A8, 'Î': 0x3C9, 'Ï': 0x3B1, 'Ì': 0x3B3, 'Ô': 0x393,
+                    'Ò': 0x3BB, 'Û': 0x3B6, 'Ù': 0x3C7, 'ı': 0x3C5, 'ˆ': 0x3A5, '˜': 0x3BD, '˙': 0x3B7,
+                    '˚': 0x3B9, 'ª': 0x266D, 'º': 0x266F, '¯': 0x266E, '·': 0x2192, '‚': 0x2190, '⁄': 0x21C6,
+                    'À': 0x2153, 'Ã': 0xBE, 'Â': 0xBC, '◊': 0xD7, 'Ÿ': 0x2243, '˘': 0x2261}}
 MOVED = {'chicago': 'Ÿ⁄¤‹'}
 # further code points for a character: Ω is both the Greek letter and the ohm sign (Mac OS Roman 0xBD is either)
 ALSO = {'Ω': [0x2126]}
+# and in one font only: Boston's Mac OS Roman ∑ ∏ ∆ µ, among its Greek letters, are Σ Π Δ μ too
+ALSO_IN = {'boston': {'∑': [0x3A3], '∏': [0x3A0], '∆': [0x394], 'µ': [0x3BC]}}
 SIGMA = 1.5                               # smoothing of the traced ink, in font units
 # Font units taken off each side of every stroke (a negative number: added). Traced at their 50 % contour, the
 # glyphs come out with a little less ink than their bitmaps (the pixels' corners rounded, the steps of diagonals
 # cut); each font is thickened by as much as gives it its bitmap's ink, over A-Z, a-z and 0-9 (tools/weight.py)
-LIGHTEN = {'athens': -1, 'chicago': -1, 'geneva': -2, 'monaco': -3, 'london': -5}
+LIGHTEN = {'athens': -1, 'chicago': -1, 'geneva': -2, 'monaco': -3, 'london': -5, 'boston': 1}
 # Accented letters whose accent the upscaling got wrong: Geneva 12's acute, grave and dieresis are two or three
 # pixels, and on the sheet á à é came out as circumflexes, ä and ï as broken marks. Each takes the accent of a
 # letter the sheet gets right whose bitmap accent has the same pixels (reaccent())
@@ -60,6 +72,9 @@ REACCENT = {'geneva': 'áàäéï', 'monaco': 'àë'}          # Monaco's à cam
 # each circle is cut off); here they advance 7 like the rest, their ink where the bitmap has it, and the font is
 # marked fixed-pitch
 MONO = {'monaco': 7}
+# Sheets whose upscaling textured the strokes (Boston's diagonals are hatched, lighter in flecks by their edges):
+# dents and holes narrower than this many font units a side are filled before tracing, or they come out chips
+CLOSE = {'boston': 4}
 
 
 def gname(ch):
@@ -108,6 +123,9 @@ def glyphs(font):
         crop = np.where(np.isin(lab, own), crop, 0).astype(np.float32)
         ink = cv2.resize(crop, (int(round(crop.shape[1] * f)), int(round(crop.shape[0] * f))),
                          interpolation=cv2.INTER_LINEAR)
+        if font in CLOSE:
+            disc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * CLOSE[font] + 1,) * 2)
+            ink = cv2.erode(cv2.dilate(ink, disc), disc)
         r = LIGHTEN.get(font, 0)
         if r:
             disc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * abs(r) + 1,) * 2)
@@ -169,7 +187,7 @@ def font(fontname, otf=True, data=None):
     for ch, (contours, a) in G.items():
         cp = CODES.get(fontname, {}).get(ch, None) or ord(ch)
         n = gname(chr(cp)); glyphs_[n] = contours; adv[n] = a; cmap[cp] = n
-        for more in ALSO.get(ch, []): cmap[more] = n
+        for more in ALSO.get(ch, []) + ALSO_IN.get(fontname, {}).get(ch, []): cmap[more] = n
     glyphs_['space'] = []; adv['space'] = strike[' ']['adv'] * PX; cmap[0x20] = 'space'; cmap[0xA0] = 'space'
     w = strike.get(' ', {}).get('adv', 5) * PX
     glyphs_['.notdef'] = [[('L', (50, 0), (50, 700)), ('L', (50, 700), (w - 50, 700)), ('L', (w - 50, 700), (w - 50, 0)),

@@ -11,6 +11,7 @@ recreation lines up as the bitmap font set it.
 | Geneva HD | Geneva 12 (Susan Kare, 1984) | 1.003 | `fonts/otf/GenevaHD-Regular.otf`, `fonts/ttf/GenevaHD-Regular.ttf` |
 | Monaco HD | Monaco 12 (Susan Kare, 1984) | 1.005 | `fonts/otf/MonacoHD-Regular.otf`, `fonts/ttf/MonacoHD-Regular.ttf` |
 | London HD | London 18 (Susan Kare, 1984) | 1.000 | `fonts/otf/LondonHD-Regular.otf`, `fonts/ttf/LondonHD-Regular.ttf` |
+| Boston HD | Boston 20 (Charles Maurer, 1984–1985) | 1.000 | `fonts/otf/BostonHD-Regular.otf`, `fonts/ttf/BostonHD-Regular.ttf` |
 
 Each font is in `fonts/otf/` (cubic outlines, unhinted) and `fonts/ttf/` (quadratic, hinted with
 [ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px).
@@ -20,6 +21,9 @@ Each font is in `fonts/otf/` (cubic outlines, unhinted) and `fonts/ttf/` (quadra
 
 **Athens HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/AthensHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/AthensHD-Regular.ttf)  
 ![Athens HD](specimen/fonts/AthensHD-Regular.png)
+
+**Boston HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/BostonHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/BostonHD-Regular.ttf)  
+![Boston HD](specimen/fonts/BostonHD-Regular.png)
 
 **Chicago HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/ChicagoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/ChicagoHD-Regular.ttf)  
 ![Chicago HD](specimen/fonts/ChicagoHD-Regular.png)
@@ -47,6 +51,7 @@ its bitmap's point size is the bitmap's size on a 72-dpi Mac screen:
 | Geneva HD | 12 pt | 12 px, 600 units | 12 px, 600 units | 3 px, 150 units | 15 px |
 | Monaco HD | 12 pt | 12 px, 600 units | 12 px, 600 units | 3 px, 150 units | 15 px |
 | London HD | 18 pt | 18 px, 900 units | 17 px, 850 units | 3 px, 150 units | 20 px |
+| Boston HD | 20 pt | 20 px, 1000 units | 16 px, 800 units | 4 px, 200 units | 20 px |
 
 Every advance width is the bitmap's, in whole pixels, and the line gap is none. There is no kerning, as the bitmaps
 had none. Monaco HD is monospaced, and marked so: every character advances 7 pixels, 350 units. (The bitmap's `©` and `®`
@@ -57,10 +62,12 @@ pixels, London's 2 and its hairlines 1, the others' 1), but with a little less i
 corners are rounded and the steps of diagonals cut. Each font's strokes are thickened by as many units a side as give it its bitmap's ink,
 over A–Z, a–z and 0–9 (`LIGHTEN` in `tools/build.py`; `tools/weight.py` measures it): Athens HD and Chicago HD
 by 1, Geneva HD by 2, Monaco HD by 3, London HD by 5 (its many hairlines and points lose the most), each then
-within 2 % of its bitmap's ink.
+within 2 % of its bitmap's ink. Boston HD alone came out a little heavier than its bitmap, and is thinned by 1.
+The upscaling hatched Boston's diagonal strokes, lighter in flecks by their edges, so dents and holes narrower
+than 4 units a side are filled before it is traced (`CLOSE`).
 `specimen/line-<font>.png` ([Athens](specimen/line-athens.png), [Chicago](specimen/line-chicago.png),
-[Geneva](specimen/line-geneva.png), [Monaco](specimen/line-monaco.png), [London](specimen/line-london.png)) sets the
-alphabets and figures on one
+[Geneva](specimen/line-geneva.png), [Monaco](specimen/line-monaco.png), [London](specimen/line-london.png),
+[Boston](specimen/line-boston.png)) sets the alphabets and figures on one
 line in the bitmap and in the HD font, to compare.
 
 ## Character set
@@ -85,12 +92,18 @@ U+2126 wherever the bitmap has it.
 London HD has ASCII but `` < > ^ ` ~ ``, which are in the bitmap but not on the upscaled sheet, and `– — ‘ ’ “ ”`; at `Ÿ`
 (U+0178), as the others have their jokes, an ornament.
 
+Boston HD, from an Icelandic system disk, isn't Mac OS Roman above 0x7F, though its `.dfont` names its
+characters as if it were: it has Mac OS Roman's accented letters and most of its signs, Mac OS Icelandic's
+`Ý Ð ð Þ þ ý`, and in places of its own the Greek letters `Φ δ β ψ φ Ξ ε τ Θ Ψ ω α γ Γ λ ζ χ υ Υ ν η ι` (with
+`Σ Π Δ μ` at Mac OS Roman's `∑ ∏ ∆ µ` too), `♭ ♯ ♮`, `→ ← ⇆`, `⅓ ¼ ¾`, `× ≃ ≡`. Each is at its own Unicode place
+(`CODES` in `tools/build.py`). Its `½` and `Ω` are in the bitmap but not on the upscaled sheet, so aren't here.
+
 Monaco's `©` and `®` are cut off on the left, in the bitmap as here: the bitmap has the right-hand part of
 each circle only.
 
 `specimen/compare-<font>.png` ([Athens](specimen/compare-athens.png), [Chicago](specimen/compare-chicago.png),
-[Geneva](specimen/compare-geneva.png), [Monaco](specimen/compare-monaco.png), [London](specimen/compare-london.png))
-sets every character over its bitmap (pink), with its advance width
+[Geneva](specimen/compare-geneva.png), [Monaco](specimen/compare-monaco.png), [London](specimen/compare-london.png),
+[Boston](specimen/compare-boston.png)) sets every character over its bitmap (pink), with its advance width
 underlined.
 
 ## How the fonts are made

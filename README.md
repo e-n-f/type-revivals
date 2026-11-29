@@ -82,6 +82,9 @@ notes on its sources.
 **Athens HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/AthensHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/AthensHD-Regular.ttf)  
 ![Athens HD](classic-mac/specimen/fonts/AthensHD-Regular.png)
 
+**Boston HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/BostonHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/BostonHD-Regular.ttf)  
+![Boston HD](classic-mac/specimen/fonts/BostonHD-Regular.png)
+
 **Chicago HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/ChicagoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/ChicagoHD-Regular.ttf)  
 ![Chicago HD](classic-mac/specimen/fonts/ChicagoHD-Regular.png)
 
