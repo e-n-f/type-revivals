@@ -22,3 +22,6 @@ The sources for the classic Mac recreations, kept here so that the fonts can be 
 | `Boston_20.dfont` | Boston, a 20-point bitmap font (Charles Maurer, 1984–1985, from an Icelandic system disk), as converted for Mac OS X: one strike at 20 px, from [macfonts](https://github.com/JohnDDuncanIII/macfonts) (`Macintosh OS 1-6/OS X/`) | As Athens's |
 | `boston-glyphs.json` | As Athens's: from bitmap-upscaling's `Boston_20_sq_ls2_mac_6x_glyphs.json`, which names the characters by Mac OS Roman. It places 214: the bitmap's `½` and `Ω` (Mac OS Roman's `¤` and `Ω` places) aren't among them | As Athens's |
 | `boston-upscaled.png` | As Athens's, for Boston (7956 × 15660). The upscaler's output was a JPEG, its three channels equal | As Athens's |
+| `Toronto_15.dfont` | Toronto, the 12-point bitmap font (Susan Kare, 1984), as converted for Mac OS X: one strike at 15 px, from [macfonts](https://github.com/JohnDDuncanIII/macfonts) (`Macintosh OS 1-6/OS X/`) | As Athens's |
+| `toronto-glyphs.json` | As Athens's: from bitmap-upscaling's `Toronto_12_sq_ls2_mac_6x_glyphs.json` | As Athens's |
+| `toronto-upscaled.png` | As Athens's, for Toronto (5148 × 10152) | As Athens's |
