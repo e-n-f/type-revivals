@@ -9,7 +9,8 @@ have different numbers of stems, each ink box centred on the average of the two;
 stretched piecewise so that each font's guide lines fall on the average of the two's: a capital's or a
 figure's baseline and cap height, a lower-case letter's descender, baseline, x-height and ascender. Then, as in the New York blend, the second is registered onto the first by a thin-plate
 spline through their matched ink edges, both are warped halfway to each other's shape, and their signed distance
-fields averaged. Advances are the average of the two. The New York blend's fixes for its own glyphs are off.
+fields averaged. Advances are the average of the two. The New York blend's fixes for its own glyphs are off, but for W and w,
+made of two of the blended V and v, as New York's are. V v z are registered by their centerlines.
 
 Writes specimen.png (here): the first font, the blend and the second, and the blend's alphabet.
 """
@@ -20,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'classic-mac', 'tools'))
 import sdfblend as S
+from centerline import centerlines
 
 EM = 1000                                   # em units (raster pixels) to the em, as sdfblend's
 URW = '/usr/share/fonts/opentype/urw-base35'
@@ -30,6 +32,12 @@ CHARS = ('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
 S.DOUBLED, S.APART, S.MERGE, S.COUNTERS, S.LIGHTER = {}, {}, {}, {}, {}
 S.OWN, S.SIDES, S.STEM_THIN = '', 0, 0
 S.ACROSS = 'keep'                           # the two glyphs are put in one frame here (frame())
+BY_CENTERLINES = set('Vvz')                 # registered by their centerlines, not their edges: a hairline's two
+                                            # edges, a few units apart, can't pair well with a thick stroke's (by
+                                            # centerlines, A K M N X came out worse: their joins are built unalike)
+DOUBLED = {'W': 'V', 'w': 'v'}              # made of two of the blended V and v, side by side (sdfblend.doubled()),
+APART = 0.75                                # each narrowed, the second this much of one's width right of the first
+                                            # (in both fonts, the W's halves are steeper than the V)
 STEM = 0.3                                  # an upright run of ink this much of the glyph's height is a stem
 if hasattr(S, 'THICKER'): S.THICKER = {}
 
@@ -124,8 +132,15 @@ def blend(A, B, t=0.5):
         ga, gb, gt = ([g[i] for i in keep] for g in (GA, GB, Gt))
         a = reframe(A[c], ba, (lsb, lsb + w), ga, gt, fa); b = reframe(B[c], bb, (lsb, lsb + w), gb, gt, fb)
         a = (a[0], a[1], a[2], adv); b = (b[0], b[1], b[2], adv)
+        if c in DOUBLED and DOUBLED[c] in out:
+            f, X0, Y1 = S.doubled(out[DOUBLED[c]][:3], (lsb, 0, lsb + w, 0), APART)
+            out[c] = (f, X0, Y1, adv); continue
         S.CHAR = c; S.MORPH = True
-        f, X0, Y1 = S.blend_glyph(a, b, t, 0.0, cl=('edges',), G=(Gt, Gt), by_guides=True)
+        if c in BY_CENTERLINES:
+            S.BY_EDGES = False; cl = (centerlines(*a[:3]), centerlines(*b[:3]))
+        else:
+            S.BY_EDGES = True; cl = ('edges',)
+        f, X0, Y1 = S.blend_glyph(a, b, t, 0.0, cl=cl, G=(Gt, Gt), by_guides=True)
         out[c] = (f, X0, Y1, adv)
     return out
 

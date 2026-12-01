@@ -180,7 +180,6 @@ def decompose(font):
     unthinned: each point of a centerline (the axis), the stroke's radius there, its left and right pen widths
     (the ink's reach along the axis's left and right normals), its left normal, j (1 in a join, 2 at a stroke's
     end, else 0), and the number of free ends (not forks) of its path"""
-    from scipy.ndimage import gaussian_filter1d
     keep = B.LIGHTEN[font]; B.LIGHTEN[font] = 0
     G = B.glyphs(font)
     B.LIGHTEN[font] = keep
@@ -192,47 +191,55 @@ def decompose(font):
         polys = flatten(contours, s)
         if not polys: continue
         m, x0, y1 = raster(polys)
-        dist = cv2.distanceTransform(m, cv2.DIST_L2, 5)
-        sk = prune(skeletonize(m.astype(bool)), dist)
-        deg = degree(sk)
-        lines = []
-        for path in paths(sk):
-            ends = (path[0], path[-1])              # (the skeleton's: an extended end is off it)
-            path = extend(path, m, deg)
-            P = np.array([(c + x0, y1 - r) for r, c in path], float)
-            loop = len(path) > 2 and ends[0] == ends[1]
-            if len(P) > 2:
-                Q = P[:-1] if loop else P
-                S_ = gaussian_filter1d(Q, SMOOTH, axis=0, mode='wrap' if loop else 'nearest')
-                if not loop:            # the ends kept where they are: the smoothing comes in over 2 SMOOTH
-                    k = np.arange(len(Q)); w = np.clip(np.minimum(k, len(Q) - 1 - k) / (2 * SMOOTH), 0, 1)[:, None]
-                    S_ = Q + (S_ - Q) * w
-                Q = S_
-                P = np.vstack([Q, Q[:1]]) if loop else Q
-            arc = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
-            # (the degree map is unsigned: read only on the skeleton)
-            fork = [int(deg[ends[0]]) >= 3 and not loop, int(deg[ends[1]]) >= 3 and not loop]
-            free = int(int(deg[ends[0]]) <= 1 and not loop) + int(int(deg[ends[1]]) <= 1 and not loop)   # free ends
-            keep_i = sorted(set(range(0, len(P), STEP)) | {len(P) - 1})
-            L = []
-            for i in keep_i:
-                r = float(dist[path[i]])
-                a, b = P[max(0, i - 4)], P[min(len(P) - 1, i + 4)]
-                tx, ty = b - a; n = np.hypot(tx, ty)
-                nx, ny = (-ty / n, tx / n) if n else (0.0, 1.0)
-                l, rr = widths((m, y1, x0), P[i][0], P[i][1], nx, ny, r)
-                near = lambda k: arc[i] < JOIN * dist[path[0]] if k == 0 else arc[-1] - arc[i] < JOIN * dist[path[-1]]
-                end = [not loop and not fork[k] for k in (0, 1)]
-                # 1 near a fork (a join), 2 near a free end (the stroke's end): New York 12's own widths there are
-                # capped; New York 24's are left out of the matching only in a join
-                j = 1 if any(fork[k] and near(k) for k in (0, 1)) else 2 if any(end[k] and near(k) for k in (0, 1)) else 0
-                L.append([round(float(v), 1) for v in (P[i][0], P[i][1], r, l, rr)] + [round(float(nx), 3), round(float(ny), 3), j,
-                          free])
-            lines.append(L)
+        lines = centerlines(m, x0, y1)
         rows, cols = np.nonzero(m.any(1))[0], np.nonzero(m.any(0))[0]
         box = [float(cols[0] + x0), float(y1 - rows[-1] - 1), float(cols[-1] + 1 + x0), float(y1 - rows[0])]
         out[ch] = dict(lines=lines, adv=adv * s, box=box, raster=(m, x0, y1))
     return out
+
+
+def centerlines(m, x0, y1):
+    """a glyph's centerlines, from its ink m (a raster, 1 px an em unit; x0 its left, y1 its top, y up):
+    [[(x, y, r, L, R, nx, ny, j, free), ...], ...], as decompose() describes"""
+    from scipy.ndimage import gaussian_filter1d
+    dist = cv2.distanceTransform(m, cv2.DIST_L2, 5)
+    sk = prune(skeletonize(m.astype(bool)), dist)
+    deg = degree(sk)
+    lines = []
+    for path in paths(sk):
+        ends = (path[0], path[-1])              # (the skeleton's: an extended end is off it)
+        path = extend(path, m, deg)
+        P = np.array([(c + x0, y1 - r) for r, c in path], float)
+        loop = len(path) > 2 and ends[0] == ends[1]
+        if len(P) > 2:
+            Q = P[:-1] if loop else P
+            S_ = gaussian_filter1d(Q, SMOOTH, axis=0, mode='wrap' if loop else 'nearest')
+            if not loop:            # the ends kept where they are: the smoothing comes in over 2 SMOOTH
+                k = np.arange(len(Q)); w = np.clip(np.minimum(k, len(Q) - 1 - k) / (2 * SMOOTH), 0, 1)[:, None]
+                S_ = Q + (S_ - Q) * w
+            Q = S_
+            P = np.vstack([Q, Q[:1]]) if loop else Q
+        arc = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        # (the degree map is unsigned: read only on the skeleton)
+        fork = [int(deg[ends[0]]) >= 3 and not loop, int(deg[ends[1]]) >= 3 and not loop]
+        free = int(int(deg[ends[0]]) <= 1 and not loop) + int(int(deg[ends[1]]) <= 1 and not loop)   # free ends
+        keep_i = sorted(set(range(0, len(P), STEP)) | {len(P) - 1})
+        L = []
+        for i in keep_i:
+            r = float(dist[path[i]])
+            a, b = P[max(0, i - 4)], P[min(len(P) - 1, i + 4)]
+            tx, ty = b - a; n = np.hypot(tx, ty)
+            nx, ny = (-ty / n, tx / n) if n else (0.0, 1.0)
+            l, rr = widths((m, y1, x0), P[i][0], P[i][1], nx, ny, r)
+            near = lambda k: arc[i] < JOIN * dist[path[0]] if k == 0 else arc[-1] - arc[i] < JOIN * dist[path[-1]]
+            end = [not loop and not fork[k] for k in (0, 1)]
+            # 1 near a fork (a join), 2 near a free end (the stroke's end): New York 12's own widths there are
+            # capped; New York 24's are left out of the matching only in a join
+            j = 1 if any(fork[k] and near(k) for k in (0, 1)) else 2 if any(end[k] and near(k) for k in (0, 1)) else 0
+            L.append([round(float(v), 1) for v in (P[i][0], P[i][1], r, l, rr)] + [round(float(nx), 3), round(float(ny), 3), j,
+                      free])
+        lines.append(L)
+    return lines
 
 
 def draw(lines, shrink=0.0):
