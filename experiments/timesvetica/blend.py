@@ -32,9 +32,9 @@ CHARS = ('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
 S.DOUBLED, S.APART, S.MERGE, S.COUNTERS, S.LIGHTER = {}, {}, {}, {}, {}
 S.OWN, S.SIDES, S.STEM_THIN = '', 0, 0
 S.ACROSS = 'keep'                           # the two glyphs are put in one frame here (frame())
-BY_CENTERLINES = set('Vvz')                 # registered by their centerlines, not their edges: a hairline's two
+BY_CENTERLINES = set('Vvz012345689')               # registered by their centerlines, not their edges: a hairline's two
                                             # edges, a few units apart, can't pair well with a thick stroke's (by
-                                            # centerlines, A K M N X came out worse: their joins are built unalike)
+                                            # centerlines, A K M N X came out worse: their joins are built unalike; so did % & $ ? 7)
 DOUBLED = {'W': 'V', 'w': 'v'}              # made of two of the blended V and v, side by side (sdfblend.doubled()),
 APART = 0.75                                # each narrowed, the second this much of one's width right of the first
                                             # (in both fonts, the W's halves are steeper than the V)
@@ -130,6 +130,10 @@ def blend(A, B, t=0.5):
         # thrown up into a point)
         keep = [0, 1, 3, 4] if c.islower() else [0, 2]
         ga, gb, gt = ([g[i] for i in keep] for g in (GA, GB, Gt))
+        if c.isdigit():     # a figure by the baseline and the figures' height (the top of 7): Times's figures stand
+                            # a little above its capitals, Helvetica's a little below
+            fa_, fb_ = S.box(*A['7'][:3])[3], S.box(*B['7'][:3])[3]
+            ga, gb, gt = [GA[0], fa_], [GB[0], fb_], [Gt[0], (1 - t) * fa_ + t * fb_]
         a = reframe(A[c], ba, (lsb, lsb + w), ga, gt, fa); b = reframe(B[c], bb, (lsb, lsb + w), gb, gt, fb)
         a = (a[0], a[1], a[2], adv); b = (b[0], b[1], b[2], adv)
         if c in DOUBLED and DOUBLED[c] in out:

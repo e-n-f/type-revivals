@@ -5,9 +5,9 @@ Times and Helvetica blended halfway by the method of the New York 12 Blend
 lines (descender, baseline, x-height, cap height, ascender, each the average of the two fonts') and centred on
 the average of their ink boxes, the second is registered onto the first by a thin-plate spline through their
 matched ink edges, both are warped halfway to each other's shape, and their signed distance fields averaged.
-Each pair is first lined up by its own guide lines (a capital's or a figure's baseline and cap height, a
-lower-case letter's descender, baseline, x-height and ascender) and, where both have as many upright stems, by
-its stems; `V v z` are registered by their centerlines, whose hairlines the edges can't pair with thick
+Each pair is first lined up by its own guide lines (a capital's baseline and cap height, a figure's baseline
+and figure height, a lower-case letter's descender, baseline, x-height and ascender) and, where both have as many upright stems, by
+its stems; `V v z` and the figures but `7` are registered by their centerlines, whose hairlines the edges can't pair with thick
 strokes; `W` and `w` are two of the blended `V` and `v`, each narrowed. Advances are the average of the two.
 
 ![Specimen](specimen.png)
