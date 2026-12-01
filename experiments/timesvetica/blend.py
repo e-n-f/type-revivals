@@ -1,6 +1,6 @@
-"""Timevetica: Times and Helvetica blended halfway, by the New York blend's method (classic-mac/tools/sdfblend.py).
+"""Timesvetica: Times and Helvetica blended halfway, by the New York blend's method (classic-mac/tools/sdfblend.py).
 
-    python3 experiments/timevetica/blend.py [A.otf B.otf]
+    python3 experiments/timesvetica/blend.py [A.otf B.otf]
 
 The fonts default to URW's Nimbus Roman and Nimbus Sans (urw-base35, metric clones of Times and Helvetica), read
 from the system and not kept here. For each character, both glyphs are first brought to the same frame: across,

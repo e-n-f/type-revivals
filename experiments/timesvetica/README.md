@@ -1,4 +1,4 @@
-# Timevetica (experiment)
+# Timesvetica (experiment)
 
 Times and Helvetica blended halfway by the method of the New York 12 Blend
 ([`classic-mac/tools/sdfblend.py`](../../classic-mac/tools/sdfblend.py)): the two glyphs are put on the same guide
@@ -16,7 +16,7 @@ The fonts are URW's Nimbus Roman and Nimbus Sans (metric clones of Times and Hel
 from the system and not kept here; no font is made, only the specimen.
 
 ```bash
-python3 experiments/timevetica/blend.py [A.otf B.otf]
+python3 experiments/timesvetica/blend.py [A.otf B.otf]
 ```
 
 Where the two designs share a letter's structure, the blend is a plausible semi-serif: Times's proportions and
