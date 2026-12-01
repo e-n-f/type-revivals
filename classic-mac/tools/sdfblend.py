@@ -113,6 +113,7 @@ OWN = '§™'                      # New York 12's own, at the blend's weight (N
 SUPERIOR = 'ªº'                 # letters set high: fitted by their boxes, not the guide lines
 LIGHTER = {'s': 4, 'g': 2}      # em units a side these glyphs are thinned more (their rounds read heavy), not thickened SIDES
 THICKER = {'J': 3}              # New York 12's font units a side these blends are thickened more: the warp thins J's stem
+ACROSS = True                   # across, h fitted to g's ink box (else centred on it, its own width)
 CHAR = ''                       # the glyph blend_glyph() is blending
 STEM_FADE = 15                  # em units the thinning fades in over
 SMALL = 0.25                    # a piece of ink less than this of the glyph's largest is a dot or an accent
@@ -299,6 +300,9 @@ def blend_glyph(g, h, t, shrink, cl=None, G=None, by_guides=True, keep_size=Fals
         sx = sy = 1.0
         c0, d0 = c0 - ((a0 + a1) - (c0 + c1)) / 2 + (a0 - c0), d0 - ((b0 + b1) - (d0 + d1)) / 2 + (b0 - d0)
         a0, b0 = a0, b0
+    elif not ACROSS:    # across, centred on g's box, not stretched to it (a sans's bare stem onto a serifed one's box
+                        # would come out as wide as the serifs)
+        sx = 1.0; c0 = (c0 + c1) / 2 - (a1 - a0) / 2
     # vertically, a letter of h is fitted to g by the fonts' guide lines (descender, baseline, x-height, cap height,
     # ascender), stretched linearly between them, so that 24's x-height falls on 12's and so on, whatever the
     # glyph's own box (an accented capital's takes in its accent); a figure or a sign, which doesn't keep to them

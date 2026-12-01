@@ -1,0 +1,125 @@
+"""Timevetica: Times and Helvetica blended halfway, by the New York blend's method (classic-mac/tools/sdfblend.py).
+
+    python3 experiments/timevetica/blend.py [A.otf B.otf]
+
+The fonts default to URW's Nimbus Roman and Nimbus Sans (urw-base35, metric clones of Times and Helvetica), read
+from the system and not kept here. For each character, both glyphs are first brought to the same frame: across,
+each ink box centred on the average of the two (its own width kept, the edges'
+registration taking it the rest of the way); up and down,
+stretched piecewise so that each font's descender, baseline, x-height, cap height and ascender fall on the
+average of the two. Then, as in the New York blend, the second is registered onto the first by a thin-plate
+spline through their matched ink edges, both are warped halfway to each other's shape, and their signed distance
+fields averaged. Advances are the average of the two. The New York blend's fixes for its own glyphs are off.
+
+Writes specimen.png (here): the first font, the blend and the second, and the blend's alphabet.
+"""
+import os, sys
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'classic-mac', 'tools'))
+import sdfblend as S
+
+EM = 1000                                   # em units (raster pixels) to the em, as sdfblend's
+URW = '/usr/share/fonts/opentype/urw-base35'
+FONTS = [os.path.join(URW, 'NimbusRoman-Regular.otf'), os.path.join(URW, 'NimbusSans-Regular.otf')]
+CHARS = ('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+         '.,:;!?\'"-()[]/&@#$%*+=')
+# off: the New York blend's fixes for its own glyphs, and its lower-case stem weighting
+S.DOUBLED, S.APART, S.MERGE, S.COUNTERS, S.LIGHTER = {}, {}, {}, {}, {}
+S.OWN, S.SIDES, S.STEM_THIN = '', 0, 0
+S.ACROSS = False
+if hasattr(S, 'THICKER'): S.THICKER = {}
+
+
+def rasters(path):
+    """{char: (ink, x0, y1, advance)} in em units: x0 the ink's left, y1 its top, from the origin, y up"""
+    F = ImageFont.truetype(path, EM); out = {}
+    for c in CHARS:
+        W, H, ox, oy = 3 * EM, 2 * EM, EM, int(1.4 * EM)
+        im = Image.new('L', (W, H), 0); d = ImageDraw.Draw(im)
+        d.text((ox, oy), c, font=F, fill=255, anchor='ls')
+        m = (np.asarray(im) > 127).astype(np.uint8)
+        rows, cols = np.nonzero(m.any(1))[0], np.nonzero(m.any(0))[0]
+        r0, r1, c0, c1 = rows[0] - 4, rows[-1] + 5, cols[0] - 4, cols[-1] + 5
+        out[c] = (m[r0:r1, c0:c1], c0 - ox, oy - r0, d.textlength(c, font=F))
+    return out
+
+
+def reframe(g, box, target, G, Gt):
+    """g's ink moved across so that its ink box is centred on target's (its own width kept: stretched to a serifed
+    letter's box, a sans's bare stem would come out as wide as its serifs), and stretched piecewise up and down from
+    guide lines G to Gt"""
+    m, x0, y1, adv = g
+    a0, _, a1, _ = box; t0, t1 = target
+    lines = sorted(zip(G, Gt))
+    ys = np.array([l[0] for l in lines], float); yt = np.array([l[1] for l in lines], float)
+    def y_to(y):    # Gt -> G, extended linearly beyond the outer lines
+        return np.interp(y, yt, ys, left=None, right=None) + np.where(y < yt[0], (y - yt[0]) * (ys[1] - ys[0]) / (yt[1] - yt[0]), 0) \
+               + np.where(y > yt[-1], (y - yt[-1]) * (ys[-1] - ys[-2]) / (yt[-1] - yt[-2]), 0)
+    top = max(y1, float(np.max(np.interp([y1], ys, yt)))) + 60
+    bottom = min(y1 - m.shape[0], float(np.min(np.interp([y1 - m.shape[0]], ys, yt)))) - 60
+    shift = (t0 + t1) / 2 - (a0 + a1) / 2               # moved across, its centre to target's, not stretched
+    X0, Y1 = int(a0 + shift) - 30, int(np.ceil(top))
+    W, H = int(a1 - a0) + 61, int(np.ceil(top - bottom))
+    X, Y = np.meshgrid(np.arange(W) + X0 + 0.5, Y1 - np.arange(H) - 0.5)
+    src_x = X - shift; src_y = y_to(Y)
+    out = cv2.remap(m.astype(np.float32), (src_x - x0 - 0.5).astype(np.float32), (y1 - src_y - 0.5).astype(np.float32),
+                    cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    return (out > 0.5).astype(np.uint8), X0, Y1, adv
+
+
+def blend(A, B, t=0.5):
+    GA, GB = S.guides(A), S.guides(B)
+    Gt = tuple((1 - t) * a + t * b for a, b in zip(GA, GB))
+    out = {}
+    for c in CHARS:
+        ba, bb = S.box(*A[c][:3]), S.box(*B[c][:3])
+        lsb = (1 - t) * ba[0] + t * bb[0]; w = (1 - t) * (ba[2] - ba[0]) + t * (bb[2] - bb[0])
+        adv = (1 - t) * A[c][3] + t * B[c][3]
+        a = reframe(A[c], ba, (lsb, lsb + w), GA, Gt); b = reframe(B[c], bb, (lsb, lsb + w), GB, Gt)
+        a = (a[0], a[1], a[2], adv); b = (b[0], b[1], b[2], adv)
+        S.CHAR = c; S.MORPH = True
+        f, X0, Y1 = S.blend_glyph(a, b, t, 0.0, cl=('edges',), G=(Gt, Gt), by_guides=True)
+        out[c] = (f, X0, Y1, adv)
+    return out
+
+
+def setline(glyphs, text, scale):
+    """text set from {char: (field, x0, y1, adv)} (em units), at scale px to the em unit: an ink image"""
+    asc, desc = int(1.0 * EM), int(0.3 * EM)
+    width = int(sum(glyphs[c][3] if c in glyphs else 0.28 * EM for c in text)) + EM
+    canvas = np.zeros((asc + desc, width), np.float32); x = 200
+    for c in text:
+        if c not in glyphs: x += 0.28 * EM; continue
+        f, X0, Y1, adv = glyphs[c]
+        cx, cy = int(round(x + X0)), asc - Y1
+        h, w = f.shape
+        y0c, x0c = max(cy, 0), max(cx, 0)
+        canvas[y0c:cy + h, x0c:cx + w] = np.maximum(canvas[y0c:cy + h, x0c:cx + w], f[y0c - cy:, x0c - cx:][:canvas.shape[0] - y0c])
+        x += adv
+    im = (255 - 255 * np.clip(canvas, 0, 1)).astype(np.uint8)
+    return Image.fromarray(im).resize((int(width * scale), int((asc + desc) * scale)), Image.LANCZOS)
+
+
+if __name__ == '__main__':
+    paths = sys.argv[1:3] if len(sys.argv) > 2 else FONTS
+    A, B = rasters(paths[0]), rasters(paths[1])
+    G = blend(A, B)
+    lines = ['Hamburgefonstiv Rag', 'ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', 'abcdefghijklm', 'nopqrstuvwxyz', '0123456789 &@#$%?!']
+    size = 120                                  # px to the em
+    L = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 22)
+    rows = []
+    for label, path in ((os.path.basename(paths[0]), paths[0]), ('blended halfway', None), (os.path.basename(paths[1]), paths[1])):
+        if path: F = ImageFont.truetype(path, size); im = Image.new('L', (int(ImageDraw.Draw(Image.new('L', (1, 1))).textlength(lines[0], font=F)) + 60, int(size * 1.3)), 255); ImageDraw.Draw(im).text((24, size), lines[0], font=F, fill=0, anchor='ls')
+        else: im = setline(G, lines[0], size / EM)
+        rows.append((label, im))
+    for l in lines[1:]: rows.append(('', setline(G, l, size / EM)))
+    W = max(im.width for _, im in rows) + 20
+    sheet = Image.new('L', (W, sum(im.height + (30 if lab else 0) for lab, im in rows) + 20), 255); y = 10
+    d = ImageDraw.Draw(sheet)
+    for lab, im in rows:
+        if lab: d.text((12, y), lab, font=L, fill=110); y += 30
+        sheet.paste(im, (0, y)); y += im.height
+    sheet.save(os.path.join(HERE, 'specimen.png'), optimize=True)
