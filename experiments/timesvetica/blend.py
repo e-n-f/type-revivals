@@ -33,9 +33,9 @@ CHARS = ('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
 S.DOUBLED, S.APART, S.MERGE, S.COUNTERS, S.LIGHTER = {}, {}, {}, {}, {}
 S.OWN, S.SIDES, S.STEM_THIN = '', 0, 0
 S.ACROSS = 'keep'                           # the two glyphs are put in one frame here (frame())
-BY_CENTERLINES = set('Vvz012345689')               # registered by their centerlines, not their edges: a hairline's two
+BY_CENTERLINES = set('Vvz02345689')               # registered by their centerlines, not their edges: a hairline's two
                                             # edges, a few units apart, can't pair well with a thick stroke's (by
-                                            # centerlines, A K M N X came out worse: their joins are built unalike; so did % & $ ? 7)
+                                            # centerlines, A K M N X came out worse: their joins are built unalike; so did % & $ ? 7, and 1's stem came out thin)
 DOUBLED = {'W': 'V', 'w': 'v'}              # made of two of the blended V and v, side by side (sdfblend.doubled()),
 APART = 0.75                                # each narrowed, the second this much of one's width right of the first
                                             # (in both fonts, the W's halves are steeper than the V)
