@@ -4,8 +4,8 @@
 
 The fonts default to URW's Nimbus Roman and Nimbus Sans (urw-base35, metric clones of Times and Helvetica), read
 from the system and not kept here. For each character, both glyphs are first brought to the same frame: across,
-each ink box centred on the average of the two (its own width kept, the edges'
-registration taking it the rest of the way); up and down,
+the two glyphs' upright stems moved to halfway between them (frame()), or, where they
+have different numbers of stems, each ink box centred on the average of the two; up and down,
 stretched piecewise so that each font's descender, baseline, x-height, cap height and ascender fall on the
 average of the two. Then, as in the New York blend, the second is registered onto the first by a thin-plate
 spline through their matched ink edges, both are warped halfway to each other's shape, and their signed distance
@@ -29,7 +29,8 @@ CHARS = ('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
 # off: the New York blend's fixes for its own glyphs, and its lower-case stem weighting
 S.DOUBLED, S.APART, S.MERGE, S.COUNTERS, S.LIGHTER = {}, {}, {}, {}, {}
 S.OWN, S.SIDES, S.STEM_THIN = '', 0, 0
-S.ACROSS = False
+S.ACROSS = 'keep'                           # the two glyphs are put in one frame here (frame())
+STEM = 0.3                                  # an upright run of ink this much of the glyph's height is a stem
 if hasattr(S, 'THICKER'): S.THICKER = {}
 
 
@@ -47,7 +48,42 @@ def rasters(path):
     return out
 
 
-def reframe(g, box, target, G, Gt):
+def stems(g):
+    """the centres (em units, across) of a glyph's upright stems: columns whose longest run of ink is STEM of the
+    ink's height or more, side by side"""
+    m, x0, y1, _ = g
+    rows = np.nonzero(m.any(1))[0]; h = rows[-1] - rows[0] + 1
+    longest = np.zeros(m.shape[1])
+    for c in range(m.shape[1]):
+        d = np.diff(np.r_[0, m[:, c].astype(np.int8), 0]); s = np.nonzero(d == 1)[0]; e = np.nonzero(d == -1)[0]
+        if len(s): longest[c] = (e - s).max()
+    cols = np.nonzero(longest >= STEM * h)[0]
+    if not len(cols): return []
+    groups = np.split(cols, np.nonzero(np.diff(cols) > 1)[0] + 1)
+    return [x0 + g.mean() + 0.5 for g in groups]
+
+
+def frame(A, B, c, t, ba, bb):
+    """for each of the two glyphs, its map across (x -> p x + q) into the frame they are blended in: if both have as
+    many stems, each glyph's stems moved (and with two or more, the glyph stretched) to halfway between the two's,
+    so that stems blend with stems (B's and P's left stem, G's right, where Times's serifs reach past them and
+    Helvetica's don't); else each ink box centred on the average of the two's"""
+    lsb = (1 - t) * ba[0] + t * bb[0]; w = (1 - t) * (ba[2] - ba[0]) + t * (bb[2] - bb[0])
+    centre = lsb + w / 2
+    ca, cb = (ba[0] + ba[2]) / 2, (bb[0] + bb[2]) / 2
+    sa, sb = stems(A[c]), stems(B[c])
+    if not sa or len(sa) != len(sb):
+        return (1.0, centre - ca), (1.0, centre - cb)
+    sa = np.array(sa) + centre - ca; sb = np.array(sb) + centre - cb          # centred first, then the stems met
+    target = (1 - t) * sa + t * sb
+    def fit(s, q0):
+        if len(s) == 1: return 1.0, q0 + target[0] - s[0]
+        p, q = np.polyfit(s, target, 1)
+        return float(p), float(p * q0 + q)
+    return fit(sa, centre - ca), fit(sb, centre - cb)
+
+
+def reframe(g, box, target, G, Gt, across=None):
     """g's ink moved across so that its ink box is centred on target's (its own width kept: stretched to a serifed
     letter's box, a sans's bare stem would come out as wide as its serifs), and stretched piecewise up and down from
     guide lines G to Gt"""
@@ -60,11 +96,11 @@ def reframe(g, box, target, G, Gt):
                + np.where(y > yt[-1], (y - yt[-1]) * (ys[-1] - ys[-2]) / (yt[-1] - yt[-2]), 0)
     top = max(y1, float(np.max(np.interp([y1], ys, yt)))) + 60
     bottom = min(y1 - m.shape[0], float(np.min(np.interp([y1 - m.shape[0]], ys, yt)))) - 60
-    shift = (t0 + t1) / 2 - (a0 + a1) / 2               # moved across, its centre to target's, not stretched
-    X0, Y1 = int(a0 + shift) - 30, int(np.ceil(top))
-    W, H = int(a1 - a0) + 61, int(np.ceil(top - bottom))
+    p, q = across or (1.0, (t0 + t1) / 2 - (a0 + a1) / 2)   # x -> p x + q
+    X0, Y1 = int(p * a0 + q) - 30, int(np.ceil(top))
+    W, H = int(p * (a1 - a0)) + 61, int(np.ceil(top - bottom))
     X, Y = np.meshgrid(np.arange(W) + X0 + 0.5, Y1 - np.arange(H) - 0.5)
-    src_x = X - shift; src_y = y_to(Y)
+    src_x = (X - q) / p; src_y = y_to(Y)
     out = cv2.remap(m.astype(np.float32), (src_x - x0 - 0.5).astype(np.float32), (y1 - src_y - 0.5).astype(np.float32),
                     cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
     return (out > 0.5).astype(np.uint8), X0, Y1, adv
@@ -78,7 +114,8 @@ def blend(A, B, t=0.5):
         ba, bb = S.box(*A[c][:3]), S.box(*B[c][:3])
         lsb = (1 - t) * ba[0] + t * bb[0]; w = (1 - t) * (ba[2] - ba[0]) + t * (bb[2] - bb[0])
         adv = (1 - t) * A[c][3] + t * B[c][3]
-        a = reframe(A[c], ba, (lsb, lsb + w), GA, Gt); b = reframe(B[c], bb, (lsb, lsb + w), GB, Gt)
+        fa, fb = frame(A, B, c, t, ba, bb)
+        a = reframe(A[c], ba, (lsb, lsb + w), GA, Gt, fa); b = reframe(B[c], bb, (lsb, lsb + w), GB, Gt, fb)
         a = (a[0], a[1], a[2], adv); b = (b[0], b[1], b[2], adv)
         S.CHAR = c; S.MORPH = True
         f, X0, Y1 = S.blend_glyph(a, b, t, 0.0, cl=('edges',), G=(Gt, Gt), by_guides=True)
