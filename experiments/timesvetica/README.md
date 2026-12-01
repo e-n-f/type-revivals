@@ -29,3 +29,12 @@ design or the other, as the New York blend makes for its `§` and `™`.
 blended, on a grid at 1000 px to the em (15600 × 12000), to be cleaned up by hand, with faint grey lines for each
 glyph's baseline, x-height, cap height and advance; and `sheet.json`, each glyph's origin on it (px, y down) and
 its advance (em units).
+
+[`sheet-edited.png`](sheet-edited.png) is the sheet with glyphs cleaned up by hand (so far A D J L M Q R T V e f g
+k q z 1 3 5 7 # % * = @), kept as 8-bit grey; [`specimen-edited.png`](specimen-edited.png) sets text from it:
+
+```bash
+python3 experiments/timesvetica/blend.py --from=experiments/timesvetica/sheet-edited.png
+```
+
+![Specimen, edited](specimen-edited.png)

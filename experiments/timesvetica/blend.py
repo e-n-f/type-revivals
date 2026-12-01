@@ -1,6 +1,6 @@
 """Timesvetica: Times and Helvetica blended halfway, by the New York blend's method (classic-mac/tools/sdfblend.py).
 
-    python3 experiments/timesvetica/blend.py [A.otf B.otf] [--sheet]
+    python3 experiments/timesvetica/blend.py [A.otf B.otf] [--sheet] [--from=sheet-edited.png]
 
 The fonts default to URW's Nimbus Roman and Nimbus Sans (urw-base35, metric clones of Times and Helvetica), read
 from the system and not kept here. For each character, both glyphs are first brought to the same frame: across,
@@ -13,7 +13,8 @@ fields averaged. Advances are the average of the two. The New York blend's fixes
 made of two of the blended V and v, as New York's are. V v z are registered by their centerlines.
 
 Writes specimen.png (here): the first font, the blend and the second, and the blend's alphabet; with --sheet,
-sheet.png and sheet.json too: every character on a grid at 1 px an em unit, to be cleaned up by hand.
+sheet.png and sheet.json too: every character on a grid at 1 px an em unit, to be cleaned up by hand; with
+--from=<an edited sheet>, specimen-edited.png, set from that sheet's glyphs instead of the blend's.
 """
 import os, sys
 import numpy as np, cv2
@@ -249,11 +250,30 @@ def sheet(glyphs, path):
               ensure_ascii=False, indent=1)
 
 
+def from_sheet(path):
+    """{char: (field, x0, y1, adv)} read back from a sheet (sheet()), edited or not: each cell's grey, as ink (the
+    guide lines, lighter than half, aren't), placed by sheet.json"""
+    import json
+    Image.MAX_IMAGE_PIXELS = None
+    J = json.load(open(os.path.join(HERE, 'sheet.json')))
+    im = 1 - np.asarray(Image.open(path).convert('L'), np.float32) / 255
+    cw, ch, cols = J['cell'][0], J['cell'][1], J['columns']
+    out = {}
+    for i, (c, g) in enumerate(J['glyphs'].items()):
+        x0, y0 = (i % cols) * cw, (i // cols) * ch
+        f = im[y0:y0 + ch, x0:x0 + cw].copy()
+        f[f < 0.25] = 0                             # the guide lines (0.12) and the JPEG's noise in the paper, off
+        ox, oy = g['origin']
+        out[c] = (f, x0 - ox, oy - y0, g['advance'])
+    return out
+
+
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     paths = args[:2] if len(args) > 1 else FONTS
     A, B = rasters(paths[0]), rasters(paths[1])
-    G = blend(A, B)
+    edited = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--from=')), None)
+    G = from_sheet(edited) if edited else blend(A, B)
     GA, GB = S.guides(A), S.guides(B)
     XH, CAP = int(round((GA[1] + GB[1]) / 2)), int(round((GA[2] + GB[2]) / 2))
     if '--sheet' in sys.argv:
@@ -262,7 +282,8 @@ if __name__ == '__main__':
     size = 120                                  # px to the em
     L = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 22)
     rows = []
-    for label, path in ((os.path.basename(paths[0]), paths[0]), ('blended halfway', None), (os.path.basename(paths[1]), paths[1])):
+    for label, path in ((os.path.basename(paths[0]), paths[0]), ('edited by hand' if edited else 'blended halfway', None),
+                        (os.path.basename(paths[1]), paths[1])):
         if path: F = ImageFont.truetype(path, size); im = Image.new('L', (int(ImageDraw.Draw(Image.new('L', (1, 1))).textlength(lines[0], font=F)) + 60, int(size * 1.3)), 255); ImageDraw.Draw(im).text((24, size), lines[0], font=F, fill=0, anchor='ls')
         else: im = setline(G, lines[0], size / EM)
         rows.append((label, im))
@@ -273,4 +294,4 @@ if __name__ == '__main__':
     for lab, im in rows:
         if lab: d.text((12, y), lab, font=L, fill=110); y += 30
         sheet.paste(im, (0, y)); y += im.height
-    sheet.save(os.path.join(HERE, 'specimen.png'), optimize=True)
+    sheet.save(os.path.join(HERE, 'specimen-edited.png' if edited else 'specimen.png'), optimize=True)
