@@ -6,8 +6,8 @@ The fonts default to URW's Nimbus Roman and Nimbus Sans (urw-base35, metric clon
 from the system and not kept here. For each character, both glyphs are first brought to the same frame: across,
 the two glyphs' upright stems moved to halfway between them (frame()), or, where they
 have different numbers of stems, each ink box centred on the average of the two; up and down,
-stretched piecewise so that each font's descender, baseline, x-height, cap height and ascender fall on the
-average of the two. Then, as in the New York blend, the second is registered onto the first by a thin-plate
+stretched piecewise so that each font's guide lines fall on the average of the two's: a capital's or a
+figure's baseline and cap height, a lower-case letter's descender, baseline, x-height and ascender. Then, as in the New York blend, the second is registered onto the first by a thin-plate
 spline through their matched ink edges, both are warped halfway to each other's shape, and their signed distance
 fields averaged. Advances are the average of the two. The New York blend's fixes for its own glyphs are off.
 
@@ -115,7 +115,14 @@ def blend(A, B, t=0.5):
         lsb = (1 - t) * ba[0] + t * bb[0]; w = (1 - t) * (ba[2] - ba[0]) + t * (bb[2] - bb[0])
         adv = (1 - t) * A[c][3] + t * B[c][3]
         fa, fb = frame(A, B, c, t, ba, bb)
-        a = reframe(A[c], ba, (lsb, lsb + w), GA, Gt, fa); b = reframe(B[c], bb, (lsb, lsb + w), GB, Gt, fb)
+        # up and down, by the guide lines the glyph keeps to: a capital or a figure by the baseline and the cap
+        # height, a lower-case letter by the descender, baseline, x-height and ascender. (All five at once, where
+        # one font's ascender is as tall as its capitals (Helvetica's) and the other's isn't (Times's), the few
+        # units between them are stretched to nothing and the round capitals' overshoot above the cap height
+        # thrown up into a point)
+        keep = [0, 1, 3, 4] if c.islower() else [0, 2]
+        ga, gb, gt = ([g[i] for i in keep] for g in (GA, GB, Gt))
+        a = reframe(A[c], ba, (lsb, lsb + w), ga, gt, fa); b = reframe(B[c], bb, (lsb, lsb + w), gb, gt, fb)
         a = (a[0], a[1], a[2], adv); b = (b[0], b[1], b[2], adv)
         S.CHAR = c; S.MORPH = True
         f, X0, Y1 = S.blend_glyph(a, b, t, 0.0, cl=('edges',), G=(Gt, Gt), by_guides=True)
