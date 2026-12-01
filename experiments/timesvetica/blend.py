@@ -114,6 +114,51 @@ def reframe(g, box, target, G, Gt, across=None):
     return (out > 0.5).astype(np.uint8), X0, Y1, adv
 
 
+def arms(f):
+    """a V's two arms, from its field: [(slope across per unit down, width across)], left arm first, from the runs
+    of ink across its middle rows (where the two arms are apart); and the column of its point"""
+    m = f > 0.5
+    rows = np.nonzero(m.any(1))[0]; top, bottom = rows[0], rows[-1]
+    point = np.nonzero(m[bottom])[0].mean()
+    runs = [[], []]
+    for r in range(int(top + 0.3 * (bottom - top)), int(top + 0.7 * (bottom - top))):
+        d = np.diff(np.r_[0, m[r].astype(np.int8), 0]); s = np.nonzero(d == 1)[0]; e = np.nonzero(d == -1)[0]
+        if len(s) != 2: continue
+        for k in (0, 1): runs[k].append((r, (s[k] + e[k]) / 2, e[k] - s[k]))
+    out = []
+    for k in (0, 1):
+        R = np.array(runs[k], float)
+        out.append((float(np.polyfit(R[:, 0], R[:, 1], 1)[0]), float(np.median(R[:, 2]))))
+    return out, point
+
+
+def doubled(fv, target, apart):
+    """sdfblend.doubled(), but each V narrowed with its arms kept as thick as the V's: narrowed across, an arm comes
+    out steeper and thinner; each is thickened across back to the V's arm's thickness (across the stroke) at its new
+    slope, the thick arm and the thin each by its own amount"""
+    f, X0, Y1 = fv
+    cols = np.nonzero((f > 0.5).any(0))[0]
+    v0, v1 = cols[0] + X0, cols[-1] + 1 + X0
+    a0, _, a1, _ = target
+    s = (a1 - a0) / (1 + apart) / (v1 - v0)
+    (sl, wl), (sr, wr), point = *arms(f)[0], arms(f)[1]
+    def extra(slope, width):        # units a side, across, that the narrowed arm is thickened by
+        thick = width / np.hypot(1, slope)                  # across the stroke
+        need = thick * np.hypot(1, s * slope)               # across, at its new slope
+        return max(0, int(round((need - s * width) / 2)))
+    el, er = extra(sl, wl), extra(sr, wr)
+    pad = max(el, er) + 2
+    n = cv2.resize(f, (int(round(f.shape[1] * s)), f.shape[0]), interpolation=cv2.INTER_AREA)
+    n = np.pad(n, ((0, 0), (pad, pad)))
+    D = S.sdf(n > 0.5).astype(np.float32)
+    Dl = cv2.dilate(D, np.ones((1, 2 * el + 1), np.uint8)); Dr = cv2.dilate(D, np.ones((1, 2 * er + 1), np.uint8))
+    x = np.arange(n.shape[1]) - pad
+    wR = np.clip((x - point * s) / 40 + 0.5, 0, 1)[None, :]     # the left arm's thickening left of the point
+    n = np.clip(0.5 + (Dl * (1 - wR) + Dr * wR) / 2, 0, 1).astype(np.float32)
+    Xn = v0 - (v0 - X0) * s - pad
+    return S.doubled((n, Xn, Y1), target)
+
+
 def blend(A, B, t=0.5):
     GA, GB = S.guides(A), S.guides(B)
     Gt = tuple((1 - t) * a + t * b for a, b in zip(GA, GB))
@@ -137,7 +182,7 @@ def blend(A, B, t=0.5):
         a = reframe(A[c], ba, (lsb, lsb + w), ga, gt, fa); b = reframe(B[c], bb, (lsb, lsb + w), gb, gt, fb)
         a = (a[0], a[1], a[2], adv); b = (b[0], b[1], b[2], adv)
         if c in DOUBLED and DOUBLED[c] in out:
-            f, X0, Y1 = S.doubled(out[DOUBLED[c]][:3], (lsb, 0, lsb + w, 0), APART)
+            f, X0, Y1 = doubled(out[DOUBLED[c]][:3], (lsb, 0, lsb + w, 0), APART)
             out[c] = (f, X0, Y1, adv); continue
         S.CHAR = c; S.MORPH = True
         if c in BY_CENTERLINES:

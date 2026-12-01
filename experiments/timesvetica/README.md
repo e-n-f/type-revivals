@@ -8,7 +8,8 @@ matched ink edges, both are warped halfway to each other's shape, and their sign
 Each pair is first lined up by its own guide lines (a capital's baseline and cap height, a figure's baseline
 and figure height, a lower-case letter's descender, baseline, x-height and ascender) and, where both have as many upright stems, by
 its stems; `V v z` and the figures but `7` are registered by their centerlines, whose hairlines the edges can't pair with thick
-strokes; `W` and `w` are two of the blended `V` and `v`, each narrowed. Advances are the average of the two.
+strokes; `W` and `w` are two of the blended `V` and `v`, each narrowed, its arms thickened back to the `V`'s
+thickness across the stroke. Advances are the average of the two.
 
 ![Specimen](specimen.png)
 
