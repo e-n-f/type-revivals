@@ -1,6 +1,6 @@
 """Timesvetica: Times and Helvetica blended halfway, by the New York blend's method (classic-mac/tools/sdfblend.py).
 
-    python3 experiments/timesvetica/blend.py [A.otf B.otf]
+    python3 experiments/timesvetica/blend.py [A.otf B.otf] [--sheet]
 
 The fonts default to URW's Nimbus Roman and Nimbus Sans (urw-base35, metric clones of Times and Helvetica), read
 from the system and not kept here. For each character, both glyphs are first brought to the same frame: across,
@@ -12,7 +12,8 @@ spline through their matched ink edges, both are warped halfway to each other's 
 fields averaged. Advances are the average of the two. The New York blend's fixes for its own glyphs are off, but for W and w,
 made of two of the blended V and v, as New York's are. V v z are registered by their centerlines.
 
-Writes specimen.png (here): the first font, the blend and the second, and the blend's alphabet.
+Writes specimen.png (here): the first font, the blend and the second, and the blend's alphabet; with --sheet,
+sheet.png and sheet.json too: every character on a grid at 1 px an em unit, to be cleaned up by hand.
 """
 import os, sys
 import numpy as np, cv2
@@ -27,7 +28,7 @@ EM = 1000                                   # em units (raster pixels) to the em
 URW = '/usr/share/fonts/opentype/urw-base35'
 FONTS = [os.path.join(URW, 'NimbusRoman-Regular.otf'), os.path.join(URW, 'NimbusSans-Regular.otf')]
 CHARS = ('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
-         '.,:;!?\'"-()[]/&@#$%*+=')
+         + ''.join(chr(c) for c in range(0x21, 0x7F) if not chr(c).isalnum()))     # and the rest of ASCII
 # off: the New York blend's fixes for its own glyphs, and its lower-case stem weighting
 S.DOUBLED, S.APART, S.MERGE, S.COUNTERS, S.LIGHTER = {}, {}, {}, {}, {}
 S.OWN, S.SIDES, S.STEM_THIN = '', 0, 0
@@ -179,6 +180,10 @@ def blend(A, B, t=0.5):
                             # a little above its capitals, Helvetica's a little below
             fa_, fb_ = S.box(*A['7'][:3])[3], S.box(*B['7'][:3])[3]
             ga, gb, gt = [GA[0], fa_], [GB[0], fb_], [Gt[0], (1 - t) * fa_ + t * fb_]
+        elif not c.isalnum():   # a sign by its own ink box, top and bottom: signs keep to no guide lines, and the
+                                # two fonts set theirs differently (Times's < > stand higher and taller)
+            ga, gb = [ba[1], ba[3]], [bb[1], bb[3]]
+            gt = [(1 - t) * ba[1] + t * bb[1], (1 - t) * ba[3] + t * bb[3]]
         a = reframe(A[c], ba, (lsb, lsb + w), ga, gt, fa); b = reframe(B[c], bb, (lsb, lsb + w), gb, gt, fb)
         a = (a[0], a[1], a[2], adv); b = (b[0], b[1], b[2], adv)
         if c in DOUBLED and DOUBLED[c] in out:
@@ -211,10 +216,48 @@ def setline(glyphs, text, scale):
     return Image.fromarray(im).resize((int(width * scale), int((asc + desc) * scale)), Image.LANCZOS)
 
 
+COLS, CELL_W, CELL_H, BASE = 12, 1300, 1500, 1100    # the sheet: cells (em units, 1 px each) and the baseline in each
+GUIDE = 225                                           # grey of the guide lines (lighter than half: not ink)
+
+
+def sheet(glyphs, path):
+    """every glyph on a grid at 1 px an em unit, its field's grey as the ink, to be cleaned up by hand; with faint
+    lines (the baseline, the x-height, the cap height, the advance's two ends) and a json of where each is:
+    {char: dict(origin=[x, y] (px, y down), advance)}"""
+    import json
+    chars = [c for c in CHARS if c in glyphs]
+    rows = (len(chars) + COLS - 1) // COLS
+    im = np.full((rows * CELL_H, COLS * CELL_W), 255, np.uint8)
+    where = {}
+    for i, c in enumerate(chars):
+        f, X0, Y1, adv = glyphs[c]
+        ox, oy = (i % COLS) * CELL_W + (CELL_W - int(adv)) // 2, (i // COLS) * CELL_H + BASE
+        cell = im[(i // COLS) * CELL_H:(i // COLS + 1) * CELL_H, (i % COLS) * CELL_W:(i % COLS + 1) * CELL_W]
+        for y in (oy, oy - XH, oy - CAP):
+            im[y, (i % COLS) * CELL_W + 20:(i % COLS + 1) * CELL_W - 20] = GUIDE
+        for x in (ox, ox + int(round(adv))):
+            im[(i // COLS) * CELL_H + 60:(i // COLS + 1) * CELL_H - 60, x] = GUIDE
+        r, k = np.nonzero(f.max(1) > 0.01)[0], np.nonzero(f.max(0) > 0.01)[0]     # the field trimmed to its ink
+        f = f[r[0]:r[-1] + 1, k[0]:k[-1] + 1]
+        x0, y0 = ox + X0 + k[0], oy - Y1 + r[0]
+        h, w = f.shape
+        sub = im[y0:y0 + h, x0:x0 + w]
+        sub[:] = np.minimum(sub, (255 * (1 - np.clip(f, 0, 1))).astype(np.uint8))
+        where[c] = dict(origin=[ox, oy], advance=round(float(adv), 1))
+    Image.fromarray(im).save(path, optimize=True)
+    json.dump(dict(units_per_em=EM, cell=[CELL_W, CELL_H], columns=COLS, glyphs=where), open(path[:-4] + '.json', 'w'),
+              ensure_ascii=False, indent=1)
+
+
 if __name__ == '__main__':
-    paths = sys.argv[1:3] if len(sys.argv) > 2 else FONTS
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    paths = args[:2] if len(args) > 1 else FONTS
     A, B = rasters(paths[0]), rasters(paths[1])
     G = blend(A, B)
+    GA, GB = S.guides(A), S.guides(B)
+    XH, CAP = int(round((GA[1] + GB[1]) / 2)), int(round((GA[2] + GB[2]) / 2))
+    if '--sheet' in sys.argv:
+        sheet(G, os.path.join(HERE, 'sheet.png'))
     lines = ['Hamburgefonstiv Rag', 'ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', 'abcdefghijklm', 'nopqrstuvwxyz', '0123456789 &@#$%?!']
     size = 120                                  # px to the em
     L = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 22)
