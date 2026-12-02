@@ -40,6 +40,8 @@ BY_CENTERLINES = set('Vvz02345689')               # registered by their centerli
 DOUBLED = {'W': 'V', 'w': 'v'}              # made of two of the blended V and v, side by side (sdfblend.doubled()),
 APART = 0.75                                # each narrowed, the second this much of one's width right of the first
                                             # (in both fonts, the W's halves are steeper than the V)
+FIRST = set('7g')                           # blended as the first version was, which they came out better by: centred
+                                            # on their ink boxes, by all five guide lines at once, by their edges
 STEM = 0.3                                  # an upright run of ink this much of the glyph's height is a stem
 if hasattr(S, 'THICKER'): S.THICKER = {}
 
@@ -169,7 +171,7 @@ def blend(A, B, t=0.5):
         ba, bb = S.box(*A[c][:3]), S.box(*B[c][:3])
         lsb = (1 - t) * ba[0] + t * bb[0]; w = (1 - t) * (ba[2] - ba[0]) + t * (bb[2] - bb[0])
         adv = (1 - t) * A[c][3] + t * B[c][3]
-        fa, fb = frame(A, B, c, t, ba, bb)
+        fa, fb = (None, None) if c in FIRST else frame(A, B, c, t, ba, bb)
         # up and down, by the guide lines the glyph keeps to: a capital or a figure by the baseline and the cap
         # height, a lower-case letter by the descender, baseline, x-height and ascender. (All five at once, where
         # one font's ascender is as tall as its capitals (Helvetica's) and the other's isn't (Times's), the few
@@ -177,7 +179,9 @@ def blend(A, B, t=0.5):
         # thrown up into a point)
         keep = [0, 1, 3, 4] if c.islower() else [0, 2]
         ga, gb, gt = ([g[i] for i in keep] for g in (GA, GB, Gt))
-        if c.isdigit():     # a figure by the baseline and the figures' height (the top of 7): Times's figures stand
+        if c in FIRST:
+            ga, gb, gt = GA, GB, Gt
+        elif c.isdigit():   # a figure by the baseline and the figures' height (the top of 7): Times's figures stand
                             # a little above its capitals, Helvetica's a little below
             fa_, fb_ = S.box(*A['7'][:3])[3], S.box(*B['7'][:3])[3]
             ga, gb, gt = [GA[0], fa_], [GB[0], fb_], [Gt[0], (1 - t) * fa_ + t * fb_]
@@ -191,7 +195,8 @@ def blend(A, B, t=0.5):
             f, X0, Y1 = doubled(out[DOUBLED[c]][:3], (lsb, 0, lsb + w, 0), APART)
             out[c] = (f, X0, Y1, adv); continue
         S.CHAR = c; S.MORPH = True
-        if c in BY_CENTERLINES:
+        S.ACROSS = False if c in FIRST else 'keep'
+        if c in BY_CENTERLINES and c not in FIRST:
             S.BY_EDGES = False; cl = (centerlines(*a[:3]), centerlines(*b[:3]))
         else:
             S.BY_EDGES = True; cl = ('edges',)

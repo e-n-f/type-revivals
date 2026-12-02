@@ -7,7 +7,8 @@ the average of their ink boxes, the second is registered onto the first by a thi
 matched ink edges, both are warped halfway to each other's shape, and their signed distance fields averaged.
 Each pair is first lined up by its own guide lines (a capital's baseline and cap height, a figure's baseline
 and figure height, a lower-case letter's descender, baseline, x-height and ascender, a sign's own ink box) and, where both have as many upright stems, by
-its stems; `V v z` and the figures but `1` and `7` are registered by their centerlines, whose hairlines the edges can't pair with thick
+its stems (`7` and `g` as the first version: centred on their ink boxes, by all five guide lines at once, by
+their edges, which they came out better by); `V v z` and the figures but `1` and `7` are registered by their centerlines, whose hairlines the edges can't pair with thick
 strokes; `W` and `w` are two of the blended `V` and `v`, each narrowed, its arms thickened back to the `V`'s
 thickness across the stroke. Advances are the average of the two.
 
@@ -30,8 +31,8 @@ blended, on a grid at 1000 px to the em (15600 × 12000), to be cleaned up by ha
 glyph's baseline, x-height, cap height and advance; and `sheet.json`, each glyph's origin on it (px, y down) and
 its advance (em units).
 
-[`sheet-edited.png`](sheet-edited.png) is the sheet with glyphs cleaned up by hand (so far A J M Q R T V e f g k q
-z 1 3 5 7 % & *): the edits, from a JPEG, where they differ from the sheet by more than 24 levels of grey, and the
+[`sheet-edited.png`](sheet-edited.png) is the sheet with glyphs cleaned up by hand (so far A J M Q R T V e f k q z
+1 3 5 % & *; `7` and `g` are the blend's, as the first version made them): the edits, from a JPEG, where they differ from the sheet by more than 24 levels of grey, and the
 sheet's own pixels everywhere else, so that only the edits carry the JPEG's noise; [`specimen-edited.png`](specimen-edited.png) sets text from it:
 
 ```bash
