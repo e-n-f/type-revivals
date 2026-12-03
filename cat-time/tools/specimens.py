@@ -31,7 +31,7 @@ def specimen_occurrences():
     for pg,li,st,names,gap in LINES:
         if pg not in img: img[pg]=normalize(fetch(VOL,pg))
         g=img[pg]; L=pages[pg][li]
-        pts=F['pts'].get((VOL,pg,li),SIZE.get(pg))
+        pts=SIZE[pg]    # the pages' known sizes (the line fit gives 12.4-12.7 for some of Table I's lines)
         # only the line's own extent (a punched hole in the margin is ink too)
         a0=max(L['l']-25,0); a1=min(L['r']+25,g.shape[1])
         o,_=line_glyphs(g[:,a0:a1],(L['t'],L['b']),names,0.2 if st=='I' else 0,st,gap,by_groups='strict' if names is P258 else 'prefer' if names is SPEC else False)

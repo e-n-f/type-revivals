@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.003','I':'1.003','B':'1.002'}
+VERSIONS={'R':'1.004','I':'1.004','B':'1.003'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,

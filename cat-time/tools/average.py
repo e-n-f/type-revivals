@@ -8,6 +8,8 @@ from names import gname
 from fit import load, style_of, WID
 R=600/432
 CAP=500
+LIGNAMES={'f_i','f_l','f_f','f_f_i','f_f_l'}
+FIGN={'zero','one','two','three','four','five','six','seven','eight','nine'}
 X0,X1,YT,YB=-400,1400,1050,-450      # canvas in font units
 def upp_of(pts): return 1000*6/(36*R*pts)
 def place(o, pts, lsb, base, step):
@@ -53,6 +55,11 @@ def collect(styles):
             keep=[t for t in it if 0.93*caph<=(t[0]['Y1']-t[0]['Y0'])*upp_of(t[1])<=1.08*caph]
             if len(keep)<len(it): print(st,c,f'{len(it)-len(keep)} of {len(it)} not cap height ({caph:.0f}): left out',flush=True)
             occ[(st,c)]=keep
+    # Italic and bold punctuation from the running text is mostly roman: troff switches back before the punctuation
+    # after a word (\fIword\fP:).  It comes from the specimens alone, except the hyphen and slash, which stand
+    # inside words and are in their style.
+    for (st,n) in list(occ):
+        if st in 'IB' and not (len(n)==1 and n.isalpha()) and n not in LIGNAMES and n not in FIGN and n not in ('hyphen','slash'): occ[(st,n)]=[]
     # the manual's own font specimens (tools/specimens.py): its only sure bold capitals, figures and special characters
     from specimens import specimen_occurrences
     for (st,n),items in specimen_occurrences().items():
@@ -60,28 +67,38 @@ def collect(styles):
     return occ,lsb
 def ncc(a,b):
     a=a-a.mean(); b=b-b.mean(); return float((a*b).sum()/np.sqrt((a*a).sum()*(b*b).sum()+1e-9))
+def shift_to(im, ref, win, step):
+    """im moved onto ref by phase correlation: (moved image, dx, dy in px, NCC with ref)"""
+    (dx,dy),_=cv2.phaseCorrelate(im,ref,win)
+    if abs(dx)*step>120 or abs(dy)*step>120: dx=dy=0.0
+    sh=cv2.warpAffine(im,np.float32([[1,0,dx],[0,1,dy]]),(im.shape[1],im.shape[0]))
+    return sh,dx,dy,ncc(sh,ref)
 def average(items, lsb, step_ref=2, cap=500):
-    """two passes: align to the mean, drop the occurrences that don't look like it (misread characters, words
-    put in the wrong style, damaged prints), align again and average"""
-    items=sorted(items,key=lambda t:abs(t[1]-10))[:cap]    # the body size, 10 p, first
+    """Every sample is aligned to one sharp reference, not to a blurred mean (which, of a few samples, matches none of
+    them): the manual's Table I print at 12 points if there is one, else the sample that best matches the others.
+    Samples that then don't match the reference closely are left out (misread characters, words in the wrong style,
+    damage); the rest are aligned again to their mean and averaged."""
+    items=sorted(items,key=lambda t:abs(t[1]-10))[:cap]   # the body size, 10 p, first
     ims=[place(o,p,lsb,b,step_ref) for o,p,b in items]
-    ref=np.median(ims[:80],0)
-    win=cv2.createHanningWindow((ref.shape[1],ref.shape[0]),cv2.CV_32F)
-    for it in range(2):
-        res=[]
-        for im in ims:
-            (dx,dy),_=cv2.phaseCorrelate(im,ref,win)
-            if abs(dx)*step_ref>80 or abs(dy)*step_ref>80: res.append(None); continue
-            sh=cv2.warpAffine(im,np.float32([[1,0,dx],[0,1,dy]]),(im.shape[1],im.shape[0]))
-            res.append((dx,dy,ncc(sh,ref),sh))
-        c=np.array([r[2] for r in res if r]); thr=min(max(np.median(c)-3*1.48*np.median(np.abs(c-np.median(c))),0.7),0.95*np.median(c))
-        keep=[r is not None and r[2]>=thr for r in res]
-        ref=np.mean([r[3] for r,k in zip(res,keep) if k],0)
-    ok=[(t,r) for t,r,k in zip(items,res,keep) if k]
-    mx=np.mean([r[0] for _,r in ok])*step_ref; my=np.mean([r[1] for _,r in ok])*step_ref
+    win=cv2.createHanningWindow((ims[0].shape[1],ims[0].shape[0]),cv2.CV_32F)
+    t258=[i for i,(o,p,b) in enumerate(items) if o.get('specimen',(0,))[0]==258]
+    if t258: r=t258[0]
+    else:
+        cand=list(range(min(len(ims),30)))
+        score=[np.mean([shift_to(ims[j],ims[i],win,step_ref)[3] for j in cand if j!=i] or [0]) for i in cand]
+        r=cand[int(np.argmax(score))]
+    ref=ims[r]
+    res=[shift_to(im,ref,win,step_ref) for im in ims]
+    c=np.array([x[3] for x in res])
+    keep=c>=max(0.75,min(0.9,np.median(c)-3*1.48*np.median(np.abs(c-np.median(c)))))
+    keep[r]=True
+    ref=np.mean([x[0] for x,k in zip(res,keep) if k],0)
+    res=[shift_to(im,ref,win,step_ref) for im in ims]
+    ok=[(t,x) for t,x,k in zip(items,res,keep) if k]
+    mx=np.mean([x[1] for _,x in ok])*step_ref; my=np.mean([x[2] for _,x in ok])*step_ref
     acc=None
-    for (o,p,b),r in ok:
-        dx=r[0]*step_ref-mx; dy=r[1]*step_ref-my
+    for (o,p,b),x in ok:
+        dx=x[1]*step_ref-mx; dy=x[2]*step_ref-my
         im=place(o,p,lsb+dx*36/1000,b,1)                    # the shift as a change of the side bearing
         im=cv2.warpAffine(im,np.float32([[1,0,0],[0,1,dy]]),(im.shape[1],im.shape[0]))
         acc=im if acc is None else acc+im
@@ -95,7 +112,7 @@ if __name__=='__main__':
     for (st,n),items in sorted(occ.items()):
         if only and n not in only: continue
         if len(items)<3 and not any('specimen' in o for o,_,_ in items): continue
-        if (st,n) in lsb and NPAIRS.get((st,n),0)>=10: lb=lsb[(st,n)]
+        if (st,n) in lsb and NPAIRS.get((st,n),0)>=5 and n not in FIGN: lb=lsb[(st,n)]   # (the figures, all one width, centred)
         else:   # no side bearing fitted, or from too few pairs (figures, rare capitals): the ink centred in troff's width
             spans=[(np.nonzero((o['ink']>127).any(0))[0][[0,-1]]@[-1,1]+1)/(R*p/6) for o,p,b in items]
             lb=(WID[st][n]-np.median(spans))/2

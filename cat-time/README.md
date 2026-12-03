@@ -44,8 +44,7 @@ units per em, which is troff's em: a font set at 10 points in a program lines up
 
 Each font has the characters of its C/A/T font, as troff's width tables list them: a–z, A–Z, the figures,
 `! $ % & ( ) ‘ ’ * + - . , / : ; = ? [ ] |`, the ligatures fi fl ff ffi ffl (in `liga`), and • □ — _ ¼ ½ ¾ ° † ′ ¢
-® © and the minus − (the Italic has no `|` or minus, which its Table I line doesn't show clearly enough to cut
-out). As in troff, `'` and `` ` `` are the closing and opening quotation marks ’ and ‘. The characters
+® © and the minus −. As in troff, `'` and `` ` `` are the closing and opening quotation marks ’ and ‘. The characters
 `" # < > @ \ ^ { } ~` were on the C/A/T's fourth, special font, and are not here. There are no
 accented letters: troff made them by overstriking. There is no kerning, because the C/A/T had none.
 
@@ -74,11 +73,15 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    photo-reduced pages (the troff tutorial is at 92%).
 4. **Averages** (`tools/average.py`). Each occurrence is scaled to font units by its line's size (12 units per
    pixel at 10 points) and placed by its ink edge and fitted side bearing. Occurrences are aligned to their
-   median by phase correlation, and those that don't match it are dropped (misread characters, words in the
-   wrong style, damage). The rest are aligned again and averaged; sizes nearest 10 points come first, up to 500.
+   reference by phase correlation: the manual's Table I print at 12 points where there is one, else the sample that
+   best matches the others (aligning to the mean of a few samples leaves them apart). Samples that then don't match
+   the reference closely are dropped (misread characters, words in the wrong style, damage). The rest are aligned
+   again to their mean and averaged; sizes nearest 10 points come first, up to 500. Italic and bold punctuation
+   comes from the specimens alone (and the hyphen and slash from inside words): troff usually switches back to
+   roman before the punctuation that follows an italic or bold word.
    Capitals whose height isn't the style's cap height are left out first: the manuals set "UNIX" and other words
    in capitals two points smaller than their line (`\s-2`), and such X's and W's had made those letters small.
-   A glyph whose side bearing rests on fewer than 10 letter pairs (the figures, which all share one width, and
+   A glyph whose side bearing rests on fewer than 5 letter pairs, and every figure, (the figures, which all share one width, and
    rare capitals) is centred in troff's width instead.
 7. **Alignment** (`align` in `tools/build.py`). Averages of few or scattered samples, and the book's glyphs, came
    out a few to tens of units too high or low. So every flat-topped capital is set with its top on the cap

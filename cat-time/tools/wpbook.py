@@ -66,6 +66,10 @@ def line_glyphs(g, r, names, slant, st, gap, by_groups=False):
         comps=[dict(id=i,x=int(st2[i][0]-slant*(base-(st2[i][1]+st2[i][3]/2))),y=st2[i][1],w=st2[i][2],h=st2[i][3])
                for i in range(1,k_) if st2[i][4]>=12]
         gs=group(comps,frac=0.3)
+        # a character in separate pieces (the italic %): join the closest neighbours until the count is right
+        while len(gs)>len(names):
+            ext=[(min(c['x'] for c in G),max(c['x']+c['w'] for c in G)) for G in gs]
+            k_=int(np.argmin([ext[i+1][0]-ext[i][1] for i in range(len(gs)-1)])); gs[k_:k_+2]=[gs[k_]+gs[k_+1]]
         if len(gs)!=len(names) and by_groups=='strict': return {}, sc     # not sure which is which: none of them
         if len(gs)==len(names):
             lab3=cv2.dilate(lab2.astype(np.float32),np.ones((3,3),np.uint8)).astype(np.int32)
