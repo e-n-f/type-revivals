@@ -17,7 +17,7 @@ OUT = os.path.join(ROOT, 'specimen')
 LABEL = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 CARDS = {'Regular': 'Jowa 73 (Times normal)', 'Italic': 'Jowa 75 (Times kursiv)', 'Bold': 'Jowa 74 (Times halbfett)'}
 
-def fontpath(st): return os.path.join(ROOT, 'fonts', 'otf', f'MetalTim-{st}.otf')
+def fontpath(st): return os.path.join(ROOT, 'fonts', 'otf', f'MetalTime-{st}.otf')
 
 TEXT = ['Die Zeitung war das erste Druckwerk, das täglich in die Hand jedes Lesers',
         'kam. Für ihren engen Satz in schmalen Spalten zeichnete man eine Schrift,']
@@ -37,7 +37,7 @@ def lines():
     rows = []
     for st in STYLES:
         f = ImageFont.truetype(fontpath(st), size)
-        rows.append(('label', f'Metal Tim {st}', lab))
+        rows.append(('label', f'Metal Time {st}', lab))
         for t in SETS[st]: rows.append(('text', t, f, ['liga']))
         if st in ALTS:
             rows.append(('text', f'{ALTS[st]}   (ss01: Bauer’s)', f, ['liga', 'ss01']))
@@ -74,7 +74,7 @@ def compare(st):
     both.paste(crop.resize((w, h), Image.LANCZOS), (0, L))
     y = L + h + 12
     d.line((0, y, w, y), fill=170, width=2)
-    d.text((10, y + 12), f'RENDERED  ·  the alphabets set in Metal Tim {st}, at the same cap height and baseline'
+    d.text((10, y + 12), f'RENDERED  ·  the alphabets set in Metal Time {st}, at the same cap height and baseline'
            ' (the card letterspaces its capitals; the font does not)', font=lab, fill=90)
     both.paste(ren.resize((w, h), Image.LANCZOS), (0, y + L))
     both.save(os.path.join(OUT, f'compare-{st}.png'), optimize=True)

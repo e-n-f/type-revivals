@@ -6,7 +6,7 @@ notes on its sources.
 | Directory | Fonts | Source |
 |---|---|---|
 | [`metal-pal/`](metal-pal/) | Metal Pal Regular, Italic, Bold | D. Stempel AG specimen cards of Hermann Zapf's foundry Palatino (1950–51) |
-| [`metal-tim/`](metal-tim/) | Metal Tim Regular, Italic, Bold | Johannes Wagner's specimen cards of its foundry Times (1961), with alternates from the Bauersche Giesserei's (1964) |
+| [`metal-time/`](metal-time/) | Metal Time Regular, Italic, Bold | Johannes Wagner's specimen cards of its foundry Times (1961), with alternates from the Bauersche Giesserei's (1964) |
 | [`executive/`](executive/) | Executive Modern, Documentary, Mid-Century, Arcadia, Doric, Bold Face 1, Bold Face 2, Charter, Secretarial, Registry, Text, Directory, Testimonial, Bold Face 1 Italic, Copperplate Gothic 1, Copperplate Gothic 2, Patron | Specimens of the Executive proportional typewriter's faces (IBM, 1950s) |
 | [`selectric/`](selectric/) | Selectric Courier 72, Prestige Elite 72, Letter Gothic, Orator, Script, ANSI OCR and 17 more, monospaced | The Selectric typewriter's type-style brochure (IBM, 1972) |
 
@@ -24,16 +24,16 @@ notes on its sources.
 **Metal Pal Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-pal/fonts/otf/MetalPal-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-pal/fonts/ttf/MetalPal-Bold.ttf)  
 ![Metal Pal Bold](metal-pal/specimen/fonts/MetalPal-Bold.png)
 
-### Metal Tim
+### Metal Time
 
-**Metal Tim Regular**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-tim/fonts/otf/MetalTim-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-tim/fonts/ttf/MetalTim-Regular.ttf)  
-![Metal Tim Regular](metal-tim/specimen/fonts/MetalTim-Regular.png)
+**Metal Time Regular**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/otf/MetalTime-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/ttf/MetalTime-Regular.ttf)  
+![Metal Time Regular](metal-time/specimen/fonts/MetalTime-Regular.png)
 
-**Metal Tim Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-tim/fonts/otf/MetalTim-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-tim/fonts/ttf/MetalTim-Italic.ttf)  
-![Metal Tim Italic](metal-tim/specimen/fonts/MetalTim-Italic.png)
+**Metal Time Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/otf/MetalTime-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/ttf/MetalTime-Italic.ttf)  
+![Metal Time Italic](metal-time/specimen/fonts/MetalTime-Italic.png)
 
-**Metal Tim Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-tim/fonts/otf/MetalTim-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-tim/fonts/ttf/MetalTim-Bold.ttf)  
-![Metal Tim Bold](metal-tim/specimen/fonts/MetalTim-Bold.png)
+**Metal Time Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/otf/MetalTime-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/ttf/MetalTime-Bold.ttf)  
+![Metal Time Bold](metal-time/specimen/fonts/MetalTime-Bold.png)
 
 ### Executive
 

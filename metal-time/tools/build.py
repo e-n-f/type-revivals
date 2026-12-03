@@ -21,7 +21,7 @@ BUILD = os.path.join(ROOT, 'build')
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
 VERSIONS = {'Regular': '1.000', 'Italic': '1.000', 'Bold': '1.000'}
-FAMILY = 'Metal Tim'
+FAMILY = 'Metal Time'
 UPM = 1000
 FIGW = 500                       # tabular figures (tnum) on an en (Halbgeviert) body, as Bauer cast 6-12 p
 SPACE = 250

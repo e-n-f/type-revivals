@@ -1,4 +1,4 @@
-# Metal Tim
+# Metal Time
 
 Digital fonts traced from the **foundry metal type** of Stanley Morison's Times, as cast in Germany by
 Johannes Wagner of Ingolstadt (from 1961) and shown on its specimen cards (*Schriftmuster-Karteikarten*),
@@ -11,9 +11,9 @@ x-height 458 units (Times New Roman: 662 and 447).
 
 | Font | Source card | Files |
 |---|---|---|
-| Metal Tim Regular | *Times normal*, Jowa 73 | `fonts/otf/MetalTim-Regular.otf`, `fonts/ttf/MetalTim-Regular.ttf` |
-| Metal Tim Italic | *Times kursiv*, Jowa 75 | `fonts/otf/MetalTim-Italic.otf`, `fonts/ttf/MetalTim-Italic.ttf` |
-| Metal Tim Bold | *Times halbfett*, Jowa 74 | `fonts/otf/MetalTim-Bold.otf`, `fonts/ttf/MetalTim-Bold.ttf` |
+| Metal Time Regular | *Times normal*, Jowa 73 | `fonts/otf/MetalTime-Regular.otf`, `fonts/ttf/MetalTime-Regular.ttf` |
+| Metal Time Italic | *Times kursiv*, Jowa 75 | `fonts/otf/MetalTime-Italic.otf`, `fonts/ttf/MetalTime-Italic.ttf` |
+| Metal Time Bold | *Times halbfett*, Jowa 74 | `fonts/otf/MetalTime-Bold.otf`, `fonts/ttf/MetalTime-Bold.ttf` |
 
 There is no Bold Italic, because neither foundry's cards show one: each lists only *normal*, *kursiv* and
 *halbfett* among its *weitere Garnituren*.
@@ -26,14 +26,14 @@ Roman, so the two can be set at the same size.
 <!-- downloads -->
 ## Download
 
-**Metal Tim Regular**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-tim/fonts/otf/MetalTim-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-tim/fonts/ttf/MetalTim-Regular.ttf)  
-![Metal Tim Regular](specimen/fonts/MetalTim-Regular.png)
+**Metal Time Regular**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/otf/MetalTime-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/ttf/MetalTime-Regular.ttf)  
+![Metal Time Regular](specimen/fonts/MetalTime-Regular.png)
 
-**Metal Tim Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-tim/fonts/otf/MetalTim-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-tim/fonts/ttf/MetalTim-Italic.ttf)  
-![Metal Tim Italic](specimen/fonts/MetalTim-Italic.png)
+**Metal Time Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/otf/MetalTime-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/ttf/MetalTime-Italic.ttf)  
+![Metal Time Italic](specimen/fonts/MetalTime-Italic.png)
 
-**Metal Tim Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-tim/fonts/otf/MetalTim-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-tim/fonts/ttf/MetalTim-Bold.ttf)  
-![Metal Tim Bold](specimen/fonts/MetalTim-Bold.png)
+**Metal Time Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/otf/MetalTime-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/ttf/MetalTime-Bold.ttf)  
+![Metal Time Bold](specimen/fonts/MetalTime-Bold.png)
 
 <!-- /downloads -->
 
@@ -90,7 +90,7 @@ There is no kerning, because metal type had none. Sorts were cast with their sid
 ## How the fonts are made
 
 The method is [Metal Pal](../metal-pal/)'s, and so are most of the tools. Everything is under `tools/` and runs
-from this directory (`metal-tim/`); the scans are in `scans/`, and [`scans/README.md`](scans/README.md) says
+from this directory (`metal-time/`); the scans are in `scans/`, and [`scans/README.md`](scans/README.md) says
 where each came from.
 
 1. **Segmentation and rasters** (`tools/sheets.py`, `tools/extract.py`). Each line of a card's type list is split
@@ -151,6 +151,6 @@ the word spaces differ, because the card's lines are justified.
   display lines, as kerned sorts, and a single side bearing can't also fit them next to other capitals in the
   type list; those pairs are left out, and a few capitals' sides rest partly on the priors.
 
-The fonts are called *Metal Tim* because *Times* and *Times New Roman* are trademarks of Monotype. The names
+The fonts are called *Metal Time* because *Times* and *Times New Roman* are trademarks of Monotype. The names
 appear here only to identify the historical type the fonts are traced from. This project is not affiliated
 with the trademark owner.
