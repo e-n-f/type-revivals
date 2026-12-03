@@ -95,6 +95,11 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    them with, as the OCR can't read their special characters; the punctuation and special characters, which stand
    apart, by their connected pieces. They are the bold's only source for most of its
    capitals, figures and special characters.
+   The bold's lower case comes from crops of the Fifth Edition manual's bold (`scans/v5-bold/`, `tools/v5bold.py`)
+   wherever they hold at least 10 prints of a letter. They have no OCR: each letter is recognised by matching it
+   against the bold and roman built so far at its line's x-height, and kept only where it matches a bold letter
+   clearly. They are sharper than the MUNIX copies, whose blur filled the bold a's and e's small counters, and
+   spread 10 units less, so they are thinned 10 units less.
 5. **Weight** (`tools/build.py`). Photocopying spreads the ink. Against the sharper print of the same Table I in
    the book *Word Processing on the UNIX System* (`scans/wp-table1-*.png`), the averaged stems of n u h m are
    heavier by about 0.05 of the x-height. Every glyph's outline is moved inwards by half that, about 15 units.

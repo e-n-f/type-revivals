@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.004','I':'1.004','B':'1.003'}
+VERSIONS={'R':'1.004','I':'1.004','B':'1.004'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -32,7 +32,7 @@ def glyph_image(st, n):
     z=np.load(f) if os.path.exists(f) and not ((st,n) in PREFER_WP and n in WP.get(st,{})) else None
     if z is not None and z['ink'].astype(np.float32).max()<0.6: z=None   # samples too unlike each other to average
     need=(MIN_N if (n.isalpha() and len(n)==1) or n in FIGNAMES else MIN_N_OTHER) if st in WP_STYLES else 1
-    if z is not None and int(z['n'])>=need: return z['ink'].astype(np.float32),float(z['x0']),float(z['top']),'munix',int(z['n'])
+    if z is not None and int(z['n'])>=need: return z['ink'].astype(np.float32),float(z['x0']),float(z['top']),'v5' if bool(z.get('v5',False)) else 'munix',int(z['n'])
     g=WP.get(st,{}).get(n) if st in WP_STYLES else None
     if g is None:   # the few samples there are (the bold's capitals and special characters: the specimen pages)
         if z is not None: return z['ink'].astype(np.float32),float(z['x0']),float(z['top']),'munix',int(z['n'])
@@ -168,6 +168,8 @@ def outlines(st, d):
         g=glyph_image(st,n)
         if g is None: continue
         ink,x0,top,where,cnt=g
+        if where=='v5':      # the Fifth Edition's prints spread 10 units less than the MUNIX copies (stems of n h m u i o)
+            ink=thin(ink,d-V5_SPREAD); top+=dy
         if where=='munix':
             ink=thin(ink,d); top+=dy
         segs=trace.trace(ink)
@@ -229,6 +231,7 @@ def font(st, otf=True, built=None):
 ITALIC_ANGLE=11.3   # the median slant of the italic words (0.20)
 FIGNAMES={'zero','one','two','three','four','five','six','seven','eight','nine'}
 MIN_N_OTHER=50   # punctuation and the rest: few samples from running text don't line up; the book's print is sharper
+V5_SPREAD=10.5
 MIN_N=8   # below this, the roman and italic take the book's glyph; the bold, with no other source, any real sample
 def book_lsb(g):
     """the left side bearing (1/36 em) of a glyph in the book's Table I: its ink's left edge from troff's pen position"""
