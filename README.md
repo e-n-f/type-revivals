@@ -7,6 +7,7 @@ notes on its sources.
 |---|---|---|
 | [`metal-pal/`](metal-pal/) | Metal Pal Regular, Italic, Bold | D. Stempel AG specimen cards of Hermann Zapf's foundry Palatino (1950–51) |
 | [`metal-time/`](metal-time/) | Metal Time Regular, Italic, Bold | Johannes Wagner's specimen cards of its foundry Times (1961), with alternates from the Bauersche Giesserei's (1964) |
+| [`cat-time/`](cat-time/) | Cat Time Regular, Italic, Bold | The Times of the Graphic Systems C/A/T phototypesetter, averaged from troff-set Unix manuals (1970s) |
 | [`executive/`](executive/) | Executive Modern, Documentary, Mid-Century, Arcadia, Doric, Bold Face 1, Bold Face 2, Charter, Secretarial, Registry, Text, Directory, Testimonial, Bold Face 1 Italic, Copperplate Gothic 1, Copperplate Gothic 2, Patron | Specimens of the Executive proportional typewriter's faces (IBM, 1950s) |
 | [`selectric/`](selectric/) | Selectric Courier 72, Prestige Elite 72, Letter Gothic, Orator, Script, ANSI OCR and 17 more, monospaced | The Selectric typewriter's type-style brochure (IBM, 1972) |
 
@@ -34,6 +35,17 @@ notes on its sources.
 
 **Metal Time Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/otf/MetalTime-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/metal-time/fonts/ttf/MetalTime-Bold.ttf)  
 ![Metal Time Bold](metal-time/specimen/fonts/MetalTime-Bold.png)
+
+### Cat Time
+
+**Cat Time Regular**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/cat-time/fonts/otf/CatTime-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/cat-time/fonts/ttf/CatTime-Regular.ttf)  
+![Cat Time Regular](cat-time/specimen/fonts/CatTime-Regular.png)
+
+**Cat Time Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/cat-time/fonts/otf/CatTime-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/cat-time/fonts/ttf/CatTime-Italic.ttf)  
+![Cat Time Italic](cat-time/specimen/fonts/CatTime-Italic.png)
+
+**Cat Time Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/cat-time/fonts/otf/CatTime-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/cat-time/fonts/ttf/CatTime-Bold.ttf)  
+![Cat Time Bold](cat-time/specimen/fonts/CatTime-Bold.png)
 
 ### Executive
 

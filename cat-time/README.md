@@ -1,0 +1,137 @@
+# Cat Time
+
+Digital fonts traced from the **Times of the Graphic Systems C/A/T phototypesetter**, the machine that
+`troff` was written for and that set the Bell Laboratories Unix documentation of the 1970s. The C/A/T exposed each
+character from a film strip through a lens for each point size, so every size is the same drawing scaled. Graphic
+Systems redrew Times for it. Compared with the metal type ([Metal Time](../metal-time/)) it has short ascenders that
+stop just below the capitals, descenders shorter still, a large x-height, and a less sloped italic (about 11°).
+
+The fonts are traced from about 1.8 million characters of text in the PCS **MUNIX** manuals (Volume I and
+Volumes 2A and 2B), photocopies of the Seventh Edition documents scanned at 600 dpi by the Internet Archive:
+
+- <https://archive.org/details/h42_PCS_MUNIX_Volume_I>
+- <https://archive.org/details/h42_PCS_MUNIX_Programmers_Manual_Volume_2A>
+- <https://archive.org/details/h42_PCS_MUNIX_Programmers_Manual_Volume_2B>
+
+No single page of these is good enough to trace, but each glyph is the average of up to 500 of its occurrences.
+Their advance widths are exact: they are troff's own width tables for the C/A/T.
+
+| Font | Files |
+|---|---|
+| Cat Time Regular | `fonts/otf/CatTime-Regular.otf`, `fonts/ttf/CatTime-Regular.ttf` |
+| Cat Time Italic | `fonts/otf/CatTime-Italic.otf`, `fonts/ttf/CatTime-Italic.ttf` |
+| Cat Time Bold | `fonts/otf/CatTime-Bold.otf`, `fonts/ttf/CatTime-Bold.ttf` |
+
+The `.otf` files have the fitted cubic Béziers and are unhinted. The `.ttf` files have quadratic outlines and are
+hinted with [ttfautohint](https://freetype.org/ttfautohint/), as in [Metal Pal](../metal-pal/). The fonts have 1000
+units per em, which is troff's em: a font set at 10 points in a program lines up with troff's 10 points.
+
+<!-- downloads -->
+## Download
+
+**Cat Time Regular**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/cat-time/fonts/otf/CatTime-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/cat-time/fonts/ttf/CatTime-Regular.ttf)  
+![Cat Time Regular](specimen/fonts/CatTime-Regular.png)
+
+**Cat Time Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/cat-time/fonts/otf/CatTime-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/cat-time/fonts/ttf/CatTime-Italic.ttf)  
+![Cat Time Italic](specimen/fonts/CatTime-Italic.png)
+
+**Cat Time Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/cat-time/fonts/otf/CatTime-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/cat-time/fonts/ttf/CatTime-Bold.ttf)  
+![Cat Time Bold](specimen/fonts/CatTime-Bold.png)
+
+<!-- /downloads -->
+
+## Character set
+
+Each font has the characters of its C/A/T font, as troff's width tables list them: a–z, A–Z, the figures,
+`! $ % & ( ) ‘ ’ * + - . , / : ; = ? [ ] |`, the ligatures fi fl ff ffi ffl (in `liga`), and • □ — _ ¼ ½ ¾ ° † ′ ¢
+® © and the minus − (the Italic has no `|` or minus, which its Table I line doesn't show clearly enough to cut
+out). As in troff, `'` and `` ` `` are the closing and opening quotation marks ’ and ‘. The characters
+`" # < > @ \ ^ { } ~` were on the C/A/T's fourth, special font, and are not here. There are no
+accented letters: troff made them by overstriking. There is no kerning, because the C/A/T had none.
+
+## How the fonts are made
+
+Everything is under `tools/` and runs from this directory (`cat-time/`). The page scans are not kept here: the
+harvest downloads each page from the Internet Archive, cuts it up and deletes it.
+
+1. **Characters** (`tools/abbyy.py`, `tools/harvest.py`). The Internet Archive's OCR (ABBYY FineReader XML) gives
+   every character it read with its box. On each page (1,108 in all) the ink is split into connected pieces, and
+   each piece goes to the character box that holds it. Characters that share a piece are kept only if they are
+   one of troff's ligatures; other touching letters are left out.
+2. **Styles** (`tools/words.py`, `tools/fit.py`). The OCR doesn't mark bold, and marks italic unreliably. Each
+   word's slant is measured (the shear that makes its strokes sharpest): italic leans 0.20, roman 0. Stroke
+   weight alone can't find the bold: the copies' ink varies too much across a page. So bold is found by shape
+   (`tools/boldness.py`). Each lower-case letter of an upright word is compared with the roman average and with
+   the bold of the manual's own font specimens (below), and a word is bold where its letters match the bold
+   better and closely (correlation at least 0.955, a threshold set from words checked by eye). That finds 573
+   bold words, mostly headings and program keywords.
+3. **Sizes and side bearings** (`tools/fit.py`). troff put each character at the previous one's position plus
+   its width, `round(w × size / 6)` units of 1/432 inch, with `w` from its width table (`ft[RIB].c` in the
+   Seventh Edition source, in 1/36 em). So the ink's left edges of two neighbours in a word differ by that width
+   plus the difference of their left side bearings. Least squares over 650,000 such pairs gives every line's
+   point size and every glyph's left side bearing. The fit leaves 0.65/36 em per pair. The sizes come out at 8
+   and 10 points within a few percent, which shows that the scans are 1:1 at 600 dpi, except on a few
+   photo-reduced pages (the troff tutorial is at 92%).
+4. **Averages** (`tools/average.py`). Each occurrence is scaled to font units by its line's size (12 units per
+   pixel at 10 points) and placed by its ink edge and fitted side bearing. Occurrences are aligned to their
+   median by phase correlation, and those that don't match it are dropped (misread characters, words in the
+   wrong style, damage). The rest are aligned again and averaged; sizes nearest 10 points come first, up to 500.
+   The manual's own font specimens are added to every average (`tools/specimens.py`): Table I of the
+   Nroff/Troff User's Manual (vol. 2A, p. 258, each font's alphabets, figures, punctuation and special
+   characters at 12 points) and the troff tutorial's font lines (p. 267). They are cut by the widths troff set
+   them with, as the OCR can't read their special characters. They are the bold's only source for most of its
+   capitals, figures and special characters.
+5. **Weight** (`tools/build.py`). Photocopying spreads the ink. Against the sharper print of the same Table I in
+   the book *Word Processing on the UNIX System* (`scans/wp-table1-*.png`), the averaged stems of n u h m are
+   heavier by about 0.05 of the x-height. Every glyph's outline is moved inwards by half that, about 15 units.
+   The spread is a property of the copies, the same in every font at the same size, so it is measured on the
+   roman, where the samples are best.
+6. **Outlines**: traced as in Metal Pal (`common/trace.py`). A roman or italic glyph with fewer than 8 good
+   occurrences is traced instead from the book's Table I, scaled to the same size and centred in troff's width
+   (or placed at its fitted side bearing). The bold never is: the book's "bold" is not the C/A/T's. Its `\fB`
+   slot held a monospaced font, and its bold is overprinted roman. So every bold glyph comes from the
+   manuals, however few its samples.
+   `tools/wpbook.py` cuts the book's lines into characters at the thinnest column near each boundary that
+   troff's widths predict.
+
+```
+pip install -r requirements.txt
+python3 tools/abbyy.py                                        # build/ia: the OCR, 35 MB
+python3 tools/harvest.py Programmers_Manual_Volume_2A 0 398   # build/occ, about an hour per volume
+python3 tools/harvest.py Programmers_Manual_Volume_2B 0 296
+python3 tools/harvest.py Volume_I 0 414
+python3 tools/words.py                                        # build/words.pkl
+python3 tools/fit.py                                          # build/fit.pkl (styles by slant and widths)
+python3 tools/boldness.py                                     # build/boldness.pkl (bold by shape)
+python3 tools/fit.py                                          # again, with the bold words
+python3 tools/average.py                                      # build/avg (about an hour)
+python3 tools/build.py                                        # fonts/otf, fonts/ttf
+python3 tools/specimen.py                                     # specimen/
+python3 ../scripts/font_links.py
+```
+
+The harvest keeps every character's crop, about 3.8 GB in `build/occ`. Each font's version is in `VERSIONS` in
+`tools/build.py`; raise it whenever that font changes, as [CONTRIBUTING.md](../CONTRIBUTING.md) requires.
+
+### Checking against the scans
+
+[`specimen/compare-munix.png`](specimen/compare-munix.png) shows the troff tutorial's own font lines (MUNIX
+vol. 2A, p. 267, `scans/munix-2a-0267-fonts.png`), each above the same text set in the fonts at troff's size there
+and from the same starting point. The letters and their spacing line up along the lines.
+
+## Limitations
+
+- The shapes are averages of blurred photocopies of 8- and 10-point type: thin hairlines and serif tips are
+  softer and rounder than the C/A/T's film. The weight is matched to the book's print, which has some ink
+  spread of its own.
+- Bold and italic are a small share of the text (a few hundred words each that pass every test). The italic's
+  capitals, figures and special characters are mostly from the book's Table I. The bold's capitals and figures
+  rest on 2 to 20 samples, and its special characters, `&` and `=` on the single print of each in the manual's
+  Table I: they are rougher than the lower case, and the bold em dash is faint.
+- Roman and italic glyphs taken from the book's Table I (• □ ¼ ½ ¾ ° † ′ ¢ ® ©, the roman Q and ffl, and much
+  of the italic punctuation) have side bearings centred, not measured.
+- Letters that always touch a neighbour (the italic f) have few clean samples.
+
+The fonts are called *Cat Time* (C/A/T Times) because *Times* is a trademark of Monotype. The name appears here only to identify
+the historical type the fonts are traced from. This project is not affiliated with the trademark owner, Graphic
+Systems, Bell Laboratories, PCS or the Internet Archive.
