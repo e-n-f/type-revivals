@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.001','I':'1.001','B':'1.000'}
+VERSIONS={'R':'1.002','I':'1.002','B':'1.001'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -92,6 +92,22 @@ def sit(st):
         if int(z['n'])<MIN_N: continue
         rows=np.nonzero((z['ink'].astype(np.float32)>0.5).any(1))[0]; v.append(float(z['top'])-rows[-1])
     return float(np.median(v)) if v else None
+SNAP=set('ABCDEFGHIKLMNOPRSTUVWXYZ')|{'zero','one','two','three','four','five','six','seven','eight','nine'}
+def bottom(st, n):
+    """the bottom of a glyph's ink in its average (font units), and its count"""
+    f=os.path.join(AVG,st,n+'.npz')
+    if not os.path.exists(f): return None, 0
+    z=np.load(f); rows=np.nonzero((z['ink'].astype(np.float32)>0.5).any(1))[0]
+    return (float(z['top'])-rows[-1]-1 if len(rows) else None), int(z['n'])
+def ref_bottom(st):
+    """where a style's flat-serifed glyphs sit: the median bottom of its well-sampled h i k l m n r"""
+    v=[b for b,k in (bottom(st,c) for c in 'hiklmnr') if b is not None and k>=50]
+    return float(np.median(v))
+def overshoot(n):
+    """how far below the flat glyphs a glyph reaches, from the roman where it is well sampled (round ones), else 0"""
+    b,k=bottom('R',n)
+    return b-REF['R'] if b is not None and k>=50 and n in 'CGOSJ0356893' else 0.0
+REF={}
 def outlines(st, d):
     W=table(st); G={}; adv={}; src={}
     # every style's averages on the roman's baseline (a style's few lines can put it a few units off)
@@ -104,10 +120,23 @@ def outlines(st, d):
         g=glyph_image(st,n)
         if g is None: continue
         ink,x0,top,where,cnt=g
-        if where=='munix': ink=thin(ink,d); top+=dy
+        if where=='munix':
+            if n in SNAP and cnt<50:   # few samples: set on the baseline by the well-sampled roman (before thinning,
+                rows=np.nonzero((ink>0.5).any(1))[0]          # as the references are measured)
+                if len(rows): top+=REF[st]+overshoot(n)-(top-rows[-1]-1)-dy
+            ink=thin(ink,d); top+=dy
         segs=trace.trace(ink)
         G[n]=[[(s[0],)+tuple((p[0]+x0,p[1]+top) for p in s[1:]) for s in c] for c in segs]
         adv[n]=int(round(w*1000/36)); src[n]=(where,cnt)
+    # the book's glyphs sit on the book's baseline: set them on this font's, where its well-sampled n sits
+    def ybounds(c):
+        ys=[p[1] for s in c for p in s[1:]]; return min(ys)
+    if 'n' in G:
+        nb=min(ybounds(c) for c in G['n'])
+        for n_,(where,_) in src.items():
+            if where=='wp' and (n_ in SNAP or n_ in 'abdhiklmnprtuvwxz'):
+                gb=min(ybounds(c) for c in G[n_]); dy_=nb+overshoot(n_)-gb
+                G[n_]=[[(s[0],)+tuple((p[0],p[1]+dy_) for p in s[1:]) for s in c] for c in G[n_]]
     adv['space']=int(round(W['space']*1000/36)); G['space']=[]
     return G,adv,src
 def font(st, otf=True, built=None):
@@ -187,6 +216,7 @@ if __name__=='__main__':
     for s_ in WP_STYLES: BOOK_OFFSET[s_]=book_offset(s_)
     print('book side bearings less the fit, by line:',{k:{l:round(x,1) for l,x in v.items()} for k,v in BOOK_OFFSET.items()})
     for st in [a for a in sys.argv[1:] if a in 'RIB'] or ['R','I','B']:
+        for s_ in 'RIB': REF[s_]=ref_bottom(s_)
         d,r=spread(SPREAD_FROM.get(st,st))
         print(STYLE[st],'MUNIX stems heavier by',' '.join('%.3f'%x for x in r),'of the x-height -> thinned %.1f units'%d)
         b=outlines(st,d)

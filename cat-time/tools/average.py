@@ -9,6 +9,7 @@ from fit import load, style_of, WID
 R=600/432
 CAP=500
 X0,X1,YT,YB=-400,1400,1050,-450      # canvas in font units
+def upp_of(pts): return 1000*6/(36*R*pts)
 def place(o, pts, lsb, base, step):
     """the occurrence on the canvas at `step` font units per px"""
     upp=1000*6/(36*R*pts)              # font units per scan px
@@ -37,6 +38,21 @@ def collect(styles):
             lst=occ[(st,n)]; lst.append((o,p,L[k]['base']))
             if len(lst)>2*CAP:                     # keep memory bounded: the sizes nearest 10 p
                 lst.sort(key=lambda t:abs(t[1]-10)); del lst[CAP:]
+    # Capitals of the wrong size: "UNIX" and other words in capitals are set two points smaller than the line
+    # (\s-2), which the line's size doesn't know.  A capital whose height isn't the style's cap height (from H E T L
+    # F P R B D, which such words rarely use) is left out.
+    for st in styles:
+        ref=[]
+        for c in 'HETLFPRBD':
+            for o,p,b in occ.get((st,c),[]): ref.append((o['Y1']-o['Y0'])*upp_of(p))
+        if len(ref)<5: continue
+        caph=float(np.median(ref))
+        for c in 'ABCDEFGHIKLMNOPRSTUVWXYZ':
+            it=occ.get((st,c))
+            if not it: continue
+            keep=[t for t in it if 0.93*caph<=(t[0]['Y1']-t[0]['Y0'])*upp_of(t[1])<=1.08*caph]
+            if len(keep)<len(it): print(st,c,f'{len(it)-len(keep)} of {len(it)} not cap height ({caph:.0f}): left out',flush=True)
+            occ[(st,c)]=keep
     # the manual's own font specimens (tools/specimens.py): its only sure bold capitals, figures and special characters
     from specimens import specimen_occurrences
     for (st,n),items in specimen_occurrences().items():
@@ -75,11 +91,12 @@ if __name__=='__main__':
     styles=[a for a in sys.argv[1:] if a in 'RIB'] or ['R','I','B']
     only=[a for a in sys.argv[1:] if a not in 'RIB']
     occ,lsb=collect(styles)
+    NPAIRS=pickle.load(open(os.path.join(BUILD,'fit.pkl'),'rb')).get('npairs',{})
     for (st,n),items in sorted(occ.items()):
         if only and n not in only: continue
         if len(items)<3 and not any('specimen' in o for o,_,_ in items): continue
-        if (st,n) in lsb: lb=lsb[(st,n)]
-        else:   # no side bearing fitted (a special character): the ink centred in troff's width
+        if (st,n) in lsb and NPAIRS.get((st,n),0)>=10: lb=lsb[(st,n)]
+        else:   # no side bearing fitted, or from too few pairs (figures, rare capitals): the ink centred in troff's width
             spans=[(np.nonzero((o['ink']>127).any(0))[0][[0,-1]]@[-1,1]+1)/(R*p/6) for o,p,b in items]
             lb=(WID[st][n]-np.median(spans))/2
         img,cnt,tot=average(items,lb)

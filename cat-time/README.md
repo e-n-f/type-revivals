@@ -76,6 +76,12 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    pixel at 10 points) and placed by its ink edge and fitted side bearing. Occurrences are aligned to their
    median by phase correlation, and those that don't match it are dropped (misread characters, words in the
    wrong style, damage). The rest are aligned again and averaged; sizes nearest 10 points come first, up to 500.
+   Capitals whose height isn't the style's cap height are left out first: the manuals set "UNIX" and other words
+   in capitals two points smaller than their line (`\s-2`), and such X's and W's had made those letters small.
+   A glyph whose side bearing rests on fewer than 10 letter pairs (the figures, which all share one width, and
+   rare capitals) is centred in troff's width instead. Capitals and figures with fewer than 50 samples, and the
+   glyphs from the book, are set on the baseline where the well-sampled lower case sits, allowing for the
+   overshoot of round glyphs as measured in the roman.
    The manual's own font specimens are added to every average (`tools/specimens.py`): Table I of the
    Nroff/Troff User's Manual (vol. 2A, p. 258, each font's alphabets, figures, punctuation and special
    characters at 12 points) and the troff tutorial's font lines (p. 267). They are cut by the widths troff set
