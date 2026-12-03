@@ -87,8 +87,10 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    The spread is a property of the copies, the same in every font at the same size, so it is measured on the
    roman, where the samples are best.
 6. **Outlines**: traced as in Metal Pal (`common/trace.py`). A roman or italic glyph with fewer than 8 good
-   occurrences is traced instead from the book's Table I, scaled to the same size and centred in troff's width
-   (or placed at its fitted side bearing). The bold never is: the book's "bold" is not the C/A/T's. Its `\fB`
+   occurrences is traced instead from the book's Table I, scaled to the same size. It is placed at its fitted
+   side bearing where at least 20 letter pairs measure it. Otherwise it goes where troff put it in the book's
+   line, from that line's pen positions, less the line's offset from the manuals' fit (measured on the line's
+   well-measured glyphs). A glyph is centred in troff's width only where its line has too few of those. The bold never is: the book's "bold" is not the C/A/T's. Its `\fB`
    slot held a monospaced font, and its bold is overprinted roman. So every bold glyph comes from the
    manuals, however few its samples.
    `tools/wpbook.py` cuts the book's lines into characters at the thinnest column near each boundary that
@@ -129,7 +131,8 @@ and from the same starting point. The letters and their spacing line up along th
   rest on 2 to 20 samples, and its special characters, `&` and `=` on the single print of each in the manual's
   Table I: they are rougher than the lower case, and the bold em dash is faint.
 - Roman and italic glyphs taken from the book's Table I (• □ ¼ ½ ¾ ° † ′ ¢ ® ©, the roman Q and ffl, and much
-  of the italic punctuation) have side bearings centred, not measured.
+  of the italic) are placed by the book's line, not measured in the manuals; the italic figures and special
+  characters, whose lines have too few measured glyphs, are centred.
 - Letters that always touch a neighbour (the italic f) have few clean samples.
 
 The fonts are called *Cat Time* (C/A/T Times) because *Times* is a trademark of Monotype. The name appears here only to identify

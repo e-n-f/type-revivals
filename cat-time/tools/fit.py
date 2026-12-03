@@ -143,7 +143,10 @@ if __name__=='__main__':
     print('styles by width:',collections.Counter(ws.values()),' changed:',sum(ws.get(p[7],p[1])!=p[1] for p in P),'pairs')
     P=[(k,agree(key,st),a,b,dx,wa,wb,key) for k,st,a,b,dx,wa,wb,key in P]
     pts,lsb,rms,inkw=solve(P,L)
-    pickle.dump(dict(pts=pts,lsb=lsb,inkw={k:np.median(v) for k,v in inkw.items()},wstyle=ws),open(os.path.join(BUILD,'fit.pkl'),'wb'))
+    npairs=collections.Counter()
+    for p in P:
+        if p[0] in pts: npairs[(p[1],p[2])]+=1; npairs[(p[1],p[3])]+=1
+    pickle.dump(dict(pts=pts,lsb=lsb,inkw={k:np.median(v) for k,v in inkw.items()},wstyle=ws,npairs=dict(npairs)),open(os.path.join(BUILD,'fit.pkl'),'wb'))
     v=np.array(list(pts.values()))
     print('rms %.2f units (1/36 em)'%rms)
     print('point sizes:',np.histogram(v,bins=np.arange(5.75,16.3,0.25)))

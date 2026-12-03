@@ -77,7 +77,7 @@ def line_glyphs(g, r, names, slant, st, gap, by_groups=False):
         if (ink*m>0.5).sum()<15: continue
         ys,xs_=np.nonzero(m&(ink>0.45)); P=4
         Y0,Y1,X0,X1=max(ys.min()-P,0),min(ys.max()+1+P,H),max(xs_.min()-P,0),min(xs_.max()+1+P,W)
-        out[nm]=dict(ink=(ink*m)[Y0:Y1,X0:X1],x0=X0,top=y0+Y0,base=y0+base)
+        out[nm]=dict(ink=(ink*m)[Y0:Y1,X0:X1],x0=X0,top=y0+Y0,base=y0+base,pen=off+sc*pen[i],sc=sc)
     return out, sc
 
 SIT=set('acemnorsuvwxzABDEHIKLMNRTUXZ')|{'one','two','four','seven','exclam','percent','question','colon','period','bracketleft','onequarter','onehalf','threequarters','f_i','f_l','f_f','f_f_i','f_f_l','square','rule'}
@@ -89,6 +89,7 @@ def wp_glyphs():
         res[st]={}
         for r,names in zip(R[1:6],(list(LC),list(UC),FIG,PUNCT,SPEC)):
             o,k=line_glyphs(g,r,names,sl,st,9 if names in (PUNCT,SPEC) else 0)
+            for v in o.values(): v['line']=names[0]
             pass
             # the baseline: the median bottom of the glyphs that sit on it
             # the baseline: the median bottom of the characters that sit on it

@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.000','I':'1.000','B':'1.000'}
+VERSIONS={'R':'1.001','I':'1.001','B':'1.000'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -39,8 +39,11 @@ def glyph_image(st, n):
     k=1000/137.5                                           # font units per px of the book's screenshots
     ink=cv2.resize(g['ink'].astype(np.float32),None,fx=k,fy=k,interpolation=cv2.INTER_CUBIC)
     cols=np.nonzero((ink>0.5).any(0))[0]
-    w=table(st)[n]*1000/36; left=(w-(cols[-1]-cols[0]))/2  # centred in troff's width,
-    if (st,n) in LSB and n in LSB_SURE.get(st,()): left=LSB[(st,n)]*1000/36   # or at the fitted side bearing
+    # placed at the fitted side bearing where enough pairs measure it; else where troff put it in the book's line
+    # (its pen position there), corrected by the style's offset between the book and the manuals; else centred
+    w=table(st)[n]*1000/36; left=(w-(cols[-1]-cols[0]))/2
+    if (st,n) in LSB and n in LSB_SURE.get(st,()): left=LSB[(st,n)]*1000/36
+    elif 'pen' in g and g['line'] in BOOK_OFFSET[st]: left=(book_lsb(g)-BOOK_OFFSET[st][g['line']])*1000/36
     return ink, left-cols[0], (g['base']-g['top'])*k, 'wp', 1
 def stemw(ink, base_row, xh):
     """median width of the ink runs between 0.3 and 0.55 of the x-height: the stems' weight"""
@@ -159,16 +162,30 @@ def font(st, otf=True, built=None):
     print('wrote',p,len(order),'glyphs')
 ITALIC_ANGLE=11.3   # the median slant of the italic words (0.20)
 MIN_N=8   # below this, the roman and italic take the book's glyph; the bold, with no other source, any real sample
+def book_lsb(g):
+    """the left side bearing (1/36 em) of a glyph in the book's Table I: its ink's left edge from troff's pen position"""
+    cols=np.nonzero((g['ink']>0.5).any(0))[0]
+    return (g['x0']+cols[0]-g['pen'])/g['sc']
+def book_offset(st):
+    """per line of the book's Table I: its side bearings less the manuals' fitted ones, over the glyphs of that line
+    measured by at least 10 pairs (each line is placed by its own fit, so each has its own offset); None where the
+    line has fewer than 3 such glyphs"""
+    d={}
+    for n,g in WP.get(st,{}).items():
+        if 'pen' in g and F_.get('npairs',{}).get((st,n),0)>=10: d.setdefault(g['line'],[]).append(book_lsb(g)-LSB[(st,n)])
+    return {l:float(np.median(v)) for l,v in d.items() if len(v)>=3}
 WP_STYLES={'R','I'}   # the book's "bold" is overprinted roman (its \fB slot held a monospaced font): never used
 PREFER_WP={('R','Q'),('R','f_f_l')}   # the roman Q and ffl average badly (Q's tail varies with the copies; ffl is rare)
 F_=pickle.load(open(os.path.join(ROOT,'build','fit.pkl'),'rb')); LSB=F_['lsb']
-# side bearings fitted from enough pairs to trust: those of glyphs the averaging found at least 20 times
-LSB_SURE={st:{os.path.splitext(f)[0] for f in os.listdir(os.path.join(AVG,st))
-              if int(np.load(os.path.join(AVG,st,f))['n'])>=20} for st in 'RIB' if os.path.isdir(os.path.join(AVG,st))}
+# side bearings fitted from enough letter pairs to trust (at least 20)
+BOOK_OFFSET={}
+LSB_SURE={st:{n for (s,n),k in F_.get('npairs',{}).items() if s==st and k>=20} for st in 'RIB'}
 SPREAD_FROM={'I':'R','B':'R'}   # the same copies' ink spread, in px, at the same sizes: the roman's measure is the surest
 from wpbook import wp_glyphs
 WP=wp_glyphs()
 if __name__=='__main__':
+    for s_ in WP_STYLES: BOOK_OFFSET[s_]=book_offset(s_)
+    print('book side bearings less the fit, by line:',{k:{l:round(x,1) for l,x in v.items()} for k,v in BOOK_OFFSET.items()})
     for st in [a for a in sys.argv[1:] if a in 'RIB'] or ['R','I','B']:
         d,r=spread(SPREAD_FROM.get(st,st))
         print(STYLE[st],'MUNIX stems heavier by',' '.join('%.3f'%x for x in r),'of the x-height -> thinned %.1f units'%d)
