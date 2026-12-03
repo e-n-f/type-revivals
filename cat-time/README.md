@@ -100,7 +100,9 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    wherever they hold at least 10 prints of a letter. They have no OCR: each letter is recognised by matching it
    against the bold and roman built so far at its line's x-height, and kept only where it matches a bold letter
    clearly. They are sharper than the MUNIX copies, whose blur filled the bold a's and e's small counters, and
-   spread 10 units less, so they are thinned 10 units less.
+   spread 10 units less, so they are thinned 10 units less. Their thin strokes sometimes break up, though: where a letter's
+   average from them loses part of a stroke that the MUNIX copies print solidly (the g's lower loop), it is
+   averaged from both.
 5. **Weight** (`tools/build.py`). Photocopying spreads the ink. Against the sharper print of the same Table I in
    the book *Word Processing on the UNIX System* (`scans/wp-table1-*.png`), the averaged stems of n u h m are
    heavier by about 0.05 of the x-height. Every glyph's outline is moved inwards by half that, about 15 units.

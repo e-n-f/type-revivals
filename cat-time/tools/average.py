@@ -9,6 +9,7 @@ from fit import load, style_of, WID
 R=600/432
 CAP=500
 V5_MIN=10
+V5ONLY={}   # glyph -> (the MUNIX samples, the Fifth Edition's), for the check below
 LIGNAMES={'f_i','f_l','f_f','f_f_i','f_f_l'}
 FIGN={'zero','one','two','three','four','five','six','seven','eight','nine'}
 X0,X1,YT,YB=-400,1400,1050,-450      # canvas in font units
@@ -68,7 +69,7 @@ def collect(styles):
         # where there are enough of its sharp prints, they alone: the MUNIX copies' blur fills the bold's small
         # counters (a, e)
         for k,items in v5_occurrences().items():
-            if len(items)>=V5_MIN: occ[k]=list(items)
+            if len(items)>=V5_MIN: V5ONLY[k]=(list(occ[k]),list(items)); occ[k]=list(items)
             else: occ[k].extend(items)
     for (st,n),items in specimen_occurrences().items():
         if st in styles: occ[(st,n)].extend(items)
@@ -125,6 +126,19 @@ if __name__=='__main__':
             spans=[(np.nonzero((o['ink']>127).any(0))[0][[0,-1]]@[-1,1]+1)/(R*p/6) for o,p,b in items]
             lb=(WID[st][n]-np.median(spans))/2
         img,cnt,tot=average(items,lb)
+        if (st,n) in V5ONLY:
+            # The Fifth Edition's thin strokes sometimes break up (the bold g's lower loop). Where its average loses
+            # a stroke that the MUNIX copies print solidly (away from its edges,
+            # where the copies' spread lies; more than 1500 square units, a short length of stroke), both are averaged
+            # together instead.
+            mun,v5_=V5ONLY[(st,n)]
+            if mun:
+                m,_,_=average(mun,lb)
+                core=cv2.erode((m>0.85).astype(np.uint8),np.ones((31,31),np.uint8))>0
+                lost=int((core&(img<0.3)).sum())
+                if lost>1500:
+                    print(st,n,f'the Fifth Edition loses {lost} square units of solid stroke: averaged with the MUNIX copies',flush=True)
+                    items=mun+v5_; img,cnt,tot=average(items,lb)
         d=os.path.join(AVG,st); os.makedirs(d,exist_ok=True)
         v5=all(o.get('specimen',(0,))[0]=='v5' for o,_,_ in items)
         np.savez_compressed(os.path.join(d,n+'.npz'),ink=img.astype(np.float16),x0=X0,top=YT,n=cnt,v5=v5)
