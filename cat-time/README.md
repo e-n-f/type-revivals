@@ -79,13 +79,18 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    Capitals whose height isn't the style's cap height are left out first: the manuals set "UNIX" and other words
    in capitals two points smaller than their line (`\s-2`), and such X's and W's had made those letters small.
    A glyph whose side bearing rests on fewer than 10 letter pairs (the figures, which all share one width, and
-   rare capitals) is centred in troff's width instead. Capitals and figures with fewer than 50 samples, and the
-   glyphs from the book, are set on the baseline where the well-sampled lower case sits, allowing for the
-   overshoot of round glyphs as measured in the roman.
+   rare capitals) is centred in troff's width instead.
+7. **Alignment** (`align` in `tools/build.py`). Averages of few or scattered samples, and the book's glyphs, came
+   out a few to tens of units too high or low. So every flat-topped capital is set with its top on the cap
+   height (the flat capitals' own height above the baseline where the n sits). Round capitals, A and the figures
+   are set by their bottoms, and so is the lower case from few samples or from the book; the descenders g j p q y
+   and the italic f are set by their tops. Each glyph keeps the overshoot of the same glyph in the roman, where it
+   is well sampled. The ligatures are set by their tops, as far above the f as in the roman.
    The manual's own font specimens are added to every average (`tools/specimens.py`): Table I of the
    Nroff/Troff User's Manual (vol. 2A, p. 258, each font's alphabets, figures, punctuation and special
    characters at 12 points) and the troff tutorial's font lines (p. 267). They are cut by the widths troff set
-   them with, as the OCR can't read their special characters. They are the bold's only source for most of its
+   them with, as the OCR can't read their special characters; the punctuation and special characters, which stand
+   apart, by their connected pieces. They are the bold's only source for most of its
    capitals, figures and special characters.
 5. **Weight** (`tools/build.py`). Photocopying spreads the ink. Against the sharper print of the same Table I in
    the book *Word Processing on the UNIX System* (`scans/wp-table1-*.png`), the averaged stems of n u h m are
@@ -98,7 +103,8 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    line, from that line's pen positions, less the line's offset from the manuals' fit (measured on the line's
    well-measured glyphs). A glyph is centred in troff's width only where its line has too few of those. The bold never is: the book's "bold" is not the C/A/T's. Its `\fB`
    slot held a monospaced font, and its bold is overprinted roman. So every bold glyph comes from the
-   manuals, however few its samples.
+   manuals, however few its samples. Roman and italic punctuation and special characters need 50 samples, as
+   scattered prints of them in running text average to a blur (the roman $ sat low).
    `tools/wpbook.py` cuts the book's lines into characters at the thinnest column near each boundary that
    troff's widths predict.
 

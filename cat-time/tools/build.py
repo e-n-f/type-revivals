@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.002','I':'1.002','B':'1.001'}
+VERSIONS={'R':'1.003','I':'1.003','B':'1.002'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -31,7 +31,8 @@ def glyph_image(st, n):
     f=os.path.join(AVG,st,n+'.npz')
     z=np.load(f) if os.path.exists(f) and not ((st,n) in PREFER_WP and n in WP.get(st,{})) else None
     if z is not None and z['ink'].astype(np.float32).max()<0.6: z=None   # samples too unlike each other to average
-    if z is not None and int(z['n'])>=(MIN_N if st in WP_STYLES else 1): return z['ink'].astype(np.float32),float(z['x0']),float(z['top']),'munix',int(z['n'])
+    need=(MIN_N if (n.isalpha() and len(n)==1) or n in FIGNAMES else MIN_N_OTHER) if st in WP_STYLES else 1
+    if z is not None and int(z['n'])>=need: return z['ink'].astype(np.float32),float(z['x0']),float(z['top']),'munix',int(z['n'])
     g=WP.get(st,{}).get(n) if st in WP_STYLES else None
     if g is None:   # the few samples there are (the bold's capitals and special characters: the specimen pages)
         if z is not None: return z['ink'].astype(np.float32),float(z['x0']),float(z['top']),'munix',int(z['n'])
@@ -108,6 +109,53 @@ def overshoot(n):
     b,k=bottom('R',n)
     return b-REF['R'] if b is not None and k>=50 and n in 'CGOSJ0356893' else 0.0
 REF={}
+TOPCAPS=set('BDEFHIJKLMNPRTUVWXYZ')            # flat-topped capitals: their tops on the cap height
+BOTTOMS=set('ACGOQS')|{'zero','one','two','three','four','five','six','seven','eight','nine'}   # by their bottoms
+LIGS={'f_i','f_l','f_f','f_f_i','f_f_l'}
+OVER={}                                          # each glyph's bottom less the baseline, in the roman (built first)
+def ext(c, xfrac=None):
+    pts=[p for s in c for p in s[1:]]
+    if xfrac is not None:
+        x0=min(p[0] for p in pts); x1=max(p[0] for p in pts); pts=[p for p in pts if p[0]>=x1-xfrac*(x1-x0)]
+    ys=[p[1] for p in pts]; return min(ys),max(ys)
+def gext(contours, xfrac=None):
+    e=[ext(c,xfrac) for c in contours]; e=[x for x in e if x]; return min(a for a,_ in e),max(b for _,b in e)
+def shift(contours, dy): return [[(s[0],)+tuple((p[0],p[1]+dy) for p in s[1:]) for s in c] for c in contours]
+def align(st, G, src={}):
+    _align(st, G, src)
+    # the ligatures by their tops, as far above the f's as in the roman
+    fhi=gext(G['f'])[1]
+    for n in LIGS:
+        if n not in G or not G[n]: continue
+        hi=gext(G[n])[1]
+        if st=='R': OVER['lig',n]=hi-fhi
+        G[n]=shift(G[n],fhi+OVER.get(('lig',n),0.0)-hi)
+def _align(st, G, src={}):
+    """Every capital, figure and ligature set on one line: the baseline where the well-sampled n sits, the cap
+    height that of the flat capitals' own heights.  Averages of few or scattered samples, and the book's glyphs,
+    were placed a few to tens of units off."""
+    base=gext(G['n'])[0]
+    caph=float(np.median([gext(G[c])[1]-gext(G[c])[0] for c in 'EFHILTZ' if c in G]))
+    xh=float(np.median([gext(G[c])[1] for c in 'vwxz' if c in G]))
+    for n,c in list(G.items()):
+        if not c: continue
+        lo,hi=gext(c)
+        if st=='R' and n in BOTTOMS: OVER[n]=lo-base
+        if n in TOPCAPS: G[n]=shift(c,base+caph-hi)
+        elif n in BOTTOMS: G[n]=shift(c,base+(OVER.get(n,0.0) if n in 'CGOQS0356893' else 0.0)-lo)
+        elif n in LIGS: pass                                  # after the f (below)
+        elif len(n)==1 and n.islower():
+            # lower case from few samples or from the book: descenders by their tops on the x-height, the rest by
+            # their bottoms, each with the roman's overshoot (well sampled lower case is left as averaged)
+            if st=='R': OVER['lc_bot',n]=lo-base; OVER['lc_top',n]=hi-xh
+            where,cnt=src.get(n,('munix',999))
+            if where=='munix' and cnt>=50: continue
+            if st=='R' and n=='f': OVER['f-l']=hi-gext(G['l'])[1]
+            if n=='f' and st=='I':     # the italic f descends: its top, as far above the l's as in the roman
+                G[n]=shift(c,gext(G['l'])[1]+OVER.get('f-l',0.0)-hi)
+            elif n in 'gjpqy': G[n]=shift(c,xh+OVER.get(('lc_top',n),0.0)-hi)
+            else: G[n]=shift(c,base+OVER.get(('lc_bot',n),0.0)-lo)
+SIT_OTHER={'exclam','question','percent','ampersand','f_i','f_l','f_f','f_f_i','f_f_l','onequarter','onehalf','threequarters','square'}
 def outlines(st, d):
     W=table(st); G={}; adv={}; src={}
     # every style's averages on the roman's baseline (a style's few lines can put it a few units off)
@@ -121,22 +169,11 @@ def outlines(st, d):
         if g is None: continue
         ink,x0,top,where,cnt=g
         if where=='munix':
-            if n in SNAP and cnt<50:   # few samples: set on the baseline by the well-sampled roman (before thinning,
-                rows=np.nonzero((ink>0.5).any(1))[0]          # as the references are measured)
-                if len(rows): top+=REF[st]+overshoot(n)-(top-rows[-1]-1)-dy
             ink=thin(ink,d); top+=dy
         segs=trace.trace(ink)
         G[n]=[[(s[0],)+tuple((p[0]+x0,p[1]+top) for p in s[1:]) for s in c] for c in segs]
         adv[n]=int(round(w*1000/36)); src[n]=(where,cnt)
-    # the book's glyphs sit on the book's baseline: set them on this font's, where its well-sampled n sits
-    def ybounds(c):
-        ys=[p[1] for s in c for p in s[1:]]; return min(ys)
-    if 'n' in G:
-        nb=min(ybounds(c) for c in G['n'])
-        for n_,(where,_) in src.items():
-            if where=='wp' and (n_ in SNAP or n_ in 'abdhiklmnprtuvwxz'):
-                gb=min(ybounds(c) for c in G[n_]); dy_=nb+overshoot(n_)-gb
-                G[n_]=[[(s[0],)+tuple((p[0],p[1]+dy_) for p in s[1:]) for s in c] for c in G[n_]]
+    align(st,G,src)
     adv['space']=int(round(W['space']*1000/36)); G['space']=[]
     return G,adv,src
 def font(st, otf=True, built=None):
@@ -190,6 +227,8 @@ def font(st, otf=True, built=None):
         open(p,'wb').write(data)
     print('wrote',p,len(order),'glyphs')
 ITALIC_ANGLE=11.3   # the median slant of the italic words (0.20)
+FIGNAMES={'zero','one','two','three','four','five','six','seven','eight','nine'}
+MIN_N_OTHER=50   # punctuation and the rest: few samples from running text don't line up; the book's print is sharper
 MIN_N=8   # below this, the roman and italic take the book's glyph; the bold, with no other source, any real sample
 def book_lsb(g):
     """the left side bearing (1/36 em) of a glyph in the book's Table I: its ink's left edge from troff's pen position"""

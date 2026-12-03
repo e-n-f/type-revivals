@@ -66,7 +66,7 @@ def line_glyphs(g, r, names, slant, st, gap, by_groups=False):
         comps=[dict(id=i,x=int(st2[i][0]-slant*(base-(st2[i][1]+st2[i][3]/2))),y=st2[i][1],w=st2[i][2],h=st2[i][3])
                for i in range(1,k_) if st2[i][4]>=12]
         gs=group(comps,frac=0.3)
-        if len(gs)!=len(names): return {}, sc     # not sure which is which: none of them
+        if len(gs)!=len(names) and by_groups=='strict': return {}, sc     # not sure which is which: none of them
         if len(gs)==len(names):
             lab3=cv2.dilate(lab2.astype(np.float32),np.ones((3,3),np.uint8)).astype(np.int32)
             owner=np.full(ink.shape,-1)
@@ -88,7 +88,7 @@ def wp_glyphs():
         g=load(f); R=rows(g); sl=0.2 if st=='I' else 0
         res[st]={}
         for r,names in zip(R[1:6],(list(LC),list(UC),FIG,PUNCT,SPEC)):
-            o,k=line_glyphs(g,r,names,sl,st,9 if names in (PUNCT,SPEC) else 0)
+            o,k=line_glyphs(g,r,names,sl,st,9 if names in (PUNCT,SPEC) else 0,by_groups='prefer' if names is SPEC else False)
             for v in o.values(): v['line']=names[0]
             pass
             # the baseline: the median bottom of the glyphs that sit on it
