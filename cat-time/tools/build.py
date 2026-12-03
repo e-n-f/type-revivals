@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.004','I':'1.004','B':'1.004'}
+VERSIONS={'R':'1.005','I':'1.005','B':'1.005'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -123,6 +123,8 @@ def gext(contours, xfrac=None):
 def shift(contours, dy): return [[(s[0],)+tuple((p[0],p[1]+dy) for p in s[1:]) for s in c] for c in contours]
 def align(st, G, src={}):
     _align(st, G, src)
+    if 'Q' in G and 'O' in G and G['Q']:     # the Q's bowl as high as the O
+        G['Q']=shift(G['Q'],gext(G['O'])[1]-gext(G['Q'])[1])
     # the ligatures by their tops, as far above the f's as in the roman
     fhi=gext(G['f'])[1]
     for n in LIGS:
@@ -142,7 +144,8 @@ def _align(st, G, src={}):
         lo,hi=gext(c)
         if st=='R' and n in BOTTOMS: OVER[n]=lo-base
         if n in TOPCAPS: G[n]=shift(c,base+caph-hi)
-        elif n in BOTTOMS: G[n]=shift(c,base+(OVER.get(n,0.0) if n in 'CGOQS0356893' else 0.0)-lo)
+        elif n=='Q': pass                                    # after the O (below): its tail's length varies
+        elif n in BOTTOMS: G[n]=shift(c,base+(OVER.get(n,0.0) if n in 'CGOS0356893' else 0.0)-lo)
         elif n in LIGS: pass                                  # after the f (below)
         elif len(n)==1 and n.islower():
             # lower case from few samples or from the book: descenders by their tops on the x-height, the rest by
@@ -257,7 +260,11 @@ WP=wp_glyphs()
 if __name__=='__main__':
     for s_ in WP_STYLES: BOOK_OFFSET[s_]=book_offset(s_)
     print('book side bearings less the fit, by line:',{k:{l:round(x,1) for l,x in v.items()} for k,v in BOOK_OFFSET.items()})
-    for st in [a for a in sys.argv[1:] if a in 'RIB'] or ['R','I','B']:
+    todo=[a for a in sys.argv[1:] if a in 'RIB'] or ['R','I','B']
+    if 'R' not in todo:     # the alignment measures the roman: build its outlines first, without writing it
+        for s_ in 'RIB': REF[s_]=ref_bottom(s_)
+        outlines('R',spread('R')[0])
+    for st in todo:
         for s_ in 'RIB': REF[s_]=ref_bottom(s_)
         d,r=spread(SPREAD_FROM.get(st,st))
         print(STYLE[st],'MUNIX stems heavier by',' '.join('%.3f'%x for x in r),'of the x-height -> thinned %.1f units'%d)

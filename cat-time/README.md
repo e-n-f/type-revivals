@@ -86,7 +86,8 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
 7. **Alignment** (`align` in `tools/build.py`). Averages of few or scattered samples, and the book's glyphs, came
    out a few to tens of units too high or low. So every flat-topped capital is set with its top on the cap
    height (the flat capitals' own height above the baseline where the n sits). Round capitals, A and the figures
-   are set by their bottoms, and so is the lower case from few samples or from the book; the descenders g j p q y
+   are set by their bottoms (the Q by its bowl, as high as the O), and so is the lower case from few samples or
+   from the book; the descenders g j p q y
    and the italic f are set by their tops. Each glyph keeps the overshoot of the same glyph in the roman, where it
    is well sampled. The ligatures are set by their tops, as far above the f as in the roman.
    The manual's own font specimens are added to every average (`tools/specimens.py`): Table I of the
