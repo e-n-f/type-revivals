@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.005','I':'1.006','B':'1.007'}
+VERSIONS={'R':'1.006','I':'1.007','B':'1.008'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -188,8 +188,15 @@ def outlines(st, d):
     align(st,G,src)
     adv['space']=int(round(W['space']*1000/36)); G['space']=[]
     return G,adv,src
+def sitting(G):
+    """the median bottom of the flat-bottomed lower case h i k l m n r"""
+    return float(np.median([gext(G[c])[0] for c in 'hiklmnr' if G.get(c)]))
 def font(st, otf=True, built=None):
     G,adv,src=built
+    # The C/A/T's Times is large on its body: scaled to the cap height of Metal Time (and of digital Times), so the
+    # two set at the same point size match.  Outlines and advances together: the spacing stays troff's.
+    G={n:[[(s[0],)+tuple((p[0]*SCALE,(p[1]-BASE[0])*SCALE) for p in s[1:]) for s in c] for c in v] for n,v in G.items()}
+    adv={n:int(round(a*SCALE)) for n,a in adv.items()}
     order=['.notdef']+sorted([n for n in G if n!='.notdef'],key=lambda n:(n not in UNI,n))
     G['.notdef']=[[('L',(50,0),(50,700)),('L',(50,700),(450,700)),('L',(450,700),(450,0)),('L',(450,0),(50,0))]]; adv['.notdef']=500
     style=STYLE[st]; ps=FAMILY.replace(' ','')+'-'+style; V=VERSIONS[st]
@@ -242,6 +249,8 @@ ITALIC_ANGLE=11.3   # the median slant of the italic words (0.20)
 FIGNAMES={'zero','one','two','three','four','five','six','seven','eight','nine'}
 MIN_N_OTHER=50   # punctuation and the rest: few samples from running text don't line up; the book's print is sharper
 CROP_SPREAD=14.0
+SCALE=667/775*656/645   # to standard Times' cap height (Times New Roman's flat capitals, E F H I L T Z, 655 units; Metal Time's 657)
+BASE=[0.0]             # where the roman's flat-bottomed lower case sits, as traced: moved onto the baseline
 CROP_BLUR=10.0
 CROPSHARE={}
 MIN_N=8   # below this, the roman and italic take the book's glyph; the bold, with no other source, any real sample
@@ -273,12 +282,13 @@ if __name__=='__main__':
     todo=[a for a in sys.argv[1:] if a in 'RIB'] or ['R','I','B']
     if 'R' not in todo:     # the alignment measures the roman: build its outlines first, without writing it
         for s_ in 'RIB': REF[s_]=ref_bottom(s_)
-        outlines('R',spread('R')[0])
+        BASE[0]=sitting(outlines('R',spread('R')[0])[0])
     for st in todo:
         for s_ in 'RIB': REF[s_]=ref_bottom(s_)
         d,r=spread(SPREAD_FROM.get(st,st))
         print(STYLE[st],'MUNIX stems heavier by',' '.join('%.3f'%x for x in r),'of the x-height -> thinned %.1f units'%d)
         b=outlines(st,d)
+        if st=='R': BASE[0]=sitting(b[0])
         missing=[n for n in table(st) if n not in b[0] and (n in UNI or '_' in n)]
         print(STYLE[st],'missing:',missing)
         font(st,True,b); font(st,False,b)

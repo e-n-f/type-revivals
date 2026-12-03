@@ -24,7 +24,11 @@ Their advance widths are exact: they are troff's own width tables for the C/A/T.
 
 The `.otf` files have the fitted cubic Béziers and are unhinted. The `.ttf` files have quadratic outlines and are
 hinted with [ttfautohint](https://freetype.org/ttfautohint/), as in [Metal Pal](../metal-pal/). The fonts have 1000
-units per em, which is troff's em: a font set at 10 points in a program lines up with troff's 10 points.
+units per em. The C/A/T's Times is large on its body (troff's widths put the n at 583 units, against 500 in Times New
+Roman), so the fonts are scaled by 0.875 to the cap height of standard Times (its flat capitals 655 units tall, as
+in Times New Roman and Metal Time), and set with the lower case on the baseline. So Cat Time, Metal Time and
+Times New Roman match at the same point size. To set Cat Time as troff did on the C/A/T, set it 1.14 times as
+large (11.4 points for troff's 10).
 
 <!-- downloads -->
 ## Download

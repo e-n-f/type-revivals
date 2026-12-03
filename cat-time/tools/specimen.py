@@ -37,7 +37,9 @@ COMPARE=[('R',113,295,'troff and the typesetter allow four different'),('R',304,
          ('I',819,163,'abcdefghijklmnopqrstuvwxyz 0123456789'),('I',915,162,'ABCDEFGHIJKLMNOPQRSTUVWXYZ'),
          ('B',1010,163,'abcdefghijklmnopqrstuvwxyz 0123456789'),('B',1106,160,'ABCDEFGHIJKLMNOPQRSTUVWXYZ')]
 def compare():
-    g=Image.open(os.path.join(SCANS,'munix-2a-0267-fonts.png')); em=9.2/72*600
+    from build import SCALE
+    # the fonts are scaled to standard Times' cap height: troff's 9.2 p is the fonts' 9.2 p over the scale
+    g=Image.open(os.path.join(SCANS,'munix-2a-0267-fonts.png')); em=9.2/72*600/SCALE
     lab=ImageFont.truetype(LABEL,22); strips=[]
     for st,b,x0,t in COMPARE:
         crop=g.crop((x0-30,b-75,min(x0+1750,g.width),b+30))
