@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.006','I':'1.007','B':'1.008'}
+VERSIONS={'R':'1.007','I':'1.008','B':'1.009'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -127,6 +127,11 @@ def align(st, G, src={}):
     _align(st, G, src)
     if 'Q' in G and 'O' in G and G['Q']:     # the Q's bowl as high as the O
         G['Q']=shift(G['Q'],gext(G['O'])[1]-gext(G['Q'])[1])
+    # the ligatures start where the f does (they begin with its shape): their left edges on the single f's
+    def xmin(cs): return min(p[0] for c in cs for s in c for p in s[1:])
+    for n in LIGS:
+        if G.get(n) and G.get('f'):
+            dx=xmin(G['f'])-xmin(G[n]); G[n]=[[(s[0],)+tuple((p[0]+dx,p[1]) for p in s[1:]) for s in c] for c in G[n]]
     # the ligatures by their tops, as far above the f's as in the roman
     fhi=gext(G['f'])[1]
     for n in LIGS:

@@ -93,7 +93,8 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    are set by their bottoms (the Q by its bowl, as high as the O), and so is the lower case from few samples or
    from the book; the descenders g j p q y
    and the italic f are set by their tops. Each glyph keeps the overshoot of the same glyph in the roman, where it
-   is well sampled. The ligatures are set by their tops, as far above the f as in the roman.
+   is well sampled. The ligatures are set by their tops, as far above the f as in the roman, and start where the single f does
+   (the italic fi, from the book, sat too far right).
    The manual's own font specimens are added to every average (`tools/specimens.py`): Table I of the
    Nroff/Troff User's Manual (vol. 2A, p. 258, each font's alphabets, figures, punctuation and special
    characters at 12 points) and the troff tutorial's font lines (p. 267). They are cut by the widths troff set
