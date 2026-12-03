@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.007','I':'1.008','B':'1.009'}
+VERSIONS={'R':'1.008','I':'1.009','B':'1.010'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -124,6 +124,7 @@ def gext(contours, xfrac=None):
     e=[ext(c,xfrac) for c in contours]; e=[x for x in e if x]; return min(a for a,_ in e),max(b for _,b in e)
 def shift(contours, dy): return [[(s[0],)+tuple((p[0],p[1]+dy) for p in s[1:]) for s in c] for c in contours]
 def align(st, G, src={}):
+    resize(st, G)
     _align(st, G, src)
     if 'Q' in G and 'O' in G and G['Q']:     # the Q's bowl as high as the O
         G['Q']=shift(G['Q'],gext(G['O'])[1]-gext(G['Q'])[1])
@@ -132,13 +133,39 @@ def align(st, G, src={}):
     for n in LIGS:
         if G.get(n) and G.get('f'):
             dx=xmin(G['f'])-xmin(G[n]); G[n]=[[(s[0],)+tuple((p[0]+dx,p[1]) for p in s[1:]) for s in c] for c in G[n]]
-    # the ligatures by their tops, as far above the f's as in the roman
+    # the ligatures by their tops, as high as the f's
     fhi=gext(G['f'])[1]
     for n in LIGS:
         if n not in G or not G[n]: continue
         hi=gext(G[n])[1]
-        if st=='R': OVER['lig',n]=hi-fhi
-        G[n]=shift(G[n],fhi+OVER.get(('lig',n),0.0)-hi)
+        G[n]=shift(G[n],fhi-hi)   # the ligature's f as high as the single f
+def scale_glyph(c, k, base):
+    """a glyph scaled by k about its ink's horizontal centre and the baseline"""
+    xs=[p[0] for cc in c for s in cc for p in s[1:]]; cx=(min(xs)+max(xs))/2
+    return [[(s[0],)+tuple((cx+(p[0]-cx)*k,base+(p[1]-base)*k) for p in s[1:]) for s in cc] for cc in c]
+def resize(st, G):
+    """The italic's lower case and the whole bold come out smaller than the roman's, against the manual and the book,
+    which set the three at one size (the italic's x-height 0.96-1.01 of the roman's, the bold's 1.00-1.07 and its
+    capitals 1.00-1.03): their averages took their scale from fewer samples.  Scaled to XH_RATIO of the roman's
+    x-height, the italic's lower case (and ligatures) and the whole bold."""
+    base=gext(G['n'])[0]
+    xh=float(np.median([gext(G[c])[1] for c in 'vwxz' if c in G]))-base
+    cap=float(np.median([gext(G[c])[1] for c in 'EFHILTZ' if c in G]))-base
+    if st=='R': XH_R[0]=xh; CAP_R[0]=cap; return
+    k=XH_R[0]*XH_RATIO[st]/xh
+    kc=CAP_R[0]*CAP_RATIO[st]/cap if st in CAP_RATIO else None
+    print(STYLE[st],'lower case scaled by %.3f to %.2f of the roman\'s x-height'%(k,XH_RATIO[st])+
+          (', capitals and figures by %.3f to %.2f of its cap height'%(kc,CAP_RATIO[st]) if kc else ''))
+    FIGN={'zero','one','two','three','four','five','six','seven','eight','nine'}
+    for n,c in list(G.items()):
+        if not c: continue
+        if kc and ((len(n)==1 and n.isupper()) or n in FIGN): G[n]=scale_glyph(c,kc,base)
+        elif st=='B' or (len(n)==1 and n.islower()) or n in LIGS: G[n]=scale_glyph(c,k,base)
+XH_R=[None]
+CENTRED=['dollar','hyphen','minus','plus','equal','emdash','bullet','square','asterisk','dagger','degree','cent','registered','copyright','percent']
+XH_RATIO={'I':0.975,'B':1.03}
+CAP_RATIO={'B':1.02}
+CAP_R=[None]
 def _align(st, G, src={}):
     """Every capital, figure and ligature set on one line: the baseline where the well-sampled n sits, the cap
     height that of the flat capitals' own heights.  Averages of few or scattered samples, and the book's glyphs,
@@ -191,6 +218,10 @@ def outlines(st, d):
         G[n]=[[(s[0],)+tuple((p[0]+x0,p[1]+top) for p in s[1:]) for s in c] for c in segs]
         adv[n]=int(round(w*1000/36)); src[n]=(where,cnt)
     align(st,G,src)
+    for n in CENTRED:   # symmetric signs, centred in troff's widths (the roman $ and hyphen sat to the left)
+        if G.get(n):
+            xs=[p[0] for c in G[n] for s in c for p in s[1:]]; dx=(adv[n]-(min(xs)+max(xs)))/2 if n in adv else 0
+            G[n]=[[(s[0],)+tuple((p[0]+dx,p[1]) for p in s[1:]) for s in c] for c in G[n]]
     adv['space']=int(round(W['space']*1000/36)); G['space']=[]
     return G,adv,src
 def sitting(G):
