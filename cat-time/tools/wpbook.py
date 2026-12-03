@@ -92,7 +92,7 @@ def wp_glyphs():
         g=load(f); R=rows(g); sl=0.2 if st=='I' else 0
         res[st]={}
         for r,names in zip(R[1:6],(list(LC),list(UC),FIG,PUNCT,SPEC)):
-            o,k=line_glyphs(g,r,names,sl,st,9 if names in (PUNCT,SPEC) else 0,by_groups='prefer' if names is SPEC else False)
+            o,k=line_glyphs(g,r,names,sl,st,9 if names in (PUNCT,SPEC) else 0,by_groups='prefer' if names is SPEC or names is PUNCT else False)
             for v in o.values(): v['line']=names[0]
             pass
             # the baseline: the median bottom of the glyphs that sit on it

@@ -9,6 +9,8 @@ from fit import load, style_of, WID
 R=600/432
 CAP=500
 V5_MIN=10
+CROPS=('v5','bsd','v5i')
+CROP_SPREAD=14.0   # as in build.py
 V5ONLY={}   # glyph -> (the MUNIX samples, the Fifth Edition's), for the check below
 LIGNAMES={'f_i','f_l','f_f','f_f_i','f_f_l'}
 FIGN={'zero','one','two','three','four','five','six','seven','eight','nine'}
@@ -22,6 +24,11 @@ def place(o, pts, lsb, base, step):
     ink=np.clip(ink/max(hi,0.3),0,1)
     x_of_col0=(o['x0']-o['X0'])*upp+lsb*1000/36
     y_of_row0=(base-o['y0'])*upp
+    if o.get('specimen',(0,))[0] in CROPS:
+        # the crops print about 14 units lighter than the MUNIX copies, whose spread ink the side bearings were
+        # measured on: their ink edges lie that much inside, so they are placed that much right (vertically,
+        # build.py raises each glyph by as much as its crops spare it in thinning)
+        x_of_col0+=CROP_SPREAD
     k=upp/step; W=int((X1-X0)/step); H=int((YT-YB)/step)
     M=np.float32([[k,0,(x_of_col0-X0)/step],[0,k,(YT-y_of_row0)/step]])
     return cv2.warpAffine(ink,M,(W,H),flags=cv2.INTER_CUBIC)
@@ -64,11 +71,12 @@ def collect(styles):
         if st in 'IB' and not (len(n)==1 and n.isalpha()) and n not in LIGNAMES and n not in FIGN and n not in ('hyphen','slash'): occ[(st,n)]=[]
     # the manual's own font specimens (tools/specimens.py): its only sure bold capitals, figures and special characters
     from specimens import specimen_occurrences
-    if 'B' in styles:   # the Fifth Edition's bold (tools/v5bold.py)
-        from v5bold import v5_occurrences
+    if set(styles)&{'B','I'}:   # bold and italic from the user's crops of other manuals (tools/crops.py)
+        from crops import crop_occurrences
         # where there are enough of its sharp prints, they alone: the MUNIX copies' blur fills the bold's small
         # counters (a, e)
-        for k,items in v5_occurrences().items():
+        for k,items in crop_occurrences().items():
+            if k[0] not in styles: continue
             if len(items)>=V5_MIN: V5ONLY[k]=(list(occ[k]),list(items)); occ[k]=list(items)
             else: occ[k].extend(items)
     for (st,n),items in specimen_occurrences().items():
@@ -132,14 +140,20 @@ if __name__=='__main__':
             # where the copies' spread lies; more than 1500 square units, a short length of stroke), both are averaged
             # together instead.
             mun,v5_=V5ONLY[(st,n)]
+            # with the manual's own specimens, which are added after (the only sure prints of some glyphs)
+            mun=mun+[t for t in items if 'specimen' in t[0] and t[0]['specimen'][0] not in CROPS]
+            v5_=[t for t in items if t[0].get('specimen',(0,))[0] in CROPS]
             if mun:
                 m,_,_=average(mun,lb)
                 core=cv2.erode((m>0.85).astype(np.uint8),np.ones((31,31),np.uint8))>0
                 lost=int((core&(img<0.3)).sum())
-                if lost>1500:
+                if lost>20000:   # most of the glyph: the crops recognised as it don't agree (the bold 3); not used
+                    print(st,n,f'the crops lose {lost} square units: the MUNIX samples alone',flush=True)
+                    items=mun; img,cnt,tot=average(items,lb)
+                elif lost>1500:
                     print(st,n,f'the Fifth Edition loses {lost} square units of solid stroke: averaged with the MUNIX copies',flush=True)
                     items=mun+v5_; img,cnt,tot=average(items,lb)
         d=os.path.join(AVG,st); os.makedirs(d,exist_ok=True)
-        v5=all(o.get('specimen',(0,))[0]=='v5' for o,_,_ in items)
-        np.savez_compressed(os.path.join(d,n+'.npz'),ink=img.astype(np.float16),x0=X0,top=YT,n=cnt,v5=v5)
+        crop=float(np.mean([o.get('specimen',(0,))[0] in CROPS for o,_,_ in items]))   # the crops' share
+        np.savez_compressed(os.path.join(d,n+'.npz'),ink=img.astype(np.float16),x0=X0,top=YT,n=cnt,crop=crop)
         print(st,n,cnt,'of',tot,flush=True)

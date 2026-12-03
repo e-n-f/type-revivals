@@ -96,13 +96,20 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    them with, as the OCR can't read their special characters; the punctuation and special characters, which stand
    apart, by their connected pieces. They are the bold's only source for most of its
    capitals, figures and special characters.
-   The bold's lower case comes from crops of the Fifth Edition manual's bold (`scans/v5-bold/`, `tools/v5bold.py`)
-   wherever they hold at least 10 prints of a letter. They have no OCR: each letter is recognised by matching it
-   against the bold and roman built so far at its line's x-height, and kept only where it matches a bold letter
-   clearly. They are sharper than the MUNIX copies, whose blur filled the bold a's and e's small counters, and
-   spread 10 units less, so they are thinned 10 units less. Their thin strokes sometimes break up, though: where a letter's
-   average from them loses part of a stroke that the MUNIX copies print solidly (the g's lower loop), it is
-   averaged from both.
+   Bold and italic also come from crops of other troff manuals that the user cut out (`tools/crops.py`): the
+   Fifth Edition manual's bold (`scans/v5-bold/`) and italic (`scans/v5-italic/`), and the 4.2BSD Programmer's
+   Supplementary Documents' bold (`scans/bsd42-bold/`), about 4,400 letters in all. They have no OCR: each letter is
+   recognised by matching it against the fonts built so far at its line's x-height (the shortest cluster of
+   letter heights), and kept only where it clearly matches one letter, of about the width of that letter's
+   template. The Fifth Edition's bold crops hold some roman, so their letters must match the bold better than the
+   roman; 1 l I i need a wider margin. Wherever there are at least 10 crops of a glyph, it is averaged from them
+   alone: they are sharper than the MUNIX copies, whose blur filled the bold a's and e's small counters. Their thin
+   strokes sometimes break up, though: where that average loses part of a stroke that the MUNIX copies and
+   specimens print solidly (the bold g's lower loop, 2 and 3), both are averaged together. The crops print about
+   14 units lighter than the MUNIX copies (the stems of n m u o e, in all three sources), so their samples are
+   placed 14 units further right, and each glyph is thinned, and raised, by 14 units less in proportion to its
+   crops' share. They are scanned coarsely (a pixel is about 27 units), so their averages are smoothed by up to
+   10 units before tracing.
 5. **Weight** (`tools/build.py`). Photocopying spreads the ink. Against the sharper print of the same Table I in
    the book *Word Processing on the UNIX System* (`scans/wp-table1-*.png`), the averaged stems of n u h m are
    heavier by about 0.05 of the x-height. Every glyph's outline is moved inwards by half that, about 15 units.
@@ -153,8 +160,8 @@ and from the same starting point. The letters and their spacing line up along th
   capitals, figures and special characters are mostly from the book's Table I. The bold's capitals and figures
   rest on 2 to 20 samples, and its special characters, `&` and `=` on the single print of each in the manual's
   Table I: they are rougher than the lower case, and the bold em dash is faint.
-- Roman and italic glyphs taken from the book's Table I (• □ ¼ ½ ¾ ° † ′ ¢ ® ©, the roman Q and ffl, and much
-  of the italic) are placed by the book's line, not measured in the manuals; the italic figures and special
+- Roman and italic glyphs taken from the book's Table I (• □ ¼ ½ ¾ ° † ′ ¢ ® ©, the roman Q and ffl, the italic i,
+  and much of the italic) are placed by the book's line, not measured in the manuals; the italic figures and special
   characters, whose lines have too few measured glyphs, are centred.
 - Letters that always touch a neighbour (the italic f) have few clean samples.
 
