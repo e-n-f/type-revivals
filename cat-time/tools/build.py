@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.009','I':'1.010','B':'1.011'}
+VERSIONS={'R':'1.010','I':'1.011','B':'1.012'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -241,6 +241,13 @@ def outlines(st, d):
         G[n]=[[(s[0],)+tuple((p[0]+x0,p[1]+top) for p in s[1:]) for s in c] for c in segs]
         adv[n]=int(round(w*1000/36)); src[n]=(where,cnt)
     align(st,G,src)
+    # the parentheses: from 0.11 cap height below the baseline to 0.14 above the capitals, as the Fifth Edition's
+    # index prints them (and the MUNIX manuals, within its spread); the thinning had taken their tips
+    base_=gext(G['n'])[0]; cap_=float(np.median([gext(G[c])[1] for c in 'EFHILTZ' if c in G]))-base_
+    for n in ('parenleft','parenright'):
+        if G.get(n):
+            lo,hi=gext(G[n]); k=(1.25*cap_)/(hi-lo)
+            G[n]=scale_glyph(G[n],k,lo,1.0); G[n]=shift(G[n],base_-0.11*cap_-gext(G[n])[0])
     for n in VCENTRED:  # signs of no fixed height: centred where the roman's are (its from the most samples)
         if G.get(n):
             lo,hi=gext(G[n])

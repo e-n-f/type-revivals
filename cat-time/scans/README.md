@@ -11,3 +11,4 @@ downloads page by page (see the main README). This directory keeps only the smal
 | `v5-bold/*.jpg` | bold text cropped from the Fifth Edition Unix manual | the bold lower case (and a few figures) |
 | `v5-italic/*.jpg` | italic text cropped from the Fifth Edition Unix manual | italic samples |
 | `bsd42-bold/*.jpg` | bold text cropped from the 4.2BSD Programmer's Supplementary Documents | bold samples, above all the capitals and figures |
+| `v5-bold-dollar/*` | two bold dollar signs from the Fifth Edition manual | the bold $ |

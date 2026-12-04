@@ -57,6 +57,26 @@ def compare(ink, base_off, tmpl, tbase):
 # (directory, tag, style, the fonts its letters are matched against)
 SOURCES=[('v5-bold','v5','Bold',('Bold','Regular')),('bsd42-bold','bsd','Bold',('Bold',)),('v5-italic','v5i','Italic',('Italic',))]
 STYLE_KEY={'Bold':'B','Italic':'I','Regular':'R'}
+def dollars(XH_AVG):
+    """the bold $ from scans/v5-bold-dollar/: each crop holds a $ and a figure ($1, $2), the figure giving the size"""
+    from paths import AVG
+    out=[]; k=1000*6/(36*R)
+    for path in sorted(glob.glob(os.path.join(SCANS,'v5-bold-dollar','*.*'))):
+        g=load(path)
+        n_,lab,st,_=cv2.connectedComponentsWithStats((g<0.55).astype(np.uint8),8)
+        comps=sorted([i for i in range(1,n_) if st[i][4]>=20],key=lambda i:st[i][0])
+        if len(comps)<2: continue
+        fig=comps[-1]; dol=[i for i in comps[:-1]]
+        figname='one' if os.path.basename(path).startswith('dollar-1') else 'two'
+        z=np.load(os.path.join(AVG,'B',figname+'.npz')); r=np.nonzero((z['ink'].astype(np.float32)>0.5).any(1))[0]
+        fh=st[fig][3]; pts=fh*k/(r[-1]-r[0]+1)*10/10
+        base=float(st[fig][1]+st[fig][3])
+        x0=min(st[i][0] for i in dol); y0=min(st[i][1] for i in dol); x1=max(st[i][0]+st[i][2] for i in dol); y1=max(st[i][1]+st[i][3] for i in dol)
+        P=3; X0_,Y0_=max(x0-P,0),max(y0-P,0); X1_,Y1_=min(x1+P,g.shape[1]),min(y1+P,g.shape[0])
+        m=np.isin(lab[Y0_:Y1_,X0_:X1_],dol); m=cv2.dilate(m.astype(np.uint8),np.ones((3,3),np.uint8))>0
+        ink=((1-g[Y0_:Y1_,X0_:X1_])*m*255).astype(np.uint8)
+        out.append((dict(ink=ink,x0=X0_,y0=Y0_,X0=x0,name='dollar',conf=100,specimen=('v5',os.path.basename(path))),pts*1.0,base))
+    return out
 def crop_occurrences(verbose=False):
     cache=os.path.join(BUILD,'crops.pkl')
     if os.path.exists(cache): return pickle.load(open(cache,'rb'))
@@ -120,7 +140,8 @@ def crop_occurrences(verbose=False):
                 pts=xh*k/XH_AVG[style]
                 occ=dict(ink=ink2,x0=X0_,y0=Y0_,X0=x0,name=n,conf=100,specimen=(src,os.path.basename(path)))
                 out.setdefault((STYLE_KEY[style],n),[]).append((occ,pts,base))
-    if verbose: print(f'{stats[0]} of {stats[1]} letters recognised as bold')
+    out[('B','dollar')]=dollars(XH_AVG)
+    if verbose: print(f'{stats[0]} of {stats[1]} letters recognised as bold; {len(out[("B","dollar")])} bold $')
     pickle.dump(out,open(cache,'wb'))
     return out
 if __name__=='__main__':

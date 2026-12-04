@@ -95,8 +95,9 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    roman's are. Each italic and bold figure is as tall as the roman's, in proportion to the cap heights; the 4,
    whose thin apex blurs away in the averages, is as tall as the 1. The italic is scaled in height only: its
    widths already match its printed ink, as the roman's do. Glyphs from the book are scaled by its x-height to the
-   same proportions. The parentheses stay where the manual prints them: 0.11 x-height below the baseline and 1.61
-   above it.
+   same proportions. The parentheses reach from 0.11 cap height below the baseline to 0.14 above the
+   capitals, centred on them, as the Fifth Edition's permuted index prints them (99 measured; the MUNIX manuals
+   agree within their spread); the thinning had taken their tips.
 8. **Alignment** (`align` in `tools/build.py`). Averages of few or scattered samples, and the book's glyphs, came
    out a few to tens of units too high or low. So every flat-topped capital is set with its top on the cap
    height (the flat capitals' own height above the baseline where the n sits). Round capitals, A and the figures
@@ -117,7 +118,8 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    Supplementary Documents' bold (`scans/bsd42-bold/`), about 4,400 letters in all. They have no OCR: each letter is
    recognised by matching it against the fonts built so far at its line's x-height (the shortest cluster of
    letter heights), and kept only where it clearly matches one letter, of about the width of that letter's
-   template. The Fifth Edition's bold crops hold some roman, so their letters must match the bold better than the
+   template. The bold $ comes from two crops of "$1" and "$2" (`scans/v5-bold-dollar/`), sized by their figures.
+   The Fifth Edition's bold crops hold some roman, so their letters must match the bold better than the
    roman; 1 l I i need a wider margin. Wherever there are at least 10 crops of a glyph, it is averaged from them
    alone: they are sharper than the MUNIX copies, whose blur filled the bold a's and e's small counters. Their thin
    strokes sometimes break up, though: where that average loses part of a stroke that the MUNIX copies and
