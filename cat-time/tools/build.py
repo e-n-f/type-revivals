@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.010','I':'1.011','B':'1.012'}
+VERSIONS={'R':'1.010','I':'1.011','B':'1.013'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -248,6 +248,12 @@ def outlines(st, d):
         if G.get(n):
             lo,hi=gext(G[n]); k=(1.25*cap_)/(hi-lo)
             G[n]=scale_glyph(G[n],k,lo,1.0); G[n]=shift(G[n],base_-0.11*cap_-gext(G[n])[0])
+    # a j whose side bearing rests on few letter pairs (the bold's) was centred, which its tail pushes right: its
+    # stem where the i's is, by the same right side bearing (the two share the stem)
+    if G.get('j') and G.get('i') and F_.get('npairs',{}).get((st,'j'),0)<20 and src.get('j',('wp',))[0]!='wp':
+        xr=lambda n: max(p[0] for c in G[n] for s in c for p in s[1:])
+        dx=(xr('i')-adv['i'])-(xr('j')-adv['j'])
+        G['j']=[[(s[0],)+tuple((p[0]+dx,p[1]) for p in s[1:]) for s in c] for c in G['j']]
     for n in VCENTRED:  # signs of no fixed height: centred where the roman's are (its from the most samples)
         if G.get(n):
             lo,hi=gext(G[n])
