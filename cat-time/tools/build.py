@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.011','I':'1.014','B':'1.015'}
+VERSIONS={'R':'1.012','I':'1.015','B':'1.016'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -238,6 +238,27 @@ def ref_stems(st):
             v.append(stemw(z['ink'].astype(np.float32),float(z['top']),xh or 458)+2*CROP_SPREAD*share)
     if v:
         for n in STEMMED: REFSTEM[(st,n)]=float(np.median(v))
+def special(G, adv, src, d):
+    """the special font's glyphs (tools/special.py), which troff fell back on whatever font was current: the same
+    upright outlines in every style, at troff's special-font widths; the copies' prints thinned as the rest, the
+    book's not"""
+    from special import S as SPEC, width as swidth
+    for n,u,_ in SPEC:
+        f=os.path.join(AVG,'S',n+'.npz')
+        if n in G or not os.path.exists(f): continue
+        z=np.load(f); ink=z['ink'].astype(np.float32)
+        ink=thin(ink,d*float(z['munix']))
+        segs=trace.trace(ink); x0=float(z['x0']); top=float(z['top'])
+        G[n]=[[(s[0],)+tuple((p[0]+x0,p[1]+top) for p in s[1:]) for s in c] for c in segs]
+        adv[n]=int(round(swidth(n)*1000/36)); src[n]=('special',int(z['n']))
+        UNI.setdefault(n,u)
+    # the tau, from Table II's single 9.2-point print alone (the book's table lacks it), heavier and placed high: set
+    # on the line at the pi's height, and thinned as much more as the copies' small sizes thicken (8 units)
+    if G.get('tau') and G.get('pi') and src.get('tau',('',))[0]=='special':
+        z=np.load(os.path.join(AVG,'S','tau.npz')); ink=thin(z['ink'].astype(np.float32),d+8)
+        segs=trace.trace(ink); G['tau']=[[(s[0],)+tuple((p[0]+float(z['x0']),p[1]+float(z['top'])) for p in s[1:]) for s in c] for c in segs]
+        lo,hi=gext(G['tau']); plo,phi=gext(G['pi'])
+        G['tau']=shift(scale_glyph(G['tau'],(phi-plo)/(hi-lo),lo,1.0),plo-lo)
 def outlines(st, d):
     ref_stems(st)
     W=table(st); G={}; adv={}; src={}
@@ -294,6 +315,7 @@ def outlines(st, d):
         if G.get(n):
             xs=[p[0] for c in G[n] for s in c for p in s[1:]]; dx=(adv[n]-(min(xs)+max(xs)))/2 if n in adv else 0
             G[n]=[[(s[0],)+tuple((p[0]+dx,p[1]) for p in s[1:]) for s in c] for c in G[n]]
+    special(G,adv,src,d)
     adv['space']=int(round(W['space']*1000/36)); G['space']=[]
     return G,adv,src
 def sitting(G):

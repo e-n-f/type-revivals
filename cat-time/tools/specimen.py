@@ -19,7 +19,8 @@ TEXT=['The shell is a command programming language that provides an interface to
       'UNIX operating system. Its features include control-flow primitives, parameter',
       'passing, variables and string substitution.  Constructs such as while, if then else,']
 SETS=['abcdefghijklmnopqrstuvwxyz  fi fl ff ffi ffl','ABCDEFGHIJKLMNOPQRSTUVWXYZ  0123456789',
-      '! $ % & ( ) ‘ ’ * + - . , / : ; = ? [ ] |  • □ — _ ¼ ½ ¾ ° † ′ ¢ ® ©']
+      '! $ % & ( ) ‘ ’ * + - . , / : ; = ? [ ] |  • □ — _ ¼ ½ ¾ ° † ′ ¢ ® ©',
+      '" # < > @ \\ ^ { } ~ § ‡  αβγδεζηθικλμνξοπρστυφχψω ΓΔΘΛΞΠΣΥΦΨΩ ≤≥≠≡±×÷→←↑↓∞∫√∂∇∈⊂⊃∪∩']
 def lines():
     W,size=2400,60; lab=ImageFont.truetype(LABEL,26); rows=[]
     for st in 'RIB':

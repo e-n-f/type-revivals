@@ -50,9 +50,14 @@ large (11.4 points for troff's 10).
 
 Each font has the characters of its C/A/T font, as troff's width tables list them: a–z, A–Z, the figures,
 `! $ % & ( ) ‘ ’ * + - . , / : ; = ? [ ] |`, the ligatures fi fl ff ffi ffl (in `liga`), and • □ — _ ¼ ½ ¾ ° † ′ ¢
-® © and the minus −. As in troff, `'` and `` ` `` are the closing and opening quotation marks ’ and ‘. The characters
-`" # < > @ \ ^ { } ~` were on the C/A/T's fourth, special font, and are not here. There are no
-accented letters: troff made them by overstriking. There is no kerning, because the C/A/T had none.
+® © and the minus −. As in troff, `'` and `` ` `` are the closing and opening quotation marks ’ and ‘.
+
+Each font also has the C/A/T's special font, which troff fell back on for the characters the Times fonts lack:
+`" # < > @ \ ^ { } ~`, § ‡ and the acute and grave accents, the Greek alphabet (lower case and the capitals that
+differ from Latin ones), the mathematical symbols (≤ ≥ ≠ ≡ ≃ ∼ ± × ÷ → ← ↑ ↓ ∞ ∫ √ ∂ ∇ ∈ ⊂ ⊃ ⊆ ⊇ ∪ ∩ ∝ ∅ ¬ and
+the rest), the pointing hands, the Bell System sign, and the pieces of troff's big brackets. As in troff, these are
+the same upright glyphs in all three fonts, at the special font's widths (`ftS.c`). There are no accented letters:
+troff made them by overstriking. There is no kerning, because the C/A/T had none.
 
 ## How the fonts are made
 
@@ -138,6 +143,12 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    heavier by about 0.05 of the x-height. Every glyph's outline is moved inwards by half that, about 15 units.
    The spread is a property of the copies, the same in every font at the same size, so it is measured on the
    roman, where the samples are best.
+6. **The special font** (`tools/special.py`). Its glyphs come from the book's sharp print of the special font in
+   Table I. The ASCII characters that the MUNIX text has at least ten prints of (`" # < > \ { } _`) are averaged
+   with those, which also set the scale of the book's screenshot (×1.29 against its roman's, from # < > { }).
+   The τ, which the book's table lacks, comes from Table II of the troff manual (MUNIX vol. 2A, p. 259), sized to
+   the π; the ↑, which no print shows, is the ↓ turned. Table II's other prints, matched to the book's by their
+   printed troff names, came out too heavy to average with the book's.
 6. **Outlines**: traced as in Metal Pal (`common/trace.py`). A roman or italic glyph with fewer than 8 good
    occurrences is traced instead from the book's Table I, scaled to the same size. It is placed at its fitted
    side bearing where at least 20 letter pairs measure it. Otherwise it goes where troff put it in the book's
@@ -183,6 +194,8 @@ and from the same starting point. The letters and their spacing line up along th
   capitals, figures and special characters are mostly from the book's Table I. The bold's capitals and figures
   rest on 2 to 20 samples, and its special characters, `&` and `=` on the single print of each in the manual's
   Table I: they are rougher than the lower case, and the bold em dash is faint.
+- The special font's glyphs, other than the ASCII ones in the list above, rest on a single print each: the book's
+  (and the τ on Table II's).
 - Roman and italic glyphs taken from the book's Table I (• □ ¼ ½ ¾ ° † ′ ¢ ® ©, the roman Q and ffl, and much of
   the italic) are placed by the book's line, not measured in the manuals; the italic figures and special
   characters, whose lines have too few measured glyphs, are centred.
