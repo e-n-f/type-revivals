@@ -91,14 +91,20 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    averages take their scale from fewer samples), where the manual's Table I and the book set the three at one
    size. They are scaled to the manual's proportions: the italic's x-height to 0.975 of the roman's, the bold's
    to 1.03, and the bold's capitals and figures to 1.02 of the roman's cap height. Symmetric signs ($ - − + = — and
-   the like) are centred in troff's widths.
+   the like) are centred in troff's widths, and those of no fixed height (• - − + = — * ° □) vertically where the
+   roman's are. Each italic and bold figure is as tall as the roman's, in proportion to the cap heights; the 4,
+   whose thin apex blurs away in the averages, is as tall as the 1. The italic is scaled in height only: its
+   widths already match its printed ink, as the roman's do. Glyphs from the book are scaled by its x-height to the
+   same proportions. The parentheses stay where the manual prints them: 0.11 x-height below the baseline and 1.61
+   above it.
 8. **Alignment** (`align` in `tools/build.py`). Averages of few or scattered samples, and the book's glyphs, came
    out a few to tens of units too high or low. So every flat-topped capital is set with its top on the cap
    height (the flat capitals' own height above the baseline where the n sits). Round capitals, A and the figures
    are set by their bottoms (the Q by its bowl, as high as the O), and so is the lower case from few samples or
    from the book; the descenders g j p q y
    and the italic f are set by their tops. Each glyph keeps the overshoot of the same glyph in the roman, where it
-   is well sampled. The ligatures are set by their tops, as high as the f, and start where the single f does
+   is well sampled. The italic ligatures are set by their tops, as high as the f, the upright ones on the baseline, and all start
+   where the single f does
    (the italic fi, from the book, sat too far right).
    The manual's own font specimens are added to every average (`tools/specimens.py`): Table I of the
    Nroff/Troff User's Manual (vol. 2A, p. 258, each font's alphabets, figures, punctuation and special
