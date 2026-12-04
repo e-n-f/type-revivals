@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.011','I':'1.013','B':'1.014'}
+VERSIONS={'R':'1.011','I':'1.014','B':'1.015'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -173,12 +173,18 @@ def resize(st, G, src={}):
         if kc and ((len(n)==1 and n.isupper()) or n in FIGN): G[n]=scale_glyph(c,kc,base)
         # the italic's widths already match its printed ink (as the roman's do): only its height is short
         elif st=='B' or (len(n)==1 and n.islower()) or n in LIGS: G[n]=scale_glyph(c,k,base,1.0 if st=='I' else None)
+    # each flat-topped capital exactly the cap height, standing on the baseline (from few samples or the book, they
+    # came out 0-25 units short, and set by their tops, floated above the line: the italic B P R)
+    capt=CAP_R[0]*CAP_RATIO.get(st,1.0)
+    for n in TOPCAPS:
+        if G.get(n):
+            lo,hi=gext(G[n]); G[n]=shift(scale_glyph(G[n],capt/(hi-lo),lo,1.0),base-lo)
 XH_R=[None]
 VC={}
 VCENTRED=['bullet','hyphen','minus','plus','equal','emdash','asterisk','degree','square']
 CENTRED=['dollar','hyphen','minus','plus','equal','emdash','bullet','square','asterisk','dagger','degree','cent','registered','copyright','percent']
 XH_RATIO={'I':0.975,'B':1.03}
-CAP_RATIO={'B':1.02}
+CAP_RATIO={'B':1.02,'I':1.01}
 CAP_R=[None]
 def fig_heights(st, G):
     """each figure as tall as the roman's, in proportion to the cap heights (a few samples can make one tall:
@@ -347,7 +353,7 @@ def font(st, otf=True, built=None):
         data=ttfautohint(in_buffer=data,default_script='latn',fallback_script='latn',hinting_range_min=8,hinting_range_max=50,increase_x_height=14)
         open(p,'wb').write(data)
     print('wrote',p,len(order),'glyphs')
-ITALIC_ANGLE=11.3   # the median slant of the italic words (0.20)
+ITALIC_ANGLE=13.0   # the slant of the italic's stems (the l's, in the font); words' best shear, 0.20, underestimates it
 FIGNAMES={'zero','one','two','three','four','five','six','seven','eight','nine'}
 MIN_N_OTHER=50   # punctuation and the rest: few samples from running text don't line up; the book's print is sharper
 CROP_SPREAD=14.0

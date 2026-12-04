@@ -3,8 +3,10 @@
 Digital fonts traced from the **Times of the Graphic Systems C/A/T phototypesetter**, the machine that
 `troff` was written for and that set the Bell Laboratories Unix documentation of the 1970s. The C/A/T exposed each
 character from a film strip through a lens for each point size, so every size is the same drawing scaled. Graphic
-Systems redrew Times for it. Compared with the metal type ([Metal Time](../metal-time/)) it has short ascenders that
-stop just below the capitals, descenders shorter still, a large x-height, and a less sloped italic (about 11°).
+Systems redrew Times for it. Compared with the metal type ([Metal Time](../metal-time/)) at the same cap height, its
+ascenders are short, stopping about 10 units below the capitals where Metal Time's rise above them; the roman's
+descenders are a little shorter still (−141 units against −150); and its italic is less sloped (about 13° against
+16°). Its x-height is the same as Metal Time's, 0.69 of the cap height.
 
 The fonts are traced from about 1.8 million characters of text in the PCS **MUNIX** manuals (Volume I and
 Volumes 2A and 2B), photocopies of the Seventh Edition documents scanned at 600 dpi by the Internet Archive:
@@ -90,7 +92,8 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
 7. **Sizes and centring.** The italic's lower case and the whole bold came out smaller than the roman (their
    averages take their scale from fewer samples), where the manual's Table I and the book set the three at one
    size. They are scaled to the manual's proportions: the italic's x-height to 0.975 of the roman's, the bold's
-   to 1.03, and the bold's capitals and figures to 1.02 of the roman's cap height. Symmetric signs ($ - − + = — and
+   to 1.03, and the italic's and bold's capitals and figures to 1.01 and 1.02 of the roman's cap height. Each
+   italic and bold flat-topped capital is brought to exactly that height, standing on the baseline. Symmetric signs ($ - − + = — and
    the like) are centred in troff's widths, and those of no fixed height (• - − + = — * ° □) vertically where the
    roman's are. The one-stem letters i l j, whose many samples blur sideways in the average, are thinned less where their stems
    would come out lighter than the style's n h m u (the italic i and l by about 9 units). A j whose side bearing rests on few letter pairs (the bold's) has its stem placed
