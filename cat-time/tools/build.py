@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.012','I':'1.015','B':'1.016'}
+VERSIONS={'R':'1.013','I':'1.016','B':'1.017'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -182,7 +182,7 @@ def resize(st, G, src={}):
 XH_R=[None]
 VC={}
 VCENTRED=['bullet','hyphen','minus','plus','equal','emdash','asterisk','degree','square']
-CENTRED=['dollar','hyphen','minus','plus','equal','emdash','bullet','square','asterisk','dagger','degree','cent','registered','copyright','percent']
+CENTRED=['exclam','question','dollar','hyphen','minus','plus','equal','emdash','bullet','square','asterisk','dagger','degree','cent','registered','copyright','percent']
 XH_RATIO={'I':0.975,'B':1.03}
 CAP_RATIO={'B':1.02,'I':1.01}
 CAP_R=[None]
