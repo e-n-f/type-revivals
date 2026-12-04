@@ -179,11 +179,19 @@ and from the same starting point. The letters and their spacing line up along th
   capitals, figures and special characters are mostly from the book's Table I. The bold's capitals and figures
   rest on 2 to 20 samples, and its special characters, `&` and `=` on the single print of each in the manual's
   Table I: they are rougher than the lower case, and the bold em dash is faint.
-- Roman and italic glyphs taken from the book's Table I (• □ ¼ ½ ¾ ° † ′ ¢ ® ©, the roman Q and ffl, the italic i,
-  and much of the italic) are placed by the book's line, not measured in the manuals; the italic figures and special
+- Roman and italic glyphs taken from the book's Table I (• □ ¼ ½ ¾ ° † ′ ¢ ® ©, the roman Q and ffl, and much of
+  the italic) are placed by the book's line, not measured in the manuals; the italic figures and special
   characters, whose lines have too few measured glyphs, are centred.
 - Letters that always touch a neighbour (the italic f) have few clean samples.
 
 The fonts are called *Cat Time* (C/A/T Times) because *Times* is a trademark of Monotype. The name appears here only to identify
 the historical type the fonts are traced from. This project is not affiliated with the trademark owner, Graphic
 Systems, Bell Laboratories, PCS or the Internet Archive.
+
+## The italic's hairlines
+
+From 1975 on, the C/A/T's italic prints without some of its thinnest joins: the i's hooked foot and the h's arch
+where it leaves the stem are lost, or nearly, in Research and USG documents of 1975-79 and in Berkeley's Apple II
+manual (1978). The Fifth Edition title page (June 1974) and the book *Word Processing on the UNIX System* show them
+whole. Cat Time follows the manuals: its italic i, like its h, l and k, is averaged from them, as the type looked in
+Bell Labs and Berkeley documents of the time.

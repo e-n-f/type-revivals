@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.010','I':'1.011','B':'1.013'}
+VERSIONS={'R':'1.010','I':'1.012','B':'1.013'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -350,8 +350,7 @@ def book_offset(st):
         if 'pen' in g and F_.get('npairs',{}).get((st,n),0)>=10: d.setdefault(g['line'],[]).append(book_lsb(g)-LSB[(st,n)])
     return {l:float(np.median(v)) for l,v in d.items() if len(v)>=3}
 WP_STYLES={'R','I'}   # the book's "bold" is overprinted roman (its \fB slot held a monospaced font): never used
-PREFER_WP={('R','Q'),('R','f_f_l'),('I','i')}   # the roman Q and ffl, and the italic i, average badly (Q's tail varies
-# with the copies, ffl is rare, the italic i's samples don't line up and its stem comes out too thin)
+PREFER_WP={('R','Q'),('R','f_f_l')}   # the roman Q and ffl average badly (Q's tail varies with the copies; ffl is rare)
 F_=pickle.load(open(os.path.join(ROOT,'build','fit.pkl'),'rb')); LSB=F_['lsb']
 # side bearings fitted from enough letter pairs to trust (at least 20)
 BOOK_OFFSET={}
