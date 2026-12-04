@@ -92,7 +92,8 @@ harvest downloads each page from the Internet Archive, cuts it up and deletes it
    size. They are scaled to the manual's proportions: the italic's x-height to 0.975 of the roman's, the bold's
    to 1.03, and the bold's capitals and figures to 1.02 of the roman's cap height. Symmetric signs ($ - − + = — and
    the like) are centred in troff's widths, and those of no fixed height (• - − + = — * ° □) vertically where the
-   roman's are. A j whose side bearing rests on few letter pairs (the bold's) has its stem placed
+   roman's are. The one-stem letters i l j, whose many samples blur sideways in the average, are thinned less where their stems
+   would come out lighter than the style's n h m u (the italic i and l by about 9 units). A j whose side bearing rests on few letter pairs (the bold's) has its stem placed
    where the i's is, by the same right side bearing. Each italic and bold figure is as tall as the roman's, in proportion to the cap heights; the 4,
    whose thin apex blurs away in the averages, is as tall as the 1. The italic is scaled in height only: its
    widths already match its printed ink, as the roman's do. Glyphs from the book are scaled by its x-height to the

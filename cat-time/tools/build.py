@@ -13,7 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.cu2qu import curve_to_quadratic
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 OUT=os.environ.get('FONTS',os.path.join(ROOT,'fonts'))
-VERSIONS={'R':'1.010','I':'1.012','B':'1.013'}
+VERSIONS={'R':'1.011','I':'1.013','B':'1.014'}
 STYLE={'R':'Regular','I':'Italic','B':'Bold'}
 FAMILY='Cat Time'
 UNI={'space':0x20,'exclam':0x21,'dollar':0x24,'percent':0x25,'ampersand':0x26,'quoteright':0x2019,'parenleft':0x28,
@@ -216,7 +216,24 @@ def _align(st, G, src={}):
             elif n in 'gjpqy': G[n]=shift(c,xh+OVER.get(('lc_top',n),0.0)-hi)
             else: G[n]=shift(c,base+OVER.get(('lc_bot',n),0.0)-lo)
 SIT_OTHER={'exclam','question','percent','ampersand','f_i','f_l','f_f','f_f_i','f_f_l','onequarter','onehalf','threequarters','square'}
+STEMMED=('i','l','j')
+REFSTEM={}; XH_UNITS={}
+def ref_stems(st):
+    """the stem weight of a style's n h m u averages (plus what their crops are spared in thinning), for the one-stem
+    letters to match"""
+    v=[]; xh=None
+    zx=os.path.join(AVG,st,'x.npz')
+    if os.path.exists(zx):
+        z=np.load(zx); r=np.nonzero((z['ink'].astype(np.float32)>0.5).any(1))[0]; xh=float(r[-1]-r[0]+1); XH_UNITS[st]=xh
+    for c in 'nhmu':
+        f=os.path.join(AVG,st,c+'.npz')
+        if os.path.exists(f):
+            z=np.load(f); share=float(z['crop']) if 'crop' in z else 0.0
+            v.append(stemw(z['ink'].astype(np.float32),float(z['top']),xh or 458)+2*CROP_SPREAD*share)
+    if v:
+        for n in STEMMED: REFSTEM[(st,n)]=float(np.median(v))
 def outlines(st, d):
+    ref_stems(st)
     W=table(st); G={}; adv={}; src={}
     # every style's averages on the roman's baseline (a style's few lines can put it a few units off)
     dy=0.0
@@ -236,7 +253,15 @@ def outlines(st, d):
             # pixels' steps, smoothed out here, in proportion to their share
             if share>0: ink=cv2.GaussianBlur(ink,(0,0),CROP_BLUR*share)
             # (and raised by as much as it is spared, as each style's baseline was set on the unthinned averages)
-            ink=thin(ink,d-CROP_SPREAD*share); top+=dy+CROP_SPREAD*share
+            extra=0.0
+            if n in STEMMED and (st,n) in REFSTEM:
+                # one-stem letters average lighter than the rest (their many samples blur sideways): their stems
+                # brought to the weight of the style's n h m u
+                # (compared as they come out of the thinning: the n h m u may be from the lighter crops, thinned less)
+                s=stemw(ink,top,XH_UNITS.get(st,458))-2*(d-CROP_SPREAD*share)
+                ref=REFSTEM[(st,n)]-2*d
+                if np.isfinite(s) and s<0.95*ref: extra=(ref-s)/2
+            ink=thin(ink,d-CROP_SPREAD*share-extra); top+=dy+CROP_SPREAD*share
         segs=trace.trace(ink)
         G[n]=[[(s[0],)+tuple((p[0]+x0,p[1]+top) for p in s[1:]) for s in c] for c in segs]
         adv[n]=int(round(w*1000/36)); src[n]=(where,cnt)
