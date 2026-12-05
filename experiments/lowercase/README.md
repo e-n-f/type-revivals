@@ -2,7 +2,8 @@
 
 Prototypes, not revivals. Two faces in this repository have no lower case of their own: their lower-case keys
 type small capitals. These scripts draw a *plausible* lower case for each from what the capitals and small
-capitals determine. Nothing here is traced from a source, and nothing here is part of the released fonts.
+capitals determine. A third script does the same for Highway Gothic Series D, whose lower case is itself a
+modern derivation, to compare against it. Nothing here is traced from a source, and nothing here is part of the released fonts.
 
 | Script | Font | From |
 |---|---|---|
@@ -15,6 +16,7 @@ They need Python 3 with `fonttools` and `shapely`, and run from anywhere:
 ```bash
 python3 experiments/lowercase/gen_orator.py
 python3 experiments/lowercase/gen_copperplate.py
+python3 experiments/lowercase/gen_highway.py <path to highway-61-revisited>/ttf/Highway61Revisited-D.ttf
 python3 experiments/lowercase/show.py <font> "line|line" out.png [size]   # a quick specimen
 ```
 
