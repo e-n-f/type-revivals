@@ -8,6 +8,7 @@ capitals determine. Nothing here is traced from a source, and nothing here is pa
 |---|---|---|
 | `gen_orator.py` | `OratorLowerProto.ttf` | `selectric/fonts/ttf/SelectricOrator-Regular.ttf` |
 | `gen_copperplate.py` | `CopperplateLowerProto.ttf` | `executive/fonts/ttf/ExecutiveCopperplateGothic1-Regular.ttf` |
+| `gen_highway.py <font>` | `HighwayDLowerProto.ttf` | `ttf/Highway61Revisited-D.ttf` from [e-n-f/highway-61-revisited](https://github.com/e-n-f/highway-61-revisited) |
 
 They need Python 3 with `fonttools` and `shapely`, and run from anywhere:
 
@@ -52,3 +53,28 @@ rounded by the typewriter's ink). A straight stroke that ends steeply is carried
 ascender or descender and cut level, as the capitals' diagonals are.
 
 Copperplate Gothic never had a lower case, so there is nothing to check this against. It is only plausible.
+
+## Highway Gothic Series D
+
+Series D has a lower case in practice, but its oldest attested form is a modern addition: the 1966 *Standard
+Alphabets* drew a lower case only for Series E(M). Highway 61 Revisited derives D's from E(M)'s by the rule the
+1961 capitals follow from series to series. `gen_highway.py` instead draws one from D's capitals alone, ignoring
+E(M), to compare the two kinds of guess. It takes the font's x-height (525), ascenders at the cap height and
+230-unit descenders, so the comparison is of forms rather than proportions.
+
+Series D has no small capitals, so they are made by the rule that keeps the stroke. Each capital is scaled
+uniformly by s = (x-height − stroke)/(cap height − stroke) = 0.716 and then offset outward by stroke·(1 − s)/2.
+The result sits exactly on the baseline and x-height with the capitals' 107.81-unit stroke. c o s v w x z are
+these small capitals; k takes the small K's arms on an ascender stem; b d p q g take the small o as their bowl.
+The rest are flat-ended stroked skeletons.
+
+`highway-d-compare.png` sets it under Highway 61 Revisited's D and FHWA's 2000 D (from that repository's
+`specimen/specimen-lc-versions.png`). The proportions, weight, structure and line length come out close to both.
+What the capitals could not supply, and E(M) did, is the lower case's own detail:
+
+- the slanted cuts on the ascenders of b d h k l and the descenders of p q;
+- the terminals of a c e s t f j r, cut at angles where these are cut square across the stroke;
+- the thinning where an arch leaves its stem in n m h r u, and the shape of the g's hook.
+
+These are what make the lower case look like Highway Gothic rather than like a sans with Highway Gothic's
+capitals, and they are exactly what a sibling face supplies and an extrapolation from the capitals cannot.
