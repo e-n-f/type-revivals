@@ -4,7 +4,8 @@
 
 Per page: the ink against a smoothed background; the lines' baselines (fitted straight lines through the
 bottoms of the letters that stand on them); connected components, merged where their x ranges overlap (i and
-its dot, the colon); the k-1 widest gaps of a line with k words split it into words. A word whose groups
+its dot, the colon); the k-1 widest gaps of a line with k words split it into words. Each line's baseline is fitted again from its
+named letters that stand flat on it.  A word whose groups
 match its letters one to one (after the ligatures fi fl ff ffi) names them directly. Other words (touching
 letters, broken hairlines) are aligned to the widths the direct matches give, by dynamic programming: a group
 may hold several letters (then it's left out) or a letter may come in two pieces (then they are joined)."""
@@ -15,6 +16,7 @@ from text import PAGES, words
 
 ROOT = os.path.join(HERE, '..'); BUILD = os.path.join(ROOT, 'build'); SCANS = os.path.join(ROOT, 'scans')
 LIGS = ['ffi', 'ffl', 'fi', 'fl', 'ff']
+FLAT = 'imnrhklux'
 
 
 def ink_of(path):
@@ -170,6 +172,20 @@ def main():
                      wordtext=w['text'])
             o['prev'] = prev; prev = len(occ)
             occ.append(o)
+    # The baselines again, now that the letters have names: a quadratic through the bottoms of the line's
+    # flat-bottomed letters (their serifs stand on the baseline), refitted without those more than 1.5 px off.
+    # It follows the photographed page's curve, and isn't misled by descenders or a neighbour line's letters.
+    byline = {}
+    for o in occ:
+        if o['ch'] in FLAT and not o['italic']: byline.setdefault((o['page'], o['line']), []).append(o)
+    for k, L in byline.items():
+        x = np.array([(o['x0'] + o['x1']) / 2 for o in L]); y = np.array([o['y1'] - 0.5 for o in L], float)   # y1 is the row below the ink: its edge is half a row up
+        keep = np.ones(len(x), bool)
+        for it in range(3):
+            c = np.polyfit(x[keep], y[keep], 2 if keep.sum() >= 8 else 1)
+            keep = np.abs(np.polyval(c, x) - y) < 1.5
+        for o in occ:
+            if (o['page'], o['line']) == k: o['base'] = float(np.polyval(c, (o['x0'] + o['x1']) / 2))
     print('words: exact', nwords[0], 'aligned', nwords[1], 'failed', nwords[2], '; letters', len(occ))
     os.makedirs(BUILD, exist_ok=True)
     pickle.dump(occ, open(os.path.join(BUILD, 'occ.pkl'), 'wb'))

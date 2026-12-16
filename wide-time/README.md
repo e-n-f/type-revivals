@@ -3,8 +3,8 @@
 A digital font traced from the **wide version of Times New Roman**, as printed in the running text of Stanley
 Morison's *A Tally of Types*, whose entry on Times is set in it ("A wide version, more suited to longer lines, is
 here before the reader's eye"). At the same cap height, its lowercase is about 5% wider than the foundry Times of
-[Metal Time](../metal-time/) and its capitals 6% wider, on a smaller x-height (0.64 of the cap height against
-Metal Time's 0.69) and with longer descenders (−197 units against −148).
+[Metal Time](../metal-time/) and its capitals 6% wider, on a smaller x-height (0.63 of the cap height against
+Metal Time's 0.69) and with longer descenders (−209 units against −148).
 
 | Font | Files |
 |---|---|
@@ -35,16 +35,18 @@ All five pages measure the same: the n is 46 px wide and the o 42 px on a 40 px 
 
 ## Method
 
-1. **Letters** (`tools/extract.py`). The ink is measured against a smoothed background. Each line's baseline is a
-   straight line fitted through the bottoms of its letters. Connected components that overlap horizontally are
+1. **Letters** (`tools/extract.py`). The ink is measured against a smoothed background. Each line's baseline is first
+   a straight line through the bottoms of its letters, to find the words. Connected components that overlap horizontally are
    merged (i and its dot, the semicolon); a line with k words is split at its k−1 widest gaps. Where a word has as
    many pieces as letters (counting the fi and ff ligatures as one), they are named in order; other words
    (touching letters, broken hairlines) are aligned to the letters' typical widths by dynamic programming, and
-   only the pieces that hold exactly one letter are kept. `build/check/page*.png` shows every letter's box and name.
+   only the pieces that hold exactly one letter are kept. Then each line's baseline is fitted again, as a
+   quadratic through the ink's bottom edge of its named flat-bottomed letters (i m n r h k l u x), so that it
+   follows the photographed page's curve. `build/check/page*.png` shows every letter's box and name.
 2. **Averaging** (`tools/average.py`). The scale comes from the flat-topped capitals (T I H E B D R), whose
    height is taken as the cap height: 10.7 units per px. Every roman occurrence is placed by its ink's left edge
    and its line's baseline at 2 units per px, aligned by phase correlation to the most typical one and then to
-   the mean, and those that don't resemble the mean are left out. The common letters are the average of 50 to
+   the mean, the mean put back where the occurrences stood on average, and those that don't resemble the mean are left out. The common letters are the average of 50 to
    150 occurrences; the capitals and figures of one to fifteen.
 3. **Spacing** (`tools/spacing.py`). Monotype set the letters on their bodies without kerning, so the gap
    between two neighbours' inks is the first's right side bearing plus the second's left. Between words a
@@ -55,9 +57,9 @@ All five pages measure the same: the n is 46 px wide and the o 42 px on a 40 px 
    font's space is 250.
 4. **What the pages don't show**. The text has no roman F K L O P Q U V W X Z, q or 8, and few punctuation
    marks. These come from Metal Time Regular, another cutting of the same design, made to match (`tools/build.py`):
-   widened by the median ratio of the shared letters' widths (lowercase 1.053, capitals 1.060, figures 1.091),
-   its heights moved piecewise to Wide Time's (descender −197 against −148, x-height 428 against 457, cap height,
-   ascender), and its outline moved out by the difference in the shared letters' weight (5.9 units). The
+   widened by the median ratio of the shared letters' widths (lowercase 1.049, capitals 1.060, figures 1.088),
+   its heights moved piecewise to Wide Time's (descender −209 against −148, x-height 416 against 457, cap height,
+   ascender), and its outline moved out by the difference in the shared letters' weight (about 6 units). The
    accented letters are Wide Time's letters with Metal Time's accents, placed relative to the letter as Metal
    Time places them.
 

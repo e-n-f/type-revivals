@@ -4,7 +4,8 @@
 
 The screenshots' scale: the flat-topped capitals' height is the cap height (CAPH, as in Metal Time).  Each
 occurrence goes on a canvas by its ink's left edge (x = 0) and the line's baseline (y = 0), 2 units per px;
-all are aligned to the most typical one, then again to their mean."""
+all are aligned to the most typical one, then again to their mean, and the mean is put back where the
+occurrences stood on average."""
 import os, sys, pickle, numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from extract import BUILD
@@ -45,16 +46,19 @@ def average(samples):
                                  for s in samples]))]
     tgt = ref
     for it in range(2):
-        al = []
+        al = []; sh = []
         for s in samples:
             dx, dy, r = shift(tgt, s)
             if abs(dx) > 12 or abs(dy) > 12: continue
-            al.append(move(s, dx, dy))
+            al.append(move(s, dx, dy)); sh.append((dx, dy))
         tgt = np.mean(al, 0)
     # leave out the ones that don't look like the mean (misnamed or damaged)
     ncc = [float((a * tgt).sum() / (np.linalg.norm(a) * np.linalg.norm(tgt) + 1e-9)) for a in al]
-    keep = [a for a, c in zip(al, ncc) if c > 0.8] or al
-    return np.mean(keep, 0), len(keep)
+    keep = [k for k, c in enumerate(ncc) if c > 0.8] or list(range(len(al)))
+    # The alignment brings every sample to the reference's place; put the mean back where the samples stood on
+    # average (their baselines and left edges), rather than where the reference alone did.
+    mdx, mdy = np.mean([sh[k] for k in keep], 0)
+    return move(np.mean([al[k] for k in keep], 0), -mdx, -mdy), len(keep)
 
 
 def main():

@@ -28,7 +28,7 @@ ROOT = os.path.join(HERE, '..'); BUILD = os.path.join(ROOT, 'build')
 MT = os.path.join(ROOT, '..', 'metal-time', 'fonts', 'otf', 'MetalTime-Regular.otf')
 # Each font's version, in the head table and the name table.  Raise it with every change to the font, or font
 # managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
-VERSIONS = {'Regular': '1.000'}
+VERSIONS = {'Regular': '1.001'}
 FAMILY = 'Wide Time'
 UPM = 1000
 SPACE = 250            # the screenshots' justified word spaces: lower quartile 205, median 277
