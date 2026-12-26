@@ -16,7 +16,7 @@ import bitmap, build as B
 
 bitmap.ROOT = B.ROOT = ROOT
 bitmap.DFONT['fixed'] = '6x13-ISO8859-1-Fixed.ttf'; bitmap.OUTLINE_PX['fixed'] = 100
-B.VERSIONS = {'fixed': '1.001'}
+B.VERSIONS = {'fixed': '1.002'}
 B.SIZE = {'fixed': 13}                  # X11's pixel size: the em, 13 px, the ascender (11) and descender (2)
 B.NAMES = {'fixed': 'Fixed HD'}
 B.ORIGINAL = {'fixed': ('Fixed', 'the X Window System', 'public domain')}

@@ -7,7 +7,7 @@ the bitmap set it.
 
 | Font | Recreates | Version | Files |
 |---|---|---|---|
-| Fixed HD | Fixed 6x13 (X Window System, public domain) | 1.001 | `fonts/otf/FixedHD-Regular.otf`, `fonts/ttf/FixedHD-Regular.ttf` |
+| Fixed HD | Fixed 6x13 (X Window System, public domain) | 1.002 | `fonts/otf/FixedHD-Regular.otf`, `fonts/ttf/FixedHD-Regular.ttf` |
 
 Each font is in `fonts/otf/` (cubic outlines, unhinted) and `fonts/ttf/` (quadratic, hinted with
 [ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px).
