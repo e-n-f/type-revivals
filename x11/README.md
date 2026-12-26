@@ -7,7 +7,7 @@ the bitmap set it.
 
 | Font | Recreates | Version | Files |
 |---|---|---|---|
-| Fixed HD | Fixed 6x13 (X Window System, public domain) | 1.000 | `fonts/otf/FixedHD-Regular.otf`, `fonts/ttf/FixedHD-Regular.ttf` |
+| Fixed HD | Fixed 6x13 (X Window System, public domain) | 1.001 | `fonts/otf/FixedHD-Regular.otf`, `fonts/ttf/FixedHD-Regular.ttf` |
 
 Each font is in `fonts/otf/` (cubic outlines, unhinted) and `fonts/ttf/` (quadratic, hinted with
 [ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px).
@@ -33,12 +33,10 @@ strokes thickened by as much as gives the font the bitmap's ink, over A–Z, a�
 bitmap and in Fixed HD, and [`specimen/compare-fixed.png`](specimen/compare-fixed.png) sets every character over
 its bitmap (pink), with its advance underlined.
 
-Some characters are drawn otherwise:
-
-- the box-drawing characters (`┘ ┐ ┌ └ ┼ ├ ┤ ┴ ┬ │`), the scan lines (`⎺ ⎻ ─ ⎼ ⎽`) and the shaded block (`▒`) are
-  made of the bitmap's own pixels, square, so that they meet their neighbours' to make lines and fills;
-- the dots of `. : ;`, crosses of five pixels in the bitmap, which upscaled came out four-pointed stars, are round
-  dots of the cross's ink.
+The box-drawing characters (`┘ ┐ ┌ └ ┼ ├ ┤ ┴ ┬ │`), the scan lines (`⎺ ⎻ ─ ⎼ ⎽`) and the shaded block (`▒`) are
+drawn otherwise: made of the bitmap's own pixels, square, so that they meet their neighbours' to make lines and
+fills. The dots of `. : ;`, crosses of five pixels in the bitmap, are as the upscaling drew them: crosses with
+curved sides.
 
 ## Character set
 

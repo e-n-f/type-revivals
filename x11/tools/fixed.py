@@ -16,7 +16,7 @@ import bitmap, build as B
 
 bitmap.ROOT = B.ROOT = ROOT
 bitmap.DFONT['fixed'] = '6x13-ISO8859-1-Fixed.ttf'; bitmap.OUTLINE_PX['fixed'] = 100
-B.VERSIONS = {'fixed': '1.000'}
+B.VERSIONS = {'fixed': '1.001'}
 B.SIZE = {'fixed': 13}                  # X11's pixel size: the em, 13 px, the ascender (11) and descender (2)
 B.NAMES = {'fixed': 'Fixed HD'}
 B.ORIGINAL = {'fixed': ('Fixed', 'the X Window System', 'public domain')}
@@ -67,30 +67,3 @@ def pixels(g):
     return out
 
 
-
-# Fixed's dots (the period's, the colon's, the semicolon's) are crosses of five pixels, 3 across, which read as
-# round dots; upscaled, they came out four-pointed stars. Each is a round dot of the cross's ink (5 px square),
-# at its centre, in place of what was traced there
-ROUND = '.:;'
-
-
-def round_dots(contours, g):
-    """the glyph's traced contours, with each dot of the bitmap g that is a cross of five pixels drawn round"""
-    import numpy as np, cv2
-    plus = [[0, 1, 0], [1, 1, 1], [0, 1, 0]]
-    n, lab, st, _ = cv2.connectedComponentsWithStats(g['bits'].astype(np.uint8), connectivity=4)
-    out = list(contours)
-    for i in range(1, n):
-        x, y, w, h, a = st[i]
-        if (w, h, a) != (3, 3, 5) or (lab[y:y + 3, x:x + 3] == i).astype(int).tolist() != plus: continue
-        cx, cy = (g['x'] + x + 1.5) * B.PX, (g['y'] - y - 1.5) * B.PX
-        def inside(c):
-            xs = [p[0] for s in c for p in s[1:]]; ys = [p[1] for s in c for p in s[1:]]
-            mx, my = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-            return abs(mx - cx) < 2 * B.PX and abs(my - cy) < 2 * B.PX
-        out = [c for c in out if not inside(c)]
-        r = (5 / np.pi) ** 0.5 * B.PX; k = 0.5523 * r
-        T, R_, Bm, L = (cx, cy + r), (cx + r, cy), (cx, cy - r), (cx - r, cy)
-        out.append([('C', T, (cx + k, cy + r), (cx + r, cy + k), R_), ('C', R_, (cx + r, cy - k), (cx + k, cy - r), Bm),
-                    ('C', Bm, (cx - k, cy - r), (cx - r, cy - k), L), ('C', L, (cx - r, cy + k), (cx - k, cy + r), T)])
-    return out

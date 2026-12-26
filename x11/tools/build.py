@@ -3,7 +3,7 @@
     python3 x11/tools/build.py
 """
 import fixed
-from fixed import B, bitmap, PIXELS, pixels, ROUND, round_dots
+from fixed import B, bitmap, PIXELS, pixels
 
 
 if __name__ == '__main__':
@@ -11,8 +11,6 @@ if __name__ == '__main__':
     G = B.glyphs(f)
     strike, metrics = bitmap.strike(f)
     G.pop('<00>', None)
-    for c in ROUND:
-        G[c] = (round_dots(G[c][0], strike[c]), G[c][1])
     for k in PIXELS:
         G[k] = (pixels(strike[chr(int(k[1:3], 16))]), G[k][1])
     kept = {chr(cp) for cp in B.CODES[f].values()}
