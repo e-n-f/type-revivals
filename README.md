@@ -11,6 +11,7 @@ notes on its sources.
 | [`wide-time/`](wide-time/) | Wide Time Regular | The wide version of Times New Roman, averaged from the running text of Stanley Morison's *A Tally of Types* |
 | [`executive/`](executive/) | Executive Modern, Documentary, Mid-Century, Arcadia, Doric, Bold Face 1, Bold Face 2, Charter, Secretarial, Registry, Text, Directory, Testimonial, Bold Face 1 Italic, Copperplate Gothic 1, Copperplate Gothic 2, Patron | Specimens of the Executive proportional typewriter's faces (IBM, 1950s) |
 | [`classic-mac/`](classic-mac/) | Athens HD, Chicago HD, Geneva HD, Monaco HD | High-resolution recreations of the early Macintosh's bitmap fonts, on their metrics |
+| [`x11/`](x11/) | Fixed HD | A high-resolution recreation of the X Window System's bitmap font Fixed 6x13, on its metrics |
 | [`selectric/`](selectric/) | Selectric Courier 72, Prestige Elite 72, Letter Gothic, Orator, Script, ANSI OCR and 17 more, monospaced | The Selectric typewriter's type-style brochure (IBM, 1972) |
 
 <!-- downloads -->
@@ -129,6 +130,11 @@ notes on its sources.
 
 **Toronto HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/TorontoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/TorontoHD-Regular.ttf)  
 ![Toronto HD](classic-mac/specimen/fonts/TorontoHD-Regular.png)
+
+### X11
+
+**Fixed HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/x11/fonts/otf/FixedHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/x11/fonts/ttf/FixedHD-Regular.ttf)  
+![Fixed HD](x11/specimen/fonts/FixedHD-Regular.png)
 
 ### Selectric
 

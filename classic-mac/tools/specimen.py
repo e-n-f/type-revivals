@@ -30,7 +30,8 @@ def compare(font):
     from fontTools.ttLib import TTFont
     em = TTFont(path)['head'].unitsPerEm / PX              # the font's em, in bitmap pixels (18 for Athens 18)
     F = ImageFont.truetype(path, int(round(em * S)))
-    chars = [g['char'] for g in json.load(open(os.path.join(ROOT, 'scans', f'{font}-glyphs.json')))['glyphs']]
+    chars = [g['char'] for g in json.load(open(os.path.join(ROOT, 'scans', f'{font}-glyphs.json')))['glyphs']
+             if g['char'] not in getattr(build, 'SKIP', {}).get(font, ())]      # (a sheet's character not kept)
     cols, cw = 14, max(strike[c]['adv'] for c in chars if c in strike) * S + 20
     ch = (metrics['ascender'] - metrics['descender']) * S + 30
     im = Image.new('RGB', (cols * cw + 20, ((len(chars) + cols - 1) // cols) * ch + 50), 'white')
