@@ -78,6 +78,8 @@ MONO = {'monaco': 7}
 # Sheets whose upscaling textured the strokes (Boston's diagonals are hatched, lighter in flecks by their edges):
 # dents and holes narrower than this many font units a side are filled before tracing, or they come out chips
 CLOSE = {'boston': 4}
+# The fonts' descriptions (the name table's), where not a classic Mac font's
+DESCRIPTION = {}
 
 
 def gname(ch):
@@ -226,7 +228,8 @@ def font(fontname, otf=True, data=None):
         'familyName': family, 'styleName': style, 'uniqueFontIdentifier': f'{psname};{VERSION}', 'fullName': family,
         'psName': psname, 'version': f'Version {VERSION}',
         'copyright': f'Traced from an upscaling of the {name} bitmap font ({designer}, {year}).',
-        'description': f'A high-resolution recreation of the classic Mac bitmap font {name} '
+        'description': DESCRIPTION.get(fontname) or
+                       f'A high-resolution recreation of the classic Mac bitmap font {name} '
                        f'{SIZE[fontname]}, on its metrics: set at {SIZE[fontname]} pt, its advances fall on '
                        f'the bitmap\'s pixels.',
     })
