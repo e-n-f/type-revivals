@@ -16,7 +16,7 @@ import bitmap, build as B
 
 bitmap.ROOT = B.ROOT = ROOT
 bitmap.DFONT['fixed'] = '6x13-ISO8859-1-Fixed.ttf'; bitmap.OUTLINE_PX['fixed'] = 100
-B.VERSIONS = {'fixed': '1.003'}
+B.VERSIONS = {'fixed': '1.004'}
 B.SIZE = {'fixed': 13}                  # X11's pixel size: the em, 13 px, the ascender (11) and descender (2)
 B.NAMES = {'fixed': 'Fixed HD'}
 B.ORIGINAL = {'fixed': ('Fixed', 'the X Window System', 'public domain')}
@@ -26,7 +26,6 @@ B.MONO = {'fixed': 6}
 B.LIGHTEN = {'fixed': -2}
 B.REACCENT = {}
 B.CLOSE = {}
-B.RETRACE = {'fixed': {'fixed-upscaled-2.png': 'Vvm'}}     # a second upscaling, whose V v m are better
 # the sheet's control codes, where X11's Fixed has the VT100's line-drawing set, and their Unicode places (0x00,
 # a dotted box, is X11's sign of a character the font hasn't, and isn't kept; 0x0A, VT, isn't on the sheet)
 LINES = {'<01>': 0x25C6, '<02>': 0x2592, '<03>': 0x2409, '<04>': 0x240C, '<05>': 0x240D, '<06>': 0x240A,
