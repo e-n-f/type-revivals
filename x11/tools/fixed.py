@@ -16,7 +16,7 @@ import bitmap, build as B
 
 bitmap.ROOT = B.ROOT = ROOT
 bitmap.DFONT['fixed'] = '6x13-ISO8859-1-Fixed.ttf'; bitmap.OUTLINE_PX['fixed'] = 100
-B.VERSIONS = {'fixed': '1.004'}
+B.VERSIONS = {'fixed': '1.005'}
 B.SIZE = {'fixed': 13}                  # X11's pixel size: the em, 13 px, the ascender (11) and descender (2)
 B.NAMES = {'fixed': 'Fixed HD'}
 B.ORIGINAL = {'fixed': ('Fixed', 'the X Window System', 'public domain')}
@@ -67,3 +67,16 @@ def pixels(g):
     return out
 
 
+
+
+# letters the upscaling drew a little taller than the bitmap's x-height (6 px, 300 units), which the others keep
+# to: u's stems, and ù's, ú's and ü's, came out 4-8 units above it. Each one's body (the contours on the baseline,
+# not its accent) is shortened to it, scaled down from the baseline
+SHORTER = 'uùúü'
+X_HEIGHT = 6 * B.PX
+
+
+def shorter(contours):
+    body = [c for c in contours if min(p[1] for s in c for p in s[1:]) < X_HEIGHT / 2]
+    s = X_HEIGHT / max(p[1] for c in body for seg in c for p in seg[1:])
+    return [[(seg[0],) + tuple((p[0], p[1] * s) for p in seg[1:]) for seg in c] if c in body else c for c in contours]
