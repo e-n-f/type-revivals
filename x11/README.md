@@ -7,7 +7,7 @@ the bitmap set it.
 
 | Font | Recreates | Version | Files |
 |---|---|---|---|
-| Fixed HD | Fixed 6x13 (X Window System, public domain) | 1.002 | `fonts/otf/FixedHD-Regular.otf`, `fonts/ttf/FixedHD-Regular.ttf` |
+| Fixed HD | Fixed 6x13 (X Window System, public domain) | 1.003 | `fonts/otf/FixedHD-Regular.otf`, `fonts/ttf/FixedHD-Regular.ttf` |
 
 Each font is in `fonts/otf/` (cubic outlines, unhinted) and `fonts/ttf/` (quadratic, hinted with
 [ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px).
@@ -28,7 +28,8 @@ the bitmap's are; the line gap is none. It is monospaced, and marked so: every c
 units.
 
 As in `classic-mac/`, each character is traced at its 50 % contour from an AI upscaling of the bitmap, and its
-strokes thickened by as much as gives the font the bitmap's ink, over A–Z, a–z and 0–9: by 2 units a side, to
+strokes thickened by as much as gives the font the bitmap's ink (`V v m` from a second upscaling, which drew them
+better), over A–Z, a–z and 0–9: by 2 units a side, to
 98.5 %. [`specimen/line-fixed.png`](specimen/line-fixed.png) sets the alphabets and figures on one line in the
 bitmap and in Fixed HD, and [`specimen/compare-fixed.png`](specimen/compare-fixed.png) sets every character over
 its bitmap (pink), with its advance underlined.

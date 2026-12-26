@@ -80,6 +80,8 @@ MONO = {'monaco': 7}
 CLOSE = {'boston': 4}
 # The fonts' descriptions (the name table's), where not a classic Mac font's
 DESCRIPTION = {}
+# Characters traced from another upscaling of the same sheet, which drew them better: {font: {sheet file: chars}}
+RETRACE = {}
 
 
 def gname(ch):
@@ -94,6 +96,9 @@ def glyphs(font):
         k = sheet.shape[1] / info['image_size'][0]           # sheet pixels per layout pixel
         return sheet, k, float(np.median(sheet)), float(np.percentile(sheet, 0.5))
     sheet, k, paper, dark = load(f'{font}-upscaled.png')
+    # characters traced from another upscaling of the sheet instead (RETRACE)
+    other = {c: load(name) for name, chars in RETRACE.get(font, {}).items() for c in chars}
+    main = (sheet, k, paper, dark)
     out = {}
     # each glyph's room across: two bitmap pixels past its ink box, but not past halfway to its neighbours' on the
     # same line. Glyphs that touch on the sheet are one piece of ink, divided
@@ -111,6 +116,7 @@ def glyphs(font):
             if i < len(gs) - 1: hi = min(hi, (b + ink_box(gs[i + 1])[0]) / 2)
             room[g['char']] = (lo, hi)
     for g in info['glyphs']:
+        sheet, k, paper, dark = other.get(g['char'], main)
         f = PX / (info['scale'][0] * k)                      # font units per sheet pixel
         pad = int(round(2 * info['scale'][0] * k))         # two bitmap pixels
         # the cell and two pixels round it: a glyph pasted in from another source can reach a little past its
