@@ -7,23 +7,23 @@ keep those widths exactly, so text set in them falls where the machine would hav
 
 | Font | IBM's name | Unit | Sources | Files |
 |---|---|---|---|---|
-| Executive Modern | Modern (Monotype series 602) | 1/32 inch | Jowa "IBM Executive 602" card; Finnish brochure; typed keyboard sheet; 1983 Mag Card catalogue; 1983 Electronic 50 catalogue | `ExecutiveModern-Regular` |
-| Executive Documentary | Documentary | 1/32 inch | Finnish brochure; 1983 Mag Card catalogue | `ExecutiveDocumentary-Regular` |
-| Executive Mid-Century | Mid-Century | 1/36 inch | Finnish brochure; ASA letter of 1962 | `ExecutiveMidCentury-Regular` |
 | Executive Arcadia | Arcadia | 1/32 inch | Finnish brochure; E. T. News Letter of 1955; 1983 Mag Card catalogue | `ExecutiveArcadia-Regular` |
-| Executive Doric | Doric | 1/32 inch | Finnish brochure | `ExecutiveDoric-Regular` |
 | Executive Bold Face 1 | Bold Face #1 | 1/32 inch | Finnish brochure; 1983 Mag Card catalogue; 1983 Electronic 50 catalogue | `ExecutiveBoldFace1-Regular` |
+| Executive Bold Face 1 Italic | Bold Face Italic | 1/32 inch | 1972 catalogue; Typesetting; 1983 Mag Card catalogue; 1983 Electronic 50 catalogue | `ExecutiveBoldFace1-Italic` |
 | Executive Bold Face 2 | Bold Face #2 | 1/36 inch | Finnish brochure | `ExecutiveBoldFace2-Regular` |
 | Executive Charter | Charter | 1/45 inch | Finnish brochure; BCD code table of 1962 | `ExecutiveCharter-Regular` |
-| Executive Secretarial | Secretarial | 1/32 inch | 1972 catalogue; R. W. Bemer's memo of 1961 | `ExecutiveSecretarial-Regular` |
-| Executive Registry | Registry | 1/36 inch | E. T. News Letter of 1955; 1972 catalogue; Typesetting | `ExecutiveRegistry-Regular` |
-| Executive Text | Text | 1/45 inch | Typesetting; 1972 catalogue | `ExecutiveText-Regular` |
-| Executive Directory | Directory | 1/32 inch | Typesetting; 1972 catalogue | `ExecutiveDirectory-Regular` |
-| Executive Testimonial | Testimonial | 1/32 inch | Typesetting; 1972 catalogue | `ExecutiveTestimonial-Regular` |
-| Executive Bold Face 1 Italic | Bold Face Italic | 1/32 inch | 1972 catalogue; Typesetting; 1983 Mag Card catalogue; 1983 Electronic 50 catalogue | `ExecutiveBoldFace1-Italic` |
 | Executive Copperplate Gothic 1 | Copperplate Gothic #1 | 1/36 inch | Typesetting | `ExecutiveCopperplateGothic1-Regular` |
 | Executive Copperplate Gothic 2 | Copperplate Gothic #2 | 1/36 inch | Typesetting; 1972 catalogue | `ExecutiveCopperplateGothic2-Regular` |
+| Executive Directory | Directory | 1/32 inch | Typesetting; 1972 catalogue | `ExecutiveDirectory-Regular` |
+| Executive Documentary | Documentary | 1/32 inch | Finnish brochure; 1983 Mag Card catalogue | `ExecutiveDocumentary-Regular` |
+| Executive Doric | Doric | 1/32 inch | Finnish brochure | `ExecutiveDoric-Regular` |
+| Executive Mid-Century | Mid-Century | 1/36 inch | Finnish brochure; ASA letter of 1962 | `ExecutiveMidCentury-Regular` |
+| Executive Modern | Modern (Monotype series 602) | 1/32 inch | Jowa "IBM Executive 602" card; Finnish brochure; typed keyboard sheet; 1983 Mag Card catalogue; 1983 Electronic 50 catalogue | `ExecutiveModern-Regular` |
 | Executive Patron | Patron | 1/36 inch | Typesetting; 1972 catalogue | `ExecutivePatron-Regular` |
+| Executive Registry | Registry | 1/36 inch | E. T. News Letter of 1955; 1972 catalogue; Typesetting | `ExecutiveRegistry-Regular` |
+| Executive Secretarial | Secretarial | 1/32 inch | 1972 catalogue; R. W. Bemer's memo of 1961 | `ExecutiveSecretarial-Regular` |
+| Executive Testimonial | Testimonial | 1/32 inch | Typesetting; 1972 catalogue | `ExecutiveTestimonial-Regular` |
+| Executive Text | Text | 1/45 inch | Typesetting; 1972 catalogue | `ExecutiveText-Regular` |
 
 "Typesetting" is Christina Gardner's book *Typesetting with IBM Executive Typewriters* ([archive.org](https://archive.org/details/typesettingwithi0000gard)), which sets the same paragraph, line of signs
 and alphabets in each face, several times over at different ratchet spacings and reductions. Each face's
@@ -44,23 +44,14 @@ Every face takes its w and W
 <!-- downloads -->
 ## Download
 
-**Executive Modern**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveModern-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveModern-Regular.ttf)  
-![Executive Modern](specimen/fonts/ExecutiveModern-Regular.png)
-
-**Executive Documentary**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveDocumentary-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveDocumentary-Regular.ttf)  
-![Executive Documentary](specimen/fonts/ExecutiveDocumentary-Regular.png)
-
-**Executive Mid-Century**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveMidCentury-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveMidCentury-Regular.ttf)  
-![Executive Mid-Century](specimen/fonts/ExecutiveMidCentury-Regular.png)
-
 **Executive Arcadia**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveArcadia-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveArcadia-Regular.ttf)  
 ![Executive Arcadia](specimen/fonts/ExecutiveArcadia-Regular.png)
 
-**Executive Doric**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveDoric-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveDoric-Regular.ttf)  
-![Executive Doric](specimen/fonts/ExecutiveDoric-Regular.png)
-
 **Executive Bold Face 1**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveBoldFace1-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveBoldFace1-Regular.ttf)  
 ![Executive Bold Face 1](specimen/fonts/ExecutiveBoldFace1-Regular.png)
+
+**Executive Bold Face 1 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveBoldFace1-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveBoldFace1-Italic.ttf)  
+![Executive Bold Face 1 Italic](specimen/fonts/ExecutiveBoldFace1-Italic.png)
 
 **Executive Bold Face 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveBoldFace2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveBoldFace2-Regular.ttf)  
 ![Executive Bold Face 2](specimen/fonts/ExecutiveBoldFace2-Regular.png)
@@ -68,32 +59,41 @@ Every face takes its w and W
 **Executive Charter**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveCharter-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveCharter-Regular.ttf)  
 ![Executive Charter](specimen/fonts/ExecutiveCharter-Regular.png)
 
-**Executive Secretarial**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveSecretarial-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveSecretarial-Regular.ttf)  
-![Executive Secretarial](specimen/fonts/ExecutiveSecretarial-Regular.png)
-
-**Executive Registry**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveRegistry-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveRegistry-Regular.ttf)  
-![Executive Registry](specimen/fonts/ExecutiveRegistry-Regular.png)
-
-**Executive Text**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveText-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveText-Regular.ttf)  
-![Executive Text](specimen/fonts/ExecutiveText-Regular.png)
-
-**Executive Directory**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveDirectory-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveDirectory-Regular.ttf)  
-![Executive Directory](specimen/fonts/ExecutiveDirectory-Regular.png)
-
-**Executive Testimonial**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveTestimonial-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveTestimonial-Regular.ttf)  
-![Executive Testimonial](specimen/fonts/ExecutiveTestimonial-Regular.png)
-
-**Executive Bold Face 1 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveBoldFace1-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveBoldFace1-Italic.ttf)  
-![Executive Bold Face 1 Italic](specimen/fonts/ExecutiveBoldFace1-Italic.png)
-
 **Executive Copperplate Gothic 1**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveCopperplateGothic1-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveCopperplateGothic1-Regular.ttf)  
 ![Executive Copperplate Gothic 1](specimen/fonts/ExecutiveCopperplateGothic1-Regular.png)
 
 **Executive Copperplate Gothic 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveCopperplateGothic2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveCopperplateGothic2-Regular.ttf)  
 ![Executive Copperplate Gothic 2](specimen/fonts/ExecutiveCopperplateGothic2-Regular.png)
 
+**Executive Directory**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveDirectory-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveDirectory-Regular.ttf)  
+![Executive Directory](specimen/fonts/ExecutiveDirectory-Regular.png)
+
+**Executive Documentary**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveDocumentary-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveDocumentary-Regular.ttf)  
+![Executive Documentary](specimen/fonts/ExecutiveDocumentary-Regular.png)
+
+**Executive Doric**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveDoric-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveDoric-Regular.ttf)  
+![Executive Doric](specimen/fonts/ExecutiveDoric-Regular.png)
+
+**Executive Mid-Century**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveMidCentury-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveMidCentury-Regular.ttf)  
+![Executive Mid-Century](specimen/fonts/ExecutiveMidCentury-Regular.png)
+
+**Executive Modern**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveModern-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveModern-Regular.ttf)  
+![Executive Modern](specimen/fonts/ExecutiveModern-Regular.png)
+
 **Executive Patron**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutivePatron-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutivePatron-Regular.ttf)  
 ![Executive Patron](specimen/fonts/ExecutivePatron-Regular.png)
+
+**Executive Registry**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveRegistry-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveRegistry-Regular.ttf)  
+![Executive Registry](specimen/fonts/ExecutiveRegistry-Regular.png)
+
+**Executive Secretarial**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveSecretarial-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveSecretarial-Regular.ttf)  
+![Executive Secretarial](specimen/fonts/ExecutiveSecretarial-Regular.png)
+
+**Executive Testimonial**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveTestimonial-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveTestimonial-Regular.ttf)  
+![Executive Testimonial](specimen/fonts/ExecutiveTestimonial-Regular.png)
+
+**Executive Text**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveText-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveText-Regular.ttf)  
+![Executive Text](specimen/fonts/ExecutiveText-Regular.png)
 
 <!-- /downloads -->
 
