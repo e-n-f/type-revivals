@@ -139,6 +139,25 @@ def bearings(face, W):
     return {c: float(sol[ix[c]]) for c in chars}
 
 
+# a character whose bearing its prints mislead: centred as in a sibling face instead. (Journal Roman Italic's
+# w: its 11-point prints stand a quarter unit right of where its 8- and 10-point prints and Bold Italic's do,
+# and it shifts visibly between the two)
+CENTRE_AS = {('JournalRomanItalic', 'w'): 'JournalRomanBoldItalic'}
+
+
+def ink_width(face, ch):
+    """a character's median ink width in units, at the face's own size"""
+    occ = in_units(pickle.load(open(os.path.join(ROOT, 'build', f'occ-{face}.pkl'), 'rb')), face)
+    return float(np.median([o['x1'] - o['x0'] for o in occ if o['char'] == ch and o['size'] == FACES[face][0]]))
+
+
+def centre_as(face, W, L):
+    for (f, ch), other in CENTRE_AS.items():
+        if f == face:
+            L[ch] = bearings(other, W)[ch] + (ink_width(other, ch) - ink_width(face, ch)) / 2
+    return L
+
+
 def space(face, W, L):
     """the word space, in units: between words, from the pen after one to the pen at the next. The specimens
     are justified, which only widens the spaces, so a line's mean space is the nominal one or more: the
@@ -159,7 +178,7 @@ def space(face, W, L):
 if __name__ == '__main__':
     for face in [a for a in sys.argv[1:] if a in FACES] or list(FACES):
         W, raw, rms = widths(face)
-        L = bearings(face, W)
+        L = centre_as(face, W, bearings(face, W))
         sp = space(face, W, L)
         json.dump(dict(dpi=DPI, escapement=escapement(INFO[face][0], FACES[face][0]), widths=W, left=L, space=sp),
                   open(os.path.join(ROOT, 'build', f'units-{face}.json'), 'w'), ensure_ascii=False, indent=1)

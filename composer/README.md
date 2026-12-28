@@ -223,7 +223,8 @@ every size and in every style: within a word, from one character's ink's left ed
 first's width plus the difference of their left side bearings. The figures are tabular, 6 units each. The
 capitals and signs print mostly in the specimens' character-set lines, where each always has the same
 neighbours, so that its width trades against their side bearings; pooled over every typeface they are surer.
-Those of `! * / ; ? @ †` still fit nearer a half unit than a whole one, and are rounded to the nearer whole unit.
+Those of `! * / ; ? @ †` still fit nearer a half unit than a whole one, and are rounded to the nearer whole unit. Journal Roman Italic's w is placed in its width as Bold
+Italic's is (`CENTRE_AS`): its main-size prints stand a quarter unit right of where its other sizes' do.
 
 ## Character set
 
