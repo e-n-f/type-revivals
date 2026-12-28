@@ -272,7 +272,10 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    are left out first: half lost in the scan (much less ink than the character's other prints, at any size),
    blurred (some blocks' line starts are out of focus: little of the ink full black), or misread. A character not printed, or only so printed, at the font's size comes from the largest other size that has it,
    scaled by how much taller that size's letters print (the smaller sizes are drawn a little larger for their
-   size).
+   size). A few characters printed only once at the font's size, and that print flawed,
+   have their other sizes' prints averaged in too (`MIXED` in `build.py`); and a letter that stands flat on the
+   baseline is set exactly on it (a line's baseline, fitted through its letters' bottoms, can be a pixel or two out
+   at a line's end).
 
 Some specimens are spoilt in the scan and not used: the solid paragraph and character set of Univers
 Condensed Medium Italic (UN-11-MIC), whose glyphs come from its 1- and 2-point leaded paragraphs and the 10-point

@@ -56,6 +56,12 @@ def unit(face):
 FROM_SIZE = {('BodoniBook', 'A'): 8, ('BodoniBook', 'L'): 10}
 
 
+FLAT = set('ABDEFHIKLMNPRTUXZ')              # (Copperplate Gothic's are flat too)
+FLAT_ROMAN = set('hiklmnrxz')                 # (in the italics they end in curves)
+MIXED = {('BodoniBookBold', 'S'), ('JournalRoman', 'z'), ('PressRoman', 'S'), ('PressRomanBold', 'j'),
+         ('PressRomanBoldItalic', 'j'), ('UniversLight', '6')}
+
+
 def clean(os_, k):
     """the prints of a character less those unlike the rest (a misread, a print half lost in the scan): each
     scaled so its darkest ink is black (a faintly printed block), then those whose fit to the first average is
@@ -73,10 +79,9 @@ def clean(os_, k):
     def mid(o):
         r = np.nonzero((o['ink'] > 0.5).any(1))[0]
         return o['base'] - o['Y0'] - (r[0] + r[-1] + 1) / 2 if len(r) else None
-    m = {}
-    for o in os_:
-        if mid(o) is not None: m.setdefault(o['size'], []).append(mid(o))
-    os_ = [dict(o, base=o['base'] - (mid(o) - np.median(m[o['size']]))) if mid(o) is not None else o for o in os_]
+    # (in the face's own size's scale: the prints of other sizes with it are scaled to it)
+    m = [mid(o) * o['scale'] for o in os_ if mid(o) is not None]
+    os_ = [dict(o, base=o['base'] - (mid(o) - np.median(m) / o['scale'])) if mid(o) is not None else o for o in os_]
     if len(os_) < 4: return os_
     ims = [place(o, k * o['scale']) for o in os_]
     avg = average_imgs(ims)
@@ -154,8 +159,19 @@ def build(face):
     for ch, os_ in by.items():
         if (face, ch) in FROM_SIZE:
             os_ = [o for o in allocc if o['char'] == ch and o['size'] == FROM_SIZE[(face, ch)]]
-        os_ = [dict(o, scale=hscale[o['size']]) for o in os_]
-        im = average_imgs([place(o, k * o['scale']) for o in clean(os_, k)])
+        # a character printed once at its size, and that print flawed (a nick, a blot, a broken stroke): the
+        # other sizes' prints of it averaged in, each scaled to it. (Not for every such character: the sizes
+        # are drawn a little differently, and a hairline they don't share is lost)
+        own = [dict(o, scale=hscale[o['size']]) for o in os_]
+        more = [dict(o, scale=hscale[o['size']]) for o in allocc
+                if (face, ch) in MIXED and o['char'] == ch and o['size'] != os_[0]['size'] and o['size'] >= 8]
+        im = average_imgs([place(o, k * o['scale']) for o in clean(own + more, k)])
+        # a letter that stands flat on the baseline set on it: a line's baseline is fitted through its letters'
+        # bottoms, but can be a pixel or two out at a line's end (Journal Roman Italic's XYZ stood low)
+        if ch in FLAT or (ch in FLAT_ROMAN and 'Italic' not in INFO[face][2]):
+            rows = np.nonzero((im.ink > 0.5).any(1))[0]
+            bottom = im.top - (rows[-1] + 1)
+            if abs(bottom) < 0.04 * em: im = im.shift(0, -bottom)
         im = im.shift(U['left'][ch] * UNIT, 0)          # the ink's left edge its side bearing in from the pen
         segs = trace.trace(im.ink, SIGMA * k)
         glyphs[gname(ch)] = [[(s[0],) + tuple((p[0] + im.x0, p[1] + im.top) for p in s[1:]) for s in c] for c in segs]
