@@ -201,8 +201,9 @@ def thickness(a, level=0.5):
 
 
 def to_thickness(im, T):
-    """im at the level of its ink (from 0.3 to 0.7) whose strokes are T thick, that level made 0.5"""
-    lo, hi = 0.3, 0.7                       # thickness falls as the level rises
+    """im at the level of its ink (from 0.3 to 0.95) whose strokes are T thick, that level made 0.5.  (A letter
+    printed only in the heavy element print needs a high one)"""
+    lo, hi = 0.3, 0.95                      # thickness falls as the level rises
     for _ in range(20):
         mid = (lo + hi) / 2
         if thickness(im.ink, mid) > T: lo = mid
