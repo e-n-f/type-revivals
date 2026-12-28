@@ -5,8 +5,8 @@ typewriter's fixed cells.
 
 Needs build/occ-*.pkl from tools/read.py.
 
-Every character is 600 font units wide, at 1000 to the em: a 10-pitch face set at 12 pt, or a 12-pitch face
-at 10 pt, prints at the typewriter's own size (1/10 or 1/12 inch to the character).  A character keeps the
+Every character is 600 font units wide, at 1000 to the em: a 10-pitch face set at 12 pt, a 12-pitch face at
+10 pt, or a 15-pitch face at 8 pt, prints at the typewriter's own size (1/10, 1/12 or 1/15 inch to the character).  A character keeps the
 place in its cell the scans show: x = 0 at the cell's centre on the scan is x = 300 in the font.
 """
 import sys, os, json, pickle, numpy as np
@@ -31,6 +31,9 @@ VERSIONS = {f: '1.003' for f in S.FACES}
 VERSIONS.update(ANSIOCR='1.003', AN3360='1.002', BookfaceAcademic72='1.004', LargeElite72='1.004',
                 PrintingPublishing2='1.001', PolygoPica='1.000', PolygoElite='1.000')
 VERSIONS.update(Courier12Italic='1.004', LightItalic='1.004')   # full names without "Italic Italic"
+NEW = ['AutoElite', 'OCRB', 'OratorLA', 'Presentor', 'PrintingPublishing3', 'Artisan10', 'Courier15', 'Gothic15',
+       'Prestige15', 'Micro', 'OldeWorld', 'Rhetoric']
+VERSIONS.update({f: '1.000' for f in NEW})       # from the later catalogues
 NAMES = {'Advocate': 'Advocate', 'BookfaceAcademic72': 'Bookface Academic 72', 'Courier72': 'Courier 72',
          'Delegate': 'Delegate', 'Pica72': 'Pica 72', 'PrestigePica72': 'Prestige Pica 72', 'Adjutant': 'Adjutant',
          'Artisan12': 'Artisan 12', 'Courier12': 'Courier 12', 'Courier12Italic': 'Courier 12 Italic',
@@ -38,7 +41,11 @@ NAMES = {'Advocate': 'Advocate', 'BookfaceAcademic72': 'Bookface Academic 72', '
          'PrestigeElite72': 'Prestige Elite 72', 'Scribe': 'Scribe', 'Manifold72': 'Manifold 72', 'Orator': 'Orator',
          'DualGothic': 'Dual Gothic', 'LightItalic': 'Light Italic', 'Script': 'Script', 'ANSIOCR': 'ANSI OCR',
          'AN3360': 'AN3 360', 'PrintingPublishing2': 'Printing and Publishing 2',
-         'PolygoPica': 'Polygo Pica', 'PolygoElite': 'Polygo Elite'}
+         'PolygoPica': 'Polygo Pica', 'PolygoElite': 'Polygo Elite',
+         'AutoElite': 'Auto Elite', 'OCRB': 'OCR B', 'OratorLA': 'Orator LA', 'Presentor': 'Presentor',
+         'PrintingPublishing3': 'Printing and Publishing 3', 'Artisan10': 'Artisan 10', 'Courier15': 'Courier 15',
+         'Gothic15': 'Gothic 15', 'Prestige15': 'Prestige 15', 'Micro': 'Micro', 'OldeWorld': 'Olde World',
+         'Rhetoric': 'Rhetoric'}
 ITALIC = {'Courier12Italic': -12.0, 'LightItalic': -12.0, 'Script': -10.0}
 CAPS_ONLY = {'Manifold72'}            # the lower-case keys type the capitals
 UPM, ADV = 1000, 600
@@ -299,8 +306,9 @@ def font(face, otf=True, data=None):
             ymin = min(ymin, bp.bounds[1]); ymax = max(ymax, bp.bounds[3])
             if len(n) == 1 and n.isalpha(): lmin = min(lmin, bp.bounds[1])
     fb.setupHorizontalMetrics({n: (adv[n], lsb[n]) for n in order})
-    # single spacing, six lines to the inch: 12 pt, which is 1000 units at 12 pt (10 pitch) or 1200 at 10 pt
-    line = 1000 if info['pitch'] == 10 else 1200
+    # single spacing, six lines to the inch: 12 pt, which is 1000 units at 12 pt (10 pitch), 1200 at 10 pt (12
+    # pitch) or 1500 at 8 pt (15 pitch)
+    line = {10: 1000, 12: 1200, 15: 1500}[info['pitch']]
     desc = int(np.floor(lmin)); asc = line + desc
     fb.setupHorizontalHeader(ascent=asc, descent=desc, lineGap=0)
 
