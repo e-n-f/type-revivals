@@ -187,7 +187,7 @@ a font lacks is an empty box.
   faces (the 1/32-inch Bold Face, the only one on its 24-tooth ratchet). Its faces are refitted to the Mag Card's
   widths (its four alphabets set to one length, where Arcadia's capitals are otherwise 14 % narrower than
   Documentary's), so it gives shapes, not widths: ¼ and ½ are set at 3 units, as its lines space them, and ¢
-  at 3, as IBM's table has it. It also shows Essay, Essay Italic, Thesis and Title, which aren't made.
+  at 3, as IBM's table has it. It also shows Essay, Essay Italic, Thesis and Title, which aren't made here: they, and the Mag Card's and Electronic 50's own versions of these faces (redrawn at new sizes on a table of 1/60-inch widths), are in [Selectric PS](../selectric-ps/).
 - **`° ± ² ³`** in Bold Face 1, Bold Face 1 Italic and Modern, and **Bold Face 1 Italic's `[ ]`**, are from IBM's
   1983 catalogue of the Electronic Typewriter 50's and Selectric III's 96-character type styles (TC 17.6), whose
   proportional Boldface, Boldface Italic and Modern are these faces redrawn for that machine's 54-tooth ratchet.

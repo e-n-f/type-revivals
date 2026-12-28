@@ -10,10 +10,11 @@ notes on its sources.
 | [`cat-time/`](cat-time/) | Cat Time Regular, Italic, Bold | The Times of the Graphic Systems C/A/T phototypesetter, averaged from troff-set Unix manuals (1970s) |
 | [`wide-time/`](wide-time/) | Wide Time Regular | The wide version of Times New Roman, averaged from the running text of Stanley Morison's *A Tally of Types* |
 | [`executive/`](executive/) | Executive Arcadia, Bold Face 1, Bold Face 1 Italic, Bold Face 2, Charter, Copperplate Gothic 1, Copperplate Gothic 2, Directory, Documentary, Doric, Mid-Century, Modern, Patron, Registry, Secretarial, Testimonial, Text | Specimens of the Executive proportional typewriter's faces (IBM, 1950s) |
+| [`selectric/`](selectric/) | Selectric Courier 72, Prestige Elite 72, Letter Gothic, Orator, Script, ANSI OCR and 19 more, monospaced | The Selectric typewriter's type-style brochure (IBM, 1972) |
+| [`selectric-ps/`](selectric-ps/) | Selectric PS Arcadia, Boldface, Boldface Italic, Essay, Essay Italic, Modern, Thesis, Title, on their 1/60-inch widths | The proportional-spacing elements of the Mag Card Executive, Electronic 50 and Selectric System/2000 (IBM, about 1980) |
+| [`composer/`](composer/) | Composer Aldine Roman, Baskerville, Bodoni Book, Century, Classified News, Copperplate Gothic, Journal Roman, Press Roman, Pyramid, Theme, Univers and Univers Condensed, in their Composer styles (36 fonts) | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
 | [`classic-mac/`](classic-mac/) | Athens HD, Chicago HD, Geneva HD, Monaco HD | High-resolution recreations of the early Macintosh's bitmap fonts, on their metrics |
 | [`x11/`](x11/) | Fixed HD | A high-resolution recreation of the X Window System's bitmap font Fixed 6x13, on its metrics |
-| [`selectric/`](selectric/) | Selectric Courier 72, Prestige Elite 72, Letter Gothic, Orator, Script, ANSI OCR and 19 more, monospaced | The Selectric typewriter's type-style brochure (IBM, 1972) |
-| [`composer/`](composer/) | Composer Aldine Roman, Baskerville, Bodoni Book, Century, Classified News, Copperplate Gothic, Journal Roman, Press Roman, Pyramid, Theme, Univers and Univers Condensed, in their Composer styles (36 fonts) | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
 
 <!-- downloads -->
 ## Download
@@ -109,34 +110,6 @@ notes on its sources.
 **Executive Text**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/otf/ExecutiveText-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/executive/fonts/ttf/ExecutiveText-Regular.ttf)  
 ![Executive Text](executive/specimen/fonts/ExecutiveText-Regular.png)
 
-### Classic Mac
-
-**Athens HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/AthensHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/AthensHD-Regular.ttf)  
-![Athens HD](classic-mac/specimen/fonts/AthensHD-Regular.png)
-
-**Boston HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/BostonHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/BostonHD-Regular.ttf)  
-![Boston HD](classic-mac/specimen/fonts/BostonHD-Regular.png)
-
-**Chicago HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/ChicagoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/ChicagoHD-Regular.ttf)  
-![Chicago HD](classic-mac/specimen/fonts/ChicagoHD-Regular.png)
-
-**Geneva HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/GenevaHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/GenevaHD-Regular.ttf)  
-![Geneva HD](classic-mac/specimen/fonts/GenevaHD-Regular.png)
-
-**London HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/LondonHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/LondonHD-Regular.ttf)  
-![London HD](classic-mac/specimen/fonts/LondonHD-Regular.png)
-
-**Monaco HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/MonacoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/MonacoHD-Regular.ttf)  
-![Monaco HD](classic-mac/specimen/fonts/MonacoHD-Regular.png)
-
-**Toronto HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/TorontoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/TorontoHD-Regular.ttf)  
-![Toronto HD](classic-mac/specimen/fonts/TorontoHD-Regular.png)
-
-### X11
-
-**Fixed HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/x11/fonts/otf/FixedHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/x11/fonts/ttf/FixedHD-Regular.ttf)  
-![Fixed HD](x11/specimen/fonts/FixedHD-Regular.png)
-
 ### Selectric
 
 **Selectric Adjutant**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricAdjutant-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricAdjutant-Regular.ttf)  
@@ -213,6 +186,32 @@ notes on its sources.
 
 **Selectric Script Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricScript-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricScript-Italic.ttf)  
 ![Selectric Script Italic](selectric/specimen/fonts/SelectricScript-Italic.png)
+
+### Selectric PS
+
+**Selectric PS Arcadia**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/otf/SelectricPSArcadia-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/ttf/SelectricPSArcadia-Regular.ttf)  
+![Selectric PS Arcadia](selectric-ps/specimen/fonts/SelectricPSArcadia-Regular.png)
+
+**Selectric PS Boldface**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/otf/SelectricPSBoldface-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/ttf/SelectricPSBoldface-Regular.ttf)  
+![Selectric PS Boldface](selectric-ps/specimen/fonts/SelectricPSBoldface-Regular.png)
+
+**Selectric PS Boldface Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/otf/SelectricPSBoldfaceItalic-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/ttf/SelectricPSBoldfaceItalic-Italic.ttf)  
+![Selectric PS Boldface Italic](selectric-ps/specimen/fonts/SelectricPSBoldfaceItalic-Italic.png)
+
+**Selectric PS Essay**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/otf/SelectricPSEssay-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/ttf/SelectricPSEssay-Regular.ttf)  
+![Selectric PS Essay](selectric-ps/specimen/fonts/SelectricPSEssay-Regular.png)
+
+**Selectric PS Essay Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/otf/SelectricPSEssayItalic-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/ttf/SelectricPSEssayItalic-Italic.ttf)  
+![Selectric PS Essay Italic](selectric-ps/specimen/fonts/SelectricPSEssayItalic-Italic.png)
+
+**Selectric PS Modern**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/otf/SelectricPSModern-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/ttf/SelectricPSModern-Regular.ttf)  
+![Selectric PS Modern](selectric-ps/specimen/fonts/SelectricPSModern-Regular.png)
+
+**Selectric PS Thesis**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/otf/SelectricPSThesis-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/ttf/SelectricPSThesis-Regular.ttf)  
+![Selectric PS Thesis](selectric-ps/specimen/fonts/SelectricPSThesis-Regular.png)
+
+**Selectric PS Title**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/otf/SelectricPSTitle-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric-ps/fonts/ttf/SelectricPSTitle-Regular.ttf)  
+![Selectric PS Title](selectric-ps/specimen/fonts/SelectricPSTitle-Regular.png)
 
 ### Composer
 
@@ -323,6 +322,34 @@ notes on its sources.
 
 **Composer Univers Condensed Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerUniversCondensed-Light.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerUniversCondensed-Light.ttf)  
 ![Composer Univers Condensed Light](composer/specimen/fonts/ComposerUniversCondensed-Light.png)
+
+### Classic Mac
+
+**Athens HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/AthensHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/AthensHD-Regular.ttf)  
+![Athens HD](classic-mac/specimen/fonts/AthensHD-Regular.png)
+
+**Boston HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/BostonHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/BostonHD-Regular.ttf)  
+![Boston HD](classic-mac/specimen/fonts/BostonHD-Regular.png)
+
+**Chicago HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/ChicagoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/ChicagoHD-Regular.ttf)  
+![Chicago HD](classic-mac/specimen/fonts/ChicagoHD-Regular.png)
+
+**Geneva HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/GenevaHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/GenevaHD-Regular.ttf)  
+![Geneva HD](classic-mac/specimen/fonts/GenevaHD-Regular.png)
+
+**London HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/LondonHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/LondonHD-Regular.ttf)  
+![London HD](classic-mac/specimen/fonts/LondonHD-Regular.png)
+
+**Monaco HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/MonacoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/MonacoHD-Regular.ttf)  
+![Monaco HD](classic-mac/specimen/fonts/MonacoHD-Regular.png)
+
+**Toronto HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/TorontoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/TorontoHD-Regular.ttf)  
+![Toronto HD](classic-mac/specimen/fonts/TorontoHD-Regular.png)
+
+### X11
+
+**Fixed HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/x11/fonts/otf/FixedHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/x11/fonts/ttf/FixedHD-Regular.ttf)  
+![Fixed HD](x11/specimen/fonts/FixedHD-Regular.png)
 
 <!-- /downloads -->
 
