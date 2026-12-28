@@ -13,6 +13,7 @@ notes on its sources.
 | [`classic-mac/`](classic-mac/) | Athens HD, Chicago HD, Geneva HD, Monaco HD | High-resolution recreations of the early Macintosh's bitmap fonts, on their metrics |
 | [`x11/`](x11/) | Fixed HD | A high-resolution recreation of the X Window System's bitmap font Fixed 6x13, on its metrics |
 | [`selectric/`](selectric/) | Selectric Courier 72, Prestige Elite 72, Letter Gothic, Orator, Script, ANSI OCR and 17 more, monospaced | The Selectric typewriter's type-style brochure (IBM, 1972) |
+| [`composer/`](composer/) | Composer Press Roman Regular, Italic, Bold, Bold Italic | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
 
 <!-- downloads -->
 ## Download
@@ -206,6 +207,20 @@ notes on its sources.
 
 **Selectric Script Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricScript-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricScript-Italic.ttf)  
 ![Selectric Script Italic](selectric/specimen/fonts/SelectricScript-Italic.png)
+
+### Composer
+
+**Composer Press Roman**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerPressRoman-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerPressRoman-Regular.ttf)  
+![Composer Press Roman](composer/specimen/fonts/ComposerPressRoman-Regular.png)
+
+**Composer Press Roman Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerPressRoman-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerPressRoman-Italic.ttf)  
+![Composer Press Roman Italic](composer/specimen/fonts/ComposerPressRoman-Italic.png)
+
+**Composer Press Roman Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerPressRoman-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerPressRoman-Bold.ttf)  
+![Composer Press Roman Bold](composer/specimen/fonts/ComposerPressRoman-Bold.png)
+
+**Composer Press Roman Bold Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerPressRoman-BoldItalic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerPressRoman-BoldItalic.ttf)  
+![Composer Press Roman Bold Italic](composer/specimen/fonts/ComposerPressRoman-BoldItalic.png)
 
 <!-- /downloads -->
 
