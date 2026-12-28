@@ -269,8 +269,8 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    character at the font's size is scaled to font units, its ink's left edge and its baseline lined up (and
    its middle with the others' up and down), aligned by phase correlation and averaged, which cancels most of
    the printing's and the scan's noise; the 50 % contour is traced into Bézier curves. Prints unlike the rest
-   are left out first: half lost in the scan (much less ink than the character's other prints, at any size), or
-   misread. A character not printed, or only so printed, at the font's size comes from the largest other size that has it,
+   are left out first: half lost in the scan (much less ink than the character's other prints, at any size),
+   blurred (some blocks' line starts are out of focus: little of the ink full black), or misread. A character not printed, or only so printed, at the font's size comes from the largest other size that has it,
    scaled by how much taller that size's letters print (the smaller sizes are drawn a little larger for their
    size).
 

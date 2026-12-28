@@ -123,6 +123,14 @@ def build(face):
     for o in allocc: ref.setdefault(o['char'], []).append(area(o))
     # (more strictly for letters and figures: a small mark's area is too rough a measure)
     allocc = [o for o in allocc if area(o) >= (0.8 if o['char'].isalnum() else 0.6) * np.percentile(ref[o['char']], 75)]
+    # and a letter or figure blurred in the scan (the line starts of some blocks are out of focus): little of
+    # its ink full black, where the character's other prints, at any size, have much
+    def sharp(o):
+        i = o['ink'] / max(float(o['ink'].max()), 1e-6); m = i > 0.15
+        return float((i[m] > 0.6).mean()) if m.any() else 0.0
+    ref = {}
+    for o in allocc: ref.setdefault(o['char'], []).append(sharp(o))
+    allocc = [o for o in allocc if not o['char'].isalnum() or sharp(o) >= 0.85 * np.percentile(ref[o['char']], 75)]
     occ = [o for o in allocc if o['size'] == size]
     lost = sorted(set(c for c in ref if any(s == size for s, c2 in med if c2 == c)) - set(o['char'] for o in occ))
     if lost: print(f'{face}: from another size: {"".join(lost)}')

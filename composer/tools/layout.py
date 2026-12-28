@@ -45,7 +45,8 @@ def blocks(page, top):
     r0 = top - 60; s = g[r0:top + 60].sum(1)
     if s.max() < 0.5 * COL: raise ValueError(f'no rule near row {top}')
     top = r0 + int(np.argmax(s)) + 2
-    L = (left - 20, left + COL); R = (left + COL + GAP, left + 2 * COL + GAP)
+    # (wide of the margin on the left: an italic capital starting a line leans out past it)
+    L = (left - 60, left + COL); R = (left + COL + GAP - 40, left + 2 * COL + GAP)
     out = {'charset': (L[0], top + 12, L[1], top + 425)}
     # the left column below the notes' rule: the rule is a band as wide as the column, thin
     col = m[top + 450:top + DOWN, L[0]:L[1]]
