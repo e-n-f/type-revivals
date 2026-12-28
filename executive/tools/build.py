@@ -73,6 +73,8 @@ VERSIONS.update(Arcadia='1.013', BoldFace1='1.015', BoldFaceItalic='1.005', Docu
 # the Mag Card catalogue's 1-bit originals in place of their JPEGs; ° ± ² ³ (and Bold Face 1 Italic's [ ]) from the
 # 1983 Electronic 50 and Selectric III catalogue
 VERSIONS.update(Arcadia='1.014', BoldFace1='1.016', BoldFaceItalic='1.006', Documentary='1.014', Modern='1.012')
+# Documentary from D. Stempel AG's foundry IBM-dokument (1960), the face cast on the Executive's widths
+VERSIONS.update(Documentary='1.015')
 
 NAMES = {'Modern': 'Modern', 'Documentary': 'Documentary', 'MidCentury': 'Mid-Century', 'Arcadia': 'Arcadia',
          'Doric': 'Doric', 'BoldFace1': 'Bold Face 1', 'BoldFace2': 'Bold Face 2', 'Charter': 'Charter',
@@ -117,6 +119,9 @@ for _f, _c in (('Arcadia', '¼½'), ('BoldFace1', '¢¼½'), ('BoldFaceItalic', 
 # its Electronic 50 and Selectric III catalogue's (sources.E50): ° ± ² ³, and Bold Face 1 Italic's [ ]
 for _f, _c in (('BoldFace1', '°±²³'), ('BoldFaceItalic', '°±²³[]'), ('Modern', '°±²³')):
     SOURCES[_f].append((f'E50{_f}Typed', _c))
+# Documentary: Stempel's foundry IBM-dokument (sharp, and with w W ß and the accents), the brochure and the
+# others filling in what it lacks
+SOURCES['Documentary'].insert(0, ('DocumentaryStempelTyped', None))
 SOURCES['Directory'].append(('DirectorySet3', '%'))   # the one whole % (its first page's prints in pieces)
 # Faces with no brochure line (tools/units.py CATALOG_FACES): Secretarial's letters from the catalogue (the memo
 # typed in it is a faint photocopy), its signs and figures from the memo; Registry's from the newsletter typed in
@@ -128,7 +133,7 @@ SOURCES['Secretarial'] = [('SecretarialSet', '10$&§#'), ('CatalogSecretarial', 
 SOURCES['Registry'] = [('RegistryTyped', None), ('CatalogRegistry', None)]
 for _f in ('Secretarial', 'Registry'):
     if _f in _S0.TYPESET: SOURCES[_f].append((f'{_f}Set', None))
-MAIN = {'Secretarial': 'CatalogSecretarial', 'Registry': 'RegistryTyped',
+MAIN = {'Documentary': 'DocumentaryStempelTyped', 'Secretarial': 'CatalogSecretarial', 'Registry': 'RegistryTyped',
         **{f: f'{f}Set' for f in NEW_FACES}, 'BoldFaceItalic': 'CatalogBoldFaceItalic'}
 # A source scaled so its letters are as tall as another's: the keyboard photograph's figures to the Jowa
 # card's (its unit fit is too rough to set the scale by), and the typed documents' letters to the brochure's
@@ -330,6 +335,9 @@ TRACE_LEVEL = {'Copperplate1Set': 0.4, 'Copperplate2Set': 0.4, 'PatronSet': 0.4,
 # Widths for characters whose only source is too small to fit them (the NOMDA guide's lines): # ¢ _ are 3 units in
 # every face that has them (IBM's own table, typed-bold-face-1-units.jpg, says so too), @ 4 or 5 (5 in Bold Face 1,
 # Mid-Century and Secretarial; Doric's, as wide as its capitals, too)
+# foundry type cast after a face (Stempel's IBM-dokument): its shapes first, but its widths only for the
+# characters the typewriter's own prints don't give
+FOUNDRY = {'DocumentaryStempelTyped'}
 SET_WIDTHS = {'Doric': {'@': 5, '#': 3, '_': 3, '¢': 3}, 'BoldFace2': {'@': 5, '#': 3, '¢': 3}}
 # The 1983 catalogue's ¼ and ½ (3 units, as its lines of signs space them, between the figures' 3) and its ¢ (3, as
 # IBM's table has it): its lines are too short to fit them
@@ -340,6 +348,9 @@ for _f in ('BoldFace1', 'Documentary'): SET_WIDTHS[_f]['¢'] = 3
 # Face 1's are)
 for _f in ('BoldFace1', 'BoldFaceItalic', 'Modern'): SET_WIDTHS[_f].update({'°': 3, '±': 3, '²': 2, '³': 2})
 SET_WIDTHS['BoldFaceItalic'].update({'[': 2, ']': 2})
+# Stempel's Ü as wide as the U (the card shows it only beside Ö, and the fit makes it 5), its » as its « (as
+# Modern's are)
+SET_WIDTHS.setdefault('Documentary', {}).update({'Ü': 4, '»': 3})
 
 # A ( whose prints all touch the ¢ before it: the ) turned round instead (Text's)
 TURN = {'Text': '('}
@@ -384,6 +395,8 @@ def glyph_images(face):
     main = Source(MAIN.get(face, face))    # the face's own (brochure or Jowa) letters, for the weight
     cat = json.load(open(os.path.join(BUILD, 'catalog-units.json'))).get(face, {})
     G = {}
+    # a width from the typewriter's own prints before a foundry card's (whose rare signs' widths are guesses)
+    by_width = [t for t in srcs if t.name not in FOUNDRY] + [t for t in srcs if t.name in FOUNDRY]
     for s, (_, only) in zip(srcs, SOURCES[face]):
         extra = {}
         for name in POOL.get(s.name, []):
@@ -414,7 +427,7 @@ def glyph_images(face):
             # a character with no neighbour to fit (the last of a line): its ink and half a unit of margin
             # (IBM's own width comes first, where the catalogue prints one; then a width fitted from another
             # source of the face: Modern's & from the brochure)
-            u = (SET_WIDTHS.get(face, {}).get(ch) or cat.get(ch) or next((t.units[ch] for t in srcs if ch in t.units), None)
+            u = (SET_WIDTHS.get(face, {}).get(ch) or cat.get(ch) or next((t.units[ch] for t in by_width if ch in t.units), None)
                  or max(2, int(round(np.median([o['w'] for o in occs]) / s.p + 0.5))))
             img = average(occs, s.k)
             # a faint print (thin strokes on a soft page: Copperplate 2's small figures) never reaches full ink, and
@@ -429,7 +442,7 @@ def glyph_images(face):
                 if a and b: img, _ = reweigh(img, int(round((b - a) / 2)))
             # the fitted offset in the slug holds only with the fitted width: where IBM's width differs (a
             # period fitted at 2 units, printed at 3), the glyph is centred
-            fitted = next((t.units[ch] for t in srcs if ch in t.units), None)
+            fitted = next((t.units[ch] for t in by_width if ch in t.units), None)
             off = s.offset.get(ch, 0) * s.k if fitted in (None, u) else 0.0
             if s.name.startswith('Catalog') and ch in STROKE_LIKE and STROKE_LIKE[ch] in G \
                     and not G[STROKE_LIKE[ch]]['src'].name.startswith('Catalog'):

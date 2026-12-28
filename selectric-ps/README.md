@@ -134,5 +134,5 @@ edge: the lines run to the same length.
 - **Document**, the Mag Card Executive's Document element, is in no source here but the Mag Card brochure's
   coarse page (about 145 dpi). D. Stempel AG's foundry "IBM-dokument" (1960) is the same drawing, but it is the
   Executive's Documentary, on the Executive's widths: its text fits the Executive's table in 1/32 inch to
-  0.07–0.09 unit, and this table to only 0.45 unit. It belongs with [Executive Documentary](../executive/).
+  0.07–0.09 unit, and this table to only 0.45 unit. It is the source of [Executive Documentary](../executive/).
 - The catalogue's other proportional elements' accounting and ASCII variants differ only in their signs.
