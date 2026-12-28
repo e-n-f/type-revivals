@@ -172,6 +172,9 @@ notes on its sources.
 **Selectric Printing and Publishing 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPrintingPublishing2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPrintingPublishing2-Regular.ttf)  
 ![Selectric Printing and Publishing 2](selectric/specimen/fonts/SelectricPrintingPublishing2-Regular.png)
 
+**Selectric Polygo Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPolygoPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPolygoPica-Regular.ttf)  
+![Selectric Polygo Pica](selectric/specimen/fonts/SelectricPolygoPica-Regular.png)
+
 **Selectric Adjutant**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricAdjutant-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricAdjutant-Regular.ttf)  
 ![Selectric Adjutant](selectric/specimen/fonts/SelectricAdjutant-Regular.png)
 
@@ -204,6 +207,9 @@ notes on its sources.
 
 **Selectric Light Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricLightItalic-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricLightItalic-Italic.ttf)  
 ![Selectric Light Italic](selectric/specimen/fonts/SelectricLightItalic-Italic.png)
+
+**Selectric Polygo Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPolygoElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPolygoElite-Regular.ttf)  
+![Selectric Polygo Elite](selectric/specimen/fonts/SelectricPolygoElite-Regular.png)
 
 **Selectric Script Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricScript-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricScript-Italic.ttf)  
 ![Selectric Script Italic](selectric/specimen/fonts/SelectricScript-Italic.png)

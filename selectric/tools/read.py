@@ -17,7 +17,7 @@ ROOT = os.path.join(HERE, '..')
 SCANS = os.path.join(ROOT, 'scans'); BUILD = os.path.join(ROOT, 'build')
 Image.MAX_IMAGE_PIXELS = None
 # characters that sit on the baseline, for finding it
-BASE = set('abcdefhiklmnorstuvwxzABCDEFGHIKLMNOPRSTUVWXYZ1234567890')
+BASE = set('abcdefhiklmnorstuvwxzABCDEFGHIKLMNOPRSTUVWXYZ1234567890äöüßÄÖÜ')
 SKIP = '·'
 
 _cache = {}
@@ -25,6 +25,16 @@ def gray(name):
     if name not in _cache:
         _cache[name] = np.asarray(Image.open(os.path.join(SCANS, name)).convert('L'), np.float32) / 255
     return _cache[name]
+
+def block_gray(scan, box, factor=1.0, blur=0.0):
+    """a block of a scan, (x0, x1, y0, y1) in the scan's pixels; resampled by factor (bicubic), for a scan much
+    coarser than the 600 dpi the reader is tuned for; blurred first (blur: in the scan's pixels) for one printed
+    as a halftone, whose strokes are dots"""
+    x0, x1, y0, y1 = box; g = gray(scan)[y0:y1, x0:x1]
+    if blur: g = cv2.GaussianBlur(g, (0, 0), blur)
+    if factor == 1.0: return g
+    return cv2.resize(g, (int(round(g.shape[1] * factor)), int(round(g.shape[0] * factor))),
+                      interpolation=cv2.INTER_CUBIC)
 
 def ink_of(region):
     """ink 0..1: paper (its median) -> 0, the darkest ink -> 1"""
@@ -44,11 +54,13 @@ def components(ink):
                         cy=float(cen[i][1])))
     return out, lab
 
-def lines_of(comps):
-    """the block's lines: the tall components clustered by their feet; then every other one given to a line"""
+def lines_of(comps, tall_at=0.75, H=None):
+    """the block's lines: the tall components clustered by their feet; then every other one given to a line.
+    (tall_at: what counts as tall, as a fraction of the median height: lower for a block with a line of lower
+    case without ascenders; H, the height of a tall character, where most of a block's are short signs)"""
     big = [c for c in comps if c['a'] > 40]
-    H = float(np.median([c['h'] for c in big]))
-    tall = sorted([c for c in big if c['h'] > 0.75 * H], key=lambda c: c['y'] + c['h'])
+    H = H or float(np.median([c['h'] for c in big]))
+    tall = sorted([c for c in big if c['h'] > tall_at * H], key=lambda c: c['y'] + c['h'])
     groups = []
     for c in tall:
         f = c['y'] + c['h']
@@ -202,15 +214,32 @@ def align(words, runs):
         i, j = b[1], b[2]
     return out, C[n, m]
 
-def read_block(scan, box, pitch, texts):
-    x0, x1, y0, y1 = box; g = gray(scan)
-    ink = ink_of(g[y0:y1, x0:x1])
-    comps, lab = components(ink)
-    lines, H = lines_of(comps)
+def read_block(scan, box, pitch, texts, opts={}):
+    """opts: ref, which lines are reference prints for their characters ('last2', the default: the alphabet
+    lines; 'all'; 'none'); hi, False for a print too coarse to use where the character has finer ones; scale,
+    for a resampled block whose type is not at its pitch's size (typed at another pitch than its element's):
+    its cells made this much wider than the pitch's, its characters the size of the others'"""
+    x0, x1, y0, y1 = box
+    factor = S.RESAMPLE.get(scan)
+    if factor:
+        # resampled to 600 dpi: first by the scan's nominal factor, then again by the pitch found there, so that
+        # every block's cells come out at 60 or 50 px, as the 600-dpi scans' do
+        target = 600 / pitch * opts.get('scale', 1.0)
+        for _ in range(3):
+            ink = ink_of(block_gray(scan, box, factor, opts.get('blur', 0.0)))
+            comps, lab = components(ink); lines, H = lines_of(comps, opts.get('tall', 0.75), opts.get('H'))
+            if len(lines) != len(texts): break
+            p = fit_pitch(lines, target)
+            if abs(p - target) < 0.05: break
+            factor *= target / p
+    else:
+        factor = 1.0
+        ink = ink_of(block_gray(scan, box)); comps, lab = components(ink); lines, H = lines_of(comps, opts.get('tall', 0.75), opts.get('H'))
     if len(lines) != len(texts):
         raise SystemExit(f'{scan} {box}: found {len(lines)} lines, expected {len(texts)}')
-    dpi = g.shape[1] / 8.5
+    dpi = 600 * opts.get('scale', 1.0) if S.RESAMPLE.get(scan) else gray(scan).shape[1] / 8.5
     p = fit_pitch(lines, dpi / pitch)
+    ref = opts.get('ref', 'last2')
     occ = []; report = []
     for li, (L, text) in enumerate(zip(lines, texts)):
         cs, c0, pl, drift = cells(L, p, lab, ink)
@@ -224,6 +253,9 @@ def read_block(scan, box, pitch, texts):
                 m = np.any(cs[k], axis=0); ys, xs = np.nonzero(m)
                 feet.append((c0 + k * pl, ys.max() + 1))
         a, b = L['base'], 0.0
+        # (a line with fewer than four: level, through their median; a line mostly of descenders, as in a
+        # print of an element, has its tall characters' feet well below the baseline)
+        if 2 <= len(feet) < 4: a = float(np.median([f[1] for f in feet]))
         if len(feet) >= 4:
             fx, fy = np.array(feet, float).T; keep = np.ones(len(fx), bool)
             for _ in range(3):
@@ -244,7 +276,8 @@ def read_block(scan, box, pitch, texts):
             Y0, Y1 = max(0, ys.min() - 4), min(ink.shape[0], ys.max() + 5)
             X0, X1 = max(0, xs.min() - 4), min(ink.shape[1], xs.max() + 5)
             crop = np.where(m[Y0:Y1, X0:X1], ink[Y0:Y1, X0:X1], 0).astype(np.float32)
-            occ.append(dict(ch=ch, ink=crop, ref=li >= len(texts) - 2, X0=X0, Y0=Y0, x0=c0 + k * pl + drift(k),
+            occ.append(dict(ch=ch, ink=crop, ref=ref == 'all' or (ref == 'last2' and li >= len(texts) - 2),
+                            hi=opts.get('hi', True), factor=factor, X0=X0, Y0=Y0, x0=c0 + k * pl + drift(k),
                             base=float(base_at(c0 + k * pl)), w=int(xs.max() - xs.min() + 1),
                             top=int(ys.min()), bottom=int(ys.max() + 1), line=(scan, box, li), cell=k,
                             scan=scan, off=(x0, y0)))
@@ -252,8 +285,8 @@ def read_block(scan, box, pitch, texts):
 
 def read(face):
     occ = []; pitches = []
-    for scan, box, pitch, texts in S.FACES[face]:
-        o, p, report = read_block(scan, box, pitch, texts)
+    for scan, box, pitch, texts, *opts in S.FACES[face]:
+        o, p, report = read_block(scan, box, pitch, texts, *opts)
         occ += o; pitches.append((p, pitch))
         for text, got, want, cost in report:
             if got < want: print(f'   {face}: {got}/{want} in "{text[:50]}"')

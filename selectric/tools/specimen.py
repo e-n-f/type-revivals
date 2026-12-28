@@ -68,7 +68,7 @@ def compare(face):
     """compare-<face>.png: each alphabet line of the specimen as scanned, and the font beneath it, each character
     in the cell of the one it was made from, the cells' edges marked: what looks odd in both is in the original"""
     import pickle, numpy as np
-    from read import gray
+    from read import block_gray
     data = pickle.load(open(os.path.join(ROOT, 'build', f'occ-{face}.pkl'), 'rb'))
     p = float(np.median([q for q, _ in data['pitches']]))
     S = 0.5                                                   # output pixels per scan pixel
@@ -81,7 +81,7 @@ def compare(face):
     for (scan, line), occ in sorted(by.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
         occ.sort(key=lambda o: o['x0'])
         x0b, x1b, y0b, y1b = line[1]
-        g = gray(scan)[y0b:y1b, x0b:x1b]
+        g = block_gray(scan, line[1], occ[0].get('factor', 1.0))
         X0 = int(occ[0]['x0'] - p / 2) - 4; X1 = int(occ[-1]['x0'] + p / 2) + 4
         base = float(np.median([o['base'] for o in occ]))
         Y0 = int(base - 1.15 * p * 1.25); Y1 = int(base + 0.7 * p * 1.25)

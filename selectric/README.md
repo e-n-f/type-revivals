@@ -17,6 +17,7 @@ one. The fonts are monospaced to match, so text set in them lines up as it did o
 | Selectric ANSI OCR | 10 |
 | Selectric AN3 360 | 10 |
 | Selectric Printing and Publishing 2 | 10 |
+| Selectric Polygo Pica | 10 |
 | Selectric Adjutant | 12 |
 | Selectric Artisan 12 | 12 |
 | Selectric Courier 12 | 12 |
@@ -29,11 +30,12 @@ one. The fonts are monospaced to match, so text set in them lines up as it did o
 | Selectric Dual Gothic | 12 |
 | Selectric Light Italic | 12 |
 | Selectric Script | 12 |
+| Selectric Polygo Elite | 12 |
 
 The files are `fonts/otf/Selectric<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/Selectric<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px), with `-Italic` for Courier
 12 Italic, Light Italic and Script. The text faces are at version 1.003 (Bookface Academic 72, Large Elite 72, Courier 12 Italic and Light Italic
-at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002 and Printing and Publishing 2 at 1.001. The sources are listed in
+at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002, Printing and Publishing 2 at 1.001, and Polygo Pica and Polygo Elite at 1.000. The sources are listed in
 [`scans/README.md`](scans/README.md).
 
 <!-- downloads -->
@@ -72,6 +74,9 @@ at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002 and Printing and Publishing 2 at 
 **Selectric Printing and Publishing 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPrintingPublishing2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPrintingPublishing2-Regular.ttf)  
 ![Selectric Printing and Publishing 2](specimen/fonts/SelectricPrintingPublishing2-Regular.png)
 
+**Selectric Polygo Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPolygoPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPolygoPica-Regular.ttf)  
+![Selectric Polygo Pica](specimen/fonts/SelectricPolygoPica-Regular.png)
+
 **Selectric Adjutant**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricAdjutant-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricAdjutant-Regular.ttf)  
 ![Selectric Adjutant](specimen/fonts/SelectricAdjutant-Regular.png)
 
@@ -105,6 +110,9 @@ at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002 and Printing and Publishing 2 at 
 **Selectric Light Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricLightItalic-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricLightItalic-Italic.ttf)  
 ![Selectric Light Italic](specimen/fonts/SelectricLightItalic-Italic.png)
 
+**Selectric Polygo Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPolygoElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPolygoElite-Regular.ttf)  
+![Selectric Polygo Elite](specimen/fonts/SelectricPolygoElite-Regular.png)
+
 **Selectric Script Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricScript-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricScript-Italic.ttf)  
 ![Selectric Script Italic](specimen/fonts/SelectricScript-Italic.png)
 
@@ -136,6 +144,12 @@ Each face has what its brochure line shows: A–Z, a–z, the figures, and `! @ 
   keys where the text faces have `!@#$%¢&*()-_=+½¼?/"':;,.`; the long dash is also on `_`. Version 1.000.
 - **Selectric AN3 360** matches IBM's AN3 chain and train printer type of System/360. Its lower case is small capitals,
   like Orator's, and its signs are `‡ @ # $ % ¤ & * ( ) - _ = + < > ? / ° ' : ; , .` (no `!`, `"` or `¢`).
+
+- **Selectric Polygo Pica** and **Selectric Polygo Elite** have no `#` or `¢`; they have `£` and `¾` instead,
+  as on their elements, and from their German elements `Ä Ö Ü ä ö ü ß §` and the accents `` ` `` and `´` (as
+  spacing characters). Polygo Elite has no `$ @ £ * + ¼ ½ ¾`: they are printed only in a halftone where they
+  can't be made out. Polygo Elite is not Polygo Pica made smaller: the two are drawn differently (the ß most
+  plainly).
 
 [`specimen/ascii.png`](specimen/ascii.png) charts each font's printable ASCII (0x21–0x7E) in code order.
 
@@ -174,6 +188,18 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    contour traced into Bézier curves. A print is dropped if it has much less ink than the character's fullest
    print (one printing's Scribe figures are broken), if it lies far from where the others sit in their cells, or
    (from a paragraph) if it doesn't look like the character's alphabet-line print.
+
+3. **Polygo Pica and Polygo Elite** come from coarser sources than the others (d, e and f in
+   `scans/README.md`): a paragraph and the keyboard in a brochure at about 150 dpi, a German specimen sheet at
+   300 dpi, and a print of each German element at 240–290 dpi. Each block is resampled (bicubic) to 600 dpi
+   before it is read, by the factor that brings its cells to 60 or 50 px. The brochure's prints are used only for
+   a character printed nowhere else, and Polygo Elite's (a halftone) are blurred a little first. The print of
+   Polygo Elite's element is an eighth smaller for its spacing than the other sources (typed at another pitch,
+   it seems), and is scaled to match. Polygo Pica's element print is heavier than the specimen sheet's, and an
+   average of prints that differ is softer than any of them: so every letter and figure is set to the stroke
+   thickness of the sheet's prints, at the level of its averaged ink that gives it, and the signs at the
+   letters' median level. With one or two prints of most capitals and signs, and those at half the others'
+   resolution, these two are less certain in their details than the other faces.
 
 ## Not yet done
 
