@@ -13,7 +13,7 @@ notes on its sources.
 | [`classic-mac/`](classic-mac/) | Athens HD, Chicago HD, Geneva HD, Monaco HD | High-resolution recreations of the early Macintosh's bitmap fonts, on their metrics |
 | [`x11/`](x11/) | Fixed HD | A high-resolution recreation of the X Window System's bitmap font Fixed 6x13, on its metrics |
 | [`selectric/`](selectric/) | Selectric Courier 72, Prestige Elite 72, Letter Gothic, Orator, Script, ANSI OCR and 17 more, monospaced | The Selectric typewriter's type-style brochure (IBM, 1972) |
-| [`composer/`](composer/) | Composer Press Roman Regular, Italic, Bold, Bold Italic | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
+| [`composer/`](composer/) | Composer Aldine Roman, Baskerville, Bodoni Book, Century, Classified News, Copperplate Gothic, Journal Roman, Press Roman, Pyramid, Theme, Univers and Univers Condensed, in their Composer styles (36 fonts) | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
 
 <!-- downloads -->
 ## Download
@@ -210,6 +210,63 @@ notes on its sources.
 
 ### Composer
 
+**Composer Aldine Roman**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerAldineRoman-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerAldineRoman-Regular.ttf)  
+![Composer Aldine Roman](composer/specimen/fonts/ComposerAldineRoman-Regular.png)
+
+**Composer Aldine Roman Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerAldineRoman-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerAldineRoman-Italic.ttf)  
+![Composer Aldine Roman Italic](composer/specimen/fonts/ComposerAldineRoman-Italic.png)
+
+**Composer Aldine Roman Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerAldineRoman-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerAldineRoman-Bold.ttf)  
+![Composer Aldine Roman Bold](composer/specimen/fonts/ComposerAldineRoman-Bold.png)
+
+**Composer Baskerville**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerBaskerville-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerBaskerville-Regular.ttf)  
+![Composer Baskerville](composer/specimen/fonts/ComposerBaskerville-Regular.png)
+
+**Composer Baskerville Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerBaskerville-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerBaskerville-Italic.ttf)  
+![Composer Baskerville Italic](composer/specimen/fonts/ComposerBaskerville-Italic.png)
+
+**Composer Baskerville Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerBaskerville-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerBaskerville-Bold.ttf)  
+![Composer Baskerville Bold](composer/specimen/fonts/ComposerBaskerville-Bold.png)
+
+**Composer Bodoni Book**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerBodoniBook-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerBodoniBook-Regular.ttf)  
+![Composer Bodoni Book](composer/specimen/fonts/ComposerBodoniBook-Regular.png)
+
+**Composer Bodoni Book Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerBodoniBook-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerBodoniBook-Italic.ttf)  
+![Composer Bodoni Book Italic](composer/specimen/fonts/ComposerBodoniBook-Italic.png)
+
+**Composer Bodoni Book Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerBodoniBook-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerBodoniBook-Bold.ttf)  
+![Composer Bodoni Book Bold](composer/specimen/fonts/ComposerBodoniBook-Bold.png)
+
+**Composer Century**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerCentury-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerCentury-Regular.ttf)  
+![Composer Century](composer/specimen/fonts/ComposerCentury-Regular.png)
+
+**Composer Century Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerCentury-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerCentury-Italic.ttf)  
+![Composer Century Italic](composer/specimen/fonts/ComposerCentury-Italic.png)
+
+**Composer Century Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerCentury-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerCentury-Bold.ttf)  
+![Composer Century Bold](composer/specimen/fonts/ComposerCentury-Bold.png)
+
+**Composer Classified News**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerClassifiedNews-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerClassifiedNews-Regular.ttf)  
+![Composer Classified News](composer/specimen/fonts/ComposerClassifiedNews-Regular.png)
+
+**Composer Classified News Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerClassifiedNews-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerClassifiedNews-Bold.ttf)  
+![Composer Classified News Bold](composer/specimen/fonts/ComposerClassifiedNews-Bold.png)
+
+**Composer Copperplate Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerCopperplateGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerCopperplateGothic-Regular.ttf)  
+![Composer Copperplate Gothic](composer/specimen/fonts/ComposerCopperplateGothic-Regular.png)
+
+**Composer Journal Roman**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerJournalRoman-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerJournalRoman-Regular.ttf)  
+![Composer Journal Roman](composer/specimen/fonts/ComposerJournalRoman-Regular.png)
+
+**Composer Journal Roman Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerJournalRoman-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerJournalRoman-Italic.ttf)  
+![Composer Journal Roman Italic](composer/specimen/fonts/ComposerJournalRoman-Italic.png)
+
+**Composer Journal Roman Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerJournalRoman-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerJournalRoman-Bold.ttf)  
+![Composer Journal Roman Bold](composer/specimen/fonts/ComposerJournalRoman-Bold.png)
+
+**Composer Journal Roman Bold Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerJournalRoman-BoldItalic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerJournalRoman-BoldItalic.ttf)  
+![Composer Journal Roman Bold Italic](composer/specimen/fonts/ComposerJournalRoman-BoldItalic.png)
+
 **Composer Press Roman**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerPressRoman-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerPressRoman-Regular.ttf)  
 ![Composer Press Roman](composer/specimen/fonts/ComposerPressRoman-Regular.png)
 
@@ -221,6 +278,45 @@ notes on its sources.
 
 **Composer Press Roman Bold Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerPressRoman-BoldItalic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerPressRoman-BoldItalic.ttf)  
 ![Composer Press Roman Bold Italic](composer/specimen/fonts/ComposerPressRoman-BoldItalic.png)
+
+**Composer Pyramid**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerPyramid-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerPyramid-Regular.ttf)  
+![Composer Pyramid](composer/specimen/fonts/ComposerPyramid-Regular.png)
+
+**Composer Pyramid Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerPyramid-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerPyramid-Italic.ttf)  
+![Composer Pyramid Italic](composer/specimen/fonts/ComposerPyramid-Italic.png)
+
+**Composer Theme**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerTheme-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerTheme-Regular.ttf)  
+![Composer Theme](composer/specimen/fonts/ComposerTheme-Regular.png)
+
+**Composer Theme Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerTheme-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerTheme-Italic.ttf)  
+![Composer Theme Italic](composer/specimen/fonts/ComposerTheme-Italic.png)
+
+**Composer Theme Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerTheme-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerTheme-Bold.ttf)  
+![Composer Theme Bold](composer/specimen/fonts/ComposerTheme-Bold.png)
+
+**Composer Univers**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerUnivers-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerUnivers-Regular.ttf)  
+![Composer Univers](composer/specimen/fonts/ComposerUnivers-Regular.png)
+
+**Composer Univers Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerUnivers-Light.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerUnivers-Light.ttf)  
+![Composer Univers Light](composer/specimen/fonts/ComposerUnivers-Light.png)
+
+**Composer Univers Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerUnivers-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerUnivers-Italic.ttf)  
+![Composer Univers Italic](composer/specimen/fonts/ComposerUnivers-Italic.png)
+
+**Composer Univers Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerUnivers-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerUnivers-Bold.ttf)  
+![Composer Univers Bold](composer/specimen/fonts/ComposerUnivers-Bold.png)
+
+**Composer Univers Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerUniversCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerUniversCondensed-Regular.ttf)  
+![Composer Univers Condensed](composer/specimen/fonts/ComposerUniversCondensed-Regular.png)
+
+**Composer Univers Condensed Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerUniversCondensed-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerUniversCondensed-Italic.ttf)  
+![Composer Univers Condensed Italic](composer/specimen/fonts/ComposerUniversCondensed-Italic.png)
+
+**Composer Univers Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerUniversCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerUniversCondensed-Bold.ttf)  
+![Composer Univers Condensed Bold](composer/specimen/fonts/ComposerUniversCondensed-Bold.png)
+
+**Composer Univers Condensed Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerUniversCondensed-Light.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerUniversCondensed-Light.ttf)  
+![Composer Univers Condensed Light](composer/specimen/fonts/ComposerUniversCondensed-Light.png)
 
 <!-- /downloads -->
 
