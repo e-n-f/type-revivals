@@ -29,7 +29,7 @@ BUILD = os.path.join(ROOT, 'build')
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
 VERSIONS = {f: '1.003' for f in S.FACES}
 VERSIONS.update(ANSIOCR='1.003', AN3360='1.002', BookfaceAcademic72='1.004', LargeElite72='1.004',
-                PrintingPublishing2='1.001')
+                PrintingPublishing2='1.001', PolygoPica='1.000', PolygoElite='1.000')
 VERSIONS.update(Courier12Italic='1.004', LightItalic='1.004')   # full names without "Italic Italic"
 NAMES = {'Advocate': 'Advocate', 'BookfaceAcademic72': 'Bookface Academic 72', 'Courier72': 'Courier 72',
          'Delegate': 'Delegate', 'Pica72': 'Pica 72', 'PrestigePica72': 'Prestige Pica 72', 'Adjutant': 'Adjutant',
@@ -37,7 +37,8 @@ NAMES = {'Advocate': 'Advocate', 'BookfaceAcademic72': 'Bookface Academic 72', '
          'Elite72': 'Elite 72', 'LargeElite72': 'Large Elite 72', 'LetterGothic': 'Letter Gothic',
          'PrestigeElite72': 'Prestige Elite 72', 'Scribe': 'Scribe', 'Manifold72': 'Manifold 72', 'Orator': 'Orator',
          'DualGothic': 'Dual Gothic', 'LightItalic': 'Light Italic', 'Script': 'Script', 'ANSIOCR': 'ANSI OCR',
-         'AN3360': 'AN3 360', 'PrintingPublishing2': 'Printing and Publishing 2'}
+         'AN3360': 'AN3 360', 'PrintingPublishing2': 'Printing and Publishing 2',
+         'PolygoPica': 'Polygo Pica', 'PolygoElite': 'Polygo Elite'}
 ITALIC = {'Courier12Italic': -12.0, 'LightItalic': -12.0, 'Script': -10.0}
 CAPS_ONLY = {'Manifold72'}            # the lower-case keys type the capitals
 UPM, ADV = 1000, 600
@@ -176,17 +177,68 @@ def numerator_from(frac, src):
     return Img(np.maximum(out, placed), frac.x0, frac.top)
 
 
+# Faces whose prints come from sources of different weights (Polygo's element prints are heavier than its
+# specimen sheet's, and its averages of the two are softer than either): every letter and figure is set to the
+# stroke thickness of the prints in this one, taken at the level of its averaged ink that gives it
+STROKE_FROM = {'PolygoPica': 'selectric-e-10.jpg', 'PolygoElite': 'selectric-e-12.jpg'}
+
+
+# Characters left out of a face: Polygo Elite's signs printed nowhere but in the brochure's halftone, where they
+# can't be made out
+OMIT = {'PolygoElite': '$@£*+¼½¾'}
+# Prints not used for a character: the hyphen of Polygo Pica's element print, a short oval twice as thick as
+# the hyphens of the brochure's text and keyboard.  (Polygo Elite's brochure is a halftone, its hyphens too faint)
+NOT_FROM = {('PolygoPica', '-'): 'selectric-f-polygo-pica.jpg'}
+
+
+def thickness(a, level=0.5):
+    """the mean stroke thickness of ink a at a level: twice its area over its outline's length"""
+    import cv2
+    m = (a > level).astype(np.uint8)
+    cs, _ = cv2.findContours(m, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+    per = sum(cv2.arcLength(c, True) for c in cs)
+    return 2 * float(m.sum()) / per if per else 0.0
+
+
+def to_thickness(im, T):
+    """im at the level of its ink (from 0.3 to 0.7) whose strokes are T thick, that level made 0.5"""
+    lo, hi = 0.3, 0.7                       # thickness falls as the level rises
+    for _ in range(20):
+        mid = (lo + hi) / 2
+        if thickness(im.ink, mid) > T: lo = mid
+        else: hi = mid
+    return at_level(im, (lo + hi) / 2), (lo + hi) / 2
+
+
+def at_level(im, lv):
+    return Img(np.clip(im.ink * 0.5 / lv, 0, 1).astype(np.float32), im.x0, im.top)
+
+
 def build(face):
     data = pickle.load(open(os.path.join(BUILD, f'occ-{face}.pkl'), 'rb'))
     p = float(np.median([q for q, _ in data['pitches']])); pitch = data['pitches'][0][1]
     k = ADV / p                                   # font units per scan pixel
     by = {}
-    for o in data['occ']: by.setdefault(o['ch'], []).append(o)
+    for o in data['occ']:
+        if o['ch'] in OMIT.get(face, '') or NOT_FROM.get((face, o['ch'])) == o['scan']: continue
+        by.setdefault(o['ch'], []).append(o)
     glyphs, adv, counts = {}, {}, {}
     ims = {}
     for ch, occs in by.items():
+        # a coarse print (Polygo's brochure, at a quarter of the resolution) only for a character with no other
+        occs = [o for o in occs if o.get('hi', True)] or occs
         occs = register(clean(occs), k); counts[ch] = len(occs)
         ims[ch] = average(occs, k)
+    if face in STROKE_FROM:
+        T = float(np.median([thickness(place(o, k).ink) for o in data['occ']
+                             if o['scan'] == STROKE_FROM[face] and o['ch'].isalnum()]))
+        levels = {}
+        for ch in ims:
+            if ch.isalnum(): ims[ch], levels[ch] = to_thickness(ims[ch], T)
+        # the signs, whose strokes are too short to measure (dots, commas), at the letters' median level
+        lv = float(np.median(list(levels.values())))
+        for ch in ims:
+            if not ch.isalnum(): ims[ch] = at_level(ims[ch], lv)
     for frac, src in NUMERATOR_FROM.get(face, {}).items():
         ims[frac] = numerator_from(ims[frac], ims[src])
     for ch, im in ims.items():

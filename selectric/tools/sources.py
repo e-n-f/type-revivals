@@ -172,3 +172,57 @@ _PP2 = ['IBM PRINTING AND PUBLISHING 2 Type is designed for applica-',
         'it is identified as REI-X·4 by Recognition Equipment Inc.']
 FACES['PrintingPublishing2'] = [(A5, X + (5588, 6250), 10, para(*_PP2, symbols=OCR_SYM['PrintingPublishing2'])),
                                 (C4, XC + (5557, 6200), 10, para(*_PP2, symbols=OCR_SYM['PrintingPublishing2']))]
+
+# ------------------------------------------------------------------------------------------------ Polygo
+# Polygo Pica and Polygo Elite, from three sources, none at 600 dpi: each block is resampled (bicubic) to 600 dpi
+# before it is read, by a first guess at the factor here, refined from the pitch found there.
+#  d: "IBM Selectric Typestyles: the element of choice", pages 6 and 11 (about 150 dpi): a paragraph and the
+#     keyboard, its two halves typed with a space between keys.  Too coarse to use where a finer print is
+#     found (hi False).
+#  e: a German specimen sheet, "Schriften zu Kugelkopfschreibmaschinen IBM 82 / 82 C / 96 / 96 C", the
+#     10-pitch page and the 12-pitch one (300 dpi): figures and three lines of German.
+#  f: a print of each face's German element (GE 982), all its characters in the order of the ball, on green
+#     paper (240 and 290 dpi).  The reference print for its characters.
+RESAMPLE = {'selectric-d-0006.jp2': 4.0, 'selectric-d-0011.jp2': 4.17, 'selectric-e-10.jpg': 2.0,
+            'selectric-e-12.jpg': 2.0, 'selectric-f-polygo-pica.jpg': 2.5, 'selectric-f-polygo-elite.jpg': 2.08}
+LO, REF, TEXT = dict(ref='none', hi=False), dict(ref='all', tall=0.5), dict(ref='none')
+KEYS_L = ['1 2 3 4 5 6 7 8 9 0 = ¼', "q w e r t y u i o p '", 'a s d f g h j k l - ;', 'z x c v b n m , . ½']
+KEYS_R = ['+ * / @ £ $ & ¾ ( ) ? !', 'Q W E R T Y U I O P "', 'A S D F G H J K L _ :', 'Z X C V B N M , . %']
+# the element: its underscore (first in the fourth line) is struck twice, the second a line lower: not used
+ELEMENT = ['§/(&"Z%\')=;', 'BHKENTLCDUX', 'WSIÄ!ÜOARVM', '·YQPÖJ:?`FG',
+           '90652z48731', 'bhkentlcdux', 'wsiä.üoarvm', '-yqpöjß,´fg']
+FACES['PolygoPica'] = [
+    ('selectric-f-polygo-pica.jpg', (0, 278, 0, 380), 10, ELEMENT, REF),
+    ('selectric-e-10.jpg', (480, 850, 1418, 1650), 10, ['1234567890'], TEXT),
+    ('selectric-e-10.jpg', (855, 2350, 1418, 1650), 10, [
+        'Welche Schriftart gefällt Ihnen? Mehrere? Kein',
+        'Problem. Sie können die Kugelköpfe und damit die',
+        'Schrift mit einem Handgriff wechseln.'], TEXT),
+    ('selectric-d-0006.jp2', (255, 1120, 1245, 1468), 10, [
+        'Polygo Pica type is a variation of the basic Pica style.',
+        'The slightly squared design provides a pleasantly',
+        'distinctive and legible style, ideal for correspondence',
+        'and reports.',
+        'There is a wide range of IBM typefaces for various appli-',
+        'cations. Each typeface is designed for maximum clarity',
+        'and legibility.'], LO),
+    ('selectric-d-0006.jp2', (255, 615, 1475, 1590), 10, KEYS_L, LO),
+    ('selectric-d-0006.jp2', (725, 1085, 1475, 1590), 10, KEYS_R, LO)]
+FACES['PolygoElite'] = [
+    # (its characters are an eighth smaller for their spacing than the sheet's and the brochure's, in every letter
+    # and figure the sheet shows: typed at 10 pitch, it seems, though it's a 12-pitch element)
+    ('selectric-f-polygo-elite.jpg', (0, 278, 0, 380), 12, ELEMENT, dict(REF, scale=1.13)),
+    ('selectric-e-12.jpg', (540, 850, 1198, 1404), 12, ['1234567890'], TEXT),
+    ('selectric-e-12.jpg', (855, 2350, 1198, 1404), 12, [
+        'Welche Schriftart gefällt Ihnen? Mehrere? Kein Problem.',
+        'Sie können die Kugelköpfe und damit die Schrift mit einem',
+        'Handgriff wechseln.'], TEXT),
+    # (the brochure's Polygo Elite page is a halftone)
+    ('selectric-d-0011.jp2', (10, 820, 745, 912), 12, [
+        'Polygo Elite type is a variation of the basic Elite style. The',
+        'slightly squared design provides a pleasantly distinctive and',
+        'legible style, ideal for correspondence and reports.',
+        'There is a wide range of IBM typefaces for various applications.',
+        'Each typeface is designed for maximum clarity and legibility.'], dict(LO, blur=0.6)),
+    ('selectric-d-0011.jp2', (10, 310, 922, 1035), 12, KEYS_L, dict(LO, H=55, tall=0.5, blur=0.6)),
+    ('selectric-d-0011.jp2', (485, 785, 922, 1035), 12, KEYS_R, dict(LO, H=55, blur=0.6))]
