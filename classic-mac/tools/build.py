@@ -32,17 +32,19 @@ Image.MAX_IMAGE_PIXELS = None
 
 PX = 50                                   # font units per bitmap pixel
 VERSIONS = {'athens': '1.004', 'chicago': '1.004', 'geneva': '1.003', 'monaco': '1.005', 'london': '1.000',
-            'boston': '1.000', 'toronto': '1.000'}
+            'boston': '1.000', 'toronto': '1.000', 'newyork12': '1.006', 'newyork18': '1.000'}
 # the size the Mac's menus gave the bitmap font, in points: its em, at 72 dpi, in pixels (the strike's 22 px are
 # its ascender and descender), so that set at 18 pt Athens HD matches Athens 18
 SIZE = {'athens': 18, 'chicago': 12, 'geneva': 12, 'monaco': 12, 'london': 18, 'boston': 20,
-        'toronto': 12}
+        'toronto': 12, 'newyork12': 12, 'newyork18': 18}
 NAMES = {'athens': 'Athens HD', 'chicago': 'Chicago HD', 'geneva': 'Geneva HD', 'monaco': 'Monaco HD',
-         'london': 'London HD', 'boston': 'Boston HD', 'toronto': 'Toronto HD'}
+         'london': 'London HD', 'boston': 'Boston HD', 'toronto': 'Toronto HD',
+         'newyork12': 'New York 12 HD', 'newyork18': 'New York 18 HD'}
 ORIGINAL = {'athens': ('Athens', 'Susan Kare', 1984), 'chicago': ('Chicago', 'Susan Kare', 1984),
             'geneva': ('Geneva', 'Susan Kare', 1984), 'monaco': ('Monaco', 'Susan Kare', 1984),
             'london': ('London', 'Susan Kare', 1984), 'boston': ('Boston', 'Charles Maurer', '1984–1985'),
-            'toronto': ('Toronto', 'Susan Kare', 1984)}
+            'toronto': ('Toronto', 'Susan Kare', 1984), 'newyork12': ('New York', 'Susan Kare', 1984),
+            'newyork18': ('New York', 'Susan Kare', 1984)}
 # Characters the sheet names by their Mac control codes, at their Unicode places: Chicago's command key, check
 # mark, diamond and Apple logo (the logo where Apple's own fonts put it, in the Private Use Area). The OS X
 # .dfont keeps them at Mac OS Roman 0xD9-0xDC instead, in the places of Ÿ ⁄ ¤ ‹.
@@ -66,7 +68,7 @@ SIGMA = 1.5                               # smoothing of the traced ink, in font
 # glyphs come out with a little less ink than their bitmaps (the pixels' corners rounded, the steps of diagonals
 # cut); each font is thickened by as much as gives it its bitmap's ink, over A-Z, a-z and 0-9 (tools/weight.py)
 LIGHTEN = {'athens': -1, 'chicago': -1, 'geneva': -2, 'monaco': -3, 'london': -5, 'boston': 1,
-           'toronto': -2}
+           'toronto': -2, 'newyork12': -2, 'newyork18': -1}
 # Accented letters whose accent the upscaling got wrong: Geneva 12's acute, grave and dieresis are two or three
 # pixels, and on the sheet á à é came out as circumflexes, ä and ï as broken marks. Each takes the accent of a
 # letter the sheet gets right whose bitmap accent has the same pixels (reaccent())
@@ -78,6 +80,14 @@ MONO = {'monaco': 7}
 # Sheets whose upscaling textured the strokes (Boston's diagonals are hatched, lighter in flecks by their edges):
 # dents and holes narrower than this many font units a side are filled before tracing, or they come out chips
 CLOSE = {'boston': 4}
+# Letters the upscaling drew too large: New York 12's a (and so its accented a's and æ) came out reaching from 7 to
+# 343 font units, where c, e and o reach from 20 to 333 and the flat-topped x from 12 to 339; its bitmap is 7
+# pixels high, as theirs are. Its body is squeezed from the one span (font units, as traced) to the other, and an
+# accent over it moved down with it
+SQUEEZE = {'newyork12': ('aàáâãäåæ', (7, 343), (11, 333))}
+# Glyphs the upscaling drew thinner than the rest, thickened this many more font units a side: New York 12's J,
+# whose stem came out 4 units thinner than I's, though both are a pixel wide in the bitmap
+THICKER = {'newyork12': {'J': 2}}
 # The fonts' descriptions (the name table's), where not a classic Mac font's
 DESCRIPTION = {}
 
@@ -132,6 +142,7 @@ def glyphs(font):
             disc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * CLOSE[font] + 1,) * 2)
             ink = cv2.erode(cv2.dilate(ink, disc), disc)
         r = LIGHTEN.get(font, 0)
+        if r: r -= THICKER.get(font, {}).get(g['char'], 0)
         if r:
             disc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * abs(r) + 1,) * 2)
             if r > 0:
@@ -149,6 +160,10 @@ def glyphs(font):
         dx, dy = (x0 - ox) * f, (oy - y0) * f                # the crop's top left corner, from the origin
         contours = [[(s[0],) + tuple((p[0] + dx, p[1] + dy) for p in s[1:]) for s in c]
                     for c in trace.trace(ink, SIGMA)]
+        if g['char'] in SQUEEZE.get(font, ('',))[0]:
+            _, (a, b), (c, d) = SQUEEZE[font]
+            y = lambda v: c + (v - a) * (d - c) / (b - a) if v < b else v - (b - d)
+            contours = [[(s[0],) + tuple((p[0], y(p[1])) for p in s[1:]) for s in cn] for cn in contours]
         out[g['char']] = (contours, g['source']['advance'] * PX)
     return out
 

@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 DFONT = {'athens': 'Athens_22.dfont', 'chicago': 'Chicago_15.dfont', 'geneva': 'Geneva_15.dfont',
          'monaco': 'Monaco_15.dfont', 'london': 'London_20.dfont',
-         'boston': 'Boston_20.dfont', 'toronto': 'Toronto_15.dfont'}
+         'boston': 'Boston_20.dfont', 'toronto': 'Toronto_15.dfont', 'newyork12': 'NewYork_15.dfont', 'newyork18': 'NewYork_21.dfont'}
 
 
 def sfnt(font):
