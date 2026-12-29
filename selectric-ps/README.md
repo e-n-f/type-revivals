@@ -67,7 +67,7 @@ The fonts have 100 font units to the 1/60-inch unit, so 6000 to the inch: at 100
 the scans show, but for the parentheses and brackets, which are centred in theirs. They are seen only in the
 lines of signs, always in the same order, where the scan fixes where their ink falls but not where their cells
 begin: the fit put both parentheses about 3/4 unit right of centre in every face, and both brackets about as
-far left, off balance around a word (`CENTRE` in `tools/build.py`). The fonts are at version 1.001.
+far left, off balance around a word (`CENTRE` in `tools/build.py`). The fonts are at version 1.002.
 
 Every face has the same widths. Fitted face by face, the seven faces on the Electronic 50's page come out
 with the same table, to within a stray unit on a character seen in only one or two places; the machine
@@ -128,6 +128,16 @@ python3 tools/specimen.py    # specimen/compare-<Face>.png, specimen/specimen.pn
    more). The catalogue's prints sit a little differently in their cells and print lighter and a little
    smaller than the page's, so they are used only for characters the page doesn't show. The average is traced
    (`common/trace.py`).
+6. **Levelling** (`common/level.py`). Most characters are averaged from only a few prints, each a few units high or
+   low on its line, and set together they made a wavy line. Each letter and figure is moved up or down: one with a
+   flat foot onto the line of the face's flat feet; any other by the mean of its bottom's and top's distances from
+   the median of its class (round bottoms, pointed bottoms, capitals' tops, x-height, ascenders, figures). In a
+   face with old-style figures (its 3 5 7 9 hanging below the line) those figures are measured against one another.
+   An edge more than 40 units from its class's line is taken for the design's, not the print's (the 9 of Selectric
+   PS Modern and Executive Modern, which hangs below their other figures), and isn't followed; where the bottom and
+   top disagree by more than 25 units, the bottom is followed. A V, W, v or w follows its flat top serifs rather
+   than its thin, smudged point, unless that would leave the point floating above the others'. An N, whose corners
+   can be points past the line above and below (Executive Modern's), is centred between its ends.
 
 `specimen/compare-<Face>.png` sets each of the page's lines in the font under the scan, from the same left
 edge: the lines run to the same length.

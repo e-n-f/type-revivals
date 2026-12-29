@@ -9,10 +9,11 @@ Every character is 600 font units wide, at 1000 to the em: a 10-pitch face set a
 10 pt, or a 15-pitch face at 8 pt, prints at the typewriter's own size (1/10, 1/12 or 1/15 inch to the character).  A character keeps the
 place in its cell the scans show: x = 0 at the cell's centre on the scan is x = 300 in the font.
 """
-import sys, os, json, pickle, numpy as np
+import sys, os, json, pickle, numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', '..', 'common'))
 import trace
+from level import level
 from fontio import draw, autohint
 from glyphs import Img, place
 import sources as S
@@ -27,13 +28,14 @@ ROOT = os.path.join(HERE, '..')
 BUILD = os.path.join(ROOT, 'build')
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
-VERSIONS = {f: '1.003' for f in S.FACES}
-VERSIONS.update(ANSIOCR='1.003', AN3360='1.002', BookfaceAcademic72='1.004', LargeElite72='1.004',
-                PrintingPublishing2='1.001', PolygoPica='1.000', PolygoElite='1.000')
-VERSIONS.update(Courier12Italic='1.004', LightItalic='1.004')   # full names without "Italic Italic"
+# (one version up for the levelling of every face but Script and Olde World: common/level.py)
+VERSIONS = {f: '1.004' for f in S.FACES}
+VERSIONS.update(ANSIOCR='1.004', AN3360='1.003', BookfaceAcademic72='1.005', LargeElite72='1.005',
+                PrintingPublishing2='1.002', PolygoPica='1.001', PolygoElite='1.001', Script='1.003')
+VERSIONS.update(Courier12Italic='1.005', LightItalic='1.005')   # full names without "Italic Italic"
 NEW = ['AutoElite', 'OCRB', 'OratorLA', 'Presentor', 'PrintingPublishing3', 'Artisan10', 'Courier15', 'Gothic15',
        'Prestige15', 'Micro', 'OldeWorld', 'Rhetoric']
-VERSIONS.update({f: '1.000' for f in NEW})       # from the later catalogues
+VERSIONS.update({f: '1.001' for f in NEW}, OldeWorld='1.000')       # from the later catalogues
 NAMES = {'Advocate': 'Advocate', 'BookfaceAcademic72': 'Bookface Academic 72', 'Courier72': 'Courier 72',
          'Delegate': 'Delegate', 'Pica72': 'Pica 72', 'PrestigePica72': 'Prestige Pica 72', 'Adjutant': 'Adjutant',
          'Artisan12': 'Artisan 12', 'Courier12': 'Courier 12', 'Courier12Italic': 'Courier 12 Italic',
@@ -48,6 +50,11 @@ NAMES = {'Advocate': 'Advocate', 'BookfaceAcademic72': 'Bookface Academic 72', '
          'Rhetoric': 'Rhetoric'}
 ITALIC = {'Courier12Italic': -12.0, 'LightItalic': -12.0, 'Script': -10.0}
 CAPS_ONLY = {'Manifold72'}            # the lower-case keys type the capitals
+# Faces not levelled on their lines (common/level.py): Script's joined letters and Olde World's blackletter have no
+# flat feet or tops to level by
+UNLEVELLED = {'Script', 'OldeWorld'}
+# Faces whose lower-case keys type small capitals (or capitals), levelled on their own lines
+SMALL_CAPS = {'AN3360', 'Orator', 'Rhetoric'} | CAPS_ONLY
 UPM, ADV = 1000, 600
 SIGMA = 0.6                           # smoothing of the traced ink, in pixels of the scan
 MAXSHIFT = 120                        # the largest correction registration may make, in font units (10 px)
@@ -195,6 +202,40 @@ STROKE_FROM = {'PolygoPica': 'selectric-e-10.jpg', 'PolygoElite': 'selectric-e-1
 OMIT = {'PolygoElite': '$@£*+¼½¾'}
 # Prints not used for a character: the hyphen of Polygo Pica's element print, a short oval twice as thick as
 # the hyphens of the brochure's text and keyboard.  (Polygo Elite's brochure is a halftone, its hyphens too faint)
+# Faces whose capitals are all of one height by design (OCR B, a standard drawn for machine reading), each print
+# scaled about its foot to its group's median height: their prints varied by 5 % (D 569 units, T 628)
+EVEN_CAPS = {'OCRB'}
+CAP_GROUPS = ('ABDEFHIKLMNPRTXYZ', 'CGOS')      # flat-topped and flat-footed; round at both ends
+
+
+def scaled(im, f):
+    """im scaled by f about the middle of its ink's foot"""
+    b = im.bbox(); H, W = im.ink.shape
+    pad = int(np.ceil(max(H, W) * max(0.0, f - 1))) + 2
+    cx, cy = (b[0] + b[2]) / 2 - im.x0 + pad, im.top - b[1] + pad
+    M = np.float32([[f, 0, cx * (1 - f)], [0, f, cy * (1 - f)]])
+    ink = np.pad(im.ink, pad)
+    return Img(cv2.warpAffine(ink, M, (ink.shape[1], ink.shape[0]), flags=cv2.INTER_LINEAR), im.x0 - pad, im.top + pad)
+
+
+def even_caps(ims):
+    """ims with each CAP_GROUPS capital scaled to its group's median height"""
+    for group in CAP_GROUPS:
+        hs = {c: ims[c].bbox()[3] - ims[c].bbox()[1] for c in group if c in ims}
+        if len(hs) < 3: continue
+        med = float(np.median(list(hs.values())))
+        for c, h in hs.items(): ims[c] = scaled(ims[c], med / h)
+    return ims
+
+
+# A character moved across its cell (font units, right): AN3 360's small capital j sat 45 units right of its J,
+# where its other small capitals sit within a few units of their capitals; Prestige Elite 72's t 70 units left
+# of where Prestige Pica 72's sits
+SHIFT = {('AN3360', 'j'): -45, ('PrestigeElite72', 't'): 65}
+# A character moved down after levelling (font units), where its levelling class misleads: OCR B's Q, whose bowl
+# stands off the baseline and whose tail ends on it, as its prints show, had been levelled by its top to 26
+# units over the line
+DROP = {('OCRB', 'Q'): 26}
 NOT_FROM = {('PolygoPica', '-'): 'selectric-f-polygo-pica.jpg'}
 
 
@@ -222,6 +263,26 @@ def at_level(im, lv):
     return Img(np.clip(im.ink * 0.5 / lv, 0, 1).astype(np.float32), im.x0, im.top)
 
 
+# Letters and figures with no dot or mark of their own: a small or faint piece of ink wholly above or below the
+# letter is a speck of the page (a smudge above OCR B's X), not part of it
+UNDOTTED = set('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghklmnopqrstuvwxyz0123456789')
+
+
+def unspecked(im):
+    """im without small or faint pieces (under a twentieth of its ink, or never above 60 % ink) lying wholly
+    above or below its largest piece"""
+    # (pieces at a third of full ink: a speck at half ink exactly, which the tracer outlines, counts)
+    ps = im.parts(1 / 3)
+    if len(ps) < 2: return im
+    main = ps[0].bbox(1 / 3); total = float((im.ink > 1 / 3).sum())
+    keep = [q for q in ps[1:] if not (((q.ink > 1 / 3).sum() < total / 20 or q.ink.max() <= 0.6)
+                                      and (q.bbox(1 / 3)[1] >= main[3] or q.bbox(1 / 3)[3] <= main[1]))]
+    if len(keep) == len(ps) - 1: return im
+    ink = ps[0].ink.copy()
+    for q in keep: ink = np.maximum(ink, q.ink)
+    return Img(ink, im.x0, im.top)
+
+
 def build(face):
     data = pickle.load(open(os.path.join(BUILD, f'occ-{face}.pkl'), 'rb'))
     p = float(np.median([q for q, _ in data['pitches']])); pitch = data['pitches'][0][1]
@@ -247,13 +308,23 @@ def build(face):
         lv = float(np.median(list(levels.values())))
         for ch in ims:
             if not ch.isalnum(): ims[ch] = at_level(ims[ch], lv)
+    if face in EVEN_CAPS: ims = even_caps(ims)
     for frac, src in NUMERATOR_FROM.get(face, {}).items():
         ims[frac] = numerator_from(ims[frac], ims[src])
     for ch, im in ims.items():
+        if ch in UNDOTTED and face not in UNLEVELLED and unspecked(im) is not im:
+            im = unspecked(im); print(f'   {ch}: a speck removed')
         segs = trace.trace(im.ink, SIGMA * k)
-        glyphs[gname(ch)] = [[(s[0],) + tuple((q[0] + im.x0 + ADV / 2, q[1] + im.top) for q in s[1:]) for s in c]
-                             for c in segs]
+        x0 = im.x0 + ADV / 2 + SHIFT.get((face, ch), 0)
+        glyphs[gname(ch)] = [[(s[0],) + tuple((q[0] + x0, q[1] + im.top) for q in s[1:]) for s in c] for c in segs]
         adv[gname(ch)] = ADV
+    if face not in UNLEVELLED:
+        moved = level(glyphs, gname, small_caps=face in SMALL_CAPS)
+        print('   levelled:', ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 5))
+    for (f, ch), dy in DROP.items():
+        if f == face and gname(ch) in glyphs:
+            glyphs[gname(ch)] = [[(s[0],) + tuple((q[0], q[1] - dy) for q in s[1:]) for s in c]
+                                 for c in glyphs[gname(ch)]]
     glyphs['space'] = []; adv['space'] = ADV
     glyphs['.notdef'] = [[('L', (100, 0), (100, 600)), ('L', (100, 600), (500, 600)), ('L', (500, 600), (500, 0)),
                           ('L', (500, 0), (100, 0))]]

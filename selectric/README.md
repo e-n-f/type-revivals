@@ -47,8 +47,9 @@ on a 15-pitch one. The fonts are monospaced to match, so text set in them lines 
 
 The files are `fonts/otf/Selectric<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/Selectric<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px), with `-Italic` for Courier
-12 Italic, Light Italic and Script. The text faces are at version 1.003 (Bookface Academic 72, Large Elite 72, Courier 12 Italic and Light Italic
-at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002, Printing and Publishing 2 at 1.001, and Polygo Pica, Polygo Elite and the twelve later faces at 1.000. The sources are listed in
+12 Italic, Light Italic and Script. The text faces are at version 1.004 (Bookface Academic 72, Large Elite 72, Courier 12 Italic and Light Italic
+at 1.005; Script at 1.003), ANSI OCR at 1.004, AN3 360 at 1.003, Printing and Publishing 2 at 1.002, Polygo Pica, Polygo Elite and
+the twelve later faces at 1.001, but Olde World at 1.000. The sources are listed in
 [`scans/README.md`](scans/README.md).
 
 <!-- downloads -->
@@ -252,6 +253,23 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    contour traced into Bézier curves. A print is dropped if it has much less ink than the character's fullest
    print (one printing's Scribe figures are broken), if it lies far from where the others sit in their cells, or
    (from a paragraph) if it doesn't look like the character's alphabet-line print.
+   **Levelling** (`common/level.py`). Most characters are averaged from only a few prints, each a few units high or
+   low on its line, and set together they made a wavy line. Each letter and figure is moved up or down: one with a
+   flat foot onto the line of the face's flat feet; any other by the mean of its bottom's and top's distances from
+   the median of its class (round bottoms, pointed bottoms, capitals' tops, x-height, ascenders, figures). In a
+   face with old-style figures (its 3 5 7 9 hanging below the line) those figures are measured against one another.
+   An edge more than 40 units from its class's line is taken for the design's, not the print's (the 9 of Selectric
+   PS Modern and Executive Modern, which hangs below their other figures), and isn't followed; where the bottom and
+   top disagree by more than 25 units, the bottom is followed. A V, W, v or w follows its flat top serifs rather
+   than its thin, smudged point, unless that would leave the point floating above the others'. An N, whose corners
+   can be points past the line above and below (Executive Modern's), is centred between its ends. A face whose
+   lower- case keys type small capitals (AN3 360, Orator, Rhetoric) or capitals (Manifold 72) levels them on their
+   own lines. A small or faint piece of ink wholly above or below a letter or figure (a smudge above OCR B's X) is
+   taken for a mark on the page and left out. OCR B's capitals, all one height by its standard, are each scaled to
+   their group's height (flat-topped, or round): their prints varied by 5 %. Its Q, whose bowl stands off the
+   baseline and whose tail ends on it, is moved down 26 units after levelling, which had set it by its top. AN3
+   360's j and Prestige Elite 72's t, set off-centre, are moved across their cells. Script and Olde World, with no
+   flat feet or tops to go by, aren't levelled.
 
 3. **Polygo Pica and Polygo Elite** come from coarser sources than the others (d, e and f in
    `scans/README.md`): a paragraph and the keyboard in a brochure at about 150 dpi, a German specimen sheet at

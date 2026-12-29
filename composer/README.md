@@ -7,42 +7,42 @@ fonts are set on the Composer's own unit widths, so text set in them spaces as t
 
 | Font | Recreates | Version |
 |---|---|---|
-| Composer Aldine Roman Regular | Aldine Roman Medium, 12 point (AR-12-M) | 1.000 |
-| Composer Aldine Roman Italic | Aldine Roman Italic, 12 point (AR-12-I) | 1.000 |
-| Composer Aldine Roman Bold | Aldine Roman Bold, 12 point (AR-12-B) | 1.000 |
-| Composer Baskerville Regular | Baskerville Medium, 11 point (BA-11-M) | 1.000 |
-| Composer Baskerville Italic | Baskerville Italic, 11 point (BA-11-I) | 1.000 |
-| Composer Baskerville Bold | Baskerville Bold, 11 point (BA-11-B) | 1.000 |
-| Composer Bodoni Book Regular | Bodoni Book Medium, 12 point (B-12-M) | 1.000 |
-| Composer Bodoni Book Italic | Bodoni Book Italic, 12 point (B-12-I) | 1.000 |
-| Composer Bodoni Book Bold | Bodoni Book Bold, 12 point (B-12-B) | 1.000 |
-| Composer Century Regular | Century Medium, 11 point (C-11-M) | 1.000 |
-| Composer Century Italic | Century Italic, 11 point (C-11-I) | 1.000 |
-| Composer Century Bold | Century Bold, 11 point (C-11-B) | 1.000 |
-| Composer Classified News Regular | Classified News Medium, 10 point (CN-10-M) | 1.000 |
-| Composer Classified News Bold | Classified News Bold, 10 point (CN-10-B) | 1.000 |
-| Composer Copperplate Gothic Regular | Copperplate Gothic Medium, 12 point (CG-12-M) | 1.000 |
-| Composer Journal Roman Regular | Journal Roman Medium, 11 point (J-11-M) | 1.000 |
-| Composer Journal Roman Italic | Journal Roman Italic, 11 point (J-11-I) | 1.000 |
-| Composer Journal Roman Bold | Journal Roman Bold, 11 point (J-11-B) | 1.000 |
-| Composer Journal Roman Bold Italic | Journal Roman Bold Italic, 11 point (J-11-BI) | 1.000 |
-| Composer Press Roman Regular | Press Roman Medium, 11 point (PR-11-M) | 1.000 |
-| Composer Press Roman Italic | Press Roman Italic, 11 point (PR-11-I) | 1.000 |
-| Composer Press Roman Bold | Press Roman Bold, 11 point (PR-11-B) | 1.000 |
-| Composer Press Roman Bold Italic | Press Roman Bold Italic, 11 point (PR-11-BI) | 1.000 |
-| Composer Pyramid Regular | Pyramid Medium, 12 point (P-12-M) | 1.000 |
-| Composer Pyramid Italic | Pyramid Italic, 12 point (P-12-I) | 1.000 |
-| Composer Theme Regular | Theme Medium, 11 point (T-11-M) | 1.000 |
-| Composer Theme Italic | Theme Italic, 11 point (T-11-I) | 1.000 |
-| Composer Theme Bold | Theme Bold, 11 point (T-11-B) | 1.000 |
-| Composer Univers Regular | Univers Medium, 11 point (UN-11-M) | 1.000 |
-| Composer Univers Light | Univers Light, 11 point (UN-11-L) | 1.000 |
-| Composer Univers Italic | Univers Medium Italic, 11 point (UN-11-MI) | 1.000 |
-| Composer Univers Bold | Univers Bold, 11 point (UN-11-B) | 1.000 |
-| Composer Univers Condensed Regular | Univers Condensed Medium, 11 point (UN-11-MC) | 1.000 |
-| Composer Univers Condensed Italic | Univers Condensed Medium Italic, 11 point (UN-11-MIC) | 1.000 |
-| Composer Univers Condensed Bold | Univers Condensed Bold, 11 point (UN-11-BC) | 1.000 |
-| Composer Univers Condensed Light | Univers Condensed Light, 11 point (UN-11-LC) | 1.000 |
+| Composer Aldine Roman Regular | Aldine Roman Medium, 12 point (AR-12-M) | 1.001 |
+| Composer Aldine Roman Italic | Aldine Roman Italic, 12 point (AR-12-I) | 1.001 |
+| Composer Aldine Roman Bold | Aldine Roman Bold, 12 point (AR-12-B) | 1.001 |
+| Composer Baskerville Regular | Baskerville Medium, 11 point (BA-11-M) | 1.001 |
+| Composer Baskerville Italic | Baskerville Italic, 11 point (BA-11-I) | 1.001 |
+| Composer Baskerville Bold | Baskerville Bold, 11 point (BA-11-B) | 1.001 |
+| Composer Bodoni Book Regular | Bodoni Book Medium, 12 point (B-12-M) | 1.001 |
+| Composer Bodoni Book Italic | Bodoni Book Italic, 12 point (B-12-I) | 1.001 |
+| Composer Bodoni Book Bold | Bodoni Book Bold, 12 point (B-12-B) | 1.001 |
+| Composer Century Regular | Century Medium, 11 point (C-11-M) | 1.001 |
+| Composer Century Italic | Century Italic, 11 point (C-11-I) | 1.001 |
+| Composer Century Bold | Century Bold, 11 point (C-11-B) | 1.001 |
+| Composer Classified News Regular | Classified News Medium, 10 point (CN-10-M) | 1.001 |
+| Composer Classified News Bold | Classified News Bold, 10 point (CN-10-B) | 1.001 |
+| Composer Copperplate Gothic Regular | Copperplate Gothic Medium, 12 point (CG-12-M) | 1.001 |
+| Composer Journal Roman Regular | Journal Roman Medium, 11 point (J-11-M) | 1.001 |
+| Composer Journal Roman Italic | Journal Roman Italic, 11 point (J-11-I) | 1.001 |
+| Composer Journal Roman Bold | Journal Roman Bold, 11 point (J-11-B) | 1.001 |
+| Composer Journal Roman Bold Italic | Journal Roman Bold Italic, 11 point (J-11-BI) | 1.001 |
+| Composer Press Roman Regular | Press Roman Medium, 11 point (PR-11-M) | 1.001 |
+| Composer Press Roman Italic | Press Roman Italic, 11 point (PR-11-I) | 1.001 |
+| Composer Press Roman Bold | Press Roman Bold, 11 point (PR-11-B) | 1.001 |
+| Composer Press Roman Bold Italic | Press Roman Bold Italic, 11 point (PR-11-BI) | 1.001 |
+| Composer Pyramid Regular | Pyramid Medium, 12 point (P-12-M) | 1.001 |
+| Composer Pyramid Italic | Pyramid Italic, 12 point (P-12-I) | 1.001 |
+| Composer Theme Regular | Theme Medium, 11 point (T-11-M) | 1.001 |
+| Composer Theme Italic | Theme Italic, 11 point (T-11-I) | 1.001 |
+| Composer Theme Bold | Theme Bold, 11 point (T-11-B) | 1.001 |
+| Composer Univers Regular | Univers Medium, 11 point (UN-11-M) | 1.001 |
+| Composer Univers Light | Univers Light, 11 point (UN-11-L) | 1.001 |
+| Composer Univers Italic | Univers Medium Italic, 11 point (UN-11-MI) | 1.001 |
+| Composer Univers Bold | Univers Bold, 11 point (UN-11-B) | 1.001 |
+| Composer Univers Condensed Regular | Univers Condensed Medium, 11 point (UN-11-MC) | 1.001 |
+| Composer Univers Condensed Italic | Univers Condensed Medium Italic, 11 point (UN-11-MIC) | 1.001 |
+| Composer Univers Condensed Bold | Univers Condensed Bold, 11 point (UN-11-BC) | 1.001 |
+| Composer Univers Condensed Light | Univers Condensed Light, 11 point (UN-11-LC) | 1.001 |
 
 The files are `fonts/otf/Composer<Typeface>-<Style>.otf` (cubic outlines, unhinted) and
 `fonts/ttf/Composer<Typeface>-<Style>.ttf` (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)
@@ -277,6 +277,13 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    have their other sizes' prints averaged in too (`MIXED` in `build.py`); and a letter that stands flat on the
    baseline is set exactly on it (a line's baseline, fitted through its letters' bottoms, can be a pixel or two out
    at a line's end).
+5. **Levelling** (`common/level.py`, shared with the typewriter fonts). Each letter and figure is moved up or down
+   to its line: a flat foot onto the line of the font's flat feet; any other by its bottom's and top's distances
+   from the median of its class (round bottoms, pointed bottoms, capitals' tops, x-height, ascenders, figures).
+   A V, W, v or w follows its flat top serifs rather than its point, and an N is centred between its ends. In the
+   italics, h i k l m n r x z, whose feet end in curves, count as round. Pyramid Italic's U had stood 17 units
+   over its capitals and its W 25 under them, and in every font the U, round at its foot, had been stood on the
+   baseline like a flat letter, about 15 units too high. The fonts are at version 1.001.
 
 Some specimens are spoilt in the scan and not used: the solid paragraph and character set of Univers
 Condensed Medium Italic (UN-11-MIC), whose glyphs come from its 1- and 2-point leaded paragraphs and the 10-point

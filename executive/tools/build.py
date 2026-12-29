@@ -15,6 +15,7 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', '..', 'com
 import trace
 from fontio import draw, autohint
 from glyphs import Img, average, average_imgs, place
+from level import moves as level_moves
 from fontTools.fontBuilder import FontBuilder
 import sources as _S0
 from fontTools.pens.t2CharStringPen import T2CharStringPen
@@ -75,6 +76,8 @@ VERSIONS.update(Arcadia='1.013', BoldFace1='1.015', BoldFaceItalic='1.005', Docu
 VERSIONS.update(Arcadia='1.014', BoldFace1='1.016', BoldFaceItalic='1.006', Documentary='1.014', Modern='1.012')
 # Documentary from D. Stempel AG's foundry IBM-dokument (1960), the face cast on the Executive's widths
 VERSIONS.update(Documentary='1.015')
+# every face one version up: its letters and figures levelled on their lines (common/level.py)
+VERSIONS.update({f: f'{float(v) + 0.001:.3f}' for f, v in VERSIONS.items()})
 
 NAMES = {'Modern': 'Modern', 'Documentary': 'Documentary', 'MidCentury': 'Mid-Century', 'Arcadia': 'Arcadia',
          'Doric': 'Doric', 'BoldFace1': 'Bold Face 1', 'BoldFace2': 'Bold Face 2', 'Charter': 'Charter',
@@ -547,6 +550,17 @@ def mean_stroke(src, chars):
     return area / length if length else None
 
 
+def scaled(img, f):
+    """img scaled by f about the middle of its ink's foot"""
+    b = img.bbox(); H, W = img.ink.shape
+    pad = int(np.ceil(max(H, W) * max(0.0, f - 1))) + 2
+    cx, cy = (b[0] + b[2]) / 2 - img.x0 + pad, img.top - b[1] + pad     # the foot's middle, in pixels
+    ink = np.pad(img.ink, pad)
+    M = np.float32([[f, 0, cx * (1 - f)], [0, f, cy * (1 - f)]])
+    ink = cv2.warpAffine(ink, M, (ink.shape[1], ink.shape[0]), flags=cv2.INTER_LINEAR)
+    return Img(ink, img.x0 - pad, img.top + pad)
+
+
 def reweigh(img, d):
     """img's strokes thickened by d font units a side (thinned, d negative), at its height and width"""
     if d == 0: return img, 0
@@ -573,9 +587,63 @@ def on_s(dollar, s):
     return dollar.shift(0, c(s) - c(dollar))
 
 
+# A descender whose foot printed broken, given the foot of a letter of the same face: Bold Face 2's q lost the
+# right serif of its tail (the catalogue's coarser print shows both), and has the p's
+FOOT_FROM = {'BoldFace2': {'q': 'p'}}
+FOOT = -110          # font units: the foot is the ink below this line, placed by the stem's middle above it
+
+
+def with_foot(im, src):
+    """im with its ink below FOOT replaced by src's, src's stem lined up with im's just above FOOT"""
+    def stem(g):                       # the middle of the ink run nearest the descender's middle, at FOOT + 30
+        r = int(round(g.top - (FOOT + 30))); row = g.ink[r] > 0.5
+        xs = np.nonzero(row)[0]; return g.x0 + (xs[0] + xs[-1]) / 2
+    dx = stem(im) - stem(src)
+    src = src.shift(dx, 0)
+    cut = lambda g, below: Img(np.where(((g.top - np.arange(g.ink.shape[0])) < FOOT)[:, None] == below, g.ink, 0),
+                               g.x0, g.top)
+    return cut(im, False).union(cut(src, True))
+
+
+# A single print turned on its page, turned upright (degrees, counterclockwise; the angle that makes its stems
+# most upright): Documentary's N, from the Stempel typed page, leaned 0.3 degrees to the left (its H 0);
+# Secretarial's P 1.5 degrees to the right
+TURNED = {'Documentary': {'N': -0.3}, 'Secretarial': {'P': 1.5}}
+
+
+def turned(im, deg):
+    """im turned by deg degrees (counterclockwise) about its ink's middle"""
+    b = im.bbox(); h, w = im.ink.shape; pad = int(0.02 * max(h, w)) + 2
+    ink = np.pad(im.ink, pad)
+    c = ((b[0] + b[2]) / 2 - im.x0 + pad, im.top - (b[1] + b[3]) / 2 + pad)
+    M = cv2.getRotationMatrix2D(c, deg, 1.0)
+    return Img(cv2.warpAffine(ink, M, (ink.shape[1], ink.shape[0]), flags=cv2.INTER_LINEAR), im.x0 - pad,
+               im.top + pad)
+
+
+# Letters centred in their slugs, not by their fitted offsets
+SYMMETRIC = set('AHIMNOTUVWXYovwxy')
+# A capital from a single print too small for its face, scaled to its capitals' height (Charter's W, from a
+# typed page, was 9 % short)
+TO_CAP_HEIGHT = {'Charter': 'W'}
+
+
 def build(face):
     G, srcs = glyph_images(face)
     notes = []
+    for ch, deg in TURNED.get(face, {}).items():
+        G[ch] = dict(G[ch], img=turned(G[ch]['img'], deg)); notes.append(f'{ch} turned {deg:+.1f} degrees')
+    for ch, src in FOOT_FROM.get(face, {}).items():
+        G[ch] = dict(G[ch], img=with_foot(G[ch]['img'], G[src]['img'])); notes.append(f"{ch}'s foot from {src}")
+    for ch in TO_CAP_HEIGHT.get(face, ''):
+        hs = [G[c]['img'].bbox() for c in 'EFHIKLNT' if c in G]
+        f = float(np.median([b[3] - b[1] for b in hs])) / (G[ch]['img'].bbox()[3] - G[ch]['img'].bbox()[1])
+        G[ch] = dict(G[ch], img=scaled(G[ch]['img'], f)); notes.append(f'{ch} scaled {f:.3f} to the capitals')
+    # each letter and figure levelled on its line: most are averaged from few prints, each a little high or low
+    # (Arcadia's V sat 25 units below its U and W)
+    moved = level_moves(lambda c: (G[c]['img'].bbox()[1], G[c]['img'].bbox()[3]) if c in G else None)
+    for c, dy in moved.items(): G[c] = dict(G[c], img=G[c]['img'].shift(0, dy))
+    notes.append('levelled: ' + ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 5))
     xh = top_of(G['x']['img']); cap = top_of(G['H']['img'])
     # ( and ) are one another turned round, where the source shows only one, or one is spoiled (TURN)
     for a, b in (('(', ')'), (')', '(')):
@@ -652,12 +720,16 @@ def build(face):
         features.append((feat, label, [(gname(a), gname(b)) for a, b in subs]))
         notes.append(f'{feat}: {len(subs)} alternates from {src}, strokes {thick} units heavier')
 
-    # outlines: each glyph's ink centre at the centre of its slug, moved by the fitted offset
+    # outlines: each glyph's ink centre at the centre of its slug, moved by the fitted offset (a symmetric
+    # letter centred: its fitted offset, up to a quarter of a unit, is the noise of a few prints, and set it
+    # wandered against its neighbours: Bold Face 1's X right, its v left)
     glyphs, adv = {}, {}
     for ch, g in G.items():
         a = int(round(g['units'] * g['src'].unit))
         im = g['img']; b = im.bbox()
-        im = im.shift(a / 2 + g['off'] - (b[0] + b[2]) / 2, 0)
+        if ch == 'y':                          # centred by its arms, above its tail
+            b = Img(im.ink[:max(1, int(im.top))], im.x0, im.top).bbox()
+        im = im.shift(a / 2 + (0 if ch in SYMMETRIC else g['off']) - (b[0] + b[2]) / 2, 0)
         ink = im.ink
         if g['src'].name in TRACE_LEVEL:      # (and nicks of a scan pixel closed: the scan's dropouts)
             r = max(1, int(round(g['src'].k)))
