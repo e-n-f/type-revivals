@@ -13,6 +13,7 @@ notes on its sources.
 | [`selectric/`](selectric/) | Selectric Courier 72, Prestige Elite 72, Letter Gothic, Orator, Script, ANSI OCR, Courier 15, OCR B and 29 more, monospaced | The Selectric typewriter's type-style brochures (IBM, 1972) and later catalogues (about 1980) |
 | [`selectric-ps/`](selectric-ps/) | Selectric PS Arcadia, Boldface, Boldface Italic, Essay, Essay Italic, Modern, Thesis, Title, on their 1/60-inch widths | The proportional-spacing elements of the Mag Card Executive, Electronic 50 and Selectric System/2000 (IBM, about 1980) |
 | [`composer/`](composer/) | Composer Aldine Roman, Baskerville, Bodoni Book, Century, Classified News, Copperplate Gothic, Journal Roman, Press Roman, Pyramid, Theme, Univers and Univers Condensed, in their Composer styles (36 fonts) | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
+| [`underwood/`](underwood/) | Underwood Bulletin, Giant Primer, Distinctive Pica, Esteem Elite, Microtype, Elite Gothic, Pica Victoria, Monza Script, Condensed Microtype and 26 more, monospaced | Olivetti Underwood's typewriter type-style catalogue (about 1970) |
 | [`classic-mac/`](classic-mac/) | Athens HD, Chicago HD, Geneva HD, Monaco HD, New York 12 HD, New York 18 HD and three more | High-resolution recreations of the early Macintosh's bitmap fonts, on their metrics |
 | [`x11/`](x11/) | Fixed HD | A high-resolution recreation of the X Window System's bitmap font Fixed 6x13, on its metrics |
 
@@ -358,6 +359,113 @@ notes on its sources.
 
 **Composer Univers Condensed Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/otf/ComposerUniversCondensed-Light.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/composer/fonts/ttf/ComposerUniversCondensed-Light.ttf)  
 ![Composer Univers Condensed Light](composer/specimen/fonts/ComposerUniversCondensed-Light.png)
+
+### Underwood
+
+**Underwood Bulletin**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodBulletin-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodBulletin-Regular.ttf)  
+![Underwood Bulletin](underwood/specimen/fonts/UnderwoodBulletin-Regular.png)
+
+**Underwood Comet**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodComet-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodComet-Regular.ttf)  
+![Underwood Comet](underwood/specimen/fonts/UnderwoodComet-Regular.png)
+
+**Underwood Condensed Microtype**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodCondensedMicrotype-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodCondensedMicrotype-Regular.ttf)  
+![Underwood Condensed Microtype](underwood/specimen/fonts/UnderwoodCondensedMicrotype-Regular.png)
+
+**Underwood Microtype**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodMicrotype-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodMicrotype-Regular.ttf)  
+![Underwood Microtype](underwood/specimen/fonts/UnderwoodMicrotype-Regular.png)
+
+**Underwood Distinctive Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodDistinctiveElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodDistinctiveElite-Regular.ttf)  
+![Underwood Distinctive Elite](underwood/specimen/fonts/UnderwoodDistinctiveElite-Regular.png)
+
+**Underwood Distinctive Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodDistinctivePica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodDistinctivePica-Regular.ttf)  
+![Underwood Distinctive Pica](underwood/specimen/fonts/UnderwoodDistinctivePica-Regular.png)
+
+**Underwood Elite Correspondence Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodEliteCorrespondenceGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodEliteCorrespondenceGothic-Regular.ttf)  
+![Underwood Elite Correspondence Gothic](underwood/specimen/fonts/UnderwoodEliteCorrespondenceGothic-Regular.png)
+
+**Underwood Elite Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodEliteGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodEliteGothic-Regular.ttf)  
+![Underwood Elite Gothic](underwood/specimen/fonts/UnderwoodEliteGothic-Regular.png)
+
+**Underwood Elite Gothic Heavy Face**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodEliteGothicHeavyFace-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodEliteGothicHeavyFace-Regular.ttf)  
+![Underwood Elite Gothic Heavy Face](underwood/specimen/fonts/UnderwoodEliteGothicHeavyFace-Regular.png)
+
+**Underwood Elite Gothic Heavy Face 10**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodEliteGothicHeavyFace10-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodEliteGothicHeavyFace10-Regular.ttf)  
+![Underwood Elite Gothic Heavy Face 10](underwood/specimen/fonts/UnderwoodEliteGothicHeavyFace10-Regular.png)
+
+**Underwood Elite Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodEliteItalic-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodEliteItalic-Italic.ttf)  
+![Underwood Elite Italic](underwood/specimen/fonts/UnderwoodEliteItalic-Italic.png)
+
+**Underwood Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodItalic-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodItalic-Italic.ttf)  
+![Underwood Italic](underwood/specimen/fonts/UnderwoodItalic-Italic.png)
+
+**Underwood Elite Stymie Heavy Face**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodEliteStymieHeavyFace-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodEliteStymieHeavyFace-Regular.ttf)  
+![Underwood Elite Stymie Heavy Face](underwood/specimen/fonts/UnderwoodEliteStymieHeavyFace-Regular.png)
+
+**Underwood Stymie**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodStymie-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodStymie-Regular.ttf)  
+![Underwood Stymie](underwood/specimen/fonts/UnderwoodStymie-Regular.png)
+
+**Underwood Elite Victoria**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodEliteVictoria-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodEliteVictoria-Regular.ttf)  
+![Underwood Elite Victoria](underwood/specimen/fonts/UnderwoodEliteVictoria-Regular.png)
+
+**Underwood Esteem Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodEsteemElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodEsteemElite-Regular.ttf)  
+![Underwood Esteem Elite](underwood/specimen/fonts/UnderwoodEsteemElite-Regular.png)
+
+**Underwood Esteem Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodEsteemPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodEsteemPica-Regular.ttf)  
+![Underwood Esteem Pica](underwood/specimen/fonts/UnderwoodEsteemPica-Regular.png)
+
+**Underwood Extra Condensed Elite Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodExtraCondensedEliteGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodExtraCondensedEliteGothic-Regular.ttf)  
+![Underwood Extra Condensed Elite Gothic](underwood/specimen/fonts/UnderwoodExtraCondensedEliteGothic-Regular.png)
+
+**Underwood Financial Gothic Heavy Face**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodFinancialGothicHeavyFace-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodFinancialGothicHeavyFace-Regular.ttf)  
+![Underwood Financial Gothic Heavy Face](underwood/specimen/fonts/UnderwoodFinancialGothicHeavyFace-Regular.png)
+
+**Underwood Giant Primer**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodGiantPrimer-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodGiantPrimer-Regular.ttf)  
+![Underwood Giant Primer](underwood/specimen/fonts/UnderwoodGiantPrimer-Regular.png)
+
+**Underwood Giant Primer Alternate**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodGiantPrimerAlternate-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodGiantPrimerAlternate-Regular.ttf)  
+![Underwood Giant Primer Alternate](underwood/specimen/fonts/UnderwoodGiantPrimerAlternate-Regular.png)
+
+**Underwood Giant Primer Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodGiantPrimerBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodGiantPrimerBold-Regular.ttf)  
+![Underwood Giant Primer Bold](underwood/specimen/fonts/UnderwoodGiantPrimerBold-Regular.png)
+
+**Underwood Pica Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodPicaGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodPicaGothic-Regular.ttf)  
+![Underwood Pica Gothic](underwood/specimen/fonts/UnderwoodPicaGothic-Regular.png)
+
+**Underwood Pica Gothic Shiftless**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodPicaGothicShiftless-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodPicaGothicShiftless-Regular.ttf)  
+![Underwood Pica Gothic Shiftless](underwood/specimen/fonts/UnderwoodPicaGothicShiftless-Regular.png)
+
+**Underwood Pica Victoria**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodPicaVictoria-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodPicaVictoria-Regular.ttf)  
+![Underwood Pica Victoria](underwood/specimen/fonts/UnderwoodPicaVictoria-Regular.png)
+
+**Underwood Roman Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodRomanGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodRomanGothic-Regular.ttf)  
+![Underwood Roman Gothic](underwood/specimen/fonts/UnderwoodRomanGothic-Regular.png)
+
+**Underwood Sans Serif Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodSansSerifElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodSansSerifElite-Regular.ttf)  
+![Underwood Sans Serif Elite](underwood/specimen/fonts/UnderwoodSansSerifElite-Regular.png)
+
+**Underwood Special Roman Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodSpecialRomanGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodSpecialRomanGothic-Regular.ttf)  
+![Underwood Special Roman Gothic](underwood/specimen/fonts/UnderwoodSpecialRomanGothic-Regular.png)
+
+**Underwood Stymie Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodStymieGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodStymieGothic-Regular.ttf)  
+![Underwood Stymie Gothic](underwood/specimen/fonts/UnderwoodStymieGothic-Regular.png)
+
+**Underwood Universal Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodUniversalElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodUniversalElite-Regular.ttf)  
+![Underwood Universal Elite](underwood/specimen/fonts/UnderwoodUniversalElite-Regular.png)
+
+**Underwood Voyager**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodVoyager-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodVoyager-Regular.ttf)  
+![Underwood Voyager](underwood/specimen/fonts/UnderwoodVoyager-Regular.png)
+
+**Underwood Wide Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodWideElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodWideElite-Regular.ttf)  
+![Underwood Wide Elite](underwood/specimen/fonts/UnderwoodWideElite-Regular.png)
+
+**Underwood Wide Elite Victoria**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodWideEliteVictoria-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodWideEliteVictoria-Regular.ttf)  
+![Underwood Wide Elite Victoria](underwood/specimen/fonts/UnderwoodWideEliteVictoria-Regular.png)
+
+**Underwood Monza Script Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodMonzaScript-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodMonzaScript-Italic.ttf)  
+![Underwood Monza Script Italic](underwood/specimen/fonts/UnderwoodMonzaScript-Italic.png)
+
+**Underwood Oxford Script Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodOxfordScript-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodOxfordScript-Italic.ttf)  
+![Underwood Oxford Script Italic](underwood/specimen/fonts/UnderwoodOxfordScript-Italic.png)
 
 ### Classic Mac
 
