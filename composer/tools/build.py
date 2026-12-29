@@ -26,6 +26,7 @@ from sources import FACES, INFO, escapement
 import trace
 from glyphs import average, average_imgs, place
 from fontio import draw, autohint
+from level import level
 from fontTools.agl import UV2AGL
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.t2CharStringPen import T2CharStringPen
@@ -33,7 +34,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.reverseContourPen import ReverseContourPen
 
-VERSIONS = {f: '1.000' for f in FACES}
+VERSIONS = {f: '1.001' for f in FACES}        # 1.001: letters and figures levelled (common/level.py)
 # units: the word space. The specimens are justified, which only widens it: in their narrowest lines the
 # spaces are 2.5 to 3.3 units on average (in Press Roman 2.75, whose space IBM gives as 3 units) in every face
 # but Bodoni Book's and Copperplate Gothic's, which are 3.7 to 4
@@ -56,7 +57,7 @@ def unit(face):
 FROM_SIZE = {('BodoniBook', 'A'): 8, ('BodoniBook', 'L'): 10}
 
 
-FLAT = set('ABDEFHIKLMNPRTUXZ')              # (Copperplate Gothic's are flat too)
+FLAT = set('ABDEFHIKLMNPRTXZ')               # (Copperplate Gothic's are flat too)
 FLAT_ROMAN = set('hiklmnrxz')                 # (in the italics they end in curves)
 MIXED = {('BodoniBookBold', 'S'), ('JournalRoman', 'z'), ('PressRoman', 'S'), ('PressRomanBold', 'j'),
          ('PressRomanBoldItalic', 'j'), ('UniversLight', '6')}
@@ -176,6 +177,11 @@ def build(face):
         segs = trace.trace(im.ink, SIGMA * k)
         glyphs[gname(ch)] = [[(s[0],) + tuple((p[0] + im.x0, p[1] + im.top) for p in s[1:]) for s in c] for c in segs]
         adv[gname(ch)] = U['widths'][ch] * UNIT
+    # each letter and figure levelled on its line (common/level.py): Pyramid Italic's U stood 17 units over its
+    # capitals and its W 25 under; and the U, round at its foot, had been stood on the baseline like a flat one
+    italic = 'Italic' in INFO[face][2]
+    moved = level(glyphs, gname, em=float(em), curved='hiklmnrxz' if italic else '')
+    print('   levelled:', ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 6))
     glyphs['space'] = []; adv['space'] = SPACE.get(tf, 3) * UNIT
     glyphs['.notdef'] = [[('L', (60, 0), (60, 700)), ('L', (60, 700), (440, 700)), ('L', (440, 700), (440, 0)),
                           ('L', (440, 0), (60, 0))]]
