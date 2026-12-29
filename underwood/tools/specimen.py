@@ -10,7 +10,8 @@ import os, sys, json
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.ttLib import TTFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from build import VERSIONS, NAMES, ITALIC
+from build import VERSIONS, NAMES, ITALIC, AVS_UNIT
+from sources import AVS
 ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'specimen')
 LABEL = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -23,8 +24,15 @@ SIGNS = '!@#$%¢&*()-_=+½¼?/"\':;,.'
 info = json.load(open(os.path.join(ROOT, 'build', 'fonts.json')))
 
 def size(face, base):
-    """the same size on paper: a p-pitch face is set 10/p the size of a 10-pitch one"""
-    return int(round(base * 10 / info[face]['pitch']))
+    """the same size on paper: a p-pitch face is set 10/p the size of a 10-pitch one (an AVS face as a 10-pitch
+    one: its lower case is as wide)"""
+    return int(round(base * 10 / pitch(face)))
+
+def pitch(face):
+    return 10 if info[face]['pitch'] == 'AVS' else info[face]['pitch']
+
+def kind(face):
+    return 'AVS, proportional' if info[face]['pitch'] == 'AVS' else f'{info[face]["pitch"]} pitch'
 
 def lines():
     W, base = 2400, 60
@@ -32,7 +40,7 @@ def lines():
     rows = []
     for face in VERSIONS:
         f = ImageFont.truetype(fontpath(face), size(face, base))
-        rows.append(('label', f'Underwood {NAMES[face]}  ({info[face]["pitch"]} pitch)', lab))
+        rows.append(('label', f'Underwood {NAMES[face]}  ({kind(face)})', lab))
         rows.append(('text', TEXT, f))
         rows.append(('text', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz', f))
         rows.append(('text', SIGNS, f))
@@ -72,7 +80,14 @@ def compare(face):
     data = pickle.load(open(os.path.join(ROOT, 'build', f'occ-{face}.pkl'), 'rb'))
     p = float(np.median([q for q, _ in data['pitches']]))
     S = 0.5                                                   # output pixels per scan pixel
-    f = ImageFont.truetype(fontpath(face), int(round(p * S / 0.6)))   # an advance (600 units) a cell wide
+    if face in AVS:      # p is the unit: a character's slug is its units wide, AVS_UNIT font units each
+        units = json.load(open(os.path.join(ROOT, 'build', f'units-{face}.json')))['units']
+        f = ImageFont.truetype(fontpath(face), int(round(p * S * 1000 / AVS_UNIT)))
+        u = p; half = lambda o: u * units[o['ch']] / 2
+        p = 4 * p                                             # (the line's height, as for a 10-pitch cell)
+    else:
+        f = ImageFont.truetype(fontpath(face), int(round(p * S / 0.6)))   # an advance (600 units) a cell wide
+        half = lambda o: p / 2
     lab = ImageFont.truetype(LABEL, 20)
     by = {}
     for o in data['occ']:
@@ -82,7 +97,7 @@ def compare(face):
         occ.sort(key=lambda o: o['x0'])
         x0b, x1b, y0b, y1b = line[1]
         g = block_gray(scan, line[1], occ[0].get('factor', 1.0))
-        X0 = int(occ[0]['x0'] - p / 2) - 4; X1 = int(occ[-1]['x0'] + p / 2) + 4
+        X0 = int(occ[0]['x0'] - half(occ[0])) - 4; X1 = int(occ[-1]['x0'] + half(occ[-1])) + 4
         base = float(np.median([o['base'] for o in occ]))
         Y0 = int(base - 1.15 * p * 1.25); Y1 = int(base + 0.7 * p * 1.25)
         crop = g[max(0, Y0):Y1, max(0, X0):X1]
@@ -90,10 +105,10 @@ def compare(face):
         top = top.resize((max(1, int(top.width * S)), max(1, int(top.height * S))), Image.LANCZOS)
         bot = Image.new('L', top.size, 255); d = ImageDraw.Draw(bot)
         for o in occ:
-            d.text(((o['x0'] - p / 2 - X0) * S, (o['base'] - Y0) * S), o['ch'], font=f, fill=0, anchor='ls')
+            d.text(((o['x0'] - half(o) - X0) * S, (o['base'] - Y0) * S), o['ch'], font=f, fill=0, anchor='ls')
         for im in (top, bot):
             d2 = ImageDraw.Draw(im)
-            for o in occ: d2.line([((o['x0'] - p / 2 - X0) * S, 0), ((o['x0'] - p / 2 - X0) * S, 6)], fill=150)
+            for o in occ: d2.line([((o['x0'] - half(o) - X0) * S, 0), ((o['x0'] - half(o) - X0) * S, 6)], fill=150)
         panels.append((f'scan: {scan}', top)); panels.append(('font', bot))
     W = max(im.width for _, im in panels) + 20; H = sum(im.height + 30 for _, im in panels) + 40
     out = Image.new('L', (W, H), 255); d = ImageDraw.Draw(out); y = 10

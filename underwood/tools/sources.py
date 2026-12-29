@@ -428,4 +428,5 @@ LPI = dict(Bulletin=3, GiantPrimerBold=3, GiantPrimer=3, GiantPrimerAlternate=3,
            WideEliteVictoria=5.4, PicaVictoria=5.4, Italic=5, MonzaScript=5, OxfordScript=4, Microtype=6,
            DistinctiveElite=6, UniversalElite=6, EliteGothic=6, EliteGothicHeavyFace=6, EliteStymieHeavyFace=6,
            FinancialGothicHeavyFace=6, SansSerifElite=6, Voyager=6, EsteemElite=5.4, EliteVictoria=5.4,
-           EliteItalic=5.4, CondensedMicrotype=7.6, ExtraCondensedEliteGothic=7.6)
+           EliteItalic=5.4, CondensedMicrotype=7.6, ExtraCondensedEliteGothic=7.6,
+           Avon=5.4, Baudin=5.4, Kent=5.4, Pintori=5.4, Raphael=5.4, Windsor=5.4)

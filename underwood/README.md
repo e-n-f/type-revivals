@@ -1,11 +1,15 @@
 # Underwood
 
 Digital fonts traced from the typewriter faces of **Olivetti Underwood**, as the company's catalogue "Typewriter
-products: type styles" (about 1970) shows them. Every character of a face is the same width: 1/6, 1/10, 1/12 or
-1/16 inch, by its pitch. The fonts are monospaced to match, so text set in them lines up as it did on the machine.
+products: type styles" (about 1970) shows them. In 35 of them every character of a face is the same width: 1/6,
+1/10, 1/12 or 1/16 inch, by its pitch. These fonts are monospaced to match, so text set in them lines up as it did
+on the machine. The other six, **Avon, Baudin, Kent, Pintori, Raphael and Windsor**, are Underwood's AVS
+("variable spacing") faces, proportional: each character is 2, 4, 6 or 8 units of 1/40 inch wide.
 
 | Font | Pitch | Lines to the inch | Line, in font units |
 |---|---|---|---|
+| Underwood Avon | AVS | 5.4 | 1111 |
+| Underwood Baudin | AVS | 5.4 | 1111 |
 | Underwood Bulletin | 6 | 3 | 1200 |
 | Underwood Comet | 10 | 6 | 1000 |
 | Underwood Condensed Microtype | 16 | 7.6 | 1263 |
@@ -26,12 +30,15 @@ products: type styles" (about 1970) shows them. Every character of a face is the
 | Underwood Giant Primer Alternate | 6 | 3 | 1200 |
 | Underwood Giant Primer Bold | 6 | 3 | 1200 |
 | Underwood Italic | 10 | 5 | 1200 |
+| Underwood Kent | AVS | 5.4 | 1111 |
 | Underwood Microtype | 12 | 6 | 1200 |
 | Underwood Monza Script | 10 | 5 | 1200 |
 | Underwood Oxford Script | 10 | 4 | 1500 |
 | Underwood Pica Gothic | 10 | 6 | 1000 |
 | Underwood Pica Gothic Shiftless | 10 | 5 | 1200 |
 | Underwood Pica Victoria | 10 | 5.4 | 1111 |
+| Underwood Pintori | AVS | 5.4 | 1111 |
+| Underwood Raphael | AVS | 5.4 | 1111 |
 | Underwood Roman Gothic | 10 | 5.4 | 1111 |
 | Underwood Sans Serif Elite | 12 | 6 | 1200 |
 | Underwood Special Roman Gothic | 10 | 3 | 2000 |
@@ -41,18 +48,30 @@ products: type styles" (about 1970) shows them. Every character of a face is the
 | Underwood Voyager | 12 | 6 | 1200 |
 | Underwood Wide Elite | 10 | 6 | 1000 |
 | Underwood Wide Elite Victoria | 10 | 5.4 | 1111 |
+| Underwood Windsor | AVS | 5.4 | 1111 |
 
 The files are `fonts/otf/Underwood<Face>-Regular.otf` (cubic outlines, unhinted) and
 `fonts/ttf/Underwood<Face>-Regular.ttf` (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)),
-with `-Italic` for Underwood Italic, Elite Italic, Monza Script and Oxford Script. All are at version 1.000. The
+with `-Italic` for Underwood Italic, Elite Italic, Monza Script, Oxford Script, Baudin and Raphael. All are at version 1.000. The
 source is described in [`scans/README.md`](scans/README.md).
 
-The catalogue's six AVS ("variable spacing") faces, Avon, Baudin, Kent, Pintori, Raphael and Windsor, are
-proportional, and aren't made yet; nor are its check-perforating face (Pica Gothic Check Perforating, of dots), its
-page of figures, or its four OCR faces (ASA-A, X03, Perry, Farrington Selfchek 12F/12L).
+Not made yet: the catalogue's check-perforating face (Pica Gothic Check Perforating, of dots), its page of figures,
+and its four OCR faces (ASA-A, X03, Perry, Farrington Selfchek 12F/12L).
 
 <!-- downloads -->
 ## Download
+
+**Underwood Avon**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodAvon-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodAvon-Regular.ttf)  
+![Underwood Avon](specimen/fonts/UnderwoodAvon-Regular.png)
+
+**Underwood Kent**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodKent-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodKent-Regular.ttf)  
+![Underwood Kent](specimen/fonts/UnderwoodKent-Regular.png)
+
+**Underwood Pintori**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodPintori-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodPintori-Regular.ttf)  
+![Underwood Pintori](specimen/fonts/UnderwoodPintori-Regular.png)
+
+**Underwood Windsor**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodWindsor-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodWindsor-Regular.ttf)  
+![Underwood Windsor](specimen/fonts/UnderwoodWindsor-Regular.png)
 
 **Underwood Bulletin**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodBulletin-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodBulletin-Regular.ttf)  
 ![Underwood Bulletin](specimen/fonts/UnderwoodBulletin-Regular.png)
@@ -159,6 +178,12 @@ page of figures, or its four OCR faces (ASA-A, X03, Perry, Farrington Selfchek 1
 **Underwood Oxford Script Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodOxfordScript-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodOxfordScript-Italic.ttf)  
 ![Underwood Oxford Script Italic](specimen/fonts/UnderwoodOxfordScript-Italic.png)
 
+**Underwood Baudin Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodBaudin-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodBaudin-Italic.ttf)  
+![Underwood Baudin Italic](specimen/fonts/UnderwoodBaudin-Italic.png)
+
+**Underwood Raphael Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodRaphael-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodRaphael-Italic.ttf)  
+![Underwood Raphael Italic](specimen/fonts/UnderwoodRaphael-Italic.png)
+
 <!-- /downloads -->
 
 ## Size and spacing
@@ -168,6 +193,17 @@ Every character is 600 font units wide, at 1000 units to the em. **A face of p c
 at 20 pt, a 16-pitch face at 7.5 pt. The line spacing is the face's own, as the catalogue gives it beside the face's
 sample (an inch is 600 units times the pitch): 1000 units at six lines to the inch for a 10-pitch face, 1111 at 5.4,
 and so on, as in the table above. Each character keeps the place in its cell that the scan shows.
+
+The AVS faces' unit, 1/40 inch, is 150 font units, so that their lower case (4 units, 1/10 inch) is as wide as a
+10-pitch face's cell: **set at 12 pt, they print at the typewriter's own size**, on 5.4 lines to the inch (1111
+units). Their widths, the same in all six faces but for the I:
+
+| Units | Characters |
+|---|---|
+| 2 (1/20 inch) | `f i j l t ' " °`, and the I of Kent and Windsor (a bare stroke) |
+| 4 (1/10 inch) | the rest of the lower case, the figures, the signs, `I J`, and the space |
+| 6 (3/20 inch) | the other capitals, `m w` |
+| 8 (1/5 inch) | `@` |
 
 ## Character set
 
@@ -182,6 +218,8 @@ Each face has what its sample's keyboard lines show: A–Z, a–z, the figures, 
 - **Underwood Special Roman Gothic** is capitals only too, with a slashed zero, and `° ±` in place of `! @ ¼ ½`.
 - **Underwood Pica Gothic Shiftless** ("shiftless alphabet") is capitals only, with `¾` and no `! *`.
 - **Underwood Giant Primer** has `°` in place of `!`; **Giant Primer Alternate** has no `@`.
+- The AVS faces (**Underwood Avon**, **Baudin**, **Kent**, **Pintori**, **Raphael**, **Windsor**) have `± °` in
+  place of `¼ ½`.
 
 [`specimen/ascii.png`](specimen/ascii.png) charts each font's printable ASCII (0x21–0x7E) in code order.
 
@@ -201,6 +239,7 @@ Ubuntu) at `/usr/share/fonts/truetype/dejavu/`, which label the specimens.
 ```bash
 pip install -r requirements.txt
 python3 tools/read.py        # build/occ-<Face>.pkl: every character of every source line, in its cell
+python3 tools/avs.py         # the same for the AVS faces, and build/units-<Face>.json: their widths
 python3 tools/build.py       # fonts/otf, fonts/ttf (about ten minutes)
 python3 tools/specimen.py    # specimen/
 python3 ../scripts/font_links.py   # the download lists and their specimen lines
@@ -227,6 +266,19 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    capitals or capitals on the lower-case keys level them on their own lines. A small or faint piece of ink wholly
    above or below a letter or figure is taken for a mark on the page and left out. Monza Script and Oxford Script,
    with no flat feet or tops to go by, aren't levelled.
+4. **The AVS faces** (`avs.py`). Their characters aren't in cells, so each line is cut into characters instead:
+   its pieces of ink, those that overlap sideways taken together (an i and its dot), matched to the line's text in
+   order. Where characters touch (two italic capitals), a group is cut in two at its thinnest column; where a sign
+   is in pieces, two groups are joined; a speck of the page is passed over, whichever reading's widths best fit the
+   characters' expected ones. The widths come from the distances between neighbours in a word: the centres of two
+   neighbours' ink are  (w_a + w_b) / 2 + d_b − d_a  apart, w a character's width and d the offset of its ink in
+   its slug. All six faces' pairs, about 1300, are fitted together, in units of each face's unit in pixels (14.94–
+   15.01 px at 600 dpi: 1/40 inch). Every width comes out near 2, 4, 6 or 8 units, and fits better taken as one of
+   those (0.15 unit rms) than as any whole number. The figures are made one width (4). Each face's letters are then
+   tried 2 units narrower and wider against its own pairs: only Kent's and Windsor's I, a bare stroke, comes out
+   2. The gaps between the paragraph's words then measure 4.0 ± 0.2 units (8 after a full stop, typed with two
+   spaces): the space is 4. Each print's slug is placed from its word's start, and the build averages a print's
+   place in its slug as it does a fixed-pitch print's in its cell.
 
 The catalogue shows each face once, so the capitals but those of the paragraph, the figures and the signs have
 one print each, and are less certain in their details than the lower case.

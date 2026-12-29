@@ -29,17 +29,20 @@ ROOT = os.path.join(HERE, '..')
 BUILD = os.path.join(ROOT, 'build')
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
-VERSIONS = {f: '1.000' for f in S.FACES}
+VERSIONS = {f: '1.000' for f in list(S.FACES) + list(S.AVS)}
 # the catalogue's names, from the faces' keys ("EliteGothicHeavyFace10" is the 10-pitch Elite Gothic Heavy Face)
-NAMES = {f: re.sub(r'(?<=[a-z])(?=[A-Z0-9])', ' ', f) for f in S.FACES}
+NAMES = {f: re.sub(r'(?<=[a-z])(?=[A-Z0-9])', ' ', f) for f in VERSIONS}
 NAMES.update(EliteGothicHeavyFace10='Elite Gothic Heavy Face 10', PicaGothicShiftless='Pica Gothic Shiftless')
-ITALIC = {'Italic': -12.0, 'EliteItalic': -12.0, 'MonzaScript': -10.0, 'OxfordScript': -10.0}
+ITALIC = {'Italic': -12.0, 'EliteItalic': -12.0, 'MonzaScript': -10.0, 'OxfordScript': -10.0, 'Baudin': -12.0,
+          'Raphael': -12.0}
 CAPS_ONLY = S.CAPS_ONLY               # the lower-case keys type the capitals (or there are none)
 # Faces not levelled on their lines (common/level.py): the scripts' joined letters have no flat feet or tops
 UNLEVELLED = {'MonzaScript', 'OxfordScript'}
 # Faces whose lower-case keys type small capitals (or capitals), levelled on their own lines
 SMALL_CAPS = S.SMALL_CAPS | CAPS_ONLY
 UPM, ADV = 1000, 600
+# The AVS faces' unit, 1/40 inch, in font units: their lower case, 4 units, as wide as a 10-pitch cell
+AVS_UNIT = 150
 SIGMA = 0.6                           # smoothing of the traced ink, in pixels of the scan
 MAXSHIFT = 120                        # the largest correction registration may make, in font units
 # typographic quotes typed with the typewriter's straight ones
@@ -174,6 +177,11 @@ def build(face):
     data = pickle.load(open(os.path.join(BUILD, f'occ-{face}.pkl'), 'rb'))
     p = float(np.median([q for q, _ in data['pitches']])); pitch = data['pitches'][0][1]
     k = ADV / p                                   # font units per scan pixel
+    units = None
+    if face in S.AVS:                             # proportional: p is the unit, each character its own width
+        units = json.load(open(os.path.join(BUILD, f'units-{face}.json')))['units']
+        k = AVS_UNIT / p
+    def width(ch): return ADV if units is None else units[ch] * AVS_UNIT
     by = {}
     for o in data['occ']:
         by.setdefault(o['ch'], []).append(o)
@@ -186,13 +194,14 @@ def build(face):
         if ch in UNDOTTED and face not in UNLEVELLED and unspecked(im) is not im:
             im = unspecked(im); print(f'   {ch}: a speck removed')
         segs = trace.trace(im.ink, SIGMA * k)
-        x0 = im.x0 + ADV / 2
+        x0 = im.x0 + width(ch) / 2
         glyphs[gname(ch)] = [[(s[0],) + tuple((q[0] + x0, q[1] + im.top) for q in s[1:]) for s in c] for c in segs]
-        adv[gname(ch)] = ADV
+        adv[gname(ch)] = width(ch)
     if face not in UNLEVELLED:
         moved = level(glyphs, gname, small_caps=face in SMALL_CAPS)
         print('   levelled:', ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 5))
-    glyphs['space'] = []; adv['space'] = ADV
+    # (the AVS space: 4 units, as the gaps between the paragraph's words measure)
+    glyphs['space'] = []; adv['space'] = ADV if units is None else 4 * AVS_UNIT
     glyphs['.notdef'] = [[('L', (100, 0), (100, 600)), ('L', (100, 600), (500, 600)), ('L', (500, 600), (500, 0)),
                           ('L', (500, 0), (100, 0))]]
     adv['.notdef'] = ADV
@@ -207,10 +216,10 @@ def build(face):
     xh = top_of('x') if 'x' in glyphs and face not in CAPS_ONLY else top_of('X') * 0.7
     cap = top_of('H')
     rare = {c: n for c, n in counts.items() if n < 2}
-    print(f'{face}: {len(by)} characters, pitch {p:.2f} px (1/{pitch} inch); cap height {cap:.0f};'
+    print(f'{face}: {len(by)} characters, {"unit" if units else "pitch"} {p:.2f} px; cap height {cap:.0f};'
           f' seen once: {"".join(sorted(rare))}')
     return glyphs, adv, cmap, dict(pitch=pitch, cap=cap, xh=xh, counts=counts,
-                                       line=int(round(ADV * pitch / S.LPI[face])))
+                                       line=int(round(6000 / S.LPI[face])), proportional=units is not None)
 
 
 def font(face, otf=True, data=None):
@@ -229,7 +238,7 @@ def font(face, otf=True, data=None):
         for n in order:
             pen = T2CharStringPen(adv[n], None); draw(ReverseContourPen(pen), glyphs[n]); cs[n] = pen.getCharString()
         fb.setupCFF(psname, {'FullName': full, 'FamilyName': family,
-                             'Weight': 'Regular', 'isFixedPitch': True}, cs, {})
+                             'Weight': 'Regular', 'isFixedPitch': not info['proportional']}, cs, {})
     else:
         gl = {}
         for n in order:
@@ -243,7 +252,8 @@ def font(face, otf=True, data=None):
             ymin = min(ymin, bp.bounds[1]); ymax = max(ymax, bp.bounds[3])
             if len(n) == 1 and n.isalpha(): lmin = min(lmin, bp.bounds[1])
     fb.setupHorizontalMetrics({n: (adv[n], lsb[n]) for n in order})
-    # the face's own line spacing, as the catalogue gives it: an inch is 600 units times the pitch
+    # the face's own line spacing, as the catalogue gives it: an inch is 6000 units (600 times the pitch, 40
+    # AVS units)
     line = info['line']
     desc = int(np.floor(lmin)); asc = line + desc
     fb.setupHorizontalHeader(ascent=asc, descent=desc, lineGap=0)
@@ -253,7 +263,8 @@ def font(face, otf=True, data=None):
         'uniqueFontIdentifier': f'{psname};{VERSION}', 'fullName': full,
         'psName': psname, 'version': f'Version {VERSION}',
         'copyright': 'Traced from the Olivetti Underwood type styles catalogue (about 1970).',
-        'description': f'A revival of the Olivetti Underwood typewriter face {NAMES[face]} ({info["pitch"]} pitch), '
+        'description': f'A revival of the Olivetti Underwood typewriter face {NAMES[face]} '
+                       f'({"AVS, proportional" if info["proportional"] else str(info["pitch"]) + " pitch"}), '
                        f'traced from its specimens.',
     })
     italic = style == 'Italic'
@@ -262,9 +273,9 @@ def font(face, otf=True, data=None):
                 usWinAscent=int(np.ceil(max(ymax, asc))), usWinDescent=int(np.ceil(max(-ymin, -desc))),
                 sxHeight=int(round(info['xh'])), sCapHeight=int(round(info['cap'])), usWeightClass=400,
                 achVendID='NONE', fsType=0, fsSelection=(0x01 if italic else 0x40) | 0x80, version=4,
-                panose=dict(bFamilyType=2, bSerifStyle=0, bWeight=0, bProportion=9, bContrast=0,   # monospaced
+                panose=dict(bFamilyType=2, bSerifStyle=0, bWeight=0, bProportion=3 if info['proportional'] else 9, bContrast=0,
                             bStrokeVariation=0, bArmStyle=0, bLetterForm=0, bMidline=0, bXHeight=0))
-    fb.setupPost(isFixedPitch=1, italicAngle=ITALIC.get(face, 0))
+    fb.setupPost(isFixedPitch=0 if info['proportional'] else 1, italicAngle=ITALIC.get(face, 0))
     if italic: fb.font['head'].macStyle = 2
     fb.font['head'].fontRevision = float(VERSION)
     d = os.path.join(ROOT, 'fonts', 'otf' if otf else 'ttf')

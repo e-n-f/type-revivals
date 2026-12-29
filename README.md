@@ -13,7 +13,7 @@ notes on its sources.
 | [`selectric/`](selectric/) | Selectric Courier 72, Prestige Elite 72, Letter Gothic, Orator, Script, ANSI OCR, Courier 15, OCR B and 29 more, monospaced | The Selectric typewriter's type-style brochures (IBM, 1972) and later catalogues (about 1980) |
 | [`selectric-ps/`](selectric-ps/) | Selectric PS Arcadia, Boldface, Boldface Italic, Essay, Essay Italic, Modern, Thesis, Title, on their 1/60-inch widths | The proportional-spacing elements of the Mag Card Executive, Electronic 50 and Selectric System/2000 (IBM, about 1980) |
 | [`composer/`](composer/) | Composer Aldine Roman, Baskerville, Bodoni Book, Century, Classified News, Copperplate Gothic, Journal Roman, Press Roman, Pyramid, Theme, Univers and Univers Condensed, in their Composer styles (36 fonts) | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
-| [`underwood/`](underwood/) | Underwood Bulletin, Giant Primer, Distinctive Pica, Esteem Elite, Microtype, Elite Gothic, Pica Victoria, Monza Script, Condensed Microtype and 26 more, monospaced | Olivetti Underwood's typewriter type-style catalogue (about 1970) |
+| [`underwood/`](underwood/) | Underwood Bulletin, Giant Primer, Distinctive Pica, Esteem Elite, Microtype, Elite Gothic, Pica Victoria, Monza Script, Condensed Microtype and 26 more, monospaced; Avon, Baudin, Kent, Pintori, Raphael and Windsor, proportional (AVS) | Olivetti Underwood's typewriter type-style catalogue (about 1970) |
 | [`classic-mac/`](classic-mac/) | Athens HD, Chicago HD, Geneva HD, Monaco HD, New York 12 HD, New York 18 HD and three more | High-resolution recreations of the early Macintosh's bitmap fonts, on their metrics |
 | [`x11/`](x11/) | Fixed HD | A high-resolution recreation of the X Window System's bitmap font Fixed 6x13, on its metrics |
 
@@ -362,6 +362,18 @@ notes on its sources.
 
 ### Underwood
 
+**Underwood Avon**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodAvon-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodAvon-Regular.ttf)  
+![Underwood Avon](underwood/specimen/fonts/UnderwoodAvon-Regular.png)
+
+**Underwood Kent**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodKent-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodKent-Regular.ttf)  
+![Underwood Kent](underwood/specimen/fonts/UnderwoodKent-Regular.png)
+
+**Underwood Pintori**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodPintori-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodPintori-Regular.ttf)  
+![Underwood Pintori](underwood/specimen/fonts/UnderwoodPintori-Regular.png)
+
+**Underwood Windsor**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodWindsor-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodWindsor-Regular.ttf)  
+![Underwood Windsor](underwood/specimen/fonts/UnderwoodWindsor-Regular.png)
+
 **Underwood Bulletin**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodBulletin-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodBulletin-Regular.ttf)  
 ![Underwood Bulletin](underwood/specimen/fonts/UnderwoodBulletin-Regular.png)
 
@@ -466,6 +478,12 @@ notes on its sources.
 
 **Underwood Oxford Script Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodOxfordScript-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodOxfordScript-Italic.ttf)  
 ![Underwood Oxford Script Italic](underwood/specimen/fonts/UnderwoodOxfordScript-Italic.png)
+
+**Underwood Baudin Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodBaudin-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodBaudin-Italic.ttf)  
+![Underwood Baudin Italic](underwood/specimen/fonts/UnderwoodBaudin-Italic.png)
+
+**Underwood Raphael Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodRaphael-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodRaphael-Italic.ttf)  
+![Underwood Raphael Italic](underwood/specimen/fonts/UnderwoodRaphael-Italic.png)
 
 ### Classic Mac
 
