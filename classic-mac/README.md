@@ -13,6 +13,7 @@ recreation lines up as the bitmap font set it.
 | London HD | London 18 (Susan Kare, 1984) | 1.000 | `fonts/otf/LondonHD-Regular.otf`, `fonts/ttf/LondonHD-Regular.ttf` |
 | Boston HD | Boston 20 (Charles Maurer, 1984–1985) | 1.000 | `fonts/otf/BostonHD-Regular.otf`, `fonts/ttf/BostonHD-Regular.ttf` |
 | Toronto HD | Toronto 12 (Susan Kare, 1984) | 1.000 | `fonts/otf/TorontoHD-Regular.otf`, `fonts/ttf/TorontoHD-Regular.ttf` |
+| New York 18 HD | New York 18 (Susan Kare, 1984) | 1.000 | `fonts/otf/NewYork18HD-Regular.otf`, `fonts/ttf/NewYork18HD-Regular.ttf` |
 
 Each font is in `fonts/otf/` (cubic outlines, unhinted) and `fonts/ttf/` (quadratic, hinted with
 [ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px).
@@ -41,6 +42,9 @@ Each font is in `fonts/otf/` (cubic outlines, unhinted) and `fonts/ttf/` (quadra
 **Toronto HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/TorontoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/TorontoHD-Regular.ttf)  
 ![Toronto HD](specimen/fonts/TorontoHD-Regular.png)
 
+**New York 18 HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/NewYork18HD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/NewYork18HD-Regular.ttf)  
+![New York 18 HD](specimen/fonts/NewYork18HD-Regular.png)
+
 <!-- /downloads -->
 
 ## Size and metrics
@@ -57,6 +61,7 @@ its bitmap's point size is the bitmap's size on a 72-dpi Mac screen:
 | London HD | 18 pt | 18 px, 900 units | 17 px, 850 units | 3 px, 150 units | 20 px |
 | Boston HD | 20 pt | 20 px, 1000 units | 16 px, 800 units | 4 px, 200 units | 20 px |
 | Toronto HD | 12 pt | 12 px, 600 units | 12 px, 600 units | 3 px, 150 units | 15 px |
+| New York 18 HD | 18 pt | 18 px, 900 units | 17 px, 850 units | 4 px, 200 units | 21 px |
 
 Every advance width is the bitmap's, in whole pixels, and the line gap is none. There is no kerning, as the bitmaps
 had none. Monaco HD is monospaced, and marked so: every character advances 7 pixels, 350 units. (The bitmap's `©` and `®`
@@ -66,14 +71,14 @@ Traced at their 50 % contour, the strokes come out about the bitmap's width (Chi
 pixels, London's 2 and its hairlines 1, the others' 1), but with a little less ink than the bitmap: the pixels'
 corners are rounded and the steps of diagonals cut. Each font's strokes are thickened by as many units a side as give it its bitmap's ink,
 over A–Z, a–z and 0–9 (`LIGHTEN` in `tools/build.py`; `tools/weight.py` measures it): Athens HD and Chicago HD
-by 1, Geneva HD and Toronto HD by 2, Monaco HD by 3, London HD by 5 (its many hairlines and points lose the
+by 1, New York 18 HD by 1, Geneva HD and Toronto HD by 2, Monaco HD by 3, London HD by 5 (its many hairlines and points lose the
 most), each then within 2 % of its bitmap's ink. Boston HD alone came out a little heavier than its bitmap, and is thinned by 1.
 The upscaling hatched Boston's diagonal strokes, lighter in flecks by their edges, so dents and holes narrower
 than 4 units a side are filled before it is traced (`CLOSE`).
 `specimen/line-<font>.png` ([Athens](specimen/line-athens.png), [Chicago](specimen/line-chicago.png),
 [Geneva](specimen/line-geneva.png), [Monaco](specimen/line-monaco.png), [London](specimen/line-london.png),
 [Boston](specimen/line-boston.png),
-[Toronto](specimen/line-toronto.png)) sets the alphabets and figures on one
+[Toronto](specimen/line-toronto.png), [New York 18](specimen/line-newyork18.png)) sets the alphabets and figures on one
 line in the bitmap and in the HD font, to compare.
 
 ## Character set
@@ -96,6 +101,8 @@ Geneva HD and Monaco HD have Chicago's characters, but in place of its menu symb
 characters and `§ ¶`, and a leaf at `Ÿ`. Ω is at both U+03A9 and
 U+2126 wherever the bitmap has it.
 
+New York 18 HD has every character of the bitmap: Athens's characters and `§ ¶`, and a heart at `Ÿ` (U+0178).
+
 London HD has ASCII but `` < > ^ ` ~ ``, which are in the bitmap but not on the upscaled sheet, and `– — ‘ ’ “ ”`; at `Ÿ`
 (U+0178), as the others have their jokes, an ornament.
 
@@ -111,7 +118,7 @@ each circle only.
 `specimen/compare-<font>.png` ([Athens](specimen/compare-athens.png), [Chicago](specimen/compare-chicago.png),
 [Geneva](specimen/compare-geneva.png), [Monaco](specimen/compare-monaco.png), [London](specimen/compare-london.png),
 [Boston](specimen/compare-boston.png),
-[Toronto](specimen/compare-toronto.png)) sets every character over its bitmap (pink), with its advance width
+[Toronto](specimen/compare-toronto.png), [New York 18](specimen/compare-newyork18.png)) sets every character over its bitmap (pink), with its advance width
 underlined.
 
 ## How the fonts are made

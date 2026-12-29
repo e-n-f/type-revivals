@@ -25,3 +25,6 @@ The sources for the classic Mac recreations, kept here so that the fonts can be 
 | `Toronto_15.dfont` | Toronto, the 12-point bitmap font (Susan Kare, 1984), as converted for Mac OS X: one strike at 15 px, from [macfonts](https://github.com/JohnDDuncanIII/macfonts) (`Macintosh OS 1-6/OS X/`) | As Athens's |
 | `toronto-glyphs.json` | As Athens's: from bitmap-upscaling's `Toronto_12_sq_ls2_mac_6x_glyphs.json` | As Athens's |
 | `toronto-upscaled.png` | As Athens's, for Toronto (5148 × 10152) | As Athens's |
+| `NewYork_21.dfont` | New York, the 18-point bitmap font (Susan Kare, 1984), as converted for Mac OS X: one strike at 21 px, from [macfonts](https://github.com/JohnDDuncanIII/macfonts) (`Macintosh OS 1-6/OS X/`). Its advances match the sheet's every one (the 22-px strike there is another size's) | As Athens's |
+| `newyork18-glyphs.json` | As Athens's: from bitmap-upscaling's `NewYork_18_sq_ls2_mac_6x_glyphs.json` | As Athens's |
+| `newyork18-upscaled.png` | As Athens's, for New York 18 (8262 × 16238: the upscaler's output, about 7.96 times the 6-times sheet, not 6). The upscaler's output was a JPEG, its three channels equal | As Athens's |
