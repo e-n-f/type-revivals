@@ -64,7 +64,10 @@ The sources:
 The fonts have 100 font units to the 1/60-inch unit, so 6000 to the inch: at 1000 units to the em, **set at
 12 pt they print at the typewriter's own size**. The line spacing is single spacing, six lines to the inch
 (1000 units). Each advance is its whole number of units, and each character keeps the place in its cell that
-the scans show.
+the scans show, but for the parentheses and brackets, which are centred in theirs. They are seen only in the
+lines of signs, always in the same order, where the scan fixes where their ink falls but not where their cells
+begin: the fit put both parentheses about 3/4 unit right of centre in every face, and both brackets about as
+far left, off balance around a word (`CENTRE` in `tools/build.py`). The fonts are at version 1.001.
 
 Every face has the same widths. Fitted face by face, the seven faces on the Electronic 50's page come out
 with the same table, to within a stray unit on a character seen in only one or two places; the machine
