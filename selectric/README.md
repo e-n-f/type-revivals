@@ -1,8 +1,9 @@
 # Selectric
 
 Digital fonts traced from the type of the **Selectric** typewriter, as IBM's type-style brochure of 1972
-shows it, in two printings. Every Selectric character is the same width: 1/10 inch on a 10-pitch element, 1/12 inch on a 12-pitch
-one. The fonts are monospaced to match, so text set in them lines up as it did on the machine.
+shows it, in two printings, and (for twelve later faces) as two catalogues of about 1980 show them. Every
+Selectric character is the same width: 1/10 inch on a 10-pitch element, 1/12 inch on a 12-pitch one, 1/15 inch
+on a 15-pitch one. The fonts are monospaced to match, so text set in them lines up as it did on the machine.
 
 | Font | Pitch |
 |---|---|
@@ -10,32 +11,44 @@ one. The fonts are monospaced to match, so text set in them lines up as it did o
 | Selectric Advocate | 10 |
 | Selectric AN3 360 | 10 |
 | Selectric ANSI OCR | 10 |
+| Selectric Artisan 10 | 10 |
 | Selectric Artisan 12 | 12 |
+| Selectric Auto Elite | 12 |
 | Selectric Bookface Academic 72 | 10 |
 | Selectric Courier 12 | 12 |
 | Selectric Courier 12 Italic | 12 |
+| Selectric Courier 15 | 15 |
 | Selectric Courier 72 | 10 |
 | Selectric Delegate | 10 |
 | Selectric Dual Gothic | 12 |
 | Selectric Elite 72 | 12 |
+| Selectric Gothic 15 | 15 |
 | Selectric Large Elite 72 | 12 |
 | Selectric Letter Gothic | 12 |
 | Selectric Light Italic | 12 |
 | Selectric Manifold 72 | 10 |
+| Selectric Micro | 15 |
+| Selectric OCR B | 10 |
+| Selectric Olde World | 12 |
 | Selectric Orator | 10 |
+| Selectric Orator LA | 10 |
 | Selectric Pica 72 | 10 |
 | Selectric Polygo Elite | 12 |
 | Selectric Polygo Pica | 10 |
+| Selectric Presentor | 10 |
+| Selectric Prestige 15 | 15 |
 | Selectric Prestige Elite 72 | 12 |
 | Selectric Prestige Pica 72 | 10 |
 | Selectric Printing and Publishing 2 | 10 |
+| Selectric Printing and Publishing 3 | 10 |
+| Selectric Rhetoric | 10 |
 | Selectric Scribe | 12 |
 | Selectric Script | 12 |
 
 The files are `fonts/otf/Selectric<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/Selectric<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px), with `-Italic` for Courier
 12 Italic, Light Italic and Script. The text faces are at version 1.003 (Bookface Academic 72, Large Elite 72, Courier 12 Italic and Light Italic
-at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002, Printing and Publishing 2 at 1.001, and Polygo Pica and Polygo Elite at 1.000. The sources are listed in
+at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002, Printing and Publishing 2 at 1.001, and Polygo Pica, Polygo Elite and the twelve later faces at 1.000. The sources are listed in
 [`scans/README.md`](scans/README.md).
 
 <!-- downloads -->
@@ -53,8 +66,14 @@ at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002, Printing and Publishing 2 at 1.0
 **Selectric ANSI OCR**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricANSIOCR-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricANSIOCR-Regular.ttf)  
 ![Selectric ANSI OCR](specimen/fonts/SelectricANSIOCR-Regular.png)
 
+**Selectric Artisan 10**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricArtisan10-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricArtisan10-Regular.ttf)  
+![Selectric Artisan 10](specimen/fonts/SelectricArtisan10-Regular.png)
+
 **Selectric Artisan 12**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricArtisan12-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricArtisan12-Regular.ttf)  
 ![Selectric Artisan 12](specimen/fonts/SelectricArtisan12-Regular.png)
+
+**Selectric Auto Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricAutoElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricAutoElite-Regular.ttf)  
+![Selectric Auto Elite](specimen/fonts/SelectricAutoElite-Regular.png)
 
 **Selectric Bookface Academic 72**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricBookfaceAcademic72-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricBookfaceAcademic72-Regular.ttf)  
 ![Selectric Bookface Academic 72](specimen/fonts/SelectricBookfaceAcademic72-Regular.png)
@@ -64,6 +83,9 @@ at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002, Printing and Publishing 2 at 1.0
 
 **Selectric Courier 12 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricCourier12Italic-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricCourier12Italic-Italic.ttf)  
 ![Selectric Courier 12 Italic](specimen/fonts/SelectricCourier12Italic-Italic.png)
+
+**Selectric Courier 15**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricCourier15-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricCourier15-Regular.ttf)  
+![Selectric Courier 15](specimen/fonts/SelectricCourier15-Regular.png)
 
 **Selectric Courier 72**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricCourier72-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricCourier72-Regular.ttf)  
 ![Selectric Courier 72](specimen/fonts/SelectricCourier72-Regular.png)
@@ -77,6 +99,9 @@ at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002, Printing and Publishing 2 at 1.0
 **Selectric Elite 72**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricElite72-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricElite72-Regular.ttf)  
 ![Selectric Elite 72](specimen/fonts/SelectricElite72-Regular.png)
 
+**Selectric Gothic 15**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricGothic15-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricGothic15-Regular.ttf)  
+![Selectric Gothic 15](specimen/fonts/SelectricGothic15-Regular.png)
+
 **Selectric Large Elite 72**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricLargeElite72-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricLargeElite72-Regular.ttf)  
 ![Selectric Large Elite 72](specimen/fonts/SelectricLargeElite72-Regular.png)
 
@@ -89,8 +114,20 @@ at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002, Printing and Publishing 2 at 1.0
 **Selectric Manifold 72**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricManifold72-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricManifold72-Regular.ttf)  
 ![Selectric Manifold 72](specimen/fonts/SelectricManifold72-Regular.png)
 
+**Selectric Micro**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricMicro-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricMicro-Regular.ttf)  
+![Selectric Micro](specimen/fonts/SelectricMicro-Regular.png)
+
+**Selectric OCR B**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricOCRB-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricOCRB-Regular.ttf)  
+![Selectric OCR B](specimen/fonts/SelectricOCRB-Regular.png)
+
+**Selectric Olde World**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricOldeWorld-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricOldeWorld-Regular.ttf)  
+![Selectric Olde World](specimen/fonts/SelectricOldeWorld-Regular.png)
+
 **Selectric Orator**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricOrator-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricOrator-Regular.ttf)  
 ![Selectric Orator](specimen/fonts/SelectricOrator-Regular.png)
+
+**Selectric Orator LA**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricOratorLA-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricOratorLA-Regular.ttf)  
+![Selectric Orator LA](specimen/fonts/SelectricOratorLA-Regular.png)
 
 **Selectric Pica 72**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPica72-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPica72-Regular.ttf)  
 ![Selectric Pica 72](specimen/fonts/SelectricPica72-Regular.png)
@@ -101,6 +138,12 @@ at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002, Printing and Publishing 2 at 1.0
 **Selectric Polygo Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPolygoPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPolygoPica-Regular.ttf)  
 ![Selectric Polygo Pica](specimen/fonts/SelectricPolygoPica-Regular.png)
 
+**Selectric Presentor**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPresentor-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPresentor-Regular.ttf)  
+![Selectric Presentor](specimen/fonts/SelectricPresentor-Regular.png)
+
+**Selectric Prestige 15**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPrestige15-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPrestige15-Regular.ttf)  
+![Selectric Prestige 15](specimen/fonts/SelectricPrestige15-Regular.png)
+
 **Selectric Prestige Elite 72**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPrestigeElite72-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPrestigeElite72-Regular.ttf)  
 ![Selectric Prestige Elite 72](specimen/fonts/SelectricPrestigeElite72-Regular.png)
 
@@ -109,6 +152,12 @@ at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002, Printing and Publishing 2 at 1.0
 
 **Selectric Printing and Publishing 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPrintingPublishing2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPrintingPublishing2-Regular.ttf)  
 ![Selectric Printing and Publishing 2](specimen/fonts/SelectricPrintingPublishing2-Regular.png)
+
+**Selectric Printing and Publishing 3**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricPrintingPublishing3-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricPrintingPublishing3-Regular.ttf)  
+![Selectric Printing and Publishing 3](specimen/fonts/SelectricPrintingPublishing3-Regular.png)
+
+**Selectric Rhetoric**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricRhetoric-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricRhetoric-Regular.ttf)  
+![Selectric Rhetoric](specimen/fonts/SelectricRhetoric-Regular.png)
 
 **Selectric Scribe**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/otf/SelectricScribe-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/selectric/fonts/ttf/SelectricScribe-Regular.ttf)  
 ![Selectric Scribe](specimen/fonts/SelectricScribe-Regular.png)
@@ -120,9 +169,10 @@ at 1.004), ANSI OCR at 1.003, AN3 360 at 1.002, Printing and Publishing 2 at 1.0
 
 ## Size and spacing
 
-Every character is 600 font units wide, at 1000 units to the em. **A 10-pitch face set at 12 pt, or a 12-pitch
-face at 10 pt, prints at the typewriter's own size.** The line spacing is the Selectric's single spacing, six
-lines to the inch: 1000 units for a 10-pitch face, 1200 for a 12-pitch one (12 pt at 10 pt). Each character
+Every character is 600 font units wide, at 1000 units to the em. **A 10-pitch face set at 12 pt, a 12-pitch
+face at 10 pt, or a 15-pitch face at 8 pt, prints at the typewriter's own size.** The line spacing is the
+Selectric's single spacing, six lines to the inch: 1000 units for a 10-pitch face, 1200 for a 12-pitch one (12 pt
+at 10 pt), 1500 for a 15-pitch one (12 pt at 8 pt). Each character
 keeps the place in its cell that the scans show.
 
 ## Character set
@@ -150,6 +200,20 @@ Each face has what its brochure line shows: A–Z, a–z, the figures, and `! @ 
   spacing characters). Polygo Elite has no `$ @ £ * + ¼ ½ ¾`: they are printed only in a halftone where they
   can't be made out. Polygo Elite is not Polygo Pica made smaller: the two are drawn differently (the ß most
   plainly).
+
+The twelve later faces have what their catalogue lines show:
+
+- **Selectric Auto Elite** (a taller Elite), **Presentor** and **Printing and Publishing 3** have the 96-character
+  keyboard: the usual signs and `[ ] ° ± § ¶ ² ³`. Presentor has `△ □ •` where the others have `¢ ¼ ½`, and Printing
+  and Publishing 3 (Courier 12's design with some characters changed, for ECRM's scanners) a `△` on the underscore key.
+- **Selectric OCR B** is OCR-B (ECMA 11), with `< > \ ^ | £ ¥ §`, a long dash `—`, the block █, and no `¢ ¼ ½`.
+- **Selectric Orator LA** is Orator with a lower case, for language arts: a single-storey a, a schwa `ə`, and the
+  accents `˘ ^ ¨` as spacing characters. It has no `! + = ¼ ½`, and no macron (it prints too faintly to read).
+- **Selectric Courier 15**, **Gothic 15**, **Prestige 15** and **Micro** are 15-pitch faces, with `[ ]`; Micro also
+  `° ±`.
+- **Selectric Rhetoric** is capitals with small capitals on the lower-case keys, and `[ ]`; no `_`.
+- **Selectric Artisan 10** and **Olde World** (a blackletter) have only the catalogue's alphabets and top row:
+  the letters, figures, `! @ # $ % ¢ & * ( ) _ - = + ° ±`, and none of `" ' : ; , . ? / ½ ¼`.
 
 [`specimen/ascii.png`](specimen/ascii.png) charts each font's printable ASCII (0x21–0x7E) in code order.
 
@@ -201,9 +265,15 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    letters' median level. With one or two prints of most capitals and signs, and those at half the others'
    resolution, these two are less certain in their details than the other faces.
 
+4. **The later faces** come from two catalogues scanned at about 1200 dpi (g and h in `scans/README.md`), each
+   block blurred by a pixel and halved to 600 dpi as it is read. The print-wheel catalogue gives a paragraph and the
+   keyboard; the System/2000 catalogue the alphabets and top row. Most of these faces have only one or two prints
+   of each character, so they are less certain in their details than the 1972 faces. The System/2000 catalogue's
+   Auto Elite and "Orator Presentor" lines are printed smaller than the print-wheel catalogue's, and aren't used.
+
 ## Not yet done
 
 - The signs and rarer letters have only two prints, one from each printing. Brochure b (about 1970, different
   texts) would give a third.
-- The other OCR faces (AN3/360 Bold, DF-2, 915, 12L2/12F2, 1403, Printing and Publishing 2 and 3; USASI and
+- The other OCR faces (AN3/360 Bold, DF-2, 915, 12L2/12F2, 1403; USASI and
   Communications in brochure b) and the Symbol 10 and 12 elements aren't made yet.

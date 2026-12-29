@@ -477,3 +477,37 @@ TYPESET_DROP = {'DirectorySet': '%‡O',      # (its O is worn away at the lower
 # column n clears what is left of it, -n what is right of it.  The whole % of Directory's third page touches the
 # 0 before it; its first and second pages' 0 carry a piece of the % after it
 SET_CUT = {'DirectorySet3': {'%': 45}, 'DirectorySet': {'0': -41}, 'DirectorySet2': {'0': -30}}
+
+# ------------------------------------------------------------------------------- Stempel "IBM-dokument" (Documentary)
+# D. Stempel AG, Frankfurt: "Schreibmaschinenschrift IBM-dokument", foundry type first cast in 1960, card St. 88,
+# front (the type list and accents) and back (text in 9/10 and 10 p).  The 10 p is "identical with IBM's typewriter
+# face Dokument" and set on the Executive's widths (its text fits Documentary's table in 1/32 inch); the 9 p is a
+# reduced recut, and isn't read.  Letterform Archive's photographs, Flickr 53151946816 and 53152445528.
+STEMPEL_LIST = '53151946816_b7192f3fc3_o.jpg'
+STEMPEL_TEXT = '53152445528_0a707da0a7_o.jpg'
+TYPED['DocumentaryStempel'] = [
+    (STEMPEL_LIST, (940, 2930, 9200, 3200), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ ÄÖÜ abcdefghijklmnopqrstuvwxyz äöü ß'),
+    # (its – is left out: the reader takes a line that long and thin for a rule)
+    (STEMPEL_LIST, (980, 3340, 3450, 3580), '.,:;-!?\'„"»«/+(§†*&'),
+    (STEMPEL_LIST, (4780, 3340, 6100, 3580), '1234567890'),
+    (STEMPEL_LIST, (540, 4720, 4560, 5000), 'áàâ éèêë íìîï óòô úùû çæœ ÉÈÊË ÇÆŒ'),
+    (STEMPEL_TEXT, (440, 3650, 7700, 6420), [
+        'Von den vielen Welten, die der Mensch nicht von der Natur geschenkt',
+        'bekam, sondern sich aus dem eigenen Geist erschaffen hat, ist die Welt',
+        'der Bücher die größte. Jedes Kind, wenn es die ersten Buchstaben',
+        'auf seine Schultafel malt und die ersten Leseversuche macht, tut damit',
+        'den ersten Schritt in eine künstliche und höchst komplizierte Welt,',
+        'deren Gesetze und Spielregeln ganz zu kennen und vollkommen zu üben',
+        'kein Menschenleben ausreicht. Ohne Wort, ohne Schrift und Bücher',
+        'gibt es keine Geschichte, gibt es nicht den Begriff der Menschheit.',
+        'Und wenn jemand den Versuch machen möchte, auf kleinem Raum,',
+        'in einem einzigen Haus oder einem einzigen Zimmer die Geschichte',
+        'des Menschengeistes einzuschließen und zu eigen zu haben, so kann er',
+        'es nur in Gestalt einer Bücher-Auswahl erreichen. Wir haben zwar',
+        'gesehen, daß die Beschäftigung mit der Historie und das geschichtliche',
+        'Denken ihre Gefahren haben, und haben in den letzten Jahrzehnten'])]
+TYPED_MULTI['DocumentaryStempel'] = {'"': 2, '„': 2, '»': 2, '«': 2}
+UNITS_OF['DocumentaryStempel'] = 'Documentary'
+# its * is Stempel's own, a larger star than the typewriter's; its - prints at two heights on the card (the line
+# of signs and the text): both from the typewriter's prints instead
+TYPESET_DROP['DocumentaryStempelTyped'] = '*-'

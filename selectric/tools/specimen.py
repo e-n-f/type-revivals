@@ -23,8 +23,8 @@ SIGNS = '!@#$%¢&*()-_=+½¼?/"\':;,.'
 info = json.load(open(os.path.join(ROOT, 'build', 'fonts.json')))
 
 def size(face, base):
-    """the same size on paper: a 12-pitch face is set 10/12 the size of a 10-pitch one"""
-    return int(round(base * (1 if info[face]['pitch'] == 10 else 10 / 12)))
+    """the same size on paper: a 12-pitch face is set 10/12 the size of a 10-pitch one, a 15-pitch face 10/15"""
+    return int(round(base * 10 / info[face]['pitch']))
 
 def lines():
     W, base = 2400, 60

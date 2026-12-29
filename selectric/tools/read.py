@@ -218,7 +218,10 @@ def read_block(scan, box, pitch, texts, opts={}):
     """opts: ref, which lines are reference prints for their characters ('last2', the default: the alphabet
     lines; 'all'; 'none'); hi, False for a print too coarse to use where the character has finer ones; scale,
     for a resampled block whose type is not at its pitch's size (typed at another pitch than its element's):
-    its cells made this much wider than the pitch's, its characters the size of the others'"""
+    its cells made this much wider than the pitch's, its characters the size of the others'; above, characters
+    whose ink below the baseline is a neighbour's; struck, characters with a separate mark above them that is
+    the line above's underscore; despeck, characters (seen once) whose small separate specks
+    are the scan's"""
     x0, x1, y0, y1 = box
     factor = S.RESAMPLE.get(scan)
     if factor:
@@ -267,6 +270,18 @@ def read_block(scan, box, pitch, texts, opts={}):
         for ch, k in pairs:
             if ch == SKIP: continue
             m = trim_neighbours(np.any(cs[k], axis=0), base_at(c0 + k * pl), H, gap)
+            if ch in opts.get('above', ''):     # a mark that never reaches below the baseline: what does is a neighbour's
+                m[int(round(base_at(c0 + k * pl))):] = False
+            if ch in opts.get('struck', ''):    # a separate mark wholly above the capitals: the line above's underscore
+                n, lab1, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), 8)
+                for i in range(1, n):
+                    if st[i, 1] + st[i, 3] < base_at(c0 + k * pl) - 1.05 * H: m[lab1 == i] = False
+            if ch in opts.get('despeck', ''):   # a speck of the scan beside a character seen once: dropped
+                n, lab1, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), 8)
+                if n > 2:
+                    big = st[1:, 4].max()
+                    for i in range(1, n):
+                        if st[i, 4] < 0.15 * big: m[lab1 == i] = False
             # with the faint ink around the strokes (a light print's edges, below the threshold), within the cell
             lo, hi = int(np.floor(c0 + (k - 0.6) * pl)), int(np.ceil(c0 + (k + 0.6) * pl))
             grown = cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)

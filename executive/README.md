@@ -15,7 +15,7 @@ keep those widths exactly, so text set in them falls where the machine would hav
 | Executive Copperplate Gothic 1 | Copperplate Gothic #1 | 1/36 inch | Typesetting | `ExecutiveCopperplateGothic1-Regular` |
 | Executive Copperplate Gothic 2 | Copperplate Gothic #2 | 1/36 inch | Typesetting; 1972 catalogue | `ExecutiveCopperplateGothic2-Regular` |
 | Executive Directory | Directory | 1/32 inch | Typesetting; 1972 catalogue | `ExecutiveDirectory-Regular` |
-| Executive Documentary | Documentary | 1/32 inch | Finnish brochure; 1983 Mag Card catalogue | `ExecutiveDocumentary-Regular` |
+| Executive Documentary | Documentary | 1/32 inch | Stempel "IBM-dokument" card; Finnish brochure; 1983 Mag Card catalogue | `ExecutiveDocumentary-Regular` |
 | Executive Doric | Doric | 1/32 inch | Finnish brochure | `ExecutiveDoric-Regular` |
 | Executive Mid-Century | Mid-Century | 1/36 inch | Finnish brochure; ASA letter of 1962 | `ExecutiveMidCentury-Regular` |
 | Executive Modern | Modern (Monotype series 602) | 1/32 inch | Jowa "IBM Executive 602" card; Finnish brochure; typed keyboard sheet; 1983 Mag Card catalogue; 1983 Electronic 50 catalogue | `ExecutiveModern-Regular` |
@@ -35,7 +35,7 @@ separately. Bold Face 2 is made anyway, because it comes out lighter than a redu
 Each font is in `fonts/otf/` (cubic outlines, unhinted) and `fonts/ttf/` (quadratic, hinted with
 [ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px). The versions are Bold Face 1 Italic 1.006;
 Directory, Testimonial, Copperplate Gothic 1 and 2, Patron and Registry 1.005; Secretarial and Text 1.006; Doric
-1.010; Mid-Century 1.011; Modern and Charter 1.012; Bold Face 2 1.013; Documentary and Arcadia 1.014; Bold Face 1
+1.010; Mid-Century 1.011; Modern and Charter 1.012; Bold Face 2 1.013; Arcadia 1.014; Documentary 1.015; Bold Face 1
 1.016.
 Every face takes its w and W
 (where nothing better has them) and its letters' widths from IBM's 1972 catalogue. The sources are listed in
@@ -121,6 +121,14 @@ a font lacks is an empty box.
 - **Executive Modern** has everything on the Jowa card: a–z, A–Z, ä ö ü Ä Ö Ü ß ç Ç ø Ø, the figures,
   `& . , - : ; ! ? ( ) / " » « ' * + % $ £`. It also has `` ` ´ § `` from the brochure's Modern and
   `@ # ¢ _` from the typed keyboard sheet.
+- **Executive Documentary** takes its letters, figures and most signs from D. Stempel AG's foundry
+  "IBM-dokument" (first cast 1960), whose 10 p the card calls identical with IBM's typewriter face Dokument.
+  Its text sets on Documentary's own table of widths in 1/32 inch (to 0.12 unit over 676 neighbour pairs), so
+  the card is the typewriter's face cast in metal, printed far more sharply than the brochure. It adds ß, Æ Œ
+  æ œ, Ç ç, the circumflexed vowels, « » and „. The widths are the typewriter's wherever IBM's prints give them;
+  the card's fit gives the rest (its Ü is set as wide as the U, its » as its «). Its `*` is a larger star than
+  the typewriter's and its `-` prints at two heights, so those two, and what the card lacks (`` ` ´ ¢ ¼ ½ @ # $ % = ) ``
+  and the rest), come from the brochure and IBM's catalogues as before.
 - **The brochure faces** have what the Finnish brochure shows: a–z and A–Z without w and W, å ä ö ü Å Ä Ö, the
   figures, `. , -` and the symbols the brochure prints for each face (`+ § = % ? & ( ) / £` and some of
   `` ! $ " ` ´ ``). Documentary's `` ` `` and Arcadia's `´` printed too faintly to trace.
@@ -187,7 +195,7 @@ a font lacks is an empty box.
   faces (the 1/32-inch Bold Face, the only one on its 24-tooth ratchet). Its faces are refitted to the Mag Card's
   widths (its four alphabets set to one length, where Arcadia's capitals are otherwise 14 % narrower than
   Documentary's), so it gives shapes, not widths: ¼ and ½ are set at 3 units, as its lines space them, and ¢
-  at 3, as IBM's table has it. It also shows Essay, Essay Italic, Thesis and Title, which aren't made.
+  at 3, as IBM's table has it. It also shows Essay, Essay Italic, Thesis and Title, which aren't made here: they, and the Mag Card's and Electronic 50's own versions of these faces (redrawn at new sizes on a table of 1/60-inch widths), are in [Selectric PS](../selectric-ps/).
 - **`° ± ² ³`** in Bold Face 1, Bold Face 1 Italic and Modern, and **Bold Face 1 Italic's `[ ]`**, are from IBM's
   1983 catalogue of the Electronic Typewriter 50's and Selectric III's 96-character type styles (TC 17.6), whose
   proportional Boldface, Boldface Italic and Modern are these faces redrawn for that machine's 54-tooth ratchet.
@@ -291,8 +299,8 @@ two-storey one, and the brochure's is `ss01`.
 - The catalogue shows every face's alternates too (other forms of letters, figures and signs, fractions,
   accented capitals); only what ASCII needs is taken from it so far.
 - The brochure is a halftone print at about 13 px to the unit, and *Typesetting*'s pages are smaller still, so
-  those faces are softer than Modern, which is traced from a 9983-px photograph of the Jowa card (36 px to the
-  unit).
+  those faces are softer than Modern and Documentary, which are traced from photographs of foundry specimen
+  cards (Jowa's and Stempel's, 36–38 px to the unit).
 - Modern's `† [ ] =` and em dash, shown on the Science Museum's 602 specimen, are in tiles too small to trace.
 - Heritage (a 90 % Testimonial) isn't made. Three of *Typesetting*'s further pages don't read (Bold Face 2's
   third, Documentary's and Secretarial's second), and the Executive brochure's pages 4 and 5

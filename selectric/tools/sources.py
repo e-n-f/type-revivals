@@ -226,3 +226,69 @@ FACES['PolygoElite'] = [
         'Each typeface is designed for maximum clarity and legibility.'], dict(LO, blur=0.6)),
     ('selectric-d-0011.jp2', (10, 310, 922, 1035), 12, KEYS_L, dict(LO, H=55, tall=0.5, blur=0.6)),
     ('selectric-d-0011.jp2', (485, 785, 922, 1035), 12, KEYS_R, dict(LO, H=55, blur=0.6))]
+
+# ------------------------------------------------------------------------------------------------ later faces
+# Two later IBM catalogues, at about 1200 dpi, resampled to 600 as they are read (blurred by a pixel first, so
+# that the halving doesn't alias):
+#  print-wheel: "IBM type styles: single element / print wheel" (about 1980), pages 3 and 4: a paragraph and the
+#     96-character keyboard (88-character for Orator L/A) of each face.
+#  system-2000: "IBM Typewriter Catalog: IBM Selectric System/2000 Typewriters", pages 24, 26, 28 and 30: each
+#     face's alphabets and the signs of its keyboard's top row (the 15-pitch faces: all their signs).
+# A few characters print where the reader doesn't find them in their cells (an underscore struck low, Orator
+# L/A's macron, faint): their places are left blank in the texts.
+PW3, PW4 = 'print-wheel-03.jp2', 'print-wheel-04.jp2'
+SY24, SY26, SY28, SY30 = (f'system-2000-{n}.jp2' for n in (24, 26, 28, 30))
+for _s in (PW3, PW4): RESAMPLE[_s] = 600 / 1193
+for _s in (SY24, SY26, SY28, SY30): RESAMPLE[_s] = 0.5
+XW, XS = (2880, 10000), (2000, 7600)
+def SB(y0, y1): return XS + (y0 + 30, y1 - 30)      # a catalogue row inside its rules (faint, broken by the blur)
+HI = dict(blur=1.0)
+UP96, LO96 = '°!@#$%¢&*()_+¼[:",.?¶³', '±1234567890-=½];\',./§²'
+def wheel(*lines, upper=UP96, lower=LO96, lc=LC):
+    return list(lines) + [UC + ' ' + upper, lc + ' ' + lower]
+def s2000(upper='°!@#$%¢&*()_+', lower='±1234567890-=', lc=LC):
+    return [UC + upper, lc + lower]
+SIGNS15 = '!@#$%¢&*()_-+=½¼][;:\'",./?'
+FACES.update({
+    'AutoElite': [(PW4, XW + (7437, 8782), 12, wheel(
+        'IBM AUTO ELITE Type is a taller version of ELITE Type with more',
+        'conventional numerals. It is used for correspondence, offset',
+        'reproduction, statistical reports and text material of high density.'), HI),
+                  # (the catalogue's line is printed smaller, perhaps another element: not used)
+                  ],
+    # OCR-B (ECMA 11): its upper sign row has a long dash where the others have _, and a block █ on two keys
+    'OCRB': [(PW3, XW + (4800, 6100), 10, wheel(
+        'OCR B FONT is designed for the American National Standards',
+        'Institute ECMA 11 - 1971 Specifications.',
+        upper='<!@#$%|&*()—+█^:",.?\\£', lower='>1234567890-=█_;\',./§¥'), HI),
+             (SY24, SB(2491, 3092), 10, s2000('<!@#$%|&*()—+', '>1234567890-='), HI)],
+    # Orator's capitals with a lower case for "language arts" (its a single-storey), a schwa and spacing accents
+    'OratorLA': [(PW3, XW + (7485, 8839), 10, wheel(
+        'IBM ORATOR L/A TYPE STYLE IS A LARGE SANS-SERIF STYLE WITH',
+        'UPPER CASE AND LOWER CASE LETTER FORMS AND SPECIAL SYMBOLS',
+        'REQUIRED TO PREPARE LANGUAGE ARTS MATERIALS.',
+        upper='ə@#$%¢&*()_˘^:",.?', lower='1234567890-¨ ;\',./'), dict(HI, above='^'))],
+    'Presentor': [(PW3, XW + (8839, 10200), 10, wheel(
+        'IBM PRESENTOR Type is a large, sans-serif style with',
+        'upper and lower case letter forms ideal for applica-',
+        'tions requiring maximum legibility and impact.',
+        upper='°!@#$%△&*()_+□[:",.?¶³', lower='±1234567890-=•];\',./§²'), HI),
+                  # (the catalogue's "Orator Presentor" line has smaller figures and lower case: another version, the
+                  # footnoted Presentor 10, not used)
+                  ],
+    # Courier 12's design, some characters changed for ECRM's scanners; a triangle on the underscore key
+    'PrintingPublishing3': [(PW4, XW + (643, 2034), 10, wheel(
+        'IBM PRINTING AND PUBLISHING 3 Type is designed for appli-',
+        'cations involving ECRM scanners. Similar to Courier 12,',
+        'some characters have been modified.', upper='°!@#$%¢&*()△+¼[:",.?¶³'), HI),
+                            (SY30, SB(1990, 2580), 10, s2000('°!@#$%¢&*()△+'), HI)],
+    'Artisan10': [(SY24, SB(5498, 6102), 10, s2000(), HI)],
+    'Courier15': [(SY26, SB(2841, 3445), 15, [UC + SIGNS15, LC + FIG], HI)],
+    'Gothic15': [(SY26, SB(8582, 9185), 15, [UC + SIGNS15, LC + FIG], HI)],
+    'Prestige15': [(SY28, SB(10288, 10887), 15, [UC + ' ' + SIGNS15, LC + ' ' + FIG], dict(HI, despeck='NYZ'))],
+    'Micro': [(SY28, SB(3704, 4305), 15, [UC + ' °!@#$%¢&*()_+¼[:",.?', LC + ' ±1234567890-=½];\',./'], HI)],
+    'OldeWorld': [(SY28, SB(5499, 6098), 12, s2000(), HI)],
+    # capitals, its lower-case keys typing small capitals (the font's lower case)
+    'Rhetoric': [(SY30, SB(3805, 4401), 10, [UC + '!@#$%¢&*() +-=½¼][', LC + ';:\'".?/,1234567890'],
+                  dict(HI, struck='3'))],
+})
