@@ -266,9 +266,10 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    lower- case keys type small capitals (AN3 360, Orator, Rhetoric) or capitals (Manifold 72) levels them on their
    own lines. A small or faint piece of ink wholly above or below a letter or figure (a smudge above OCR B's X) is
    taken for a mark on the page and left out. OCR B's capitals, all one height by its standard, are each scaled to
-   their group's height (flat-topped, or round): their prints varied by 5 %. AN3 360's j and Prestige Elite 72's t,
-   set off-centre, are moved across their cells. Script and Olde World, with no flat feet or tops to go by, aren't
-   levelled.
+   their group's height (flat-topped, or round): their prints varied by 5 %. Its Q, whose bowl stands off the
+   baseline and whose tail ends on it, is moved down 26 units after levelling, which had set it by its top. AN3
+   360's j and Prestige Elite 72's t, set off-centre, are moved across their cells. Script and Olde World, with no
+   flat feet or tops to go by, aren't levelled.
 
 3. **Polygo Pica and Polygo Elite** come from coarser sources than the others (d, e and f in
    `scans/README.md`): a paragraph and the keyboard in a brochure at about 150 dpi, a German specimen sheet at

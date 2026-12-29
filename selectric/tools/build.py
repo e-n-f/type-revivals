@@ -232,6 +232,10 @@ def even_caps(ims):
 # where its other small capitals sit within a few units of their capitals; Prestige Elite 72's t 70 units left
 # of where Prestige Pica 72's sits
 SHIFT = {('AN3360', 'j'): -45, ('PrestigeElite72', 't'): 65}
+# A character moved down after levelling (font units), where its levelling class misleads: OCR B's Q, whose bowl
+# stands off the baseline and whose tail ends on it, as its prints show, had been levelled by its top to 26
+# units over the line
+DROP = {('OCRB', 'Q'): 26}
 NOT_FROM = {('PolygoPica', '-'): 'selectric-f-polygo-pica.jpg'}
 
 
@@ -317,6 +321,10 @@ def build(face):
     if face not in UNLEVELLED:
         moved = level(glyphs, gname, small_caps=face in SMALL_CAPS)
         print('   levelled:', ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 5))
+    for (f, ch), dy in DROP.items():
+        if f == face and gname(ch) in glyphs:
+            glyphs[gname(ch)] = [[(s[0],) + tuple((q[0], q[1] - dy) for q in s[1:]) for s in c]
+                                 for c in glyphs[gname(ch)]]
     glyphs['space'] = []; adv['space'] = ADV
     glyphs['.notdef'] = [[('L', (100, 0), (100, 600)), ('L', (100, 600), (500, 600)), ('L', (500, 600), (500, 0)),
                           ('L', (500, 0), (100, 0))]]
