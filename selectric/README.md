@@ -261,10 +261,13 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    An edge more than 40 units from its class's line is taken for the design's, not the print's (the 9 of Selectric
    PS Modern and Executive Modern, which hangs below their other figures), and isn't followed; where the bottom and
    top disagree by more than 25 units, the bottom is followed. A V, W, v or w follows its flat top serifs rather
-   than its thin, smudged point, unless that would leave the point floating above the others'. A face whose lower-
-   case keys type small capitals (AN3 360, Orator, Rhetoric) or capitals (Manifold 72) levels them on their own
-   lines. A small or faint piece of ink wholly above or below a letter or figure (a smudge above OCR B's X) is
-   taken for a mark on the page and left out. Script and Olde World, with no flat feet or tops to go by, aren't
+   than its thin, smudged point, unless that would leave the point floating above the others'. An N, whose corners
+   can be points past the line above and below (Executive Modern's), is centred between its ends. A face whose
+   lower- case keys type small capitals (AN3 360, Orator, Rhetoric) or capitals (Manifold 72) levels them on their
+   own lines. A small or faint piece of ink wholly above or below a letter or figure (a smudge above OCR B's X) is
+   taken for a mark on the page and left out. OCR B's capitals, all one height by its standard, are each scaled to
+   their group's height (flat-topped, or round): their prints varied by 5 %. AN3 360's j and Prestige Elite 72's t,
+   set off-centre, are moved across their cells. Script and Olde World, with no flat feet or tops to go by, aren't
    levelled.
 
 3. **Polygo Pica and Polygo Elite** come from coarser sources than the others (d, e and f in

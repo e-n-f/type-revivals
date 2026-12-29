@@ -605,9 +605,10 @@ def with_foot(im, src):
     return cut(im, False).union(cut(src, True))
 
 
-# A single print turned on its page, turned upright (degrees, counterclockwise): Documentary's N, from the Stempel
-# typed page, leaned 0.3 degrees to the left (the angle that makes its stems most upright; its H's is 0)
-TURNED = {'Documentary': {'N': -0.3}}
+# A single print turned on its page, turned upright (degrees, counterclockwise; the angle that makes its stems
+# most upright): Documentary's N, from the Stempel typed page, leaned 0.3 degrees to the left (its H 0);
+# Secretarial's P 1.5 degrees to the right
+TURNED = {'Documentary': {'N': -0.3}, 'Secretarial': {'P': 1.5}}
 
 
 def turned(im, deg):
