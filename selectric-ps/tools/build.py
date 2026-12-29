@@ -7,7 +7,7 @@ Needs build/occ-*.pkl from tools/read.py.
 
 Scale: 100 font units to the 1/60-inch unit, so 6000 to the inch: at 1000 units to the em, set at 12 pt the
 type prints at the typewriter's own size, and a line of 1000 units is single spacing (six lines to the inch).
-A character keeps the place in its cell the scans show: x = 0 is the left edge of its cell.
+A character keeps the place in its cell the scans show (but CENTRE's): x = 0 is the left edge of its cell.
 """
 import sys, os, json, pickle, numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,7 +27,7 @@ ROOT = os.path.join(HERE, '..')
 BUILD = os.path.join(ROOT, 'build')
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
-VERSIONS = {f: '1.000' for f in S.FACES}
+VERSIONS = {f: '1.001' for f in S.FACES}        # 1.001: parentheses and brackets centred (CENTRE)
 NAMES = {'Arcadia': 'Arcadia', 'Boldface': 'Boldface', 'BoldfaceItalic': 'Boldface Italic', 'Essay': 'Essay',
          'EssayItalic': 'Essay Italic', 'Modern': 'Modern', 'Thesis': 'Thesis', 'Title': 'Title'}
 ITALIC = {'BoldfaceItalic', 'EssayItalic'}
@@ -38,6 +38,11 @@ SIGMA = 0.6                           # smoothing of the traced ink, in pixels o
 SPACE = 4                             # the word space, in units, for a face with no paragraph to measure it in
 # Essay Italic's underscore didn't print on the page or in the catalogue: Essay's
 BORROW = {'EssayItalic': {'_': 'Essay'}}
+# Characters centred in their cells (by their ink's box), not where the fit put them. The parentheses and brackets
+# are seen only in the lines of signs, always in the same order (* ( ) _ and ¼ [ :, ½ ] ;), where the scan fixes
+# where their ink falls but not where their cells begin: the fit put both parentheses about 3/4 unit right of
+# centre in every face, and both brackets about as far left, which set around text leaves them off balance
+CENTRE = '()[]'
 ALIAS = {0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0xA0: ' '}
 
 
@@ -164,6 +169,11 @@ def build(face):
         glyphs[gname(ch)] = [[(s[0],) + tuple((q[0] + im.x0, q[1] + im.top) for q in s[1:]) for s in c]
                              for c in segs]
         adv[gname(ch)] = widths[ch] * PER_UNIT
+        if ch in CENTRE:
+            bp = BoundsPen(None); draw(bp, glyphs[gname(ch)]); x0, _, x1, _ = bp.bounds
+            dx = adv[gname(ch)] / 2 - (x0 + x1) / 2
+            glyphs[gname(ch)] = [[(s[0],) + tuple((q[0] + dx, q[1]) for q in s[1:]) for s in c]
+                                 for c in glyphs[gname(ch)]]
     space = int(round(data['space'])) if data['space'] else SPACE
     glyphs['space'] = []; adv['space'] = space * PER_UNIT
     glyphs['.notdef'] = [[('L', (50, 0), (50, 600)), ('L', (50, 600), (450, 600)), ('L', (450, 600), (450, 0)),
