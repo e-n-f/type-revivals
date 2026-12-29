@@ -587,6 +587,39 @@ def on_s(dollar, s):
     return dollar.shift(0, c(s) - c(dollar))
 
 
+# A descender whose foot printed broken, given the foot of a letter of the same face: Bold Face 2's q lost the
+# right serif of its tail (the catalogue's coarser print shows both), and has the p's
+FOOT_FROM = {'BoldFace2': {'q': 'p'}}
+FOOT = -110          # font units: the foot is the ink below this line, placed by the stem's middle above it
+
+
+def with_foot(im, src):
+    """im with its ink below FOOT replaced by src's, src's stem lined up with im's just above FOOT"""
+    def stem(g):                       # the middle of the ink run nearest the descender's middle, at FOOT + 30
+        r = int(round(g.top - (FOOT + 30))); row = g.ink[r] > 0.5
+        xs = np.nonzero(row)[0]; return g.x0 + (xs[0] + xs[-1]) / 2
+    dx = stem(im) - stem(src)
+    src = src.shift(dx, 0)
+    cut = lambda g, below: Img(np.where(((g.top - np.arange(g.ink.shape[0])) < FOOT)[:, None] == below, g.ink, 0),
+                               g.x0, g.top)
+    return cut(im, False).union(cut(src, True))
+
+
+# A single print turned on its page, turned upright (degrees, counterclockwise): Documentary's N, from the Stempel
+# typed page, leaned 0.3 degrees to the left (the angle that makes its stems most upright; its H's is 0)
+TURNED = {'Documentary': {'N': -0.3}}
+
+
+def turned(im, deg):
+    """im turned by deg degrees (counterclockwise) about its ink's middle"""
+    b = im.bbox(); h, w = im.ink.shape; pad = int(0.02 * max(h, w)) + 2
+    ink = np.pad(im.ink, pad)
+    c = ((b[0] + b[2]) / 2 - im.x0 + pad, im.top - (b[1] + b[3]) / 2 + pad)
+    M = cv2.getRotationMatrix2D(c, deg, 1.0)
+    return Img(cv2.warpAffine(ink, M, (ink.shape[1], ink.shape[0]), flags=cv2.INTER_LINEAR), im.x0 - pad,
+               im.top + pad)
+
+
 # Letters centred in their slugs, not by their fitted offsets
 SYMMETRIC = set('AHIMNOTUVWXYovwxy')
 # A capital from a single print too small for its face, scaled to its capitals' height (Charter's W, from a
@@ -597,6 +630,10 @@ TO_CAP_HEIGHT = {'Charter': 'W'}
 def build(face):
     G, srcs = glyph_images(face)
     notes = []
+    for ch, deg in TURNED.get(face, {}).items():
+        G[ch] = dict(G[ch], img=turned(G[ch]['img'], deg)); notes.append(f'{ch} turned {deg:+.1f} degrees')
+    for ch, src in FOOT_FROM.get(face, {}).items():
+        G[ch] = dict(G[ch], img=with_foot(G[ch]['img'], G[src]['img'])); notes.append(f"{ch}'s foot from {src}")
     for ch in TO_CAP_HEIGHT.get(face, ''):
         hs = [G[c]['img'].bbox() for c in 'EFHIKLNT' if c in G]
         f = float(np.median([b[3] - b[1] for b in hs])) / (G[ch]['img'].bbox()[3] - G[ch]['img'].bbox()[1])

@@ -276,7 +276,10 @@ built for the first time is identified by its cells' order alone. Three of
    25 units below its U and W, Modern's T 30 above its baseline, Secretarial's 9 70 above its other figures. The
    symmetric letters (A H I M N O T U V W X Y o v w x, and y by its arms) are centred in their slugs: the offsets
    fitted from a few prints, up to a quarter of a unit, made them wander against their neighbours (Bold Face 1's X
-   right, its v left). Charter's W, from a single typed print 9 % short, is scaled to its capitals' height.
+   right, its v left). Charter's W, from a single typed print 9 % short, is scaled to its capitals' height. Bold
+   Face 2's q, whose brochure print lost the right serif of its tail (the catalogue's coarser print shows both),
+   takes the foot of the face's p. Documentary's N, a single Stempel print that leaned 0.3 degrees to the left, is
+   turned upright.
 4. ***Typesetting*'s pages** are read like the typed pages, with two additions. The line of signs is aligned by
    shape against a reference font, because its signs print once each. Its underscore, which prints well below
    the baseline, is looked for separately. Bold Face 1 Italic's page is read un-slanted and its glyphs slanted
