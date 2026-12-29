@@ -13,6 +13,7 @@ import sys, os, json, pickle, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', '..', 'common'))
 import trace
+from level import level
 from fontio import draw, autohint
 from glyphs import Img, place
 import sources as S
@@ -27,13 +28,14 @@ ROOT = os.path.join(HERE, '..')
 BUILD = os.path.join(ROOT, 'build')
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
-VERSIONS = {f: '1.003' for f in S.FACES}
-VERSIONS.update(ANSIOCR='1.003', AN3360='1.002', BookfaceAcademic72='1.004', LargeElite72='1.004',
-                PrintingPublishing2='1.001', PolygoPica='1.000', PolygoElite='1.000')
-VERSIONS.update(Courier12Italic='1.004', LightItalic='1.004')   # full names without "Italic Italic"
+# (one version up for the levelling of every face but Script and Olde World: common/level.py)
+VERSIONS = {f: '1.004' for f in S.FACES}
+VERSIONS.update(ANSIOCR='1.004', AN3360='1.003', BookfaceAcademic72='1.005', LargeElite72='1.005',
+                PrintingPublishing2='1.002', PolygoPica='1.001', PolygoElite='1.001', Script='1.003')
+VERSIONS.update(Courier12Italic='1.005', LightItalic='1.005')   # full names without "Italic Italic"
 NEW = ['AutoElite', 'OCRB', 'OratorLA', 'Presentor', 'PrintingPublishing3', 'Artisan10', 'Courier15', 'Gothic15',
        'Prestige15', 'Micro', 'OldeWorld', 'Rhetoric']
-VERSIONS.update({f: '1.000' for f in NEW})       # from the later catalogues
+VERSIONS.update({f: '1.001' for f in NEW}, OldeWorld='1.000')       # from the later catalogues
 NAMES = {'Advocate': 'Advocate', 'BookfaceAcademic72': 'Bookface Academic 72', 'Courier72': 'Courier 72',
          'Delegate': 'Delegate', 'Pica72': 'Pica 72', 'PrestigePica72': 'Prestige Pica 72', 'Adjutant': 'Adjutant',
          'Artisan12': 'Artisan 12', 'Courier12': 'Courier 12', 'Courier12Italic': 'Courier 12 Italic',
@@ -48,6 +50,11 @@ NAMES = {'Advocate': 'Advocate', 'BookfaceAcademic72': 'Bookface Academic 72', '
          'Rhetoric': 'Rhetoric'}
 ITALIC = {'Courier12Italic': -12.0, 'LightItalic': -12.0, 'Script': -10.0}
 CAPS_ONLY = {'Manifold72'}            # the lower-case keys type the capitals
+# Faces not levelled on their lines (common/level.py): Script's joined letters and Olde World's blackletter have no
+# flat feet or tops to level by
+UNLEVELLED = {'Script', 'OldeWorld'}
+# Faces whose lower-case keys type small capitals (or capitals), levelled on their own lines
+SMALL_CAPS = {'AN3360', 'Orator', 'Rhetoric'} | CAPS_ONLY
 UPM, ADV = 1000, 600
 SIGMA = 0.6                           # smoothing of the traced ink, in pixels of the scan
 MAXSHIFT = 120                        # the largest correction registration may make, in font units (10 px)
@@ -254,6 +261,9 @@ def build(face):
         glyphs[gname(ch)] = [[(s[0],) + tuple((q[0] + im.x0 + ADV / 2, q[1] + im.top) for q in s[1:]) for s in c]
                              for c in segs]
         adv[gname(ch)] = ADV
+    if face not in UNLEVELLED:
+        moved = level(glyphs, gname, small_caps=face in SMALL_CAPS)
+        print('   levelled:', ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 5))
     glyphs['space'] = []; adv['space'] = ADV
     glyphs['.notdef'] = [[('L', (100, 0), (100, 600)), ('L', (100, 600), (500, 600)), ('L', (500, 600), (500, 0)),
                           ('L', (500, 0), (100, 0))]]

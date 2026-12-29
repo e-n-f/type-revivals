@@ -15,6 +15,7 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', '..', 'com
 import trace
 from fontio import draw, autohint
 from glyphs import Img, average, average_imgs, place
+from level import moves as level_moves
 from fontTools.fontBuilder import FontBuilder
 import sources as _S0
 from fontTools.pens.t2CharStringPen import T2CharStringPen
@@ -75,6 +76,8 @@ VERSIONS.update(Arcadia='1.013', BoldFace1='1.015', BoldFaceItalic='1.005', Docu
 VERSIONS.update(Arcadia='1.014', BoldFace1='1.016', BoldFaceItalic='1.006', Documentary='1.014', Modern='1.012')
 # Documentary from D. Stempel AG's foundry IBM-dokument (1960), the face cast on the Executive's widths
 VERSIONS.update(Documentary='1.015')
+# every face one version up: its letters and figures levelled on their lines (common/level.py)
+VERSIONS.update({f: f'{float(v) + 0.001:.3f}' for f, v in VERSIONS.items()})
 
 NAMES = {'Modern': 'Modern', 'Documentary': 'Documentary', 'MidCentury': 'Mid-Century', 'Arcadia': 'Arcadia',
          'Doric': 'Doric', 'BoldFace1': 'Bold Face 1', 'BoldFace2': 'Bold Face 2', 'Charter': 'Charter',
@@ -576,6 +579,11 @@ def on_s(dollar, s):
 def build(face):
     G, srcs = glyph_images(face)
     notes = []
+    # each letter and figure levelled on its line: most are averaged from few prints, each a little high or low
+    # (Arcadia's V sat 25 units below its U and W)
+    moved = level_moves(lambda c: (G[c]['img'].bbox()[1], G[c]['img'].bbox()[3]) if c in G else None)
+    for c, dy in moved.items(): G[c] = dict(G[c], img=G[c]['img'].shift(0, dy))
+    notes.append('levelled: ' + ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 5))
     xh = top_of(G['x']['img']); cap = top_of(G['H']['img'])
     # ( and ) are one another turned round, where the source shows only one, or one is spoiled (TURN)
     for a, b in (('(', ')'), (')', '(')):

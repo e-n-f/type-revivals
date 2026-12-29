@@ -33,10 +33,10 @@ says (it also calls Bold Face #2 a 90 % Bold Face #1, and Registry an 85 % Direc
 separately. Bold Face 2 is made anyway, because it comes out lighter than a reduced Bold Face 1.
 
 Each font is in `fonts/otf/` (cubic outlines, unhinted) and `fonts/ttf/` (quadratic, hinted with
-[ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px). The versions are Bold Face 1 Italic 1.006;
-Directory, Testimonial, Copperplate Gothic 1 and 2, Patron and Registry 1.005; Secretarial and Text 1.006; Doric
-1.010; Mid-Century 1.011; Modern and Charter 1.012; Bold Face 2 1.013; Arcadia 1.014; Documentary 1.015; Bold Face 1
-1.016.
+[ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px). The versions are Bold Face 1 Italic 1.007;
+Directory, Testimonial, Copperplate Gothic 1 and 2, Patron and Registry 1.006; Secretarial and Text 1.007; Doric
+1.011; Mid-Century 1.012; Modern and Charter 1.013; Bold Face 2 1.014; Arcadia 1.015; Documentary 1.016; Bold Face 1
+1.017.
 Every face takes its w and W
 (where nothing better has them) and its letters' widths from IBM's 1972 catalogue. The sources are listed in
 [`scans/README.md`](scans/README.md).
@@ -264,6 +264,15 @@ built for the first time is identified by its cells' order alone. Three of
    paper's noise, and the 50 % ink contour is traced into Bézier curves. The softest *Typesetting* pages
    (Copperplate's, Patron's and Directory's) are traced at 40 %, with dropouts of a scan pixel or two closed,
    so their thin strokes don't break up.
+   **Levelling** (`common/level.py`). Most characters are averaged from only a few prints, each a few units high or
+   low on its line, and set together they made a wavy line. Each letter and figure is moved up or down: one with a
+   flat foot onto the line of the face's flat feet; any other by the mean of its bottom's and top's distances from
+   the median of its class (round bottoms, pointed bottoms, capitals' tops, x-height, ascenders, figures). In a
+   face with old-style figures (its 3 5 7 9 hanging below the line) those figures are measured against one another.
+   An edge more than 40 units from its class's line is taken for the design's, not the print's (the 9 of Selectric
+   PS Modern and Executive Modern, which hangs below their other figures), and isn't followed; where the bottom and
+   top disagree by more than 25 units, the bottom is followed. Arcadia's V had sat 25 units below its U and W,
+   Modern's T 30 above its baseline, Secretarial's 9 70 above its other figures.
 4. ***Typesetting*'s pages** are read like the typed pages, with two additions. The line of signs is aligned by
    shape against a reference font, because its signs print once each. Its underscore, which prints well below
    the baseline, is looked for separately. Bold Face 1 Italic's page is read un-slanted and its glyphs slanted

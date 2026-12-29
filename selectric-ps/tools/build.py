@@ -13,6 +13,7 @@ import sys, os, json, pickle, numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', '..', 'common'))
 import trace
+from level import level
 from fontio import draw, autohint
 from glyphs import Img, place, average_imgs
 import sources as S
@@ -27,7 +28,7 @@ ROOT = os.path.join(HERE, '..')
 BUILD = os.path.join(ROOT, 'build')
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
-VERSIONS = {f: '1.001' for f in S.FACES}        # 1.001: parentheses and brackets centred (CENTRE)
+VERSIONS = {f: '1.002' for f in S.FACES}        # 1.001: parentheses and brackets centred (CENTRE); 1.002: levelled
 NAMES = {'Arcadia': 'Arcadia', 'Boldface': 'Boldface', 'BoldfaceItalic': 'Boldface Italic', 'Essay': 'Essay',
          'EssayItalic': 'Essay Italic', 'Modern': 'Modern', 'Thesis': 'Thesis', 'Title': 'Title'}
 ITALIC = {'BoldfaceItalic', 'EssayItalic'}
@@ -175,6 +176,7 @@ def build(face):
             glyphs[gname(ch)] = [[(s[0],) + tuple((q[0] + dx, q[1]) for q in s[1:]) for s in c]
                                  for c in glyphs[gname(ch)]]
     space = int(round(data['space'])) if data['space'] else SPACE
+    moved = level(glyphs, gname)      # each letter and figure levelled on its line (common/level.py)
     glyphs['space'] = []; adv['space'] = space * PER_UNIT
     glyphs['.notdef'] = [[('L', (50, 0), (50, 600)), ('L', (50, 600), (450, 600)), ('L', (450, 600), (450, 0)),
                           ('L', (450, 0), (50, 0))]]
@@ -188,6 +190,7 @@ def build(face):
     xh, cap = top_of('x'), top_of('H')
     once = ''.join(sorted(c for c, n in counts.items() if n < 2))
     print(f'{face}: {len(by)} characters; cap height {cap:.0f}, x-height {xh:.0f}; space {space}; seen once: {once}')
+    print('   levelled:', ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 5))
     return glyphs, adv, cmap, dict(cap=cap, xh=xh, counts=counts, slant=data['slant'])
 
 
