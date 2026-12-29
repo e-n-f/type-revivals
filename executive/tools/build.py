@@ -550,6 +550,17 @@ def mean_stroke(src, chars):
     return area / length if length else None
 
 
+def scaled(img, f):
+    """img scaled by f about the middle of its ink's foot"""
+    b = img.bbox(); H, W = img.ink.shape
+    pad = int(np.ceil(max(H, W) * max(0.0, f - 1))) + 2
+    cx, cy = (b[0] + b[2]) / 2 - img.x0 + pad, img.top - b[1] + pad     # the foot's middle, in pixels
+    ink = np.pad(img.ink, pad)
+    M = np.float32([[f, 0, cx * (1 - f)], [0, f, cy * (1 - f)]])
+    ink = cv2.warpAffine(ink, M, (ink.shape[1], ink.shape[0]), flags=cv2.INTER_LINEAR)
+    return Img(ink, img.x0 - pad, img.top + pad)
+
+
 def reweigh(img, d):
     """img's strokes thickened by d font units a side (thinned, d negative), at its height and width"""
     if d == 0: return img, 0
@@ -576,9 +587,20 @@ def on_s(dollar, s):
     return dollar.shift(0, c(s) - c(dollar))
 
 
+# Letters centred in their slugs, not by their fitted offsets
+SYMMETRIC = set('AHIMNOTUVWXYovwxy')
+# A capital from a single print too small for its face, scaled to its capitals' height (Charter's W, from a
+# typed page, was 9 % short)
+TO_CAP_HEIGHT = {'Charter': 'W'}
+
+
 def build(face):
     G, srcs = glyph_images(face)
     notes = []
+    for ch in TO_CAP_HEIGHT.get(face, ''):
+        hs = [G[c]['img'].bbox() for c in 'EFHIKLNT' if c in G]
+        f = float(np.median([b[3] - b[1] for b in hs])) / (G[ch]['img'].bbox()[3] - G[ch]['img'].bbox()[1])
+        G[ch] = dict(G[ch], img=scaled(G[ch]['img'], f)); notes.append(f'{ch} scaled {f:.3f} to the capitals')
     # each letter and figure levelled on its line: most are averaged from few prints, each a little high or low
     # (Arcadia's V sat 25 units below its U and W)
     moved = level_moves(lambda c: (G[c]['img'].bbox()[1], G[c]['img'].bbox()[3]) if c in G else None)
@@ -660,12 +682,16 @@ def build(face):
         features.append((feat, label, [(gname(a), gname(b)) for a, b in subs]))
         notes.append(f'{feat}: {len(subs)} alternates from {src}, strokes {thick} units heavier')
 
-    # outlines: each glyph's ink centre at the centre of its slug, moved by the fitted offset
+    # outlines: each glyph's ink centre at the centre of its slug, moved by the fitted offset (a symmetric
+    # letter centred: its fitted offset, up to a quarter of a unit, is the noise of a few prints, and set it
+    # wandered against its neighbours: Bold Face 1's X right, its v left)
     glyphs, adv = {}, {}
     for ch, g in G.items():
         a = int(round(g['units'] * g['src'].unit))
         im = g['img']; b = im.bbox()
-        im = im.shift(a / 2 + g['off'] - (b[0] + b[2]) / 2, 0)
+        if ch == 'y':                          # centred by its arms, above its tail
+            b = Img(im.ink[:max(1, int(im.top))], im.x0, im.top).bbox()
+        im = im.shift(a / 2 + (0 if ch in SYMMETRIC else g['off']) - (b[0] + b[2]) / 2, 0)
         ink = im.ink
         if g['src'].name in TRACE_LEVEL:      # (and nicks of a scan pixel closed: the scan's dropouts)
             r = max(1, int(round(g['src'].k)))

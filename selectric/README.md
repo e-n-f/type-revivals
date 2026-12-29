@@ -260,9 +260,12 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    face with old-style figures (its 3 5 7 9 hanging below the line) those figures are measured against one another.
    An edge more than 40 units from its class's line is taken for the design's, not the print's (the 9 of Selectric
    PS Modern and Executive Modern, which hangs below their other figures), and isn't followed; where the bottom and
-   top disagree by more than 25 units, the bottom is followed. A face whose lower-case keys type small capitals
-   (AN3 360, Orator, Rhetoric) or capitals (Manifold 72) levels them on their own lines. Script and Olde World,
-   with no flat feet or tops to go by, aren't levelled.
+   top disagree by more than 25 units, the bottom is followed. A V, W, v or w follows its flat top serifs rather
+   than its thin, smudged point, unless that would leave the point floating above the others'. A face whose lower-
+   case keys type small capitals (AN3 360, Orator, Rhetoric) or capitals (Manifold 72) levels them on their own
+   lines. A small or faint piece of ink wholly above or below a letter or figure (a smudge above OCR B's X) is
+   taken for a mark on the page and left out. Script and Olde World, with no flat feet or tops to go by, aren't
+   levelled.
 
 3. **Polygo Pica and Polygo Elite** come from coarser sources than the others (d, e and f in
    `scans/README.md`): a paragraph and the keyboard in a brochure at about 150 dpi, a German specimen sheet at

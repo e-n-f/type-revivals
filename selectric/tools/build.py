@@ -229,6 +229,26 @@ def at_level(im, lv):
     return Img(np.clip(im.ink * 0.5 / lv, 0, 1).astype(np.float32), im.x0, im.top)
 
 
+# Letters and figures with no dot or mark of their own: a small or faint piece of ink wholly above or below the
+# letter is a speck of the page (a smudge above OCR B's X), not part of it
+UNDOTTED = set('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghklmnopqrstuvwxyz0123456789')
+
+
+def unspecked(im):
+    """im without small or faint pieces (under a twentieth of its ink, or never above 60 % ink) lying wholly
+    above or below its largest piece"""
+    # (pieces at a third of full ink: a speck at half ink exactly, which the tracer outlines, counts)
+    ps = im.parts(1 / 3)
+    if len(ps) < 2: return im
+    main = ps[0].bbox(1 / 3); total = float((im.ink > 1 / 3).sum())
+    keep = [q for q in ps[1:] if not (((q.ink > 1 / 3).sum() < total / 20 or q.ink.max() <= 0.6)
+                                      and (q.bbox(1 / 3)[1] >= main[3] or q.bbox(1 / 3)[3] <= main[1]))]
+    if len(keep) == len(ps) - 1: return im
+    ink = ps[0].ink.copy()
+    for q in keep: ink = np.maximum(ink, q.ink)
+    return Img(ink, im.x0, im.top)
+
+
 def build(face):
     data = pickle.load(open(os.path.join(BUILD, f'occ-{face}.pkl'), 'rb'))
     p = float(np.median([q for q, _ in data['pitches']])); pitch = data['pitches'][0][1]
@@ -257,6 +277,8 @@ def build(face):
     for frac, src in NUMERATOR_FROM.get(face, {}).items():
         ims[frac] = numerator_from(ims[frac], ims[src])
     for ch, im in ims.items():
+        if ch in UNDOTTED and face not in UNLEVELLED and unspecked(im) is not im:
+            im = unspecked(im); print(f'   {ch}: a speck removed')
         segs = trace.trace(im.ink, SIGMA * k)
         glyphs[gname(ch)] = [[(s[0],) + tuple((q[0] + im.x0 + ADV / 2, q[1] + im.top) for q in s[1:]) for s in c]
                              for c in segs]

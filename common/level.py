@@ -18,7 +18,7 @@ TOPS = {'cap': 'BDEFHIJKLMNPRTUVWXYZ', 'capround': 'CGOQS', 'x': 'uvwxyz', 'shou
 OLD_BOTTOMS = {'desc': '34579'}
 OLD_TOPS = {'desc': '3579', 'figround': '0268'}
 OLDSTYLE = 25
-DISAGREE, TAIL = 25, 40       # font units (of a 1000-unit em)
+DISAGREE, TAIL, FLOAT = 25, 40, 10   # font units (of a 1000-unit em)
 
 
 def classes(edges, old, small_caps):
@@ -50,9 +50,12 @@ def moves(box, base=None, small_caps=False):
             at = {c: box(c)[i] for c in chars if box(c)}
             ref = base if cls == 'flat' else float(np.median(list(at.values()))) if at else 0
             for c, v in at.items(): errs.setdefault(c, {})[k] = v - ref
-    flats = set(bottoms['flat'])
+    flats, point = set(bottoms['flat']), set(BOTTOMS['point'])
     def move(c, e):
         b, t = e.get('b'), e.get('t')
+        # a pointed bottom is a thin, smudged vertex: a V W v w follows its flat top serifs, where it has them,
+        # unless that would leave its point floating above the others (a print too small: then as any other)
+        if c in point and t is not None and abs(t) <= TAIL and (b is None or b - t <= FLOAT): return -t
         # a bottom and top that agree: the whole print sat high or low, however far
         if b is not None and t is not None and abs(b - t) <= DISAGREE: return -b if c in flats else -(b + t) / 2
         # edges that disagree, or one alone: an edge more than TAIL from its class's line is the design's, not

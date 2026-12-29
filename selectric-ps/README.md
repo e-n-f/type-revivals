@@ -135,7 +135,8 @@ python3 tools/specimen.py    # specimen/compare-<Face>.png, specimen/specimen.pn
    face with old-style figures (its 3 5 7 9 hanging below the line) those figures are measured against one another.
    An edge more than 40 units from its class's line is taken for the design's, not the print's (the 9 of Selectric
    PS Modern and Executive Modern, which hangs below their other figures), and isn't followed; where the bottom and
-   top disagree by more than 25 units, the bottom is followed.
+   top disagree by more than 25 units, the bottom is followed. A V, W, v or w follows its flat top serifs rather
+   than its thin, smudged point, unless that would leave the point floating above the others'.
 
 `specimen/compare-<Face>.png` sets each of the page's lines in the font under the scan, from the same left
 edge: the lines run to the same length.

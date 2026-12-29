@@ -271,8 +271,12 @@ built for the first time is identified by its cells' order alone. Three of
    face with old-style figures (its 3 5 7 9 hanging below the line) those figures are measured against one another.
    An edge more than 40 units from its class's line is taken for the design's, not the print's (the 9 of Selectric
    PS Modern and Executive Modern, which hangs below their other figures), and isn't followed; where the bottom and
-   top disagree by more than 25 units, the bottom is followed. Arcadia's V had sat 25 units below its U and W,
-   Modern's T 30 above its baseline, Secretarial's 9 70 above its other figures.
+   top disagree by more than 25 units, the bottom is followed. A V, W, v or w follows its flat top serifs rather
+   than its thin, smudged point, unless that would leave the point floating above the others'. Arcadia's V had sat
+   25 units below its U and W, Modern's T 30 above its baseline, Secretarial's 9 70 above its other figures. The
+   symmetric letters (A H I M N O T U V W X Y o v w x, and y by its arms) are centred in their slugs: the offsets
+   fitted from a few prints, up to a quarter of a unit, made them wander against their neighbours (Bold Face 1's X
+   right, its v left). Charter's W, from a single typed print 9 % short, is scaled to its capitals' height.
 4. ***Typesetting*'s pages** are read like the typed pages, with two additions. The line of signs is aligned by
    shape against a reference font, because its signs print once each. Its underscore, which prints well below
    the baseline, is looked for separately. Bold Face 1 Italic's page is read un-slanted and its glyphs slanted
