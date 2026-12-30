@@ -988,6 +988,23 @@ FACES = {
         erase=[(1402, 3052, 2906, 3513), (4590, 4307, 5345, 4676), (3900, 5353, 4910, 5639), (3272, 6283, 4090, 6499),
                (3043, 7114, 3785, 7301)],
         more=True),
+    'AncientBlack': dict(
+        page=180, scan='1959StephensonBlake_0185.jp2',
+        ink=0.6,
+        # (its 30 point measuring as 27, and its 12 point lower case as 13, against the same letters in its other
+        # sizes; its alternate t, with a long hairline curl, erased: on its 24 and 10 point lines)
+        lines=[(48, 'ABCDabcdef'), (36, 'EFGHIJKLM'), (36, 'ghijklmnopqrstuvx'), (27, 'NOPQRSTUVWX'),
+               (27, 'abcdefghijklmnopqrstuvw'), (24, 'ABCDEFGHIJKLMN'), (24, 'abcdefghijklmnopqrs tuvwxyz'),
+               (18, 'OPQRSTUVWXYZ& 123456789'), (18, 'abcdefghijklmnopqrstuvwxyzﬁﬀﬂﬃﬄ'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVW'), (14, 'abcdefghijklmnopqrstuvwxyzﬁﬀﬂ' + CT + 'ﬆ 24567890£')],
+        erase=[(3725, 5410, 3884, 5760), (3490, 8505, 3560, 8651)],
+        pieces=True,          # (its 14 point 5's flag printed apart)
+        more=True,            # its 12 and 10 point, in two columns, below
+        columns=[dict(x=(300, 2950), top=7990,
+                      lines=[(12, 'ABCDEFGHIJKM'), (12, 'NOPQRSTUVWX'), (13, 'abcdefghijklmnopqrstuv')]),
+                 dict(x=(2950, 6000), top=7990,
+                      lines=[(10, 'ABCDEFGHIJKLMNO'), (10, 'PQRSTUVWXYZ&'), (10, 'abcdefghijklmnopqrstuvwxyz ﬁﬀﬂ'),
+                             (10, 'ﬃﬄ' + CT + 'ﬆ 1234567890£ ,.:;-!?’')])]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

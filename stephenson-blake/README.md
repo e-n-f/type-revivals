@@ -101,6 +101,7 @@ no longer casts type.
 | SB Saxon Black | 72, 60, 48, 36, 30, 24, 18 and 12 point | 177 |
 | SB Tudor Black | 48, 36, 30, 24, 18, 14 and 12 point | 178 |
 | SB Festival Text | 36, 30, 24, 18, 14 and 12 point | 179 |
+| SB Ancient Black | 48, 36, 30, 24, 18, 14, 12 and 10 point | 180 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -387,6 +388,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Festival Text**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBFestivalText-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBFestivalText-Regular.ttf)  
 ![SB Festival Text](specimen/fonts/SBFestivalText-Regular.png)
+
+**SB Ancient Black**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBAncientBlack-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBAncientBlack-Regular.ttf)  
+![SB Ancient Black](specimen/fonts/SBAncientBlack-Regular.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -768,6 +772,8 @@ SB Tudor Black, a broad blackletter, is drawn from page 178's 48 to 14 point and
 
 SB Festival Text, a blackletter whose capitals all curl below the line, is drawn from page 179's 36 to 12 point. A new captops option places its lines of capitals alone: their baselines are fitted from the figures and lower case only, and those lines are set by the capitals' tops, at the cap height measured where capitals share a line with figures. Its superior st nd rd th and o'c sorts are erased from the scan. Its 12 point R is missing from the page. Its v, whose flag curls above the x-height, is left unlevelled. , . : - ! are spaced alike on both sides.
 
+SB Ancient Black is drawn from page 180's 48 to 14 point and its 12 and 10 point in two columns. Measured against the same letters in its other sizes, the 30 point is labelled as 27 and the 12 point lower case as 13. Its alternate t, with a long hairline curl and no character of its own, is erased. Its ct and st ligatures are kept. Its hyphen is the catalogue's double one. , . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -884,6 +890,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Saxon Black | 298 | 38.1 units (half within 6.7) | 404 |
 | SB Tudor Black | 262 | 14.0 units (half within 6.1) | 565 |
 | SB Festival Text | 281 | 10.2 units (half within 4.0) | 367 |
+| SB Ancient Black | 326 | 17.6 units (half within 8.3) | 498 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
