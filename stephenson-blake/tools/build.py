@@ -28,13 +28,15 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
             'BodoniItalic': '1.000', 'CaslonOldFace': '1.000',
             'CaslonOldFaceItalic': '1.000', 'ModernNo17': '1.000', 'ModernNo17Italic': '1.000',
             'OldStyleNo5': '1.000', 'OldStyleNo5Italic': '1.000', 'CheltenhamItalic': '1.000',
-            'Cheltenham': '1.000'}
+            'Cheltenham': '1.000',
+    'OldStyleNo2': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
          'CaslonOldFaceItalic': 'Caslon Old Face', 'ModernNo17': 'Modern No. 17',
          'ModernNo17Italic': 'Modern No. 17', 'OldStyleNo5': 'Old Style No. 5',
-         'OldStyleNo5Italic': 'Old Style No. 5', 'Cheltenham': 'Cheltenham', 'CheltenhamItalic': 'Cheltenham'}
+         'OldStyleNo5Italic': 'Old Style No. 5', 'Cheltenham': 'Cheltenham', 'CheltenhamItalic': 'Cheltenham',
+    'OldStyleNo2': 'Old Style No. 2'}
 STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic'}               # (Regular otherwise)
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
@@ -43,7 +45,8 @@ STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItal
 # Thorowgood's sizes differ more: its capitals 690-796 units high at 12-60 point, its 30 point O 703 units wide and
 # its 12 point 923; only 12 point shows every character.
 SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12, 'ModernNo20': 24, 'ModernNo20Italic': 18, 'Bodoni': 36, 'BodoniItalic': 24,
-        'CaslonOldFace': 14, 'CaslonOldFaceItalic': 14, 'ModernNo17': 12, 'ModernNo17Italic': 12, 'OldStyleNo5': 30, 'OldStyleNo5Italic': 36, 'Cheltenham': 36, 'CheltenhamItalic': 36}
+        'CaslonOldFace': 14, 'CaslonOldFaceItalic': 14, 'ModernNo17': 12, 'ModernNo17Italic': 12, 'OldStyleNo5': 30, 'OldStyleNo5Italic': 36, 'Cheltenham': 36, 'CheltenhamItalic': 36,
+    'OldStyleNo2': 30}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -52,7 +55,8 @@ SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12,
 SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bodoni': [36, 30, 24, 18, 14, 12],
            'BodoniItalic': [24, 18, 12], 'OldStyleNo5': [30, 24, 18, 14],
            'OldStyleNo5Italic': [36, 30, 24, 18, 14, 12], 'Cheltenham': [36, 30, 24, 18, 14, 12],
-           'CheltenhamItalic': [36, 30, 24, 18, 14, 12]}
+           'CheltenhamItalic': [36, 30, 24, 18, 14, 12],
+    'OldStyleNo2': [30, 24, 18, 14, 12]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 PREFER = {'ModernNo20Italic': {'$': 10}}
@@ -63,10 +67,13 @@ PREFER_LINE = {'ModernNo17Italic': {'u': 5, 'b': 7}}
 # has only the figures 1 to 6)
 TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'Bodoni': ['1234567890'], 'BodoniItalic': ['1234567890'],
             'OldStyleNo5': ['1234567890'], 'OldStyleNo5Italic': ['1234567890'],
-            'Cheltenham': ['1234567890'], 'CheltenhamItalic': ['1234567890']}
-BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18}
+            'Cheltenham': ['1234567890'], 'CheltenhamItalic': ['1234567890'],
+    'OldStyleNo2': ['1234567890']}
+BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18,
+    'OldStyleNo2': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
-SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5}
+SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
+    'OldStyleNo2': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -96,7 +103,8 @@ RIGHT = {'stem': 'HIMNUadhilmnqu' + 'ﬁﬂﬃﬄ' + S.QU + S.Qu + ''.join(S.LON
 FREE_SWASH = {'CaslonOldFaceItalic'}
 # marks whose two sides are alike, where the page sets each once in a row of punctuation that can't tell one's right
 # side from the next one's left (Old Style No. 5 Italic's)
-SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'CheltenhamItalic': '.:-!'}
+SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'CheltenhamItalic': '.:-!',
+    'OldStyleNo2': '.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CaslonOldFaceItalic': {'’': ','},

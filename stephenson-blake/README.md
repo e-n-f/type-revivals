@@ -21,6 +21,7 @@ no longer casts type.
 | SB Old Style No. 5 Italic | 36 point, with 30, 24, 18, 14 and 12 | 18 |
 | SB Cheltenham | 36 point, with 30, 24, 18, 14 and 12 | 40 |
 | SB Cheltenham Italic | 36 point, with 30, 24, 18, 14 and 12 | 41 |
+| SB Old Style No. 2 | 30 point, with 24, 18, 14 and 12 | 6 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -73,6 +74,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Cheltenham Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCheltenham-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCheltenham-Italic.ttf)  
 ![SB Cheltenham Italic](specimen/fonts/SBCheltenham-Italic.png)
+
+**SB Old Style No. 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo2-Regular.ttf)  
+![SB Old Style No. 2](specimen/fonts/SBOldStyleNo2-Regular.png)
 
 <!-- /downloads -->
 
@@ -168,6 +172,10 @@ SB Cheltenham Italic is drawn from page 41's 36 point (A–F, a–h), then 30, 2
 figures from 24 point. Its 12 point sets eleven swash capitals, A B D E G M N P R T V, and alternate h v w, each
 beside its plain letter: they are reached by `swsh` and `salt`. Its c‑t and Q͜u are in `dlig`, ﬁ ﬀ ﬂ ﬃ ﬄ in `liga`.
 
+SB Old Style No. 2 is drawn from page 6's 30 point (A–M, a–u), then 24, 18, 14 and 12 point for the rest; its
+figures from 14 point, the first size to show all ten. Its 14 point capitals' Q reaches the figures below, so that
+line is parted at its emptiest row. ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -204,6 +212,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Old Style No. 5 Italic | 242 | 25.3 units (half within 6.8) | 667 |
 | SB Cheltenham | 275 | 15.9 units (half within 5.7) | 496 |
 | SB Cheltenham Italic | 271 | 14.1 units (half within 5.3) | 560 |
+| SB Old Style No. 2 | 257 | 15.8 units (half within 6.7) | 485 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

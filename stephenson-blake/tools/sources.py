@@ -153,6 +153,16 @@ FACES = {
                (12, ''.join(c + SW[c] if c in 'TV' else c for c in 'STUVWXYZÆŒ') + Qu + '& 1234567890£$'),
                (12, ''.join(c + SW[c] if c in 'hvw' else c for c in 'abcdefghijklmnopqrstuvwxyzæœ') + 'ﬁﬀﬂﬃﬄ ,.:;-!?’(')],
         more=True),           # 10 to 6 point, below
+    'OldStyleNo2': dict(
+        page=6, scan='1959StephensonBlake_0009.jp2',
+        ink=0.6,
+        touching=(6,),        # its 14 point capitals' Q reaches the figures below
+        lines=[(30, 'ABCDEFGHIJKLM'), (30, 'abcdefghijklmnopqrstu'), (24, 'NOPQRSTUVWXYZÆŒ'),
+               (24, 'vwxyzæœﬁﬀﬂﬃﬄ1234567£'), (18, 'ABCDEFGHIJKLMNOPQRSTU'), (18, 'abcdefghijklmnopqrstuvwxyz æœﬁﬂ'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXY'), (14, 'ZÆŒ&1234567890£$ ,.:;-!?’(['),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆ'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ123456')],
+        more=True),           # 12 point text, and 10 to 6 point, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
