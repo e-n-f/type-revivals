@@ -213,6 +213,16 @@ FACES = {
                (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
                (12, '1234567890£$ ,.:;-!?’([')],
         more=True),           # 12 point text, and 10 to 6 point, below
+    'ConsortBold': dict(
+        page=63, scan='1959StephensonBlake_0066.jp2',
+        ink=0.6,
+        lines=[(36, 'ABCDEFGHJ'), (36, 'abcdefghijkm'),        # (its 36 point shows no I or l)
+               (30, 'KLMNOPQRST'), (30, 'nopqrstuvwxyz'),
+               (24, 'UVWXYZÆŒ&,.:;-!?('), (24, 'æœﬁﬀﬂﬃﬄ12345678'),
+               (18, 'ABCDEFGHIJKLMNOPQ'), (18, 'RSTUVWXYZÆŒ&12£$'), (18, 'abcdefghijklmnopqrstuv'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (14, 'ÆŒ& 1234567890£$ ,.:;-!?’)]'),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃ')],
+        more=True),           # 12 point and smaller, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

@@ -27,6 +27,7 @@ no longer casts type.
 | SB Verona | 36 point, with 30, 24, 18, 14 and 12 | 48 |
 | SB Caslon Old Face Heavy | 48 point, with 36, 30, 24, 18 and 14 | 32 |
 | SB Consort Bold Condensed | 30 point, with 24, 18, 14 and 12 | 62 |
+| SB Consort Bold | 36 point, with 30, 24, 18 and 14 | 63 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -94,6 +95,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Caslon Old Face Heavy**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCaslonOldFaceHeavy-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCaslonOldFaceHeavy-Regular.ttf)  
 ![SB Caslon Old Face Heavy](specimen/fonts/SBCaslonOldFaceHeavy-Regular.png)
+
+**SB Consort Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBConsortBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBConsortBold-Regular.ttf)  
+![SB Consort Bold](specimen/fonts/SBConsortBold-Regular.png)
 
 **SB Consort Bold Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBConsortBoldCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBConsortBoldCondensed-Regular.ttf)  
 ![SB Consort Bold Condensed](specimen/fonts/SBConsortBoldCondensed-Regular.png)
@@ -221,6 +225,10 @@ its figures from 24 point. Its f is 18 point's: the 30 point f's hood reaches ov
 sizes' doesn't. Its 14 point figures' line touches the lower case below, and is parted at its emptiest row.
 ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced alike on both sides.
 
+SB Consort Bold is drawn from page 63's 36 point (A–J but I, a–m but l), then 30, 24, 18 and 14 point for the rest;
+its figures from 14 point, the first size to show all ten. ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced alike on
+both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -263,6 +271,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Verona | 259 | 9.0 units (half within 5.0) | 496 |
 | SB Caslon Old Face Heavy | 147 | 9.2 units (half within 4.8) | 587 |
 | SB Consort Bold Condensed | 280 | 14.6 units (half within 5.4) | 526 |
+| SB Consort Bold | 200 | 11.1 units (half within 3.7) | 624 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
