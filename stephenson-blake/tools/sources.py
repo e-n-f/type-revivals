@@ -299,6 +299,13 @@ FACES = {
                              (14, 'UVWXYZÆŒ& ABCDEFGHIJKLMN'), (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 123'),
                              (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
                              (12, '1234567890£$ ,.:;-!?’(')])]),
+    'Time': dict(
+        page=36, scan='1959StephensonBlake_0039.jp2',
+        ink=0.6,
+        lines=[(48, 'ABCDEFG'), (48, 'abcdefghijkl'), (36, 'HIJKLMNOPQ'), (36, 'mnopqrstuvwxy'),
+               (30, 'RSTUVWXYZÆŒ'), (30, 'zæœﬁﬀﬂﬃﬄ2345678'), (24, 'ABCDEFGHIJKLMNO'),
+               (24, 'abcdefghijklmnopqrstuv'), (18, 'ABCDEFGHIJKLMNOPQRST'), (18, 'UVWXYZÆŒ&'),
+               (18, 'abcdefghijklmnopqrstuvwxyzæœ'), (18, 'ﬁﬀﬂﬃﬄ 1234567890£$ ,.:;-!?([')]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

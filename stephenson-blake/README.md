@@ -36,6 +36,7 @@ no longer casts type.
 | SB Granby Light | 48 point, with 42, 36, 30, 18, 14, 12 and 10 | 100 |
 | SB Planting | 18 point, with 14 and 12 | 25 |
 | SB Planting Italic | 18 point, with 14 and 12 | 25 |
+| SB Time | 48 point, with 36, 30, 24 and 18 | 36 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -133,6 +134,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Planting Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBPlanting-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBPlanting-Italic.ttf)  
 ![SB Planting Italic](specimen/fonts/SBPlanting-Italic.png)
+
+**SB Time**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Regular.ttf)  
+![SB Time](specimen/fonts/SBTime-Regular.png)
 
 <!-- /downloads -->
 
@@ -300,6 +304,11 @@ and 12 point for the rest; its figures from 12 point, old-style and kept at thei
 full-width column from its heading down (`columns` in `sources.py`), so the roman's lines above needn't be listed.
 ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced alike on both sides.
 
+SB Time, a revival of Stephenson Blake's Times Roman under another name, is drawn from page 36's 48 point (A–G,
+a–l), then 36, 30, 24 and 18 point for the rest; its figures from 18 point. Its spacing's rms is raised by two gaps
+where a sort overhangs its neighbour (f over g at 24 point, j under i at 18), which the fit counts for less. ﬁ ﬀ ﬂ ﬃ
+ﬄ are in `liga`; . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -351,6 +360,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Granby Light | 286 | 9.1 units (half within 4.8) | 459 |
 | SB Planting | 180 | 6.8 units (half within 3.3) | 479 |
 | SB Planting Italic | 182 | 9.4 units (half within 4.4) | 487 |
+| SB Time | 174 | 13.9 units (half within 3.1) | 500 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
