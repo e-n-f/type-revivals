@@ -673,6 +673,17 @@ FACES = {
                (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ1234567890£$')],
         touching=(8,), part=True,
         more=True),           # its 14 point text, and 12 to 6 point in two columns, below
+    'NarrowSansItalic': dict(
+        page=127, scan='1959StephensonBlake_0132.jp2',
+        ink=0.6, slant=8.0,   # degrees: 8-8.25 on its capitals' lines
+        # (its 72 to 36 point on page 126, not read; its text not read; its 30 point capitals want W)
+        lines=[(30, 'ABCDEFGHIJKLMNOPQRSTUVXY'), (30, 'abcdefghijklmnopqrstuvwxyz 23'),
+               (24, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ ,.:;!?'), (24, 'abcdefghijklmnopqrstuvwxyz12345678'),
+               (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&,.:;!?’ ( £'), (18, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’ ('), (14, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$'),
+               (14, None), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’ ('),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
+        more=True),           # its 12 point text, and 10 to 6 point, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
