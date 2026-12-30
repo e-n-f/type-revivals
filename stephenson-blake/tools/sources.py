@@ -684,6 +684,19 @@ FACES = {
                (14, None), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’ ('),
                (12, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
         more=True),           # its 12 point text, and 10 to 6 point, below
+    'GrotesqueNo18': dict(
+        page=129, scan='1959StephensonBlake_0134.jp2',
+        ink=0.6,
+        # (its 60 to 36 point on page 128, not read; its text not read; its 10 point capitals' Q reaches into the lower
+        # case below, and the two lines are parted)
+        lines=[(30, 'ABCDEFGHIJKLMNO'), (30, 'abcdefghijklmnopq'), (24, 'ABCDEFGHIJKLMNOPQRS'),
+               (24, 'abcdefghijklmnopqrstuvw'), (18, 'ABCDEFGHIJKLMNOPQRSTUVWX'), (18, 'abcdefghijklmnopqrstuvwxyzæœ'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (14, 'abcdefghijklmnopqrstuvwxyzæœ 12345'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’'), (12, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£'),
+               (12, None), (10, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ 1234567890£$'),
+               (10, 'abcdefghijklmnopqrstuvwxyzæœ& ,.:;-!?’ ( [')],
+        touching=(11,), part=True,
+        more=True),           # its 10 point text, and 8 and 6 point in two columns, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
