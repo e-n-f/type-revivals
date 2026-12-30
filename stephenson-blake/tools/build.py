@@ -65,7 +65,14 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
     'GranbyLightItalic': '1.000',
     'GranbyLightCondensed': '1.000',
     'GranbyItalic': '1.000',
-    'Granby': '1.000'}
+    'Granby': '1.000',
+    'GranbyCondensed': '1.000',
+    'GranbyBold': '1.000',
+    'GranbyBoldCondensed': '1.000',
+    'GranbyExtraBold': '1.000',
+    'GranbyElephant': '1.000',
+    'GranbyShadow': '1.000',
+    'GranbyInlined': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
@@ -108,8 +115,15 @@ NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thoro
     'GranbyLightItalic': 'Granby Light',
     'GranbyLightCondensed': 'Granby Light Condensed',
     'GranbyItalic': 'Granby',
-    'Granby': 'Granby'}
-STYLE = {'VeronaBoldItalic': 'Bold Italic', 'VeronaBold': 'Bold', 'ClearBoldItalic': 'Bold Italic', 'ClearBold': 'Bold', 'CheltenhamBoldItalic': 'Bold Italic', 'CheltenhamBold': 'Bold', 'TimeBold': 'Bold', 'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
+    'Granby': 'Granby',
+    'GranbyCondensed': 'Granby Condensed',
+    'GranbyBold': 'Granby',
+    'GranbyBoldCondensed': 'Granby Condensed',
+    'GranbyExtraBold': 'Granby Extra Bold',
+    'GranbyElephant': 'Granby Elephant',
+    'GranbyShadow': 'Granby Shadow',
+    'GranbyInlined': 'Granby Inlined'}
+STYLE = {'GranbyBoldCondensed': 'Bold', 'GranbyBold': 'Bold', 'VeronaBoldItalic': 'Bold Italic', 'VeronaBold': 'Bold', 'ClearBoldItalic': 'Bold Italic', 'ClearBold': 'Bold', 'CheltenhamBoldItalic': 'Bold Italic', 'CheltenhamBold': 'Bold', 'TimeBold': 'Bold', 'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic',
     'OldStyleNo2Italic': 'Italic',
     'PlantingItalic': 'Italic',
@@ -162,7 +176,14 @@ SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12,
     'GranbyLightItalic': 48,
     'GranbyLightCondensed': 48,
     'GranbyItalic': 48,
-    'Granby': 30}
+    'Granby': 30,
+    'GranbyCondensed': 48,
+    'GranbyBold': 30,
+    'GranbyBoldCondensed': 30,
+    'GranbyExtraBold': 30,
+    'GranbyElephant': 36,
+    'GranbyShadow': 72,
+    'GranbyInlined': 48}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -208,14 +229,22 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
     'GranbyLightItalic': [48, 42, 36, 30, 18, 14, 12, 10, 8],
     'GranbyLightCondensed': [48, 36, 30, 24, 18, 14, 12],
     'GranbyItalic': [48, 42, 36, 30, 18, 14, 12, 10, 8],
-    'Granby': [30, 24, 18, 14, 12]}
+    'Granby': [30, 24, 18, 14, 12],
+    'GranbyCondensed': [48, 42, 36, 30, 24, 18, 14, 12, 10],
+    'GranbyBold': [30, 24, 18, 14, 12],
+    'GranbyBoldCondensed': [30, 24, 18, 14, 12],
+    'GranbyExtraBold': [30, 24, 18, 14, 12, 10],
+    'GranbyElephant': [36, 30, 24, 18, 14, 12],
+    'GranbyShadow': [72, 60, 48, 36, 30, 24],
+    'GranbyInlined': [48, 36, 30, 24, 18]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 # (Consort Bold Condensed's 30 point f overhangs the g after it, unlike its smaller sizes' f, whose spacing is fitted)
 # Characters whose print at the size drawn from has lost a hairline in tracing, from another size, which may be one
 # not otherwise drawn from: Baskerville Old Face's D (the joint of its top) and y (its arms' joint), Modern No. 20
 # Italic's T, Old Style No. 2 Italic's E and G, Thorowgood Italic's x (its lower right hairline)
-PREFER = {'Vibia': {c: 14 for c in '123'}, 'TimeBold': {'f': 24}, 'ConsortBoldCondensed': {'f': 18},
+PREFER = {'GranbyShadow': {c: 30 for c in 'HIJ'},  # (its 60 point H's right stem, apart, read as its I)
+          'Vibia': {c: 14 for c in '123'}, 'TimeBold': {'f': 24}, 'ConsortBoldCondensed': {'f': 18},
           'ModernNo20Italic': {'$': 10, 'T': 24}, 'BaskervilleOldFace': {'D': 60, 'y': 30},
           'OldStyleNo2Italic': {'E': 18, 'G': 14}, 'ThorowgoodItalic': {'x': 30}}
 # a character taken from a given line (counted from 0) instead: Modern No. 17 Italic's alphabet sets u against the
@@ -263,7 +292,14 @@ TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'B
     'GranbyLightItalic': ['1234567890'],
     'GranbyLightCondensed': ['1234567890'],
     'GranbyItalic': ['1234567890'],
-    'Granby': ['1234567890']}
+    'Granby': ['1234567890'],
+    'GranbyCondensed': ['1234567890'],
+    'GranbyBold': ['1234567890'],
+    'GranbyBoldCondensed': ['1234567890'],
+    'GranbyExtraBold': ['1234567890'],
+    'GranbyElephant': ['1234567890'],
+    'GranbyShadow': ['1234567890'],
+    'GranbyInlined': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18,
     'OldStyleNo2': 18,
     'OldStyleNo2Italic': 18,
@@ -301,7 +337,14 @@ BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 
     'GranbyLightItalic': 18,
     'GranbyLightCondensed': 18,
     'GranbyItalic': 18,
-    'Granby': 18}
+    'Granby': 18,
+    'GranbyCondensed': 18,
+    'GranbyBold': 18,
+    'GranbyBoldCondensed': 18,
+    'GranbyExtraBold': 18,
+    'GranbyElephant': 18,
+    'GranbyShadow': 18,
+    'GranbyInlined': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
 SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
     'OldStyleNo2': 2.5,
@@ -340,7 +383,14 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
     'GranbyLightItalic': 2.5,
     'GranbyLightCondensed': 2.5,
     'GranbyItalic': 2.5,
-    'Granby': 2.5}
+    'Granby': 2.5,
+    'GranbyCondensed': 2.5,
+    'GranbyBold': 2.5,
+    'GranbyBoldCondensed': 2.5,
+    'GranbyExtraBold': 2.5,
+    'GranbyElephant': 2.5,
+    'GranbyShadow': 2.5,
+    'GranbyInlined': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -415,7 +465,14 @@ SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'Cheltenham
     'GranbyLightItalic': ':-!',
     'GranbyLightCondensed': '.:-!',
     'GranbyItalic': '.:-!',
-    'Granby': ',.:-!'}
+    'Granby': ',.:-!',
+    'GranbyCondensed': '.:-!',
+    'GranbyBold': ',.:-!',
+    'GranbyBoldCondensed': ',.:-!',
+    'GranbyExtraBold': ',.:-!',
+    'GranbyElephant': ',.:-!',
+    'GranbyShadow': ',.:-!',
+    'GranbyInlined': ',.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CaslonOldFaceItalic': {'’': ','},
@@ -482,7 +539,7 @@ def raster(o, paper, solid, face, sc=(1.0, 1.0), thin=0.0):
 # the size whose gaps the bearings are fitted to, where not the size drawn from: Clear Bold's 48 point is set
 # tighter than every size below it (each of them tracked some 20 units looser), too tight for text
 TRACK_FROM = {'ClearBold': 18, 'ClearBoldItalic': 18, 'VeronaBold': 24}
-MATCH_STEMS = {'Granby', 'GranbyItalic', 'GranbyLightCondensed', 'GranbyLightItalic', 'VibiaTitling', 'VibiaItalic', 'Vibia', 'GranbyLight'}
+MATCH_STEMS = {'GranbyElephant', 'GranbyExtraBold', 'GranbyBoldCondensed', 'GranbyBold', 'GranbyCondensed', 'Granby', 'GranbyItalic', 'GranbyLightCondensed', 'GranbyLightItalic', 'VibiaTitling', 'VibiaItalic', 'Vibia', 'GranbyLight'}
 STEMMED = 'bdhklmnprBDEFHIKLNPR'
 
 
@@ -529,9 +586,19 @@ def scales(face, occ, srcs):
     return out
 
 
+# faces whose prints carry specks of the page traced as contours of their own (Granby Elephant's 36 point d, a dot
+# below its bowl): contours of less than 400 square units, a tenth of the least full stop's, passed over
+DESPECK = {'GranbyElephant'}
+
+
 def outline(o, paper, solid, face, sc=(1.0, 1.0), thin=0.0):
     ink, left, top = raster(o, paper, solid, face, sc, thin)
     segs = trace.trace(ink, SIGMA[face])
+    if face in DESPECK:
+        def area(c):
+            ps = [q for sg in c for q in sg[1:]]
+            return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ps, ps[1:] + ps[:1]))) / 2
+        segs = [c for c in segs if area(c) >= 400]
     return [[(s[0],) + tuple((q[0] + left, q[1] + top) for q in s[1:]) for s in c] for c in segs]
 
 

@@ -164,7 +164,7 @@ def split_seam(G, lab, n):
     return out[:1] + split_seam(out[1], lab, n - 1)
 
 
-def read_line(ink, a, b, size, text, kerned=False, oldstyle=False):
+def read_line(ink, a, b, size, text, kerned=False, oldstyle=False, pieces=False):
     sub = ink[a:b]
     n, lab, st, _ = cv2.connectedComponentsWithStats(sub.astype(np.uint8), 8)
     E = em_px(size)
@@ -213,11 +213,13 @@ def read_line(ink, a, b, size, text, kerned=False, oldstyle=False):
         if tiny: k = min(tiny)[1]
         A, B = gs[k], gs[k + 1]
         gs[k:k + 2] = [dict(ids=A['ids'] + B['ids'], x0=min(A['x0'], B['x0']), x1=max(A['x1'], B['x1']))]
+    # (a face whose sorts print in pieces, Granby Shadow's letters and their shadows apart: the closest groups joined
+    # until the counts agree)
     # a sort broken in two at a hairline, both halves large (Modern No. 20 Italic's 14 pt M): if there are still too
     # many groups, the two that overlap most (by more than 0.05 em), joined
     while len(gs) > len(chars):
         gap, k = min((gs[k + 1]['x0'] - gs[k]['x1'], k) for k in range(len(gs) - 1))
-        if gap > -0.05 * E: break
+        if gap > -0.05 * E and not pieces: break
         A, B = gs[k], gs[k + 1]
         gs[k:k + 2] = [dict(ids=A['ids'] + B['ids'], x0=min(A['x0'], B['x0']), x1=max(A['x1'], B['x1']))]
     # sorts that overlap without touching (Caslon's j, its tail under the i before it): a group of two or more large
@@ -241,8 +243,11 @@ def read_line(ink, a, b, size, text, kerned=False, oldstyle=False):
         gs[k:k + 1] = [part(L_), part(R_)]
     # touching sorts: the widest groups, relative to their height, cut until the counts agree
     while len(gs) < len(chars):
-        w = [(G['x1'] - G['x0']) / max(1, np.ptp([st[i, 1] for i in G['ids']] + [st[i, 1] + st[i, 3] for i in G['ids']]))
-             for G in gs]
+        hs = [max(1, np.ptp([st[i, 1] for i in G['ids']] + [st[i, 1] + st[i, 3] for i in G['ids']])) for G in gs]
+        w = [(G['x1'] - G['x0']) / h for G, h in zip(gs, hs)]
+        # (a mark shorter than 0.3 em, a hyphen or a dash, is no pair of sorts, wide as it is for its height: Granby
+        # Condensed's 10 point hyphen, beside its touching 3 and 4)
+        if any(h >= 0.3 * E for h in hs): w = [x if h >= 0.3 * E else 0 for x, h in zip(w, hs)]
         k = int(np.argmax(w)); gs[k:k + 1] = split_seam(gs[k], lab, 2) if kerned else split(gs[k], sub[:, :] > 0, 2)
     if len(gs) != len(chars):
         raise SystemExit(f'line at {a}-{b} ({size} pt): {len(gs)} groups for {len(chars)} characters "{text}"')
@@ -314,7 +319,7 @@ def read(face):
             _, m, o = band[2]; mine = ink.copy(); mine[o:o + len(m)] = m
         if text is None:                 # a line not read (it counts among the bands, and is passed over)
             lines.append(dict(top=a, bottom=b, size=size, text=None, fit=None)); continue
-        os_, fit = read_line(mine, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False))
+        os_, fit = read_line(mine, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False), pieces=F.get('pieces', False))
         for o in os_:
             o['line'] = li
             o['gray'] = g[o['y0']:o['y1'], o['x0']:o['x1']].copy()
@@ -337,7 +342,7 @@ def read(face):
             li = len(lines)
             if text is None:
                 lines.append(dict(top=a, bottom=b, size=size, text=None, fit=None)); continue
-            os_, fit = read_line(ci, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False))
+            os_, fit = read_line(ci, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False), pieces=F.get('pieces', False))
             for o in os_:
                 o['line'] = li
                 o['gray'] = g[o['y0']:o['y1'], o['x0']:o['x1']].copy()
