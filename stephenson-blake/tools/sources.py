@@ -288,6 +288,17 @@ FACES = {
                (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ&'),
                (12, '1234567890£$ ,.:;-?!’)]')],
         more=True),           # 10 to 6 point, and its italic, below
+    'PlantingItalic': dict(
+        page=25, scan='1959StephensonBlake_0028.jp2',
+        ink=0.6, kerned=True, oldstyle=True, slant=15.5,     # degrees: 15.25-15.5 on its 18 point lines
+        lines=[],
+        more=True,            # (the roman, above)
+        # the italic, below the roman: read as one full-width column from its heading down
+        columns=[dict(x=(0, 10000), top=5500,
+                      lines=[(18, 'ABCDEFGHIJKLMNOPQRST'), (18, 'abcdefghijklmnopqrstuvwxyzæœﬁﬂ'),
+                             (14, 'UVWXYZÆŒ& ABCDEFGHIJKLMN'), (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 123'),
+                             (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
+                             (12, '1234567890£$ ,.:;-!?’(')])]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

@@ -35,6 +35,7 @@ no longer casts type.
 | SB Elongated Sans Serifs | 48 point, with 36, 30, 24, 22, 20 and 18 | 150 |
 | SB Granby Light | 48 point, with 42, 36, 30, 18, 14, 12 and 10 | 100 |
 | SB Planting | 18 point, with 14 and 12 | 25 |
+| SB Planting Italic | 18 point, with 14 and 12 | 25 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -129,6 +130,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Planting**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBPlanting-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBPlanting-Regular.ttf)  
 ![SB Planting](specimen/fonts/SBPlanting-Regular.png)
+
+**SB Planting Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBPlanting-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBPlanting-Italic.ttf)  
+![SB Planting Italic](specimen/fonts/SBPlanting-Italic.png)
 
 <!-- /downloads -->
 
@@ -291,6 +295,11 @@ a–z), then 14 and 12 point for the rest; its figures from 12 point. Its figure
 heights (1 2 0 at the x-height, 3 4 5 7 9 hanging, 6 8 rising). ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced alike on
 both sides.
 
+SB Planting Italic is drawn from the lower half of page 25, below the roman: its 18 point (A–T, a–z, ﬁ ﬂ), then 14
+and 12 point for the rest; its figures from 12 point, old-style and kept at their printed heights. It's read as one
+full-width column from its heading down (`columns` in `sources.py`), so the roman's lines above needn't be listed.
+ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -341,6 +350,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Elongated Sans Serifs | 169 | 7.9 units (half within 3.8) | 364 |
 | SB Granby Light | 286 | 9.1 units (half within 4.8) | 459 |
 | SB Planting | 180 | 6.8 units (half within 3.3) | 479 |
+| SB Planting Italic | 182 | 9.4 units (half within 4.4) | 487 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
