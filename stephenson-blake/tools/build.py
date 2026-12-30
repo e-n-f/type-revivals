@@ -369,6 +369,12 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
 # Italic's T, Old Style No. 2 Italic's E and G, Thorowgood Italic's x (its lower right hairline)
 PREFER = {'GranbyShadow': {c: 30 for c in 'HIJ'},  # (its 60 point H's right stem, apart, read as its I)
           'OldFaceOpen': {c: 24 for c in 'HI'},  # (its 48 point H's stems apart, read as H and I)
+          # (its 42 and 30 point lower case cut with a taller x-height than its 24 point's: all of it from 18 point)
+          # (and its Z from 10 point, its 12 point Z printing short)
+          'GrotesqueNo10': {**{c: 18 for c in 'abcdefghijklmnopqrstuvwxyzœ'}, 'Z': 10},
+          # (its 30 point lower case, a to o, and 24 point, p to z, sharing no letters to scale them by: all of it from 14
+          # point)
+          'GrotesqueNo8': {c: 14 for c in 'abcdefghijklmnopqrstuvwxyz'},
           'Vibia': {c: 14 for c in '123'}, 'TimeBold': {'f': 24}, 'ConsortBoldCondensed': {'f': 18},
           'ModernNo20Italic': {'$': 10, 'T': 24, 'r': 14, 'n': 14},
           'WinchesterMediumItalic': {'m': 14}, 'WinchesterMedium': {'n': 18}, 'BaskervilleOldFace': {'D': 60, 'y': 30},
