@@ -405,6 +405,15 @@ FACES = {
                (14, 'ABCDEFGHIJKLMNOPQRSTUVW'), (14, 'XYZ& 1234567890£$ ,.:;-!?’(['),
                (14, 'abcdefghijklmnopqrstuvwxyz')],
         more=True),           # 12 and 8 point, in two columns, below
+    'VeronaExtraBold': dict(
+        page=53, scan='1959StephensonBlake_0056.jp2',
+        ink=0.6,
+        lines=[(48, 'ABCDabcd'), (42, 'EFGH efghij'), (36, 'IJKLMklmnop'), (30, 'NOPQRS qrstuvw'),
+               (24, 'TUVWXYZ xyzæœ12'), (18, 'ABCDEFGHIJKLMNOPQRS'), (18, 'abcdefghijklmnopqrstuvwxyz2'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUW'), (14, 'abcdefghijklmnopqrstuvwxyzæœ123'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (12, 'ÆŒ& 1234567890£$ ,.:;-!?’(['),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœ')],
+        more=True),           # 10 and 8 point, in two columns, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
