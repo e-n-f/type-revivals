@@ -697,6 +697,18 @@ FACES = {
                (10, 'abcdefghijklmnopqrstuvwxyzæœ& ,.:;-!?’ ( [')],
         touching=(11,), part=True,
         more=True),           # its 10 point text, and 8 and 6 point in two columns, below
+    'CondensedSansSerifsNo6': dict(
+        page=131, scan='1959StephensonBlake_0136.jp2',
+        ink=0.6,
+        # (its 72 to 36 point on page 130, not read; its text, and 10 point and smaller, not read; its 24 point capitals
+        # shown from V only)
+        lines=[(30, 'ABCDEFGHIJKLMNOPQRSTU'), (30, 'abcdefghijklmnopqrstuvwx'),
+               (24, 'VWXYZÆŒ 1234567890£$ ,.:;-!?’'), (24, 'abcdefghijklmnopqrstuvwxyzæœ&'),
+               (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ ,.:;-’!?'), (18, 'abcdefghijklmnopqrstuvwxyzæœ&12345678'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&1234567890£$'), (14, 'abcdefghijklmnopqrstuvwxyzæœ ,.:;-!?’ ( ['),
+               (14, None), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ& 1234567890£$ ,.:;-!?’'),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ')],
+        more=True),           # its 12 point text, and 10 to 6 point, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
