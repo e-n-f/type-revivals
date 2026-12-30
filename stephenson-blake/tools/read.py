@@ -33,6 +33,32 @@ def gray(scan):
     return np.asarray(Image.open(os.path.join(SCANS, scan)).convert('L'), np.float32) / 255
 
 
+# An italic page is read upright: sheared by its slant about the page's middle row, so that letters that overhang one
+# another (a kerned f, an i against a j) stand apart.  Each line's baseline keeps its sorts' origins in place, and
+# the build turns the traced outlines back to the slant.
+PAD = 1600                           # px added at each side of a sheared page
+
+
+def page(face):
+    """the face's page, grey; an italic one upright, and the shear's (tan, middle row)"""
+    F = S.FACES[face]
+    g = gray(F['scan'])
+    if not F.get('slant'): return g, None
+    g = g.copy(); g[:, :LEFT] = 1.0
+    t = np.tan(np.radians(F['slant'])); y0 = g.shape[0] / 2
+    M = np.float32([[1, t, PAD - t * y0], [0, 1, 0]])
+    g = cv2.warpAffine(g, M, (g.shape[1] + 2 * PAD, g.shape[0]), flags=cv2.INTER_LINEAR,
+                       borderMode=cv2.BORDER_CONSTANT, borderValue=1.0)
+    return g, (t, y0)
+
+
+def unsheared_x(x, y, shear):
+    """a point's x on the page as scanned, from its x on the upright page"""
+    if not shear: return x
+    t, y0 = shear
+    return x - t * (y - y0) - PAD
+
+
 def bands(ink):
     """the page's lines of type: (top, bottom) rows"""
     on = ink[:, LEFT:].sum(1) > 3
@@ -74,7 +100,68 @@ def split(G, mask, n):
     return [dict(ids=G['ids'], x0=G['x0'] + a, x1=G['x0'] + b, cut=True) for a, b in zip(edges, edges[1:])]
 
 
-def read_line(ink, a, b, size, text):
+def descenders(gs, lab, st, E):
+    """In a kerned italic a descender's end (the ball of an f) can print apart from its stroke and lie under the
+    sort before: a small piece wholly below the baseline goes to the neighbouring group whose own ink below the
+    baseline (by more than an overshoot, 0.03 em) is nearest (Thorowgood Italic's ﬄ, whose f's ball lies 8 px from
+    both it and the ﬃ; the ﬃ's nearby ink, an i's tail, dips only 5 px below the line)."""
+    area = lambda i: st[i, 4]
+    big = [i for G in gs for i in G['ids'] if area(i) >= 0.3 * np.median([area(j) for H in gs for j in H['ids']])]
+    base = float(np.median([st[i, 1] + st[i, 3] for i in big]))
+    gs = [dict(G, ids=list(G['ids'])) for G in gs]
+    for k, G in enumerate(gs):
+        tot = sum(area(i) for i in G['ids'])
+        for i in list(G['ids']):
+            if len(G['ids']) < 2 or area(i) >= 0.15 * tot or st[i, 1] <= base: continue
+            best = None
+            for j in (k - 1, k, k + 1):
+                if not 0 <= j < len(gs): continue
+                own = np.isin(lab, [q for q in gs[j]['ids'] if q != i]); own[:int(np.ceil(base + 0.03 * E))] = False
+                if not own.any(): continue
+                d = cv2.distanceTransform((~own).astype(np.uint8), cv2.DIST_L2, 5)[lab == i].min()
+                if best is None or d < best[0]: best = (d, j)
+            if best and best[1] != k:
+                G['ids'].remove(i); gs[best[1]]['ids'].append(i)
+    for G in gs:
+        G['x0'] = int(min(st[i, 0] for i in G['ids'])); G['x1'] = int(max(st[i, 0] + st[i, 2] for i in G['ids']))
+    return gs
+
+
+def split_seam(G, lab, n):
+    """a group of n touching sorts cut into n along seams: each a path from top to bottom through the least ink,
+    moving at most a pixel sideways a row, near where equal shares would put it.  For an italic, whose kerned sorts
+    overhang one another so that no column parts them (Thorowgood's ﬃ and the ball of the ﬄ's f beneath it).  A
+    piece of ink the seam leaves nine tenths on one side goes wholly to that side."""
+    if n == 1: return [G]
+    inside = np.isin(lab, G['ids']) & G.get('region', True)
+    m = inside[:, G['x0']:G['x1']]
+    H, W = m.shape
+    c = int(W / n); r = max(2, int(W / n * 0.35))
+    cost = m.astype(float) + 1e-3
+    cost[:, :max(1, c - r)] = np.inf; cost[:, min(W - 1, c + r):] = np.inf
+    M = cost.copy(); back = np.zeros((H, W), int)
+    for y in range(1, H):
+        prev = np.stack([np.r_[np.inf, M[y - 1, :-1]], M[y - 1], np.r_[M[y - 1, 1:], np.inf]])
+        k = np.argmin(prev, 0); back[y] = k - 1
+        M[y] += prev[k, np.arange(W)]
+    seam = np.zeros(H, int); seam[-1] = int(np.argmin(M[-1]))
+    for y in range(H - 1, 0, -1): seam[y - 1] = seam[y] + back[y, seam[y]]
+    left = np.zeros_like(inside)
+    cols = np.arange(lab.shape[1])[None, :]
+    left[:] = cols < (G['x0'] + seam)[:, None]
+    for i in G['ids']:
+        piece = (lab == i) & inside
+        f = (piece & left).sum() / max(1, piece.sum())
+        if f > 0.9: left |= piece
+        elif f < 0.1: left &= ~piece
+    out = []
+    for side in (inside & left, inside & ~left):
+        xs = np.nonzero(side.any(0))[0]
+        out.append(dict(ids=G['ids'], x0=int(xs.min()), x1=int(xs.max()) + 1, cut=True, region=side))
+    return out[:1] + split_seam(out[1], lab, n - 1)
+
+
+def read_line(ink, a, b, size, text, kerned=False):
     sub = ink[a:b]
     n, lab, st, _ = cv2.connectedComponentsWithStats(sub.astype(np.uint8), 8)
     E = em_px(size)
@@ -82,6 +169,7 @@ def read_line(ink, a, b, size, text):
     keep = [i for i in range(1, n) if st[i, 4] >= speck and st[i, 0] >= LEFT]
     gs = groups_of(lab, st, keep)
     chars = [c for c in text if c != ' ']
+    if kerned: gs = descenders(gs, lab, st, E)
     # a sort printed in pieces (Baskerville Old Face 24 pt y's right arm, Thorowgood 18 pt k's arm): a small group joined to the neighbour it nearly
     # touches, the nearest first
     area = lambda G: sum(st[i, 4] for i in G['ids'])
@@ -98,7 +186,7 @@ def read_line(ink, a, b, size, text):
     while len(gs) < len(chars):
         w = [(G['x1'] - G['x0']) / max(1, np.ptp([st[i, 1] for i in G['ids']] + [st[i, 1] + st[i, 3] for i in G['ids']]))
              for G in gs]
-        k = int(np.argmax(w)); gs[k:k + 1] = split(gs[k], sub[:, :] > 0, 2)
+        k = int(np.argmax(w)); gs[k:k + 1] = split_seam(gs[k], lab, 2) if kerned else split(gs[k], sub[:, :] > 0, 2)
     if len(gs) != len(chars):
         raise SystemExit(f'line at {a}-{b} ({size} pt): {len(gs)} groups for {len(chars)} characters "{text}"')
     # the words: which neighbours are set together
@@ -109,7 +197,8 @@ def read_line(ink, a, b, size, text):
     out = []
     for G, ch, w in zip(gs, chars, wi):
         m = np.isin(lab, G['ids'])
-        m[:, :G['x0']] = False; m[:, G['x1']:] = False
+        if 'region' in G: m &= G['region']
+        else: m[:, :G['x0']] = False; m[:, G['x1']:] = False
         ys, xs = np.nonzero(m)
         out.append(dict(ch=ch, size=size, word=w, x0=int(xs.min()), x1=int(xs.max()) + 1, y0=int(ys.min()) + a,
                         y1=int(ys.max()) + 1 + a, mask=m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]))
@@ -126,23 +215,25 @@ def read_line(ink, a, b, size, text):
 
 def read(face):
     F = S.FACES[face]
-    g = gray(F['scan']); ink = g < 0.5
+    g, shear = page(face); ink = g < F.get('ink', 0.5)
     bs = bands(ink)
     if len(bs) != len(F['lines']):
         raise SystemExit(f'{face}: {len(bs)} lines of type found, {len(F["lines"])} expected: {bs}')
     occ, lines = [], []
     for li, ((a, b), (size, text)) in enumerate(zip(bs, F['lines'])):
-        os_, fit = read_line(ink, a, b, size, text)
+        if text is None:                 # a line not read (it counts among the bands, and is passed over)
+            lines.append(dict(top=a, bottom=b, size=size, text=None, fit=None)); continue
+        os_, fit = read_line(ink, a, b, size, text, kerned=F.get('kerned', False))
         for o in os_:
             o['line'] = li
             o['gray'] = g[o['y0']:o['y1'], o['x0']:o['x1']].copy()
         occ += os_; lines.append(dict(top=a, bottom=b, size=size, text=text, fit=fit))
-    return dict(occ=occ, lines=lines, scan=F['scan'])
+    return dict(occ=occ, lines=lines, scan=F['scan'], shear=shear)
 
 
 def contact(face, data, path):
-    """the page, each character's box and its reading"""
-    g = gray(data['scan'])
+    """the page (upright, for an italic), each character's box and its reading"""
+    g = page(face)[0]
     im = Image.fromarray((g * 255).astype(np.uint8)).convert('RGB'); d = ImageDraw.Draw(im)
     for o in data['occ']:
         d.rectangle((o['x0'], o['y0'], o['x1'], o['y1']), outline=(255, 0, 0), width=4)

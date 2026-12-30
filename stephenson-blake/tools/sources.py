@@ -2,11 +2,15 @@
 
 Each face: its page's scan, and its lines of type in order down the page, each (size in points, its text).  A
 ligature is written as one character (ﬀ ﬁ ﬂ ﬃ ﬄ, and CT for the c-t ligature, which has no Unicode character of its
-own); a space is a space in the line, between whose neighbours no spacing is measured.  A size's label
+own); a space is a space in the line, between whose neighbours no spacing is measured; a line's text None, a line
+not read.  A size's label
 ("72 Point"), the running head and the folio are passed over by their height.
 """
 
 CT = '\ue000'          # the c-t ligature (a private-use character; its glyph is named c_t)
+# a swash capital (Thorowgood Italic's ball-terminal A M N V W Y): a private-use character, U+E100 plus the letter's
+# code; its glyph is named A.swsh and so on
+SW = {c: chr(0xE100 + ord(c)) for c in 'AMNVWY'}
 
 FACES = {
     'BaskervilleOldFace': dict(
@@ -21,4 +25,15 @@ FACES = {
                (30, 'tuvwxyzﬁﬀﬂﬃﬄ'), (18, 'XYZŒÆ&1234567890£'), (18, 'abcdefghijklmnopqrstu'),
                (12, 'ABCDEFGHIJKLMNOPQRSTU'), (12, 'VWXYZÆŒ&'), (12, 'abcdefghijklmnopqrstuvwxyzæœ'),
                (12, 'ﬁﬀﬂﬃﬄ 1234567890£$ ,.:;-!?’([')]),
+    'ThorowgoodItalic': dict(
+        page=87, scan='1959StephensonBlake_0092.jp2',
+        ink=0.7,              # grey levels taken for ink: the hairlines print grey, and break at 0.5
+        kerned=True,          # its sorts overhang: touching ones cut along seams, and descenders' balls placed
+        slant=16.5,           # degrees, measured on the 12 point lines (the 36 point ones lean 19-20)
+        lines=[(60, 'ABabc'), (48, 'CDEdefg'), (36, 'FGHIJKL'), (36, 'hijklmnopq'), (30, 'MNOPQRSTU'),
+               (30, 'rstuvwxyzæœ&'), (18, 'WXYZ& ' + ''.join(SW[c] for c in 'AMNVWY')),
+               (18, None),           # abcdefghijklmnopqrst: its hairlines print broken, d k n p r in pieces
+               (12, SW['A'] + 'ABCDEFGHIJKL' + SW['M'] + 'M' + SW['N'] + 'NOPQ'),
+               (12, 'RSTU' + SW['V'] + 'V' + SW['W'] + 'WX' + SW['Y'] + 'YZÆŒ&'),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœ'), (12, 'ﬁﬀﬂﬃﬄ 1234567890£$ ,.:;-!?’(')]),
 }

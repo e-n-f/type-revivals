@@ -23,16 +23,24 @@ ROOT = os.path.join(HERE, '..')
 BUILD = R.BUILD
 UPM = 1000
 # Each font's version (raised whenever the font changes)
-VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000'}
-NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood'}
+VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'ThorowgoodItalic': '1.000'}
+NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood'}
+STYLE = {'ThorowgoodItalic': 'Italic'}               # (Regular otherwise)
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
 # differently (Baskerville Old Face's capitals 750 units high on their body at 30-72 point, 679 at 24; its lower
 # case wider for its height), so one size is used throughout.
 # Thorowgood's sizes differ more: its capitals 690-796 units high at 12-60 point, its 30 point O 703 units wide and
 # its 12 point 923; only 12 point shows every character.
-SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12}
+SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
-SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0}
+SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0}
+# the prints' ink raised to this power before tracing: Thorowgood Italic's hairlines (its serifs, the hooks its f
+# terminals hang from) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
+# this moves the traced edge out by under half a pixel
+GAMMA = {'ThorowgoodItalic': 0.5}
+# faces whose prints' grown edges stop short of a neighbour's ink: Thorowgood Italic's serif tips and balls come
+# within 3 px of the next letter's
+APART = {'ThorowgoodItalic'}
 NAME = {S.CT: 'c_t', '’': 'quoteright', '£': 'sterling', '&': 'ampersand', '$': 'dollar', 'æ': 'ae', 'œ': 'oe',
         'Æ': 'AE', 'Œ': 'OE', 'ﬀ': 'f_f', 'ﬁ': 'f_i', 'ﬂ': 'f_l', 'ﬃ': 'f_f_i', 'ﬄ': 'f_f_l'}
 LIGATURE = {'ﬀ': 'ff', 'ﬁ': 'fi', 'ﬂ': 'fl', 'ﬃ': 'ffi', 'ﬄ': 'ffl', S.CT: 'ct'}
@@ -46,31 +54,44 @@ SYMMETRIC = set('AHIMNOTUVWXYovwx')
 
 
 def psname_of(face):
-    return 'SB' + NAMES[face].replace(' ', '') + '-Regular'
+    return 'SB' + NAMES[face].replace(' ', '') + '-' + STYLE.get(face, 'Regular')
+
+
+def full_name(face):
+    return 'SB ' + NAMES[face] + (' ' + STYLE[face] if face in STYLE else '')
+
+
+SWASH = {v: k for k, v in S.SW.items()}
 
 
 def gname(ch):
+    if ch in SWASH: return SWASH[ch] + '.swsh'
     return NAME.get(ch) or UV2AGL.get(ord(ch)) or f'uni{ord(ch):04X}'
 
 
-def ink_of(o, paper, solid):
-    """the print's ink (0 to 1), its own pieces only: the scan's grey inside its mask, grown by 3 px"""
+def ink_of(o, paper, solid, face):
+    """the print's ink (0 to 1), its own pieces only: the scan's grey inside its mask, grown by 3 px for the soft
+    edges of its strokes (in a face of APART, not onto a neighbour's ink); raised to a face's GAMMA"""
     m = cv2.dilate(o['mask'].astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool)
-    return np.clip((paper - o['gray']) / (paper - solid), 0, 1) * m
+    if face in APART:
+        other = (o['gray'] < S.FACES[face].get('ink', 0.5)) & ~o['mask']
+        m &= ~cv2.dilate(other.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    a = np.clip((paper - o['gray']) / (paper - solid), 0, 1) ** GAMMA.get(face, 1.0) * m
+    return a
 
 
-def raster(o, paper, solid):
+def raster(o, paper, solid, face):
     """the print's ink at a font unit to the pixel, padded; (ink, x of its left in units from the ink's left, y of
     its top in units above the baseline)"""
     k = UPM / R.em_px(o['size'])
-    a = np.pad(ink_of(o, paper, solid), 4)
+    a = np.pad(ink_of(o, paper, solid, face), 4)
     big = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
     return np.clip(big, 0, 1), -4 * k, (o['base'] - (o['y0'] - 4)) * k
 
 
-def outline(o, paper, solid, sigma):
-    ink, left, top = raster(o, paper, solid)
-    segs = trace.trace(ink, sigma)
+def outline(o, paper, solid, face):
+    ink, left, top = raster(o, paper, solid, face)
+    segs = trace.trace(ink, SIGMA[face])
     return [[(s[0],) + tuple((q[0] + left, q[1] + top) for q in s[1:]) for s in c] for c in segs]
 
 
@@ -138,7 +159,7 @@ def build(face):
     print(f'{face}: {len(occ)} prints at {size} point; paper {paper:.2f}, ink {solid:.2f}')
     glyphs, ink_w = {}, {}
     for o in occ:
-        c = outline(o, paper, solid, SIGMA[face])
+        c = outline(o, paper, solid, face)
         glyphs[gname(o['ch'])] = c
         ink_w[o['ch']] = (o['x1'] - o['x0']) * UPM / R.em_px(size)
     # levelled: each letter and figure onto its class's line (the prints sit a unit or two off)
@@ -159,11 +180,18 @@ def build(face):
             p = glyphs[gname(a)]; bx = bounds(p)
             glyphs[gname(b)] = turned(p, adv[gname(a)] / 2, (bx[1] + bx[3]) / 2); adv[gname(b)] = adv[gname(a)]
             chars[gname(b)] = b
+    # an italic, read upright, turned back to its slant: each point moved right by its height times the slant's
+    # tangent (the baseline, and so the sorts' origins and widths, stay where they are)
+    if data.get('shear'):
+        t = data['shear'][0]
+        for n in glyphs:
+            glyphs[n] = [[(sg[0],) + tuple((q[0] + q[1] * t, q[1]) for q in sg[1:]) for sg in c] for c in glyphs[n]]
     glyphs['space'] = []; adv['space'] = 250                  # (a quarter of an em, a middling word space)
     glyphs['.notdef'] = [[('L', (100, 0), (100, 700)), ('L', (100, 700), (500, 700)), ('L', (500, 700), (500, 0)),
                           ('L', (500, 0), (100, 0))]]
     adv['.notdef'] = 600
-    cmap = {ord(ch): n for n, ch in chars.items() if ch != S.CT}      # (the c-t ligature only by dlig)
+    # (the c-t ligature only by dlig, the swashes by swsh and salt: their private-use characters are only the page's)
+    cmap = {ord(ch): n for n, ch in chars.items() if not 0xE000 <= ord(ch) < 0xF900}
     cmap[ord(' ')] = 'space'; cmap[0xA0] = 'space'; cmap[ord("'")] = gname('’')
     box = lambda ch: bounds(glyphs[gname(ch)])
     info = dict(cap=float(np.median([box(c)[3] for c in 'HIEFLT'])), xh=float(np.median([box(c)[3] for c in 'xzvw'])))
@@ -174,12 +202,15 @@ FEA = """languagesystem DFLT dflt;
 languagesystem latn dflt;
 feature liga {{ {liga} }} liga;
 feature dlig {{ {dlig} }} dlig;
+feature swsh {{ {swsh} }} swsh;
+feature salt {{ {swsh} }} salt;
 """
 
 
 def font(face, otf=True, data=None):
     glyphs, adv, cmap, info = data or build(face)
-    family = 'SB ' + NAMES[face]; style = 'Regular'; full = family
+    family = 'SB ' + NAMES[face]; style = STYLE.get(face, 'Regular'); full = full_name(face)
+    italic = style == 'Italic'
     psname = psname_of(face)
     VERSION = VERSIONS[face]
     order = ['.notdef', 'space'] + sorted(n for n in glyphs if n not in ('.notdef', 'space'))
@@ -211,21 +242,23 @@ def font(face, otf=True, data=None):
         'uniqueFontIdentifier': f'{psname};{VERSION}', 'fullName': full,
         'psName': psname, 'version': f'Version {VERSION}',
         'copyright': "Traced from Stephenson Blake's 1959 Specimens of Printing Types.",
-        'description': f"A revival of Stephenson Blake's foundry type {NAMES[face]}, traced from its "
-                       f"{SIZE[face]} point specimen.",
+        'description': f"A revival of Stephenson Blake's foundry type {NAMES[face]}{' Italic' if italic else ''}, "
+                       f"traced from its {SIZE[face]} point specimen.",
     })
     fb.setupOS2(sTypoAscender=asc, sTypoDescender=desc, sTypoLineGap=0,
                 usWinAscent=int(np.ceil(max(ymax, asc))), usWinDescent=int(np.ceil(max(-ymin, -desc))),
                 sxHeight=int(round(info['xh'])), sCapHeight=int(round(info['cap'])), usWeightClass=400,
-                achVendID='NONE', fsType=0, fsSelection=0x40 | 0x80, version=4)
-    fb.setupPost(isFixedPitch=0, italicAngle=0)
+                achVendID='NONE', fsType=0, fsSelection=(0x01 if italic else 0x40) | 0x80, version=4)
+    fb.setupPost(isFixedPitch=0, italicAngle=-S.FACES[face].get('slant', 0))
+    if italic: fb.font['head'].macStyle = 2
     fb.font['head'].fontRevision = float(VERSION)
     have = set(order)
     lig = lambda lc: f'sub {" ".join(lc)} by {gname(next(k for k, v in LIGATURE.items() if v == lc))};'
     liga = ' '.join(lig(s) for s in ('ffi', 'ffl', 'ff', 'fi', 'fl')
                     if gname(next(k for k, v in LIGATURE.items() if v == s)) in have)
     dlig = lig('ct') if 'c_t' in have else ''
-    addOpenTypeFeaturesFromString(fb.font, FEA.format(liga=liga, dlig=dlig))
+    swsh = ' '.join(f'sub {n[:-5]} by {n};' for n in sorted(have) if n.endswith('.swsh'))
+    addOpenTypeFeaturesFromString(fb.font, FEA.format(liga=liga, dlig=dlig, swsh=swsh))
     d = os.path.join(ROOT, 'fonts', 'otf' if otf else 'ttf')
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, f'{psname}.{"otf" if otf else "ttf"}')

@@ -10,7 +10,7 @@ import os, sys, pickle, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import read as R, sources as S
-from build import VERSIONS, NAMES, SIZE, psname_of
+from build import VERSIONS, SIZE, psname_of, full_name, SWASH
 ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'specimen')
 LABEL = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -35,17 +35,26 @@ def compare(face):
         x0 = min(o['x0'] for o in occ); x1 = max(o['x1'] for o in occ)
         base = float(np.median([o['base'] for o in occ]))
         top, bot = int(base - 0.85 * E), int(base + 0.32 * E)
-        w = x1 - x0 + 80
-        scan = Image.fromarray((np.clip(g[top:bot, x0 - 40:x0 - 40 + w], 0, 1) * 255).astype(np.uint8))
-        font = Image.new('L', scan.size, 255)
-        # the font's line starts where the scan's first ink does: its first glyph's left side bearing back
-        ImageDraw.Draw(font).text((40, base - top), L['text'].replace(S.CT, 'ct'), font=F, fill=0, anchor='ls', features=['liga', 'dlig'])
+        # (an italic's reading is upright: its line found on the page as scanned, where it leans right)
+        sh = d.get('shear')
+        lean = int(sh[0] * 0.85 * E) if sh else 0
+        xs = int(round(R.unsheared_x(x0, base, sh)))
+        w = x1 - x0 + 80 + lean
+        scan = Image.fromarray((np.clip(g[top:bot, xs - 40:xs - 40 + w], 0, 1) * 255).astype(np.uint8))
+        font = Image.new('L', scan.size, 255); dr = ImageDraw.Draw(font)
+        # the font's line starts where the scan's first ink does, at the baseline; a swash by the swsh feature
+        x, text = 40, L['text'].replace(S.CT, 'ct')
+        runs = [(k, ''.join(SWASH.get(c, c) for c in grp)) for k, grp in __import__('itertools').groupby(text, lambda c: c in SWASH)]
+        for sw, run in runs:
+            f = ['liga', 'dlig'] + (['swsh'] if sw else [])
+            dr.text((x, base - top), run, font=F, fill=0, anchor='ls', features=f)
+            x += dr.textlength(run, font=F, features=f)
         cap = Image.new('L', (scan.width, 56), 255)
         ImageDraw.Draw(cap).text((0, 8), f'scan, {size} point', font=lab, fill=90)
         rows += [cap, scan, font]
     W = max(r.width for r in rows); H = sum(r.height for r in rows) + 80
     out = Image.new('L', (W, H), 255); dr = ImageDraw.Draw(out)
-    dr.text((0, 10), f'SB {NAMES[face]}: the page\'s {size} point lines, and the font beneath each', font=lab, fill=0)
+    dr.text((0, 10), f'{full_name(face)}: the page\'s {size} point lines, and the font beneath each', font=lab, fill=0)
     y = 80
     for r in rows: out.paste(r, (0, y)); y += r.height
     out.resize((W // 2, H // 2), Image.LANCZOS).save(os.path.join(OUT, f'compare-{face}.png'))

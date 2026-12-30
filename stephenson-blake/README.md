@@ -8,9 +8,10 @@ no longer casts type.
 |---|---|---|
 | SB Baskerville Old Face | 24 point | 19 |
 | SB Thorowgood | 12 point | 86 |
+| SB Thorowgood Italic | 12 point | 87 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
-(quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)). Each face's version is given in
+(quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for SB Thorowgood Italic. Each face's version is given in
 `VERSIONS` in [`tools/build.py`](tools/build.py). The source is described in [`scans/README.md`](scans/README.md).
 
 <!-- downloads -->
@@ -21,6 +22,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Thorowgood**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBThorowgood-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBThorowgood-Regular.ttf)  
 ![SB Thorowgood](specimen/fonts/SBThorowgood-Regular.png)
+
+**SB Thorowgood Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBThorowgood-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBThorowgood-Italic.ttf)  
+![SB Thorowgood Italic](specimen/fonts/SBThorowgood-Italic.png)
 
 <!-- /downloads -->
 
@@ -39,11 +43,14 @@ of each letter would mix these, so each font is drawn from a single size, the la
 Thorowgood's sizes differ still more. Its capitals stand 690 to 796 units high on the body from size to size, and
 its 30 point O is 703 units wide where its 12 point O is 923. Only its 12 point lines show every character, so SB
 Thorowgood is drawn from them, at about 200 pixels to the em: coarser than Baskerville Old Face, but enough
-for a fat face's heavy strokes.
+for a fat face's heavy strokes. Its italic is drawn from its 12 point lines too.
+
+Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
+form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
 Characters the page doesn't show are made as a compositor would make them: the closing parenthesis and bracket
-are the opening ones turned half round, and the opening quote the closing one. Baskerville Old Face's c‑t ligature is in the private use
-area (U+E000) and in the `dlig` feature; ﬀ ﬁ ﬂ ﬃ ﬄ are in `liga`. Nothing else is added: there are no accented
+are the opening ones turned half round, and the opening quote the closing one. Baskerville Old Face's c‑t ligature is reached by the `dlig`
+feature; ﬀ ﬁ ﬂ ﬃ ﬄ are in `liga`. Nothing else is added: there are no accented
 letters, and no `"`, `/`, `%`, `*` or `@` (nor brackets in Baskerville Old Face, whose page has none).
 
 ## Size and spacing
@@ -60,6 +67,9 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 |---|---|---|---|
 | SB Baskerville Old Face | 78 | 1.7 units | 505 |
 | SB Thorowgood | 78 | 2.3 units | 831 |
+| SB Thorowgood Italic | 83 | 4.8 units | 826 |
+
+The italic's gaps fit less closely: its sorts are kerned, and overhang one another.
 
 ## Method
 
@@ -68,8 +78,17 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
   a letter's dot or a print broken in pieces (Baskerville's 24 point y, Thorowgood's 18 point k), cutting sorts that touch, such as the ligatures' shared
   crossbars) and matches them to the line's text, and fits each line's baseline through the flat-footed letters.
   `build/read-<Face>.png` shows the reading.
+- An italic is read upright: the page is sheared by the italic's slant (16.5° for Thorowgood Italic, measured
+  on its 12 point lines; its 36 point lines lean 19–20°), so that sorts that overhang one another stand apart. The
+  shear keeps each line's baseline, and so the sorts' origins, in place. Thorowgood Italic's hairlines print grey
+  and broken, so its ink is taken at a lighter grey (0.7 rather than 0.5). Its touching sorts are cut along a
+  path through the least ink rather than a straight column. A kerned f's ball that printed apart from its
+  stroke goes to the sort whose descender it ends. Its 18 point lower case isn't read: it prints too broken, and
+  isn't needed.
 - [`tools/build.py`](tools/build.py) traces each character's print at the chosen size, sets the letters and
-  figures level on their lines, solves the spacing and writes the fonts.
+  figures level on their lines, solves the spacing and writes the fonts. An italic's outlines are turned back
+  to its slant. Thorowgood Italic's grey hairlines are strengthened before tracing (its ink raised to the power
+  0.5), and its prints' edges stop short of their neighbours' ink.
 - [`tools/specimen.py`](tools/specimen.py) draws [`specimen/compare-<Face>.png`](specimen/), the page's lines
   as scanned with the font set beneath each from the same left edge, and `specimen/text-<Face>.png`.
 
