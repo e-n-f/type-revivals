@@ -1,0 +1,66 @@
+# Stephenson Blake
+
+Digital fonts traced from the foundry type of **Stephenson Blake & Co.** of Sheffield, as the firm's 1959
+catalogue *Printing Types* shows it. The fonts are named **SB**: Stephenson Blake is still in business, but it
+no longer casts type.
+
+| Font | Drawn from | Catalogue page |
+|---|---|---|
+| SB Baskerville Old Face | 24 point | 19 |
+
+The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
+(quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)). Each face's version is given in
+`VERSIONS` in [`tools/build.py`](tools/build.py). The source is described in [`scans/README.md`](scans/README.md).
+
+<!-- downloads -->
+## Download
+
+**SB Baskerville Old Face**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBaskervilleOldFace-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBaskervilleOldFace-Regular.ttf)  
+![SB Baskerville Old Face](specimen/fonts/SBBaskervilleOldFace-Regular.png)
+
+<!-- /downloads -->
+
+## What the catalogue gives
+
+Each face has a page, or a pair of pages, of its sizes, largest first. The large sizes show a few letters each;
+only the smallest sizes on the page show the whole alphabet, figures and signs, and there is no running text.
+Baskerville Old Face's page shows 72, 60, 48, 36 and 30 point, then at 24 point the capitals, Æ Œ &, the lower
+case, æ œ, the ligatures ﬁ ﬀ ﬂ ﬃ ﬄ and c‑t, the figures, £ $ and `, . : ; - ! ? ’ (`.
+
+The large sizes are not the small ones enlarged: Baskerville Old Face's capitals stand about 750 units high on the
+body at 30–72 point and 679 at 24, and its large lower case is wider for its height. A font drawn from one size
+of each letter would mix these, so each font is drawn from a single size, the largest that shows every character
+(24 point for Baskerville Old Face, at 1200 pixels to the inch about 400 pixels to the em).
+
+Characters the page doesn't show are made as a compositor would make them: the closing parenthesis is the opening
+one turned half round, and the opening quote the closing one. The c‑t ligature is in the private use area
+(U+E000) and in the `dlig` feature; ﬀ ﬁ ﬂ ﬃ ﬄ are in `liga`. Nothing else is added: there are no accented
+letters, and no `"`, `/`, `%`, `*`, `[` `]` or `@`.
+
+## Size and spacing
+
+The em is the body: 1000 units are the type's point size in the American point (0.013837 inch) that British
+founders also cast to. The ascent and descent together are the body, so the fonts set solid, as the catalogue's
+lines are.
+
+The side bearings are measured from the page. The specimen lines are set solid, sort against sort, so each gap
+between two letters is the first's right side bearing plus the second's left. With 78 such gaps for 84 characters
+the bearings are found by least squares, held towards their neighbours' by a weak tie (sides alike in shape, such
+as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on one width, 505 units, as they
+are cast). The gaps are fitted to 1.7 units rms. The word space is a quarter em.
+
+## Method
+
+- [`tools/sources.py`](tools/sources.py): each face's page, and the text of each of its lines.
+- [`tools/read.py`](tools/read.py) finds the lines of type on the page, cuts each into its characters (joining
+  a letter's dot or a print broken in pieces, cutting sorts that touch, such as the ligatures' shared
+  crossbars) and matches them to the line's text, and fits each line's baseline through the flat-footed letters.
+  `build/read-<Face>.png` shows the reading.
+- [`tools/build.py`](tools/build.py) traces each character's print at the chosen size, sets the letters and
+  figures level on their lines, solves the spacing and writes the fonts.
+- [`tools/specimen.py`](tools/specimen.py) draws [`specimen/compare-<Face>.png`](specimen/), the page's lines
+  as scanned with the font set beneath each from the same left edge, and `specimen/text-<Face>.png`.
+
+```bash
+python3 tools/read.py && python3 tools/build.py && python3 tools/specimen.py
+```

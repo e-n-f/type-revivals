@@ -1,0 +1,14 @@
+# Scans
+
+The source for the Stephenson Blake revivals, kept here so that the fonts can be rebuilt from it: page images
+from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sheffield, 1959),
+[archive.org 1959-stephenson-blake-printing-types](https://archive.org/details/1959-stephenson-blake-printing-types)
+(the `_jp2.zip`, under its own names). Only the pages used are kept.
+
+| File | Catalogue page | Used for |
+|---|---|---|
+| `1959StephensonBlake_0022.jp2` | 19 | Baskerville Old Face |
+
+The pages are scanned at 1200 pixels to the inch, about 6100 × 9600. The scan's leaf is the catalogue's page plus
+3 for pages 3–55; leaves 59–61 are an inset (pages 56 and 56b); then the page plus 5 to about page 212, and plus
+7 from 213. The index of faces is on pages 217–218 (leaves 224–225).

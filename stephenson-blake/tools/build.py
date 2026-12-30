@@ -1,0 +1,241 @@
+"""Build a face's fonts from its read prints: trace each character's print at the face's chosen size, space the
+characters from the gaps between them in the page's lines set solid, and write the OTF and TTF.
+
+    python3 tools/build.py [face ...]      # fonts/otf, fonts/ttf; build/glyphs-<Face>.pkl
+"""
+import os, sys, json, pickle, numpy as np, cv2
+
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'common'))
+import sources as S, read as R
+import trace
+from level import level
+from fontio import draw, autohint
+from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.t2CharStringPen import T2CharStringPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.pens.reverseContourPen import ReverseContourPen
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+from fontTools.agl import UV2AGL
+
+ROOT = os.path.join(HERE, '..')
+BUILD = R.BUILD
+UPM = 1000
+# Each font's version (raised whenever the font changes)
+VERSIONS = {'BaskervilleOldFace': '1.000'}
+NAMES = {'BaskervilleOldFace': 'Baskerville Old Face'}
+# The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
+# differently (Baskerville Old Face's capitals 750 units high on their body at 30-72 point, 679 at 24; its lower
+# case wider for its height), so one size is used throughout.
+SIZE = {'BaskervilleOldFace': 24}
+SIGMA = 2.5                          # smoothing of the traced ink, font units (about a pixel of the scan at 24 pt)
+NAME = {S.CT: 'c_t', '’': 'quoteright', '£': 'sterling', '&': 'ampersand', '$': 'dollar', 'æ': 'ae', 'œ': 'oe',
+        'Æ': 'AE', 'Œ': 'OE', 'ﬀ': 'f_f', 'ﬁ': 'f_i', 'ﬂ': 'f_l', 'ﬃ': 'f_f_i', 'ﬄ': 'f_f_l'}
+LIGATURE = {'ﬀ': 'ff', 'ﬁ': 'fi', 'ﬂ': 'fl', 'ﬃ': 'ffi', 'ﬄ': 'ffl', S.CT: 'ct'}
+
+# Side classes for spacing: sides alike in shape get alike side bearings, unless the gaps say otherwise
+LEFT = {'stem': 'BDEFHIKLMNPRbhiklmnpruÆ', 'round': 'CGOQacdegoqœæŒ' + S.CT, 'diag': 'AVWXYvwxy',
+        'f': 'fﬀﬁﬂﬃﬄ', 'fig': '1234567890'}
+RIGHT = {'stem': 'HIMNUadhilmnqu' + 'ﬁﬂﬃﬄ', 'round': 'BDOQPbop', 'diag': 'AKRVWXYkvwxy',
+         'open': 'CEFLTZceæœÆŒrst', 'fig': '1234567890'}
+SYMMETRIC = set('AHIMNOTUVWXYovwx')
+
+
+def gname(ch):
+    return NAME.get(ch) or UV2AGL.get(ord(ch)) or f'uni{ord(ch):04X}'
+
+
+def ink_of(o, paper, solid):
+    """the print's ink (0 to 1), its own pieces only: the scan's grey inside its mask, grown by 3 px"""
+    m = cv2.dilate(o['mask'].astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool)
+    return np.clip((paper - o['gray']) / (paper - solid), 0, 1) * m
+
+
+def raster(o, paper, solid):
+    """the print's ink at a font unit to the pixel, padded; (ink, x of its left in units from the ink's left, y of
+    its top in units above the baseline)"""
+    k = UPM / R.em_px(o['size'])
+    a = np.pad(ink_of(o, paper, solid), 4)
+    big = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+    return np.clip(big, 0, 1), -4 * k, (o['base'] - (o['y0'] - 4)) * k
+
+
+def outline(o, paper, solid):
+    ink, left, top = raster(o, paper, solid)
+    segs = trace.trace(ink, SIGMA)
+    return [[(s[0],) + tuple((q[0] + left, q[1] + top) for q in s[1:]) for s in c] for c in segs]
+
+
+def bounds(contours):
+    bp = BoundsPen(None); draw(bp, contours); return bp.bounds
+
+
+def shift(contours, dx, dy=0.0):
+    return [[(s[0],) + tuple((q[0] + dx, q[1] + dy) for q in s[1:]) for s in c] for c in contours]
+
+
+def turned(contours, cx, cy):
+    """turned half round about (cx, cy): a closing parenthesis from an opening one, as a compositor would"""
+    return [[(s[0],) + tuple((2 * cx - q[0], 2 * cy - q[1]) for q in s[1:]) for s in c] for c in contours]
+
+
+def spacing(occ, widths):
+    """side bearings for every character, by least squares: each gap between two sorts set together is the first's
+    right side bearing plus the second's left; sides of a class are drawn towards the class's own value, a
+    symmetric letter's two sides towards each other, the figures to one width (cast on one set)"""
+    chars = sorted(widths)
+    ix = {}
+    for c in chars: ix[('L', c)] = len(ix); ix[('R', c)] = len(ix)
+    for side, cls in (('L', LEFT), ('R', RIGHT)):
+        for name in cls: ix[(side, 'cls', name)] = len(ix)
+    ix['fig'] = len(ix); ix['all'] = len(ix)
+    rows, rhs, wts = [], [], []
+    def eq(terms, v, w):
+        r = np.zeros(len(ix))
+        for key, c in terms: r[ix[key]] += c
+        rows.append(r); rhs.append(v); wts.append(w)
+    by = {}
+    for o in occ: by.setdefault(o['line'], []).append(o)
+    n = 0
+    for li, L in by.items():
+        L = sorted(L, key=lambda o: o['x0'])
+        for a, b in zip(L, L[1:]):
+            if a['word'] != b['word']: continue
+            k = UPM / R.em_px(a['size'])
+            eq([(('R', a['ch']), 1), (('L', b['ch']), 1)], (b['x0'] - a['x1']) * k, 1.0); n += 1
+    for side, cls in (('L', LEFT), ('R', RIGHT)):
+        member = {c: name for name, cs in cls.items() for c in cs}
+        for c in chars:
+            if c in member: eq([((side, c), 1), ((side, 'cls', member[c]), -1)], 0, 0.5)
+            else: eq([((side, c), 1), ('all', -1)], 0, 0.15)
+    for c in chars:
+        if c in SYMMETRIC: eq([(('L', c), 1), (('R', c), -1)], 0, 0.7)
+        if c in '1234567890': eq([(('L', c), 1), (('R', c), 1), ('fig', -1)], -widths[c], 3.0)
+    A = np.array(rows) * np.array(wts)[:, None]; b = np.array(rhs) * np.array(wts)
+    x, *_ = np.linalg.lstsq(A, b, rcond=None)
+    res = (np.array(rows) @ x - np.array(rhs))[:n]
+    print(f'   spacing: {n} gaps, residual {np.sqrt(np.mean(res ** 2)):.1f} units rms; figures {x[ix["fig"]]:.0f} wide')
+    return {c: (x[ix[('L', c)]], x[ix[('R', c)]]) for c in chars}
+
+
+def build(face):
+    data = pickle.load(open(os.path.join(BUILD, f'read-{face}.pkl'), 'rb'))
+    size = SIZE[face]
+    occ = [o for o in data['occ'] if o['size'] == size]
+    # the page's paper and its solid ink, for the prints' grey levels
+    allg = np.concatenate([o['gray'][o['mask']] for o in occ])
+    solid = float(np.percentile(allg, 5))
+    paper = float(np.median(np.concatenate([o['gray'][~cv2.dilate(o['mask'].astype(np.uint8), np.ones((9, 9))).astype(bool)]
+                                            for o in occ])))
+    print(f'{face}: {len(occ)} prints at {size} point; paper {paper:.2f}, ink {solid:.2f}')
+    glyphs, ink_w = {}, {}
+    for o in occ:
+        c = outline(o, paper, solid)
+        glyphs[gname(o['ch'])] = c
+        ink_w[o['ch']] = (o['x1'] - o['x0']) * UPM / R.em_px(size)
+    # levelled: each letter and figure onto its class's line (the prints sit a unit or two off)
+    chars = {gname(o['ch']): o['ch'] for o in occ}
+    moved = level(glyphs, lambda ch: gname(ch))
+    print('   levelled:', ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 3))
+    sb = spacing(occ, ink_w)
+    adv = {}
+    for n, ch in chars.items():
+        x0 = bounds(glyphs[n])[0]
+        l, r = sb[ch]
+        glyphs[n] = shift(glyphs[n], l - x0)
+        adv[n] = int(round(l + ink_w[ch] + r))
+    # the closing parenthesis: the opening one turned (the book shows only the opening one)
+    if gname('(') in glyphs:
+        p = glyphs[gname('(')]; bx = bounds(p)
+        glyphs[gname(')')] = turned(p, adv[gname('(')] / 2, (bx[1] + bx[3]) / 2); adv[gname(')')] = adv[gname('(')]
+        chars[gname(')')] = ')'
+    # the opening single quote: the closing one turned
+    if gname('’') in glyphs:
+        q = glyphs[gname('’')]; bx = bounds(q)
+        glyphs['quoteleft'] = turned(q, adv[gname('’')] / 2, (bx[1] + bx[3]) / 2); adv['quoteleft'] = adv[gname('’')]
+        chars['quoteleft'] = '‘'
+    glyphs['space'] = []; adv['space'] = 250                  # (a quarter of an em, a middling word space)
+    glyphs['.notdef'] = [[('L', (100, 0), (100, 700)), ('L', (100, 700), (500, 700)), ('L', (500, 700), (500, 0)),
+                          ('L', (500, 0), (100, 0))]]
+    adv['.notdef'] = 600
+    cmap = {ord(ch): n for n, ch in chars.items() if ch != S.CT}      # (the c-t ligature only by dlig)
+    cmap[ord(' ')] = 'space'; cmap[0xA0] = 'space'; cmap[ord("'")] = gname('’')
+    box = lambda ch: bounds(glyphs[gname(ch)])
+    info = dict(cap=float(np.median([box(c)[3] for c in 'HIEFLT'])), xh=float(np.median([box(c)[3] for c in 'xzvw'])))
+    return glyphs, adv, cmap, info
+
+
+FEA = """languagesystem DFLT dflt;
+languagesystem latn dflt;
+feature liga {{ {liga} }} liga;
+feature dlig {{ {dlig} }} dlig;
+"""
+
+
+def font(face, otf=True, data=None):
+    glyphs, adv, cmap, info = data or build(face)
+    family = 'SB ' + NAMES[face]; style = 'Regular'; full = family
+    psname = 'SB' + face + '-' + style
+    VERSION = VERSIONS[face]
+    order = ['.notdef', 'space'] + sorted(n for n in glyphs if n not in ('.notdef', 'space'))
+    fb = FontBuilder(UPM, isTTF=not otf)
+    fb.setupGlyphOrder(order)
+    fb.setupCharacterMap(cmap)
+    if otf:
+        cs = {}
+        for n in order:
+            pen = T2CharStringPen(adv[n], None); draw(ReverseContourPen(pen), glyphs[n]); cs[n] = pen.getCharString()
+        fb.setupCFF(psname, {'FullName': full, 'FamilyName': family, 'Weight': 'Regular'}, cs, {})
+    else:
+        gl = {}
+        for n in order:
+            pen = TTGlyphPen(None); draw(pen, glyphs[n], quad=True); gl[n] = pen.glyph()
+        fb.setupGlyf(gl)
+    lsb = {}; ymax = 0; ymin = 0
+    for n in order:
+        bp = BoundsPen(None); draw(bp, glyphs[n], quad=not otf)
+        lsb[n] = int(np.floor(bp.bounds[0])) if bp.bounds else 0
+        if bp.bounds: ymin = min(ymin, bp.bounds[1]); ymax = max(ymax, bp.bounds[3])
+    fb.setupHorizontalMetrics({n: (adv[n], lsb[n]) for n in order})
+    # the line: the body, an em, as the type is cast; the descent to the lowest descender
+    desc = int(np.floor(min(bounds(glyphs[gname(c)])[1] for c in 'gjpqy'))) - 10
+    asc = UPM + desc
+    fb.setupHorizontalHeader(ascent=asc, descent=desc, lineGap=0)
+    fb.setupNameTable({
+        'familyName': family, 'styleName': style,
+        'uniqueFontIdentifier': f'{psname};{VERSION}', 'fullName': full,
+        'psName': psname, 'version': f'Version {VERSION}',
+        'copyright': "Traced from Stephenson Blake's 1959 Specimens of Printing Types.",
+        'description': f"A revival of Stephenson Blake's foundry type {NAMES[face]}, traced from its "
+                       f"{SIZE[face]} point specimen.",
+    })
+    fb.setupOS2(sTypoAscender=asc, sTypoDescender=desc, sTypoLineGap=0,
+                usWinAscent=int(np.ceil(max(ymax, asc))), usWinDescent=int(np.ceil(max(-ymin, -desc))),
+                sxHeight=int(round(info['xh'])), sCapHeight=int(round(info['cap'])), usWeightClass=400,
+                achVendID='NONE', fsType=0, fsSelection=0x40 | 0x80, version=4)
+    fb.setupPost(isFixedPitch=0, italicAngle=0)
+    fb.font['head'].fontRevision = float(VERSION)
+    have = set(order)
+    lig = lambda lc: f'sub {" ".join(lc)} by {gname(next(k for k, v in LIGATURE.items() if v == lc))};'
+    liga = ' '.join(lig(s) for s in ('ffi', 'ffl', 'ff', 'fi', 'fl')
+                    if gname(next(k for k, v in LIGATURE.items() if v == s)) in have)
+    dlig = lig('ct') if 'c_t' in have else ''
+    addOpenTypeFeaturesFromString(fb.font, FEA.format(liga=liga, dlig=dlig))
+    d = os.path.join(ROOT, 'fonts', 'otf' if otf else 'ttf')
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, f'{psname}.{"otf" if otf else "ttf"}')
+    fb.save(path)
+    if not otf: autohint(path)
+    print('  wrote', os.path.relpath(path, ROOT), len(order), 'glyphs')
+
+
+if __name__ == '__main__':
+    p = os.path.join(BUILD, 'fonts.json')
+    infos = json.load(open(p)) if os.path.exists(p) else {}
+    for face in [a for a in sys.argv[1:] if a in VERSIONS] or list(VERSIONS):
+        data = build(face)
+        pickle.dump(data, open(os.path.join(BUILD, f'glyphs-{face}.pkl'), 'wb'))
+        font(face, True, data); font(face, False, data)
+        infos[face] = dict(cap=data[3]['cap'], xh=data[3]['xh'], size=SIZE[face])
+    json.dump(infos, open(p, 'w'), indent=1)
