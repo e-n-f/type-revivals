@@ -97,7 +97,7 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0162.jp2` | 157 | Old Face Open |
 | `1959StephensonBlake_0163.jp2` | 158 | Thorne Shaded |
 | `1959StephensonBlake_0164.jp2` | 159 | Dominus |
-| `1959StephensonBlake_0173.jp2` | 168 | Recherché |
+| `1959StephensonBlake_0173.jp2` | 168 | Recherché, and Union Pearl |
 | `1959StephensonBlake_0174.jp2` | 169 | London Script |
 | `1959StephensonBlake_0181.jp2` | 176 | Saxon Black (its 72, 60 and 48 point) |
 | `1959StephensonBlake_0182.jp2` | 177 | Saxon Black |

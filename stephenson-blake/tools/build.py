@@ -113,7 +113,8 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
     'Bologna': '1.000',
     'Typewriter': '1.000',
     'TypewriterNo2': '1.000',
-    'TypewriterNo3': '1.000'}
+    'TypewriterNo3': '1.000',
+    'UnionPearl': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
@@ -203,7 +204,8 @@ NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thoro
     'Bologna': 'Bologna',
     'Typewriter': 'Typewriter',
     'TypewriterNo2': 'Typewriter No. 2',
-    'TypewriterNo3': 'Typewriter No. 3'}
+    'TypewriterNo3': 'Typewriter No. 3',
+    'UnionPearl': 'Union Pearl'}
 STYLE = {'GranbyBoldCondensed': 'Bold', 'GranbyBold': 'Bold', 'VeronaBoldItalic': 'Bold Italic', 'VeronaBold': 'Bold', 'ClearBoldItalic': 'Bold Italic', 'ClearBold': 'Bold', 'CheltenhamBoldItalic': 'Bold Italic', 'CheltenhamBold': 'Bold', 'TimeBold': 'Bold', 'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic',
     'OldStyleNo2Italic': 'Italic',
@@ -217,7 +219,8 @@ STYLE = {'GranbyBoldCondensed': 'Bold', 'GranbyBold': 'Bold', 'VeronaBoldItalic'
     'CondensedSansSerifsItalic': 'Italic',
     'NarrowSansItalic': 'Italic',
     'GrotesqueNo9Italic': 'Italic',
-    'DoricNo1Italic': 'Italic'}               # (Regular otherwise)
+    'DoricNo1Italic': 'Italic',
+    'UnionPearl': 'Italic'}               # (Regular otherwise)
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
 # differently (Baskerville Old Face's capitals 750 units high on their body at 30-72 point, 679 at 24; its lower
 # case wider for its height), so one size is used throughout.
@@ -308,7 +311,8 @@ SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12,
     'Bologna': 36,
     'Typewriter': 10,
     'TypewriterNo2': 12,
-    'TypewriterNo3': 12}
+    'TypewriterNo3': 12,
+    'UnionPearl': 22}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -401,7 +405,8 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
     'Bologna': [36, 24, 18, 14, 46],
     'Typewriter': [10],
     'TypewriterNo2': [12],
-    'TypewriterNo3': [12]}
+    'TypewriterNo3': [12],
+    'UnionPearl': [22]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 # (Consort Bold Condensed's 30 point f overhangs the g after it, unlike its smaller sizes' f, whose spacing is fitted)
@@ -601,7 +606,8 @@ BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 
     'Bologna': 18,
     'Typewriter': 18,
     'TypewriterNo2': 18,
-    'TypewriterNo3': 18}
+    'TypewriterNo3': 18,
+    'UnionPearl': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
 SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
     'OldStyleNo2': 2.5,
@@ -687,7 +693,8 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
     'Bologna': 2.5,
     'Typewriter': 2.5,
     'TypewriterNo2': 2.5,
-    'TypewriterNo3': 2.5}
+    'TypewriterNo3': 2.5,
+    'UnionPearl': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -809,7 +816,8 @@ SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'Cheltenham
     'Bologna': ',.:-!',
     'Typewriter': ',.:-!',
     'TypewriterNo2': ',.:-!',
-    'TypewriterNo3': ',.:-!'}
+    'TypewriterNo3': ',.:-!',
+    'UnionPearl': ',.'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CondensedSansSerifsNo10': {'’': ','},  # (its ’ shown once, at 14 point, too loose)
@@ -829,7 +837,8 @@ ALSO = {'Bodoni': ['BodoniText']}
 # a face's lines on another page, read as a face of their own, and drawn from as its own: Chisel's L, shown only on
 # page 152, at 60 point; Chisel Expanded's 42 point, to link its sizes on page 155, which share no characters
 JOIN = {'Chisel': ['ChiselLarge'], 'ChiselExpanded': ['ChiselExpandedLarge'],
-        'SaxonBlack': ['SaxonBlackLarge']}   # (Saxon Black's 72, 60 and 48 point, on page 176)
+        'SaxonBlack': ['SaxonBlackLarge'],   # (Saxon Black's 72, 60 and 48 point, on page 176)
+        'UnionPearl': ['UnionPearlLower']}   # (Union Pearl's lower case, read at a darker threshold, apart)
 
 
 def psname_of(face):

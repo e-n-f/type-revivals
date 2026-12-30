@@ -106,6 +106,7 @@ no longer casts type.
 | SB Typewriter | 10 point | 182 |
 | SB Typewriter No. 2 | 12 point No. 2 | 182 |
 | SB Typewriter No. 3 | 12 point No. 3 | 182 |
+| SB Union Pearl Italic | 22 point | 168 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -407,6 +408,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Typewriter No. 3**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTypewriterNo3-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTypewriterNo3-Regular.ttf)  
 ![SB Typewriter No. 3](specimen/fonts/SBTypewriterNo3-Regular.png)
+
+**SB Union Pearl Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBUnionPearl-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBUnionPearl-Italic.ttf)  
+![SB Union Pearl Italic](specimen/fonts/SBUnionPearl-Italic.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -794,6 +798,8 @@ SB Bologna is drawn from page 181's 36 point Titling and its 36, 24, 18 and 14 p
 
 SB Typewriter, SB Typewriter No. 2 and SB Typewriter No. 3 are the foundry's typewriter faces, drawn from page 182's 10 point, 12 point No. 2 and 12 point No. 3. Each is read as a full-width column from its heading down, because their capitals' lines are shorter than the reader takes for a line of type. They are fixed-pitch: a new MONO set gives every character one width, the median step between neighbouring prints (659, 590 and 612 units), with each character's ink centred on it, and marks the fonts as fixed-pitch. No. 2's struck-through "and" and No. 3's struck-through a are erased. No. 3's quotes are straight.
 
+SB Union Pearl Italic, a decorated italic with white pearls set in its strokes, is drawn from page 168's 22 point, slanted 14.25 degrees. Its second forms (F, G and T, and b, d, h, l and long s) are kept as swashes, by swsh and salt, beside its Qu sort, ſh and ſt. Its lower case is read as a face of its own (UnionPearlLower) at a darker threshold, because its hairlines break apart at the usual one; its capitals are read as kerned and in pieces, because the Q's tail runs under the R and their pearls print apart. It has no figures, and its text lines are not read. , . are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -915,6 +921,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Typewriter | fixed pitch | one width, 659 units | 659 |
 | SB Typewriter No. 2 | fixed pitch | one width, 590 units | 590 |
 | SB Typewriter No. 3 | fixed pitch | one width, 612 units | 612 |
+| SB Union Pearl Italic | 64 | 4.0 units | — |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

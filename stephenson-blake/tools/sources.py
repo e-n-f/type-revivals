@@ -22,6 +22,8 @@ SW = {c: chr(0xE100 + ord(c)) for c in 'ABCDEGJKMNPRSTVWY' + 'hkvw'}
 # looped h, too, as ſh's swash, U+E00A)
 SW['ſh'] = '\ue00a'
 SW['¶'] = '\ue00c'      # (Cheltenham's pilcrow with a curled tail)
+# (Union Pearl's second F, G and T, and its second b, d, h, l and long s)
+SW.update({c: chr(0xE100 + ord(c)) for c in 'Fbdlſ'})
 
 FACES = {
     'BaskervilleOldFace': dict(
@@ -1047,6 +1049,24 @@ FACES = {
         columns=[dict(x=(0, 10000), top=6200,
                       lines=[(12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&'), (12, 'abcdefghijklmnopqrstuvwxyz'),
                              (12, '1234567890£$ ,.:;-!?’"( %/@')] + [(12, None)] * 8)]),
+    'UnionPearl': dict(
+        page=168, scan='1959StephensonBlake_0173.jp2',
+        ink=0.6, slant=14.25, pieces=True, kerned=True,   # (its capitals' dots printed apart; its Q's tail under the R)
+        lines=[],
+        more=True,            # (Recherché, above)
+        # (its second forms as swashes; its text not read)
+        columns=[dict(x=(0, 10000), top=6780,
+                      lines=[(22, 'ABCDEF' + SW['F'] + 'G' + SW['G'] + 'HIJKLMNO'),
+                             (22, 'PQRST' + SW['T'] + 'UVWXYZ' + Qu + '&,.')])]),
+    'UnionPearlLower': dict(
+        page=168, scan='1959StephensonBlake_0173.jp2',
+        ink=0.7, slant=14.25,   # (its hairlines broken at a lighter reading)
+        lines=[],
+        more=True,            # (Recherché, and Union Pearl's capitals, above)
+        # Union Pearl's lower case, read as a face of its own: its sorts apart, unlike its capitals' kerned ones
+        columns=[dict(x=(0, 10000), top=7540,
+                      lines=[(22, 'ab' + SW['b'] + 'cd' + SW['d'] + 'efgh' + SW['h'] + 'ijkl' + SW['l'] + 'mnopqrsſtuvwxyz'
+                              + LONG['ſh'] + 'ﬅ' + SW['ſ'])])]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
