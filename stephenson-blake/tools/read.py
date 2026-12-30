@@ -289,8 +289,10 @@ def read(face):
             n, lab, _, _ = cv2.connectedComponentsWithStats(ink[a_:b_].astype(np.uint8), connectivity=8)
             above = np.bincount(lab[:cut - a_].ravel(), minlength=n) > np.bincount(lab[cut - a_:].ravel(), minlength=n)
             above[0] = False
-            up = above[lab]
-            bs[k:k + 2] = [(a_, b_, ('part', up)), (a_, b_, ('part', ~up & ink[a_:b_]))]
+            up = above[lab]; lo_ = ~up & ink[a_:b_]
+            # (each line's band the rows its own blobs span, as if it stood apart)
+            ru, rl = np.nonzero(up.any(1))[0], np.nonzero(lo_.any(1))[0]
+            bs[k:k + 2] = [(a_, a_ + ru[-1] + 1, ('part', up, a_)), (a_ + rl[0], b_, ('part', lo_, a_))]
             continue
         # (the foot of a tail cut off at the parting, short and starting at its row, left with the line above, for a
         # face that asks: Old Style No. 2 Italic's Q over the $ below)
@@ -306,7 +308,7 @@ def read(face):
     for li, (band, (size, text)) in enumerate(zip(bs, F['lines'])):
         (a, b), mine = band[:2], ink
         if len(band) > 2:                # (a parted line: the band's ink its own blobs only)
-            mine = ink.copy(); mine[a:b] = band[2][1]
+            _, m, o = band[2]; mine = ink.copy(); mine[o:o + len(m)] = m
         if text is None:                 # a line not read (it counts among the bands, and is passed over)
             lines.append(dict(top=a, bottom=b, size=size, text=None, fit=None)); continue
         os_, fit = read_line(mine, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False))

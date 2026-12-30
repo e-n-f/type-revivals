@@ -435,6 +435,15 @@ FACES = {
                (12, 'abcdefghijklmnopqrstuvwxyzæœ')],
         touching=(12,), part=True,  # its 12 point ( and [ reach down beside the lower case below
         more=True),           # 10 and 8 point below
+    'VeronaBoldItalic': dict(
+        page=51, scan='1959StephensonBlake_0054.jp2',
+        ink=0.6, kerned=True, slant=8.5,      # degrees: 8.0-9.0 on its lines
+        lines=[(24, 'ABCDEFGHIJKLMN'), (24, 'abcdefghijklmnopqrstuv'), (18, 'OPQRSTUVWXYZÆŒ&,.:;-'),
+               (18, 'wxyzæœﬁﬀﬂﬃﬄ1234567890£$'), (14, 'ABCDEFGHIJKLMNOPQRSTUVW'),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆ'),
+               (12, 'Œ& 1234567890£$ ,.:;-!?’('), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ' + CT + 'ﬆ')],
+        touching=(2,), part=True,   # its 18 point capitals' Q and punctuation reach into the lower case below
+        more=True),           # 12 to 8 point, and Verona Bold Extended, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
