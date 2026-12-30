@@ -572,6 +572,13 @@ FACES = {
                (14, 'abcdefghijklmnopqrstuvwxyz123456£'), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'),
                (12, '1234567890£$ ,.:;-!?’ ( ['), (12, 'abcdefghijklmnopqrstuvwxyzæœ')],
         more=True),           # its 12 point text, below
+    'GranbyShadow': dict(
+        page=114, scan='1959StephensonBlake_0119.jp2',
+        ink=0.6,
+        # (capitals, figures and punctuation only; each letter prints as its face and its shadow, apart)
+        lines=[(72, 'ABCD'), (60, 'EFGHIJK'), (48, 'LMNOPQ'), (36, 'RSTUVWXYZÆ'), (30, 'ABCDEFGHIJKL'),
+               (24, 'ABCDEFGHIJKLMN'), (24, 'OPQRSTUVWXYZ'), (24, 'ÆŒ& ,.:;-!?’()'), (24, '1234567890£$')],
+        pieces=True),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
