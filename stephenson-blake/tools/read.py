@@ -164,7 +164,7 @@ def split_seam(G, lab, n):
     return out[:1] + split_seam(out[1], lab, n - 1)
 
 
-def read_line(ink, a, b, size, text, kerned=False, oldstyle=False, pieces=False):
+def read_line(ink, a, b, size, text, kerned=False, oldstyle=False, pieces=False, notflat=''):
     sub = ink[a:b]
     n, lab, st, _ = cv2.connectedComponentsWithStats(sub.astype(np.uint8), 8)
     E = em_px(size)
@@ -266,7 +266,7 @@ def read_line(ink, a, b, size, text, kerned=False, oldstyle=False, pieces=False)
                         y1=int(ys.max()) + 1 + a, mask=m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]))
     # (old-style figures, some hanging below the line, aren't flat feet; one or two feet alone, a level line by them)
     feet = [((o['x0'] + o['x1']) / 2, o['y1']) for o in out
-            if o['ch'] in FLAT and not (oldstyle and o['ch'] in '3457')]
+            if o['ch'] in FLAT and o['ch'] not in notflat and not (oldstyle and o['ch'] in '3457')]
     if len(feet) >= 3:
         fx, fy = np.array(feet, float).T; keep = np.ones(len(fx), bool)
         for _ in range(3):
@@ -321,7 +321,7 @@ def read(face):
             _, m, o = band[2]; mine = ink.copy(); mine[o:o + len(m)] = m
         if text is None:                 # a line not read (it counts among the bands, and is passed over)
             lines.append(dict(top=a, bottom=b, size=size, text=None, fit=None)); continue
-        os_, fit = read_line(mine, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False), pieces=F.get('pieces', False))
+        os_, fit = read_line(mine, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False), pieces=F.get('pieces', False), notflat=F.get('notflat', ''))
         for o in os_:
             o['line'] = li
             o['gray'] = g[o['y0']:o['y1'], o['x0']:o['x1']].copy()
@@ -344,7 +344,7 @@ def read(face):
             li = len(lines)
             if text is None:
                 lines.append(dict(top=a, bottom=b, size=size, text=None, fit=None)); continue
-            os_, fit = read_line(ci, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False), pieces=F.get('pieces', False))
+            os_, fit = read_line(ci, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False), pieces=F.get('pieces', False), notflat=F.get('notflat', ''))
             for o in os_:
                 o['line'] = li
                 o['gray'] = g[o['y0']:o['y1'], o['x0']:o['x1']].copy()

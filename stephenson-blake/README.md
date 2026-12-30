@@ -99,6 +99,7 @@ no longer casts type.
 | SB London Script | 48, 36, 30, 24 and 18 point | 169 |
 | SB Saxon Black | 72, 60, 48, 36, 30, 24, 18 and 12 point | 176–177 |
 | SB Saxon Black | 72, 60, 48, 36, 30, 24, 18 and 12 point | 177 |
+| SB Tudor Black | 48, 36, 30, 24, 18, 14 and 12 point | 178 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -379,6 +380,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Saxon Black**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBSaxonBlack-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBSaxonBlack-Regular.ttf)  
 ![SB Saxon Black](specimen/fonts/SBSaxonBlack-Regular.png)
+
+**SB Tudor Black**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTudorBlack-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTudorBlack-Regular.ttf)  
+![SB Tudor Black](specimen/fonts/SBTudorBlack-Regular.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -756,6 +760,8 @@ SB Saxon Black, a blackletter, is drawn from its 72, 60 and 48 point on page 176
 
 SB Saxon Black, a blackletter, is drawn from its 72, 60 and 48 point on page 176 (read as a face of its own, SaxonBlackLarge, and joined in) and its 36 to 12 point on page 177. Measured against the same letters in its other sizes, the 72 point is labelled as 90 and the 30 and 24 point as 27 and 22. Its figures come from 18 point, because the 48 point 2 3 4 are cut larger. The spacing residual is high (38 units), mostly where capitals' hairline flourishes tuck under their neighbours in the scan, as S does under R. , . : - ! are spaced alike on both sides.
 
+SB Tudor Black, a broad blackletter, is drawn from page 178's 48 to 14 point and its 12 point in two columns. The 14 point is labelled as 15, by the same letters in its other sizes. Its x's and z's tails reach below the line, so a new notflat option keeps them out of the baseline fit (they had tilted its 30 point line and raised its ligatures). Its hyphen is the catalogue's double one, like =. , . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -870,6 +876,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB London Script | 144 | 11.3 units (half within 5.1) | 502 |
 | SB Saxon Black | 298 | 38.1 units (half within 6.7) | 404 |
 | SB Saxon Black | 298 | 38.1 units (half within 6.7) | 404 |
+| SB Tudor Black | 262 | 14.0 units (half within 6.1) | 565 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

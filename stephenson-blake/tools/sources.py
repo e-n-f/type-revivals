@@ -958,6 +958,21 @@ FACES = {
                (18, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&'),
                (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 12345678£$'), (12, None), (12, None)],
         more=True),
+    'TudorBlack': dict(
+        page=178, scan='1959StephensonBlake_0183.jp2',
+        ink=0.6,
+        # (its 14 point measuring as 15, against the same letters in its other sizes)
+        lines=[(48, 'ABCDabcde'), (36, 'EFGHIfghijklmn'), (30, 'JKLMNOPQRST'), (30, 'opqrstuvwxyzﬁﬀﬂﬃﬄ'),
+               (24, 'UVWXYZ& 123456789£'), (24, 'abcdefghijklmnopqrstuvwx'), (18, 'ABCDEFGHIJKLMNOPQR'),
+               (18, 'abcdefghijklmnopqrstuvwxyzæœ'), (15, 'ABCDEFGHIJKLMNOPQRSTUV'),
+               (15, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃ')],
+        notflat='xz',         # (its x's and z's tails reaching below the baseline)
+        more=True,            # its 12 point, in two columns, and 8 and 6 point, below
+        # (its hyphen a double one, like =)
+        columns=[dict(x=(300, 2900), top=7400,
+                      lines=[(12, 'ABCDEFGHIJKLM'), (12, 'abcdefghijklmnopqrst')]),
+                 dict(x=(2900, 6000), top=7400,
+                      lines=[(12, 'NOPQRSTUVWXYZ'), (12, '1234567890£$ ,.:;-!?’'), (12, 'abcdefghijklmnopqrstu')])]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
