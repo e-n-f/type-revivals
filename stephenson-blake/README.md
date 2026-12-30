@@ -509,9 +509,12 @@ lower dot, and each double quote two singles. : - ! are spaced alike on both sid
 
 Where a character's print at the size drawn from lost a hairline in tracing, it is drawn from another size, scaled
 to the first over the characters both show: Baskerville Old Face's D (from 60 point) and y (30 point), Modern No. 20
-Italic's T (24 point), Old Style No. 2 Italic's E (18 point) and G (14 point), and Thorowgood Italic's x (30 point).
-Where the page shows a character only once, its faint hairlines are raised instead: Caslon Old Face's B, its italic's o
-and z, and Modern No. 17's Z. Cheltenham's j, cast to print a little lower than its i at every size, is set level
+Italic's T, r and n (24, 14 and 14 point), Old Style No. 2 Italic's E (18 point) and G (14 point), Thorowgood Italic's
+x (30 point), and Winchester Medium's n (18 point) and its italic's m (14 point). Where the page shows a character only
+at one size, its faint hairlines are raised instead: Caslon Old Face's B, its italic's o and z, Modern No. 17's Z, its
+italic's d, h and r (its u taken from the alphabet's first showing, clear of a speck), and Vibia Italic's H, k and l.
+A size that shows fewer than four of the straight-stemmed letters its stems are measured on takes its stems from the
+sizes either side: Granby Light Italic's 30 point, showing only its R, had its u to z thinned too far. Cheltenham's j, cast to print a little lower than its i at every size, is set level
 with it. A face whose page shows only a closing quote has double quotes of two of it, set apart as Caslon's are.
 
 SB Granby Light Condensed is drawn from page 99's 48 point (A–F, a–i), then each smaller size in turn for the
@@ -530,19 +533,27 @@ rest, its figures from 24 and 14 point; its 72 to 36 point, on page 102, are not
 to the 30 point's stems. All its quotes are cast as raised commas, the double ones as pairs: its opening quotes are
 the closing ones turned. , . : - ! are spaced alike on both sides.
 
-Granby Condensed's 3 and 4 touch at 10 point, beside a hyphen; the reader now never cuts a mark shorter than 0.3 em as if it were two touching sorts. Its figures come from 14 point (the larger sizes show only some), and look a little heavy beside the letters.
+Granby Condensed's 3 and 4 touch at 10 point, beside a hyphen; the reader now never cuts a mark shorter than 0.3 em
+as if it were two touching sorts. Its figures come from 14 point (the larger sizes show only some), and look a
+little heavy beside the letters.
 
-Granby Bold's 72 to 36 point are on page 106, not read; its 12 point capitals' bracket reaches into the lower case below, and the two lines are parted.
+Granby Bold's 72 to 36 point are on page 106, not read; its 12 point capitals' bracket reaches into the lower case
+below, and the two lines are parted.
 
 Granby Bold Condensed's 72 to 36 point are on page 108, not read.
 
-Granby Extra Bold's 72 to 42 point are on page 110, not read; its double quotes, at 10 point, are pairs of singles. Its figures are cast on one width, so the 1 stands a little apart.
+Granby Extra Bold's 72 to 42 point are on page 110, not read; its double quotes, at 10 point, are pairs of singles.
+Its figures are cast on one width, so the 1 stands a little apart.
 
-Granby Elephant's 72 to 48 point are on page 112, not read. A speck of the page below its 36 point d's bowl traced as a contour of its own; for this face contours under 400 square units are dropped.
+Granby Elephant's 72 to 48 point are on page 112, not read. A speck of the page below its 36 point d's bowl traced
+as a contour of its own; for this face contours under 400 square units are dropped.
 
-Granby Shadow has capitals, figures and punctuation only. Each letter prints as its face and its shadow apart, so for this face the reader joins the closest pieces until there is one group to each character. Its 60 point H's right stem was read as the I, so H, I and J come from 30 point.
+Granby Shadow has capitals, figures and punctuation only. Each letter prints as its face and its shadow apart, so
+for this face the reader joins the closest pieces until there is one group to each character. Its 60 point H's right
+stem was read as the I, so H, I and J come from 30 point.
 
-Granby Inlined's points and stops print as two halves, cut by the inline, and are joined as Granby Shadow's pieces are. Its 36 point lower case is not read: its r and s lie too close to part.
+Granby Inlined's points and stops print as two halves, cut by the inline, and are joined as Granby Shadow's pieces
+are. Its 36 point lower case is not read: its r and s lie too close to part.
 
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.

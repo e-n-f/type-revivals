@@ -245,12 +245,13 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
 # Italic's T, Old Style No. 2 Italic's E and G, Thorowgood Italic's x (its lower right hairline)
 PREFER = {'GranbyShadow': {c: 30 for c in 'HIJ'},  # (its 60 point H's right stem, apart, read as its I)
           'Vibia': {c: 14 for c in '123'}, 'TimeBold': {'f': 24}, 'ConsortBoldCondensed': {'f': 18},
-          'ModernNo20Italic': {'$': 10, 'T': 24}, 'BaskervilleOldFace': {'D': 60, 'y': 30},
+          'ModernNo20Italic': {'$': 10, 'T': 24, 'r': 14, 'n': 14},
+          'WinchesterMediumItalic': {'m': 14}, 'WinchesterMedium': {'n': 18}, 'BaskervilleOldFace': {'D': 60, 'y': 30},
           'OldStyleNo2Italic': {'E': 18, 'G': 14}, 'ThorowgoodItalic': {'x': 30}}
 # a character taken from a given line (counted from 0) instead: Modern No. 17 Italic's alphabet sets u against the
 # v, which takes the end of its last stroke, and b against the a, which leaves a sliver on it; its text shows both clear
 ALIGN_TOP = {'Cheltenham': {'j': 'i'}}
-PREFER_LINE = {'ModernNo17Italic': {'u': 5, 'b': 7}}
+PREFER_LINE = {'ModernNo17Italic': {'u': 1, 'b': 7}}
 # characters to be drawn from one size together: the first of SOURCES that shows them all (Modern No. 20's 30 point
 # has only the figures 1 to 6)
 TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'Bodoni': ['1234567890'], 'BodoniItalic': ['1234567890'],
@@ -396,7 +397,7 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
 # this moves the traced edge out by under half a pixel
 # single characters whose one print has a hairline too faint to trace whole, raised further (Caslon Old Face's B
 # and its italic's o and z, Modern No. 17's Z: the page shows them only once)
-CHAR_GAMMA = {'CaslonOldFace': {'B': 0.6}, 'CaslonOldFaceItalic': {'o': 0.6, 'z': 0.6}, 'ModernNo17': {'Z': 0.45},
+CHAR_GAMMA = {'ModernNo17Italic': {c: 0.6 for c in 'dhr'}, 'VibiaItalic': {c: 0.6 for c in 'Hkl'}, 'CaslonOldFace': {'B': 0.6}, 'CaslonOldFaceItalic': {'o': 0.6, 'z': 0.6}, 'ModernNo17': {'Z': 0.45},
               'BaskervilleOldFace': {'y': 0.6}}
 GAMMA = {'ThorowgoodItalic': 0.5, 'ModernNo20': 0.7, 'ModernNo20Italic': 0.85}
 # faces whose prints' grown edges stop short of a neighbour's ink: Thorowgood Italic's serif tips and balls come
@@ -553,7 +554,11 @@ def stems(occ, sc):
         run = 1
         while run < len(xs) and xs[run] == xs[0] + run: run += 1
         out.setdefault(o['size'], []).append(run * UPM / R.em_px(o['size']) * sc[o['size']][0])
-    return {s_: float(np.median(v)) for s_, v in out.items()}
+    # (a size showing fewer than four such letters takes its stems from the sizes either side, by its size: Granby
+    # Light Italic's 30 point shows only its R, heavier than its stems, and its u to z were thinned by 10 units for it)
+    good = sorted((s_, float(np.median(v))) for s_, v in out.items() if len(v) >= 4)
+    if not good: return {}
+    return {s_: float(np.median(v)) if len(v) >= 4 else float(np.interp(s_, *zip(*good))) for s_, v in out.items()}
 
 
 def scales(face, occ, srcs):
