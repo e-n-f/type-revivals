@@ -45,6 +45,7 @@ no longer casts type.
 | SB Cheltenham Bold Italic | 30 point, with 24, 18, 14 and 12 | 46 |
 | SB Vibia | 48 point, with 42 down to 14 | 22 |
 | SB Verona Bold Condensed | 48 point, with 42 down to 12 | 52 |
+| SB Vibia Italic | 36 point, with 30 down to 14 | 23 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -169,6 +170,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Verona Bold Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVeronaBoldCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVeronaBoldCondensed-Regular.ttf)  
 ![SB Verona Bold Condensed](specimen/fonts/SBVeronaBoldCondensed-Regular.png)
+
+**SB Vibia Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVibia-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVibia-Italic.ttf)  
+![SB Vibia Italic](specimen/fonts/SBVibia-Italic.png)
 
 <!-- /downloads -->
 
@@ -376,6 +380,12 @@ rest; its figures from 12 point, the only size to show the 0, and its punctuatio
 ( and [ hang down beside the lower case below, so the two lines are parted blob by blob rather than at a row.
 . : - ! are spaced alike on both sides.
 
+SB Vibia Italic is a revival of the face the catalogue calls Perpetua Italic, renamed as that name is a trademark.
+It is drawn from page 23's 36 point (A–G, a–j), then each smaller size in turn for the rest; its figures from
+24 point. It has the page's Qu and its f ligatures, and its smaller sizes are thinned to the 36 point's stems. Its
+residual is high because the page sets some sorts interlocking, æ into œ and the f ligatures into each other at 18
+and 14 point; half its gaps fit within 5.9 units. . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -436,6 +446,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Cheltenham Bold Italic | 237 | 17.9 units (half within 6.4) | 667 |
 | SB Vibia | 185 | 8.3 units (half within 3.6) | 512 |
 | SB Verona Bold Condensed | 255 | 8.6 units (half within 4.9) | 493 |
+| SB Vibia Italic | 237 | 21.7 units (half within 5.9) | 474 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

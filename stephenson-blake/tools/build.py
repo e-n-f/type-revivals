@@ -52,7 +52,8 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
     'CheltenhamBold': '1.000',
     'CheltenhamBoldItalic': '1.000',
     'Vibia': '1.000',
-    'VeronaBoldCondensed': '1.000'}
+    'VeronaBoldCondensed': '1.000',
+    'VibiaItalic': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
@@ -82,13 +83,15 @@ NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thoro
     'CheltenhamBold': 'Cheltenham',
     'CheltenhamBoldItalic': 'Cheltenham',
     'Vibia': 'Vibia',
-    'VeronaBoldCondensed': 'Verona Bold Condensed'}
+    'VeronaBoldCondensed': 'Verona Bold Condensed',
+    'VibiaItalic': 'Vibia'}
 STYLE = {'CheltenhamBoldItalic': 'Bold Italic', 'CheltenhamBold': 'Bold', 'TimeBold': 'Bold', 'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic',
     'OldStyleNo2Italic': 'Italic',
     'PlantingItalic': 'Italic',
     'TimeItalic': 'Italic',
-    'WinchesterMediumItalic': 'Italic'}               # (Regular otherwise)
+    'WinchesterMediumItalic': 'Italic',
+    'VibiaItalic': 'Italic'}               # (Regular otherwise)
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
 # differently (Baskerville Old Face's capitals 750 units high on their body at 30-72 point, 679 at 24; its lower
 # case wider for its height), so one size is used throughout.
@@ -119,7 +122,8 @@ SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12,
     'CheltenhamBold': 30,
     'CheltenhamBoldItalic': 30,
     'Vibia': 48,
-    'VeronaBoldCondensed': 48}
+    'VeronaBoldCondensed': 48,
+    'VibiaItalic': 36}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -152,7 +156,8 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
     'CheltenhamBold': [30, 24, 18, 14, 12],
     'CheltenhamBoldItalic': [30, 24, 18, 14, 12],
     'Vibia': [48, 42, 36, 30, 24, 18, 14],
-    'VeronaBoldCondensed': [48, 42, 36, 30, 24, 18, 14, 12]}
+    'VeronaBoldCondensed': [48, 42, 36, 30, 24, 18, 14, 12],
+    'VibiaItalic': [36, 30, 24, 18, 14]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 # (Consort Bold Condensed's 30 point f overhangs the g after it, unlike its smaller sizes' f, whose spacing is fitted)
@@ -188,7 +193,8 @@ TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'B
     'CheltenhamBold': ['1234567890'],
     'CheltenhamBoldItalic': ['1234567890'],
     'Vibia': ['1234567890'],
-    'VeronaBoldCondensed': ['1234567890']}
+    'VeronaBoldCondensed': ['1234567890'],
+    'VibiaItalic': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18,
     'OldStyleNo2': 18,
     'OldStyleNo2Italic': 18,
@@ -213,7 +219,8 @@ BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 
     'CheltenhamBold': 14,
     'CheltenhamBoldItalic': 14,
     'Vibia': 14,
-    'VeronaBoldCondensed': 18}
+    'VeronaBoldCondensed': 18,
+    'VibiaItalic': 14}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
 SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
     'OldStyleNo2': 2.5,
@@ -239,7 +246,8 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
     'CheltenhamBold': 2.5,
     'CheltenhamBoldItalic': 2.5,
     'Vibia': 2.5,
-    'VeronaBoldCondensed': 2.5}
+    'VeronaBoldCondensed': 2.5,
+    'VibiaItalic': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -297,7 +305,8 @@ SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'Cheltenham
     'CheltenhamBold': '.:-!',
     'CheltenhamBoldItalic': '.:-!',
     'Vibia': '.:-!',
-    'VeronaBoldCondensed': '.:-!'}
+    'VeronaBoldCondensed': '.:-!',
+    'VibiaItalic': '.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CaslonOldFaceItalic': {'’': ','},
@@ -361,7 +370,7 @@ def raster(o, paper, solid, face, sc=(1.0, 1.0), thin=0.0):
 # faces whose smaller sizes are cut (and print) with heavier strokes than their first: Granby Light's stems are
 # about 50 units at 48 to 30 point, 63 at 18 and 75 at 14 to 10.  A character from such a size is thinned to the
 # first size's stems (punctuation by half as much), and stays centred on its sort
-MATCH_STEMS = {'Vibia', 'GranbyLight'}
+MATCH_STEMS = {'VibiaItalic', 'Vibia', 'GranbyLight'}
 STEMMED = 'bdhklmnprBDEFHIKLNPR'
 
 

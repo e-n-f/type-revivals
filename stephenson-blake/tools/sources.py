@@ -372,6 +372,15 @@ FACES = {
                (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&,.:;-!?’(['), (12, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
         touching=(9,), part=True,   # its 12 point capitals' ( and [ reach down beside the lower case below
         more=True),           # 12 point text, and 10 point in two columns, below
+    'VibiaItalic': dict(
+        page=23, scan='1959StephensonBlake_0026.jp2',
+        ink=0.6, kerned=True, slant=11.25,    # degrees: 11.0-11.25 on its lines
+        lines=[(36, 'ABCDEFG abcdefghij'), (30, 'HIJKLMNOPQRSTUVW'), (30, 'klmnopqrstuvwxyzæœﬁﬀﬃ'),
+               (24, 'XYZÆŒ' + Qu + 'ABCDEFGHIJKLMN'), (24, 'ﬂﬄgy& 1234567890£$ ,.:;-!?’('),
+               (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'), (18, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄgy23'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ' + Qu + '&'), (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄgy'),
+               (14, '1234567890£$ ,.:;-!?’(')],
+        more=True),           # 12 to 6 point below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
