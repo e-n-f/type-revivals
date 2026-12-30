@@ -754,6 +754,17 @@ FACES = {
                (10, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ')],
         pieces=True,          # (a 12 point capital printed in two pieces)
         more=True),           # its 10 point text, and 8 and 6 point in two columns, below
+    'WideSans': dict(
+        page=139, scan='1959StephensonBlake_0144.jp2',
+        ink=0.6,
+        # (its 48 to 24 point on page 138, not read; its text, and 8 and 6 point, not read; its 18 point wants I and j)
+        lines=[(18, 'ABCDEFGHJKLM'), (18, 'NOPQRSTUVWX'), (18, 'abcdefghiklmno'),
+               (14, 'ABCDEFGHIJKLMNO'), (14, 'PQRSTUVWXYZÆŒ'), (14, '1234567890£$ ,.:;!?'),
+               (14, 'pqrstuvwxyzæœ& -‘’('),
+               (12, 'ABCDEFGHIJKLMNOPQRS'), (12, 'TUVWXYZÆŒ& ,.:;-!?‘’('), (12, 'abcdefghijklmnopqrstuv'),
+               (12, 'wxyzæœ 1234567890£$'),
+               (10, 'ABCDEFGHIJKLMNOPQRSTU'), (10, 'VWXYZÆŒ&1234567890£$'), (10, 'abcdefghijklmnopqrstuvwxy')],
+        more=True),           # its 10 point text, and 8 and 6 point, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
