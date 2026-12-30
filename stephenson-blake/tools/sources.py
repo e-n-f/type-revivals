@@ -765,6 +765,16 @@ FACES = {
                (12, 'wxyzæœ 1234567890£$'),
                (10, 'ABCDEFGHIJKLMNOPQRSTU'), (10, 'VWXYZÆŒ&1234567890£$'), (10, 'abcdefghijklmnopqrstuvwxy')],
         more=True),           # its 10 point text, and 8 and 6 point, below
+    'DoricNo1Italic': dict(
+        page=140, scan='1959StephensonBlake_0145.jp2',
+        ink=0.6, slant=16.0,  # degrees, on its 24 point capitals
+        # (its text, and 10 and 8 point, not read)
+        lines=[(24, 'ABCDEFGHIJKLMNO'), (24, 'PQRSTUVWXYZÆŒ'), (24, 'abcdefghijklmnopqr'), (24, 'stuvwxyz123456789'),
+               (18, 'ABCDEFGHIJKLMNOPQR'), (18, 'STUVWXYZÆŒ&,.:;’-?)'), (18, 'abcdefghijklmnopqrstuv'),
+               (18, 'wxyzæœ£$1234567890'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWX'), (12, 'YZÆŒ&£$1234567890,.:;’-!?('),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœ')],
+        more=True),           # 10 point and its text, and 8 point, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

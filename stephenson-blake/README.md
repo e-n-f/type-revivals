@@ -79,6 +79,7 @@ no longer casts type.
 | SB Grotesque No. 9 Italic | 30 point, with 24, 18, 14, 12 and 10 | 135 |
 | SB Grotesque No. 8 | 30 point, with 24, 18, 14, 12 and 10 | 137 |
 | SB Wide Sans | 18 point, with 14, 12 and 10 | 139 |
+| SB Doric No. 1 Italic | 24 point, with 18 and 12 | 140 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -302,6 +303,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Wide Sans**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWideSans-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWideSans-Regular.ttf)  
 ![SB Wide Sans](specimen/fonts/SBWideSans-Regular.png)
+
+**SB Doric No. 1 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBDoricNo1-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBDoricNo1-Italic.ttf)  
+![SB Doric No. 1 Italic](specimen/fonts/SBDoricNo1-Italic.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -639,6 +643,8 @@ SB Grotesque No. 8 is drawn from page 137's 30 point (A–L, a–o), then 24, 18
 
 SB Wide Sans is drawn from page 139's 18 point (A–H, J–X, a–i, k–o), then 14, 12 and 10 point for the rest; its 48 to 24 point, on page 138, are not read. It has no ligatures. , . : - ! are spaced alike on both sides.
 
+SB Doric No. 1 Italic is drawn from page 140's 24 point, read upright at 16°, then 18 and 12 point for the rest; its 10 and 8 point are not read. Its figures are set in runs, which leave their two sides unfixed, so they are centred on their sorts. It has no ligatures. , . : - ! and the figures are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -733,6 +739,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Grotesque No. 9 Italic | 346 | 11.5 units (half within 5.3) | 546 |
 | SB Grotesque No. 8 | 288 | 13.3 units (half within 4.8) | 795 |
 | SB Wide Sans | 228 | 19.6 units (half within 6.4) | 1251 |
+| SB Doric No. 1 Italic | 207 | 23.1 units (half within 7.3) | 749 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
