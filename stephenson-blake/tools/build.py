@@ -143,6 +143,15 @@ def outline(o, paper, solid, face, sc=(1.0, 1.0)):
     return [[(s[0],) + tuple((q[0] + left, q[1] + top) for q in s[1:]) for s in c] for c in segs]
 
 
+# capitals whose tops are serifs or flat strokes on the cap line
+FLAT_CAPS = 'BDEFHIKLMNPRTUVWXYZÆŒ'
+
+
+def stretched(contours, k):
+    """the outline scaled upward by k from the baseline"""
+    return [[(s[0],) + tuple((q[0], q[1] * k) for q in s[1:]) for s in c] for c in contours]
+
+
 def bounds(contours):
     bp = BoundsPen(None); draw(bp, contours); return bp.bounds
 
@@ -241,6 +250,19 @@ def build(face):
     chars = {gname(ch): ch for ch in pick}
     moved = level(glyphs, lambda ch: gname(ch))
     print('   levelled:', ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 3))
+    if len(srcs) > 1:
+        # a flat-topped capital from another size than the first, stretched upward to the first size's capitals'
+        # height (Modern No. 20's 30 point line prints its V to Z some 10 units short of its R to U; its 14 point
+        # Z stands as tall as its other capitals)
+        caps = [bounds(glyphs[gname(c)])[3] for c in FLAT_CAPS if c in pick and pick[c]['size'] == srcs[0]]
+        if caps:
+            cap = float(np.median(caps)); grown = []
+            for c in FLAT_CAPS:
+                if c in pick and pick[c]['size'] != srcs[0]:
+                    n = gname(c); top = bounds(glyphs[n])[3]
+                    if 0.95 * cap < top < cap - 3:
+                        glyphs[n] = stretched(glyphs[n], cap / top); grown.append(f'{c}+{cap - top:.0f}')
+            if grown: print('   to the capitals\' height:', ' '.join(grown))
     sb = spacing(occ, ink_w, sc, srcs[0])
     adv = {}
     for n, ch in chars.items():

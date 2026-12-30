@@ -55,7 +55,9 @@ but Y. Its 14, 18 and 30 point are cut alike, agreeing in their heights and widt
 24 point is the same design 14 per cent smaller on its body. So SB Modern No. 20 is drawn from four sizes: each
 character from the first of 24, 30, 18 and 14 point that shows it (the figures all from 18 point, together), each
 size scaled to 18 point's body by the median ratio of the heights of the characters the sizes share, and to 24
-point's proportions by the ratio of their widths. 24 and 30 point, at about 390 and 490 pixels to the em, are
+point's proportions by the ratio of their widths. 30 point prints its V to Z some 10 units short of its R to U
+(its 14 point Z stands full height), so flat-topped capitals from the other sizes are stretched up to 24 point's
+cap height: T, X, Z and Æ by 8 to 16 units. 24 and 30 point, at about 390 and 490 pixels to the em, are
 preferred to the smaller sizes: a Didone's hairlines are thin.
 
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
