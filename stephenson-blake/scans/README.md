@@ -85,6 +85,7 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0148.jp2` | 143 | Grotesque No. 7 |
 | `1959StephensonBlake_0150.jp2` | 145 | Condensed Sans Serifs No. 4 |
 | `1959StephensonBlake_0151.jp2` | 146 | Grotesque No. 4 |
+| `1959StephensonBlake_0152.jp2` | 147 | Grotesque No. 3 |
 
 The pages are scanned at 1200 pixels to the inch, about 6100 × 9600. The scan's leaf is the catalogue's page plus
 3 for pages 3–55; leaves 59–61 are an inset (pages 56 and 56b); then the page plus 5 to about page 212, and plus
