@@ -31,9 +31,25 @@ def fonts(family):
     """[(full name, file stem)] in the order the family's README names them"""
     readme = open(os.path.join(ROOT, family, 'README.md')).read()
     out = []
-    for p in glob.glob(os.path.join(ROOT, family, 'fonts', 'otf', '*.otf')):
+    paths = sorted(glob.glob(os.path.join(ROOT, family, 'fonts', 'otf', '*.otf')))
+    fams = {}
+    for p in paths:
+        n = TTFont(p)['name']
+        fams[p] = (n.getDebugName(4) or os.path.splitext(os.path.basename(p))[0],
+                   n.getDebugName(16) or n.getDebugName(1))
+    # Where the README's own text (not its download list, which names them all) leaves a font unnamed, as
+    # Underwood's leaves "Underwood Baudin Italic", the fonts go in the order of the README's table, each by its
+    # family's name as a row's first cell ("| Underwood Baudin |")
+    text = readme
+    if BEGIN in readme and END in readme:
+        text = readme[:readme.index(BEGIN)] + readme[readme.index(END) + len(END):]
+    rows = {p: text.find(f'\n| {fam} |') for p, (_, fam) in fams.items()}
+    if any(name not in text for name, _ in fams.values()) and all(r >= 0 for r in rows.values()):
+        return [(fams[p][0], os.path.splitext(os.path.basename(p))[0])
+                for p in sorted(paths, key=lambda p: (rows[p], fams[p][0]))]
+    for p in paths:
         stem = os.path.splitext(os.path.basename(p))[0]
-        name = TTFont(p)['name'].getDebugName(4) or stem
+        name = fams[p][0]
         # (by its file's name, its own name, or its name without the family's: "Courier 72" for Selectric's)
         found = [i for i in (readme.find(stem), readme.find(name), readme.find(name.split(' ', 1)[-1])) if i >= 0]
         out.append((min(found) if found else len(readme), stem, name))

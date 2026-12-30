@@ -6,10 +6,21 @@ products: type styles" (about 1970) shows them. In 35 of them every character of
 on the machine. The other six, **Avon, Baudin, Kent, Pintori, Raphael and Windsor**, are Underwood's AVS
 ("variable spacing") faces, proportional: each character is 2, 4, 6 or 8 units of 1/40 inch wide.
 
+The six AVS faces, proportional:
+
+| Font | Unit | Lines to the inch | Line, in font units |
+|---|---|---|---|
+| Underwood Avon | 1/40 inch | 5.4 | 1111 |
+| Underwood Baudin | 1/40 inch | 5.4 | 1111 |
+| Underwood Kent | 1/40 inch | 5.4 | 1111 |
+| Underwood Pintori | 1/40 inch | 5.4 | 1111 |
+| Underwood Raphael | 1/40 inch | 5.4 | 1111 |
+| Underwood Windsor | 1/40 inch | 5.4 | 1111 |
+
+The 35 monospaced faces:
+
 | Font | Pitch | Lines to the inch | Line, in font units |
 |---|---|---|---|
-| Underwood Avon | AVS | 5.4 | 1111 |
-| Underwood Baudin | AVS | 5.4 | 1111 |
 | Underwood Bulletin | 6 | 3 | 1200 |
 | Underwood Comet | 10 | 6 | 1000 |
 | Underwood Condensed Microtype | 16 | 7.6 | 1263 |
@@ -30,15 +41,12 @@ on the machine. The other six, **Avon, Baudin, Kent, Pintori, Raphael and Windso
 | Underwood Giant Primer Alternate | 6 | 3 | 1200 |
 | Underwood Giant Primer Bold | 6 | 3 | 1200 |
 | Underwood Italic | 10 | 5 | 1200 |
-| Underwood Kent | AVS | 5.4 | 1111 |
 | Underwood Microtype | 12 | 6 | 1200 |
 | Underwood Monza Script | 10 | 5 | 1200 |
 | Underwood Oxford Script | 10 | 4 | 1500 |
 | Underwood Pica Gothic | 10 | 6 | 1000 |
 | Underwood Pica Gothic Shiftless | 10 | 5 | 1200 |
 | Underwood Pica Victoria | 10 | 5.4 | 1111 |
-| Underwood Pintori | AVS | 5.4 | 1111 |
-| Underwood Raphael | AVS | 5.4 | 1111 |
 | Underwood Roman Gothic | 10 | 5.4 | 1111 |
 | Underwood Sans Serif Elite | 12 | 6 | 1200 |
 | Underwood Special Roman Gothic | 10 | 3 | 2000 |
@@ -48,7 +56,6 @@ on the machine. The other six, **Avon, Baudin, Kent, Pintori, Raphael and Windso
 | Underwood Voyager | 12 | 6 | 1200 |
 | Underwood Wide Elite | 10 | 6 | 1000 |
 | Underwood Wide Elite Victoria | 10 | 5.4 | 1111 |
-| Underwood Windsor | AVS | 5.4 | 1111 |
 
 The files are `fonts/otf/Underwood<Face>-Regular.otf` (cubic outlines, unhinted) and
 `fonts/ttf/Underwood<Face>-Regular.ttf` (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)),
@@ -64,11 +71,17 @@ and its four OCR faces (ASA-A, X03, Perry, Farrington Selfchek 12F/12L).
 **Underwood Avon**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodAvon-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodAvon-Regular.ttf)  
 ![Underwood Avon](specimen/fonts/UnderwoodAvon-Regular.png)
 
+**Underwood Baudin Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodBaudin-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodBaudin-Italic.ttf)  
+![Underwood Baudin Italic](specimen/fonts/UnderwoodBaudin-Italic.png)
+
 **Underwood Kent**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodKent-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodKent-Regular.ttf)  
 ![Underwood Kent](specimen/fonts/UnderwoodKent-Regular.png)
 
 **Underwood Pintori**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodPintori-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodPintori-Regular.ttf)  
 ![Underwood Pintori](specimen/fonts/UnderwoodPintori-Regular.png)
+
+**Underwood Raphael Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodRaphael-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodRaphael-Italic.ttf)  
+![Underwood Raphael Italic](specimen/fonts/UnderwoodRaphael-Italic.png)
 
 **Underwood Windsor**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodWindsor-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodWindsor-Regular.ttf)  
 ![Underwood Windsor](specimen/fonts/UnderwoodWindsor-Regular.png)
@@ -81,9 +94,6 @@ and its four OCR faces (ASA-A, X03, Perry, Farrington Selfchek 12F/12L).
 
 **Underwood Condensed Microtype**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodCondensedMicrotype-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodCondensedMicrotype-Regular.ttf)  
 ![Underwood Condensed Microtype](specimen/fonts/UnderwoodCondensedMicrotype-Regular.png)
-
-**Underwood Microtype**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodMicrotype-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodMicrotype-Regular.ttf)  
-![Underwood Microtype](specimen/fonts/UnderwoodMicrotype-Regular.png)
 
 **Underwood Distinctive Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodDistinctiveElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodDistinctiveElite-Regular.ttf)  
 ![Underwood Distinctive Elite](specimen/fonts/UnderwoodDistinctiveElite-Regular.png)
@@ -106,14 +116,8 @@ and its four OCR faces (ASA-A, X03, Perry, Farrington Selfchek 12F/12L).
 **Underwood Elite Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodEliteItalic-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodEliteItalic-Italic.ttf)  
 ![Underwood Elite Italic](specimen/fonts/UnderwoodEliteItalic-Italic.png)
 
-**Underwood Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodItalic-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodItalic-Italic.ttf)  
-![Underwood Italic](specimen/fonts/UnderwoodItalic-Italic.png)
-
 **Underwood Elite Stymie Heavy Face**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodEliteStymieHeavyFace-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodEliteStymieHeavyFace-Regular.ttf)  
 ![Underwood Elite Stymie Heavy Face](specimen/fonts/UnderwoodEliteStymieHeavyFace-Regular.png)
-
-**Underwood Stymie**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodStymie-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodStymie-Regular.ttf)  
-![Underwood Stymie](specimen/fonts/UnderwoodStymie-Regular.png)
 
 **Underwood Elite Victoria**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodEliteVictoria-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodEliteVictoria-Regular.ttf)  
 ![Underwood Elite Victoria](specimen/fonts/UnderwoodEliteVictoria-Regular.png)
@@ -139,6 +143,18 @@ and its four OCR faces (ASA-A, X03, Perry, Farrington Selfchek 12F/12L).
 **Underwood Giant Primer Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodGiantPrimerBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodGiantPrimerBold-Regular.ttf)  
 ![Underwood Giant Primer Bold](specimen/fonts/UnderwoodGiantPrimerBold-Regular.png)
 
+**Underwood Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodItalic-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodItalic-Italic.ttf)  
+![Underwood Italic](specimen/fonts/UnderwoodItalic-Italic.png)
+
+**Underwood Microtype**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodMicrotype-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodMicrotype-Regular.ttf)  
+![Underwood Microtype](specimen/fonts/UnderwoodMicrotype-Regular.png)
+
+**Underwood Monza Script Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodMonzaScript-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodMonzaScript-Italic.ttf)  
+![Underwood Monza Script Italic](specimen/fonts/UnderwoodMonzaScript-Italic.png)
+
+**Underwood Oxford Script Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodOxfordScript-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodOxfordScript-Italic.ttf)  
+![Underwood Oxford Script Italic](specimen/fonts/UnderwoodOxfordScript-Italic.png)
+
 **Underwood Pica Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodPicaGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodPicaGothic-Regular.ttf)  
 ![Underwood Pica Gothic](specimen/fonts/UnderwoodPicaGothic-Regular.png)
 
@@ -157,6 +173,9 @@ and its four OCR faces (ASA-A, X03, Perry, Farrington Selfchek 12F/12L).
 **Underwood Special Roman Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodSpecialRomanGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodSpecialRomanGothic-Regular.ttf)  
 ![Underwood Special Roman Gothic](specimen/fonts/UnderwoodSpecialRomanGothic-Regular.png)
 
+**Underwood Stymie**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodStymie-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodStymie-Regular.ttf)  
+![Underwood Stymie](specimen/fonts/UnderwoodStymie-Regular.png)
+
 **Underwood Stymie Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodStymieGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodStymieGothic-Regular.ttf)  
 ![Underwood Stymie Gothic](specimen/fonts/UnderwoodStymieGothic-Regular.png)
 
@@ -171,18 +190,6 @@ and its four OCR faces (ASA-A, X03, Perry, Farrington Selfchek 12F/12L).
 
 **Underwood Wide Elite Victoria**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodWideEliteVictoria-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodWideEliteVictoria-Regular.ttf)  
 ![Underwood Wide Elite Victoria](specimen/fonts/UnderwoodWideEliteVictoria-Regular.png)
-
-**Underwood Monza Script Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodMonzaScript-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodMonzaScript-Italic.ttf)  
-![Underwood Monza Script Italic](specimen/fonts/UnderwoodMonzaScript-Italic.png)
-
-**Underwood Oxford Script Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodOxfordScript-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodOxfordScript-Italic.ttf)  
-![Underwood Oxford Script Italic](specimen/fonts/UnderwoodOxfordScript-Italic.png)
-
-**Underwood Baudin Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodBaudin-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodBaudin-Italic.ttf)  
-![Underwood Baudin Italic](specimen/fonts/UnderwoodBaudin-Italic.png)
-
-**Underwood Raphael Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodRaphael-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodRaphael-Italic.ttf)  
-![Underwood Raphael Italic](specimen/fonts/UnderwoodRaphael-Italic.png)
 
 <!-- /downloads -->
 

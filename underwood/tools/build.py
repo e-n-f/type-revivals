@@ -27,12 +27,13 @@ from fontTools.agl import UV2AGL
 
 ROOT = os.path.join(HERE, '..')
 BUILD = os.path.join(ROOT, 'build')
+# the catalogue's names, from the faces' keys ("EliteGothicHeavyFace10" is the 10-pitch Elite Gothic Heavy Face)
+NAMES = {f: re.sub(r'(?<=[a-z])(?=[A-Z0-9])', ' ', f) for f in list(S.AVS) + list(S.FACES)}
+NAMES.update(EliteGothicHeavyFace10='Elite Gothic Heavy Face 10', PicaGothicShiftless='Pica Gothic Shiftless')
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
-VERSIONS = {f: '1.000' for f in list(S.FACES) + list(S.AVS)}
-# the catalogue's names, from the faces' keys ("EliteGothicHeavyFace10" is the 10-pitch Elite Gothic Heavy Face)
-NAMES = {f: re.sub(r'(?<=[a-z])(?=[A-Z0-9])', ' ', f) for f in VERSIONS}
-NAMES.update(EliteGothicHeavyFace10='Elite Gothic Heavy Face 10', PicaGothicShiftless='Pica Gothic Shiftless')
+# (in the README's order: the AVS faces, then the monospaced ones, each alphabetically by name)
+VERSIONS = {f: '1.000' for group in (S.AVS, S.FACES) for f in sorted(group, key=lambda f: NAMES[f].lower())}
 ITALIC = {'Italic': -12.0, 'EliteItalic': -12.0, 'MonzaScript': -10.0, 'OxfordScript': -10.0, 'Baudin': -12.0,
           'Raphael': -12.0}
 CAPS_ONLY = S.CAPS_ONLY               # the lower-case keys type the capitals (or there are none)
