@@ -14,7 +14,7 @@ notes on its sources.
 | [`selectric-ps/`](selectric-ps/) | Selectric PS Arcadia, Boldface, Boldface Italic, Essay, Essay Italic, Modern, Thesis, Title, on their 1/60-inch widths | The proportional-spacing elements of the Mag Card Executive, Electronic 50 and Selectric System/2000 (IBM, about 1980) |
 | [`composer/`](composer/) | Composer Aldine Roman, Baskerville, Bodoni Book, Century, Classified News, Copperplate Gothic, Journal Roman, Press Roman, Pyramid, Theme, Univers and Univers Condensed, in their Composer styles (36 fonts) | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
 | [`underwood/`](underwood/) | Underwood Bulletin, Giant Primer, Distinctive Pica, Esteem Elite, Microtype, Elite Gothic, Pica Victoria, Monza Script, Condensed Microtype and 26 more, monospaced; Avon, Baudin, Kent, Pintori, Raphael and Windsor, proportional (AVS) | Olivetti Underwood's typewriter type-style catalogue (about 1970) |
-| [`stephenson-blake/`](stephenson-blake/) | SB Baskerville Old Face, Thorowgood, Thorowgood Italic, Modern No. 20, Modern No. 20 Italic, Bodoni, Bodoni Italic, Caslon Old Face, Caslon Old Face Italic, Modern No. 17, Modern No. 17 Italic, Old Style No. 5, Old Style No. 5 Italic, Cheltenham, Cheltenham Italic, Old Style No. 2, Old Style No. 2 Italic | Stephenson Blake's foundry type catalogue *Printing Types* (Sheffield, 1959) |
+| [`stephenson-blake/`](stephenson-blake/) | SB Baskerville Old Face, Thorowgood, Thorowgood Italic, Modern No. 20, Modern No. 20 Italic, Bodoni, Bodoni Italic, Caslon Old Face, Caslon Old Face Italic, Modern No. 17, Modern No. 17 Italic, Old Style No. 5, Old Style No. 5 Italic, Cheltenham, Cheltenham Italic, Old Style No. 2, Old Style No. 2 Italic, Westminster Old Style | Stephenson Blake's foundry type catalogue *Printing Types* (Sheffield, 1959) |
 | [`classic-mac/`](classic-mac/) | Athens HD, Chicago HD, Geneva HD, Monaco HD, New York 12 HD, New York 18 HD and three more | High-resolution recreations of the early Macintosh's bitmap fonts, on their metrics |
 | [`x11/`](x11/) | Fixed HD | A high-resolution recreation of the X Window System's bitmap font Fixed 6x13, on its metrics |
 
@@ -538,6 +538,9 @@ notes on its sources.
 
 **SB Old Style No. 2 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo2-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo2-Italic.ttf)  
 ![SB Old Style No. 2 Italic](stephenson-blake/specimen/fonts/SBOldStyleNo2-Italic.png)
+
+**SB Westminster Old Style**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWestminsterOldStyle-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWestminsterOldStyle-Regular.ttf)  
+![SB Westminster Old Style](stephenson-blake/specimen/fonts/SBWestminsterOldStyle-Regular.png)
 
 ### Classic Mac
 

@@ -174,6 +174,15 @@ FACES = {
                (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
                (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆ&'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 12345678')],
         more=True),           # 12 point text, and 10 to 6 point, below
+    'WestminsterOldStyle': dict(
+        page=35, scan='1959StephensonBlake_0038.jp2',
+        ink=0.6,
+        lines=[(24, 'ABCDEFGHIJKLMNOP'), (24, 'abcdefghijklmnopqrstuvwx'),
+               (18, 'QRSTUVWXYZÆŒ' + QU + Qu + '&'), (18, 'abcdefghijklmnopqrstuvwxyzæœ'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWX'), (14, 'YZÆŒ' + QU + Qu + '& 1234567890£$ ,.:;-!?’([¶'),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœ' + CT),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'), (12, 'abcdefghijklmnopqrstuvwxyzæœ& 1234567890£$')],
+        more=True),           # 12 point text, and 10 to 6 point, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
