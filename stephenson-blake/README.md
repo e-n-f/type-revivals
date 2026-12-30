@@ -80,6 +80,7 @@ no longer casts type.
 | SB Grotesque No. 8 | 30 point, with 24, 18, 14, 12 and 10 | 137 |
 | SB Wide Sans | 18 point, with 14, 12 and 10 | 139 |
 | SB Doric No. 1 Italic | 24 point, with 18 and 12 | 140 |
+| SB Condensed Sans Serifs No. 1 | 36 point, with 30, 24 and 18 | 141 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -270,6 +271,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Grotesque No. 10**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo10-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo10-Regular.ttf)  
 ![SB Grotesque No. 10](specimen/fonts/SBGrotesqueNo10-Regular.png)
+
+**SB Condensed Sans Serifs No. 1**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo1-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo1-Regular.ttf)  
+![SB Condensed Sans Serifs No. 1](specimen/fonts/SBCondensedSansSerifsNo1-Regular.png)
 
 **SB Condensed Sans Serifs No. 10**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo10-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo10-Regular.ttf)  
 ![SB Condensed Sans Serifs No. 10](specimen/fonts/SBCondensedSansSerifsNo10-Regular.png)
@@ -645,6 +649,8 @@ SB Wide Sans is drawn from page 139's 18 point (A–H, J–X, a–i, k–o), the
 
 SB Doric No. 1 Italic is drawn from page 140's 24 point, read upright at 16°, then 18 and 12 point for the rest; its 10 and 8 point are not read. Its figures are set in runs, which leave their two sides unfixed, so they are centred on their sorts. It has no ligatures. , . : - ! and the figures are spaced alike on both sides.
 
+SB Condensed Sans Serifs No. 1, a face of capitals only, is drawn from page 141's 36 point (A–V), then 30, 24 and 18 point for the rest; its capitals also stand for the lower case. , . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -740,6 +746,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Grotesque No. 8 | 288 | 13.3 units (half within 4.8) | 795 |
 | SB Wide Sans | 228 | 19.6 units (half within 6.4) | 1251 |
 | SB Doric No. 1 Italic | 207 | 23.1 units (half within 7.3) | 749 |
+| SB Condensed Sans Serifs No. 1 | 138 | 12.9 units (half within 4.6) | 554 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
