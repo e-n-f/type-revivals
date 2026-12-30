@@ -1017,6 +1017,36 @@ FACES = {
                (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'), (14, QU + Qu + '& 1234567890£$'),
                (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ ,.:;-!?’—([')],
         erase=[(4186, 8428, 4282, 8653)]),
+    'Typewriter': dict(
+        page=182, scan='1959StephensonBlake_0187.jp2',
+        ink=0.6,
+        lines=[],
+        pieces=True,          # (its % and " printed in pieces)
+        more=True,            # (the page's other two typewriter faces, below)
+        # read as a full-width column from its heading down, its capitals' line shorter than a line of type
+        columns=[dict(x=(0, 10000), top=900,
+                      lines=[(10, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ& 1234567890£$'), (10, 'abcdefghijklmnopqrstuvwxyz ,.:;-!?’%/"')]
+                      + [(10, None)] * 10)]),
+    'TypewriterNo2': dict(
+        page=182, scan='1959StephensonBlake_0187.jp2',
+        ink=0.6, pieces=True,
+        lines=[],
+        more=True,            # (the page's 10 point above, and No. 3 below)
+        # (its struck-through "and", beside its figures, erased)
+        erase=[(4140, 4011, 4490, 4201)],
+        columns=[dict(x=(0, 10000), top=3300,
+                      lines=[(12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&'), (12, 'abcdefghijklmnopqrstuvwxyz'),
+                             (12, '1234567890£$ ,.:;-!?’( %/"')] + [(12, None)] * 8)]),
+    'TypewriterNo3': dict(
+        page=182, scan='1959StephensonBlake_0187.jp2',
+        ink=0.6, pieces=True,
+        lines=[],
+        more=True,            # (the page's other two typewriter faces, above)
+        # (its struck-through a, after its @, erased; its quotes straight)
+        erase=[(4138, 6764, 4262, 6955)],
+        columns=[dict(x=(0, 10000), top=6200,
+                      lines=[(12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&'), (12, 'abcdefghijklmnopqrstuvwxyz'),
+                             (12, '1234567890£$ ,.:;-!?’"( %/@')] + [(12, None)] * 8)]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

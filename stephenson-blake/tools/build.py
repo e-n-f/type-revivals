@@ -110,7 +110,10 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
     'TudorBlack': '1.000',
     'FestivalText': '1.000',
     'AncientBlack': '1.000',
-    'Bologna': '1.000'}
+    'Bologna': '1.000',
+    'Typewriter': '1.000',
+    'TypewriterNo2': '1.000',
+    'TypewriterNo3': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
@@ -197,7 +200,10 @@ NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thoro
     'TudorBlack': 'Tudor Black',
     'FestivalText': 'Festival Text',
     'AncientBlack': 'Ancient Black',
-    'Bologna': 'Bologna'}
+    'Bologna': 'Bologna',
+    'Typewriter': 'Typewriter',
+    'TypewriterNo2': 'Typewriter No. 2',
+    'TypewriterNo3': 'Typewriter No. 3'}
 STYLE = {'GranbyBoldCondensed': 'Bold', 'GranbyBold': 'Bold', 'VeronaBoldItalic': 'Bold Italic', 'VeronaBold': 'Bold', 'ClearBoldItalic': 'Bold Italic', 'ClearBold': 'Bold', 'CheltenhamBoldItalic': 'Bold Italic', 'CheltenhamBold': 'Bold', 'TimeBold': 'Bold', 'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic',
     'OldStyleNo2Italic': 'Italic',
@@ -299,7 +305,10 @@ SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12,
     'TudorBlack': 48,
     'FestivalText': 36,
     'AncientBlack': 48,
-    'Bologna': 36}
+    'Bologna': 36,
+    'Typewriter': 10,
+    'TypewriterNo2': 12,
+    'TypewriterNo3': 12}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -389,7 +398,10 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
     'TudorBlack': [48, 36, 30, 24, 18, 15, 12],
     'FestivalText': [36, 30, 24, 18, 14, 12],
     'AncientBlack': [48, 36, 27, 24, 18, 14, 13, 12, 10],
-    'Bologna': [36, 24, 18, 14, 46]}
+    'Bologna': [36, 24, 18, 14, 46],
+    'Typewriter': [10],
+    'TypewriterNo2': [12],
+    'TypewriterNo3': [12]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 # (Consort Bold Condensed's 30 point f overhangs the g after it, unlike its smaller sizes' f, whose spacing is fitted)
@@ -501,7 +513,10 @@ TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'B
     'TudorBlack': ['1234567890'],
     'FestivalText': ['1234567890'],
     'AncientBlack': ['1234567890'],
-    'Bologna': ['1234567890']}
+    'Bologna': ['1234567890'],
+    'Typewriter': ['1234567890'],
+    'TypewriterNo2': ['1234567890'],
+    'TypewriterNo3': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18,
     'OldStyleNo2': 18,
     'OldStyleNo2Italic': 18,
@@ -583,7 +598,10 @@ BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 
     'TudorBlack': 18,
     'FestivalText': 18,
     'AncientBlack': 18,
-    'Bologna': 18}
+    'Bologna': 18,
+    'Typewriter': 18,
+    'TypewriterNo2': 18,
+    'TypewriterNo3': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
 SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
     'OldStyleNo2': 2.5,
@@ -666,7 +684,10 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
     'TudorBlack': 2.5,
     'FestivalText': 2.5,
     'AncientBlack': 2.5,
-    'Bologna': 2.5}
+    'Bologna': 2.5,
+    'Typewriter': 2.5,
+    'TypewriterNo2': 2.5,
+    'TypewriterNo3': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -785,7 +806,10 @@ SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'Cheltenham
     'TudorBlack': ',.:-!',
     'FestivalText': ',.:-!',
     'AncientBlack': ',.:-!',
-    'Bologna': ',.:-!'}
+    'Bologna': ',.:-!',
+    'Typewriter': ',.:-!',
+    'TypewriterNo2': ',.:-!',
+    'TypewriterNo3': ',.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CondensedSansSerifsNo10': {'’': ','},  # (its ’ shown once, at 14 point, too loose)
@@ -797,6 +821,8 @@ UNLEVELLED = {'Planting': '1234567890', 'PlantingItalic': '1234567890', 'OldStyl
               'FestivalText': 'v'}    # (its v's flag curling up above the x-height)
 SQUARED = {'Planting': '12068', 'PlantingItalic': '12068', 'CaslonOldFace': '12068', 'CaslonOldFaceItalic': '12068'}
 SYMMETRIC = set('AHIMNOTUVWXYovwx')
+# faces of one width for every character: the typewriters'
+MONO = {'Typewriter', 'TypewriterNo2', 'TypewriterNo3'}
 # a face's lines on another page, read as a face of their own, for its spacing alone: Bodoni's 10 point running
 # text, which sets e between h and m and o before f, as its alphabets don't
 ALSO = {'Bodoni': ['BodoniText']}
@@ -1148,6 +1174,17 @@ def build(face):
             p = glyphs[gname(a)]; bx = bounds(p)
             glyphs[gname(b)] = turned(p, adv[gname(a)] / 2, (bx[1] + bx[3]) / 2); adv[gname(b)] = adv[gname(a)]
             chars[gname(b)] = b
+    # a typewriter's face, every character on one width: the pitch, the median step from one print's middle to the
+    # next's in the same word, and each character's ink centred on it
+    if face in MONO:
+        steps = []
+        for a_, b_ in zip(occ, occ[1:]):
+            if a_['line'] == b_['line'] and a_['word'] == b_['word'] and b_['x0'] > a_['x0']:
+                steps.append(((b_['x0'] + b_['x1']) - (a_['x0'] + a_['x1'])) / 2 * UPM / R.em_px(a_['size']) * sc[a_['size']][0])
+        pitch = int(round(float(np.median(steps))))
+        print(f'   pitch: {pitch} units, from {len(steps)} steps')
+        for n in glyphs:
+            bx = bounds(glyphs[n]); glyphs[n] = shift(glyphs[n], pitch / 2 - (bx[0] + bx[2]) / 2); adv[n] = pitch
     # an italic, read upright, turned back to its slant: each point moved right by its height times the slant's
     # tangent (the baseline, and so the sorts' origins and widths, stay where they are)
     if data.get('shear'):
@@ -1155,9 +1192,11 @@ def build(face):
         for n in glyphs:
             glyphs[n] = [[(sg[0],) + tuple((q[0] + q[1] * t, q[1]) for q in sg[1:]) for sg in c] for c in glyphs[n]]
     glyphs['space'] = []; adv['space'] = 250                  # (a quarter of an em, a middling word space)
+    if face in MONO: adv['space'] = pitch
     glyphs['.notdef'] = [[('L', (100, 0), (100, 700)), ('L', (100, 700), (500, 700)), ('L', (500, 700), (500, 0)),
                           ('L', (500, 0), (100, 0))]]
     adv['.notdef'] = 600
+    if face in MONO: adv['.notdef'] = pitch
     # (the c-t ligature only by dlig, the swashes by swsh and salt: their private-use characters are only the page's)
     cmap = {ord(ch): n for n, ch in chars.items() if not 0xE000 <= ord(ch) < 0xF900}
     cmap[ord(' ')] = 'space'; cmap[0xA0] = 'space'
@@ -1228,7 +1267,7 @@ def font(face, otf=True, data=None):
                 usWinAscent=int(np.ceil(max(ymax, asc))), usWinDescent=int(np.ceil(max(-ymin, -desc))),
                 sxHeight=int(round(info['xh'])), sCapHeight=int(round(info['cap'])), usWeightClass=700 if bold else 400,
                 achVendID='NONE', fsType=0, fsSelection=(0x01 * italic | 0x20 * bold or 0x40) | 0x80, version=4)
-    fb.setupPost(isFixedPitch=0, italicAngle=-S.FACES[face].get('slant', 0))
+    fb.setupPost(isFixedPitch=int(face in MONO), italicAngle=-S.FACES[face].get('slant', 0))
     fb.font['head'].macStyle = 2 * italic | 1 * bold
     fb.font['head'].fontRevision = float(VERSION)
     have = set(order)

@@ -105,6 +105,7 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0184.jp2` | 179 | Festival Text |
 | `1959StephensonBlake_0185.jp2` | 180 | Ancient Black |
 | `1959StephensonBlake_0186.jp2` | 181 | Bologna |
+| `1959StephensonBlake_0187.jp2` | 182 | Typewriters (10 point, 12 point No. 2 and No. 3) |
 
 The pages are scanned at 1200 pixels to the inch, about 6100 × 9600. The scan's leaf is the catalogue's page plus
 3 for pages 3–55; leaves 59–61 are an inset (pages 56 and 56b); then the page plus 5 to about page 212, and plus
