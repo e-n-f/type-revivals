@@ -973,6 +973,21 @@ FACES = {
                       lines=[(12, 'ABCDEFGHIJKLM'), (12, 'abcdefghijklmnopqrst')]),
                  dict(x=(2900, 6000), top=7400,
                       lines=[(12, 'NOPQRSTUVWXYZ'), (12, '1234567890£$ ,.:;-!?’'), (12, 'abcdefghijklmnopqrstu')])]),
+    'FestivalText': dict(
+        page=179, scan='1959StephensonBlake_0184.jp2',
+        ink=0.6, captops=True,
+        notflat='xzABDEFHIKLMNPRTXZ',   # (its x's and z's tails, and all its capitals' curls, reaching below the line)
+        # (its superior st nd rd th and o'c sorts erased; its 12 point R missing from the page; its 12 point text and
+        # 10 point not read)
+        lines=[(36, 'ABCDEFGHIJKL'), (36, 'abcdefghijklmnopqrstuvw'), (30, 'MNOPQRSTUVWXYZ'),
+               (30, 'xyz & 1234567890£'), (24, 'ABCDEFGHIJKLMNOPQ'), (24, 'abcdefghijklmnopqrstuvwxyz'),
+               (18, 'RSTUVWXYZ& 1234567890£$ ,.:;-!'), (18, 'abcdefghijklmnopqrstuvwxyz ?’('),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (14, 'abcdefghijklmnopqrstuvwxyz 1234567890£$'),
+               (12, 'ABCDEFGHIJKLMNOPQSTUVWXYZ& ,.:;-!?’('), (12, 'abcdefghijklmnopqrstuvwxyz 1234567890£$'),
+               (12, None)],
+        erase=[(1402, 3052, 2906, 3513), (4590, 4307, 5345, 4676), (3900, 5353, 4910, 5639), (3272, 6283, 4090, 6499),
+               (3043, 7114, 3785, 7301)],
+        more=True),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

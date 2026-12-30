@@ -358,6 +358,21 @@ def read(face):
             L['fit'] = (slope, icpt)
             for o in occ:
                 if o['line'] == li: o['base'] = icpt + slope * (o['x0'] + o['x1']) / 2
+    # a face whose capitals all curl below the line (Festival Text's), for a face that asks: a line of them alone,
+    # with too few other flat feet to fit, set by the capitals' tops, at the cap height they stand at on the lines
+    # that have a baseline of their own (its figures', or its lower case's)
+    if F.get('captops'):
+        flat = lambda L: [c for c in L['text'] or '' if c in FLAT and c not in F.get('notflat', '')]
+        caps = lambda o: o['ch'].isupper()
+        fitted = [li for li, L in enumerate(lines) if len(flat(L)) >= 3]
+        r = float(np.median([(o['base'] - o['y0']) / em_px(o['size']) for o in occ if o['line'] in fitted and caps(o)]))
+        slope = float(np.median(slopes)) if slopes else 0.0
+        for li, L in enumerate(lines):
+            if li in fitted or not L['text']: continue
+            mine = [o for o in occ if o['line'] == li]
+            icpt = float(np.median([o['y0'] - slope * (o['x0'] + o['x1']) / 2 for o in mine if caps(o)])) + r * em_px(L['size'])
+            L['fit'] = (slope, icpt)
+            for o in mine: o['base'] = icpt + slope * (o['x0'] + o['x1']) / 2
     return dict(occ=occ, lines=lines, scan=F['scan'], shear=shear)
 
 

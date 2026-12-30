@@ -107,7 +107,8 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
     'Recherche': '1.000',
     'LondonScript': '1.000',
     'SaxonBlack': '1.000',
-    'TudorBlack': '1.000'}
+    'TudorBlack': '1.000',
+    'FestivalText': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
@@ -191,7 +192,8 @@ NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thoro
     'Recherche': 'Recherché',
     'LondonScript': 'London Script',
     'SaxonBlack': 'Saxon Black',
-    'TudorBlack': 'Tudor Black'}
+    'TudorBlack': 'Tudor Black',
+    'FestivalText': 'Festival Text'}
 STYLE = {'GranbyBoldCondensed': 'Bold', 'GranbyBold': 'Bold', 'VeronaBoldItalic': 'Bold Italic', 'VeronaBold': 'Bold', 'ClearBoldItalic': 'Bold Italic', 'ClearBold': 'Bold', 'CheltenhamBoldItalic': 'Bold Italic', 'CheltenhamBold': 'Bold', 'TimeBold': 'Bold', 'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic',
     'OldStyleNo2Italic': 'Italic',
@@ -290,7 +292,8 @@ SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12,
     'Recherche': 24,
     'LondonScript': 48,
     'SaxonBlack': 36,
-    'TudorBlack': 48}
+    'TudorBlack': 48,
+    'FestivalText': 36}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -377,7 +380,8 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
     'Recherche': [24, 18, 12, 10],
     'LondonScript': [48, 36, 30, 24, 18],
     'SaxonBlack': [36, 27, 22, 18, 12, 90, 60, 48],
-    'TudorBlack': [48, 36, 30, 24, 18, 15, 12]}
+    'TudorBlack': [48, 36, 30, 24, 18, 15, 12],
+    'FestivalText': [36, 30, 24, 18, 14, 12]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 # (Consort Bold Condensed's 30 point f overhangs the g after it, unlike its smaller sizes' f, whose spacing is fitted)
@@ -486,7 +490,8 @@ TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'B
     'Recherche': ['1234567890'],
     'LondonScript': ['1234567890'],
     'SaxonBlack': ['1234567890'],
-    'TudorBlack': ['1234567890']}
+    'TudorBlack': ['1234567890'],
+    'FestivalText': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18,
     'OldStyleNo2': 18,
     'OldStyleNo2Italic': 18,
@@ -565,7 +570,8 @@ BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 
     'Recherche': 18,
     'LondonScript': 18,
     'SaxonBlack': 18,
-    'TudorBlack': 18}
+    'TudorBlack': 18,
+    'FestivalText': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
 SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
     'OldStyleNo2': 2.5,
@@ -645,7 +651,8 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
     'Recherche': 2.5,
     'LondonScript': 2.5,
     'SaxonBlack': 2.5,
-    'TudorBlack': 2.5}
+    'TudorBlack': 2.5,
+    'FestivalText': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -761,7 +768,8 @@ SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'Cheltenham
     'Recherche': ',.:-!',
     'LondonScript': ',.:-!1234567890',
     'SaxonBlack': ',.:-!',
-    'TudorBlack': ',.:-!'}
+    'TudorBlack': ',.:-!',
+    'FestivalText': ',.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CondensedSansSerifsNo10': {'’': ','},  # (its ’ shown once, at 14 point, too loose)
@@ -769,7 +777,8 @@ SAME_SIDES = {'CondensedSansSerifsNo10': {'’': ','},  # (its ’ shown once, a
               # Old Style No. 5 Italic's swashes, set apart by spaces: their plain letters' sides
               'OldStyleNo5Italic': {S.SW[c]: c for c in 'ADEMNPRST'}}
 UNLEVELLED = {'Planting': '1234567890', 'PlantingItalic': '1234567890', 'OldStyleNo2Italic': '1234567890', 'CaslonOldFace': '1234567890', 'CaslonOldFaceItalic': '1234567890',
-              'OldStyleNo5': '2'}     # (its 14 point 2's spur dips below its flat foot)
+              'OldStyleNo5': '2',     # (its 14 point 2's spur dips below its flat foot)
+              'FestivalText': 'v'}    # (its v's flag curling up above the x-height)
 SQUARED = {'Planting': '12068', 'PlantingItalic': '12068', 'CaslonOldFace': '12068', 'CaslonOldFaceItalic': '12068'}
 SYMMETRIC = set('AHIMNOTUVWXYovwx')
 # a face's lines on another page, read as a face of their own, for its spacing alone: Bodoni's 10 point running
