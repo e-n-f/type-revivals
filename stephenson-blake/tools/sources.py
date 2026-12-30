@@ -256,6 +256,14 @@ FACES = {
                (24, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;!?'), (24, 'abcdefghijklmnopqrstuvwxyzæœ 123456789£'),
                (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’(['), (18, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
         more=True),           # 14 point and smaller, below
+    'ElongatedSansSerifs': dict(
+        page=150, scan='1959StephensonBlake_0155.jp2',
+        ink=0.6,
+        lines=[(48, 'ABCDEFGHIJKLM'), (36, 'NOPQRSTUVWXYZÆŒ'), (30, 'ABCDEFGHIJKLMNOPQR'),
+               (24, 'STUVWXYZÆŒ& 123456789'), (22, 'ABCDEFGHIJKLMNOPQRSTUVWX'),
+               (20, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'), (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.'),
+               (18, ':;-!?’ 1234567890£$ ABCDEFGHIJKLMN')],
+        more=True),           # 12 to 6 point, in two columns, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

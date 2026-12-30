@@ -39,7 +39,8 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
     'WindsorElongated': '1.000',
     'BoldLatin': '1.000',
     'KeyboardLight': '1.000',
-    'Keyboard': '1.000'}
+    'Keyboard': '1.000',
+    'ElongatedSansSerifs': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
@@ -56,7 +57,8 @@ NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thoro
     'WindsorElongated': 'Windsor Elongated',
     'BoldLatin': 'Bold Latin',
     'KeyboardLight': 'Keyboard Light',
-    'Keyboard': 'Keyboard'}
+    'Keyboard': 'Keyboard',
+    'ElongatedSansSerifs': 'Elongated Sans Serifs'}
 STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic',
     'OldStyleNo2Italic': 'Italic'}               # (Regular otherwise)
@@ -77,7 +79,8 @@ SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12,
     'WindsorElongated': 36,
     'BoldLatin': 24,
     'KeyboardLight': 72,
-    'Keyboard': 72}
+    'Keyboard': 72,
+    'ElongatedSansSerifs': 48}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -97,7 +100,8 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
     'WindsorElongated': [36, 30, 24, 18, 14],
     'BoldLatin': [24, 18, 12],
     'KeyboardLight': [72, 60, 48, 36, 30, 24, 18],
-    'Keyboard': [72, 60, 48, 36, 30, 24, 18]}
+    'Keyboard': [72, 60, 48, 36, 30, 24, 18],
+    'ElongatedSansSerifs': [48, 36, 30, 24, 22, 20, 18]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 # (Consort Bold Condensed's 30 point f overhangs the g after it, unlike its smaller sizes' f, whose spacing is fitted)
@@ -120,7 +124,8 @@ TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'B
     'WindsorElongated': ['1234567890'],
     'BoldLatin': ['1234567890'],
     'KeyboardLight': ['1234567890'],
-    'Keyboard': ['1234567890']}
+    'Keyboard': ['1234567890'],
+    'ElongatedSansSerifs': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18,
     'OldStyleNo2': 18,
     'OldStyleNo2Italic': 18,
@@ -132,7 +137,8 @@ BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 
     'WindsorElongated': 18,
     'BoldLatin': 18,
     'KeyboardLight': 24,
-    'Keyboard': 24}
+    'Keyboard': 24,
+    'ElongatedSansSerifs': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
 SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
     'OldStyleNo2': 2.5,
@@ -145,7 +151,8 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
     'WindsorElongated': 2.5,
     'BoldLatin': 2.5,
     'KeyboardLight': 2.5,
-    'Keyboard': 2.5}
+    'Keyboard': 2.5,
+    'ElongatedSansSerifs': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -178,7 +185,7 @@ FREE_SWASH = {'CaslonOldFaceItalic'}
 # lines whose sorts are letterspaced on the page, each fitted with a tracking of its own (Old Style No. 2 Italic's
 # 14 and 12 point capitals)
 # and words (line, word): Windsor Elongated's rows of punctuation, letterspaced
-OWN_TRACKING = {'OldStyleNo2Italic': (6, 7, 9), 'WindsorElongated': ((6, 1), (9, 2)), 'BoldLatin': ((5, 1), (7, 2)), 'KeyboardLight': ((5, 1), (7, 1)), 'Keyboard': ((5, 1), (7, 1))}
+OWN_TRACKING = {'OldStyleNo2Italic': (6, 7, 9), 'WindsorElongated': ((6, 1), (9, 2)), 'BoldLatin': ((5, 1), (7, 2)), 'KeyboardLight': ((5, 1), (7, 1)), 'Keyboard': ((5, 1), (7, 1)), 'ElongatedSansSerifs': ((6, 1), (7, 0))}
 SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'CheltenhamItalic': '.:-!',
     'OldStyleNo2': '.:-!',
     'OldStyleNo2Italic': '.:-!',
@@ -190,7 +197,8 @@ SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'Cheltenham
     'WindsorElongated': '.:-!',
     'BoldLatin': '.:-!',
     'KeyboardLight': '.:-!',
-    'Keyboard': '.:-!'}
+    'Keyboard': '.:-!',
+    'ElongatedSansSerifs': '.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CaslonOldFaceItalic': {'’': ','},
@@ -482,8 +490,15 @@ def build(face):
     cmap = {ord(ch): n for n, ch in chars.items() if not 0xE000 <= ord(ch) < 0xF900}
     cmap[ord(' ')] = 'space'; cmap[0xA0] = 'space'
     if gname('’') in glyphs: cmap[ord("'")] = gname('’')
+    # a face of capitals only (Elongated Sans Serifs): its capitals also stand for the lowercase, as a titling face's
+    # do, and its x-height is its cap height
+    caps_only = not any(gname(c) in glyphs for c in 'abcdefghijklmnopqrstuvwxyz')
+    if caps_only:
+        for lc in 'abcdefghijklmnopqrstuvwxyzæœ':
+            if gname(lc.upper()) in glyphs: cmap[ord(lc)] = gname(lc.upper())
     box = lambda ch: bounds(glyphs[gname(ch)])
-    info = dict(cap=float(np.median([box(c)[3] for c in 'HIEFLT'])), xh=float(np.median([box(c)[3] for c in 'xzvw'])))
+    info = dict(cap=float(np.median([box(c)[3] for c in 'HIEFLT'])))
+    info['xh'] = info['cap'] if caps_only else float(np.median([box(c)[3] for c in 'xzvw']))
     info['scales'] = {int(k): tuple(float(x) for x in v) for k, v in sc.items()}
     return glyphs, adv, cmap, info
 
@@ -525,7 +540,8 @@ def font(face, otf=True, data=None):
         if bp.bounds: ymin = min(ymin, bp.bounds[1]); ymax = max(ymax, bp.bounds[3])
     fb.setupHorizontalMetrics({n: (adv[n], lsb[n]) for n in order})
     # the line: the body, an em, as the type is cast; the descent to the lowest descender
-    desc = int(np.floor(min(bounds(glyphs[gname(c)])[1] for c in 'gjpqy'))) - 10
+    # (a face of capitals only: the Q's tail and the comma, its lowest)
+    desc = int(np.floor(min(bounds(glyphs[gname(c)])[1] for c in ('gjpqy' if gname('g') in glyphs else 'Q,;')))) - 10
     asc = UPM + desc
     fb.setupHorizontalHeader(ascent=asc, descent=desc, lineGap=0)
     fb.setupNameTable({

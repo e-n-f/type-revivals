@@ -32,6 +32,7 @@ no longer casts type.
 | SB Bold Latin | 24 point, with 18 and 12 | 83 |
 | SB Keyboard Light | 72 point, with 60, 48, 36, 30, 24 and 18 | 88 |
 | SB Keyboard | 72 point, with 60, 48, 36, 30, 24 and 18 | 89 |
+| SB Elongated Sans Serifs | 48 point, with 36, 30, 24, 22, 20 and 18 | 150 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -117,6 +118,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Keyboard Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBKeyboardLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBKeyboardLight-Regular.ttf)  
 ![SB Keyboard Light](specimen/fonts/SBKeyboardLight-Regular.png)
+
+**SB Elongated Sans Serifs**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBElongatedSansSerifs-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBElongatedSansSerifs-Regular.ttf)  
+![SB Elongated Sans Serifs](specimen/fonts/SBElongatedSansSerifs-Regular.png)
 
 <!-- /downloads -->
 
@@ -262,6 +266,11 @@ SB Keyboard, the heavier companion to Keyboard Light, is drawn from page 89's 72
 30, 24 and 18 point for the rest; its figures from 18 point. Its rows of punctuation are letterspaced on the page,
 and are fitted with a tracking of their own. The page shows no ligatures. . : - ! are spaced alike on both sides.
 
+SB Elongated Sans Serifs, a face of capitals only, is drawn from page 150's 48 point (A–M), then 36, 30, 24, 22, 20
+and 18 point for the rest; its figures and punctuation from 18 point. Its capitals also stand for the lowercase, as a
+titling face's do. Its periods and colons are tall, narrow bars, as on the page. Its rows of punctuation are
+letterspaced on the page, and are fitted with a tracking of their own. . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -309,6 +318,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Bold Latin | 181 | 11.2 units (half within 3.7) | 683 |
 | SB Keyboard Light | 237 | 4.3 units (half within 2.8) | 263 |
 | SB Keyboard | 230 | 4.9 units (half within 2.9) | 283 |
+| SB Elongated Sans Serifs | 169 | 7.9 units (half within 3.8) | 364 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
