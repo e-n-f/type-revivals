@@ -14,9 +14,13 @@ QU, Qu = '\ue001', '\ue002'
 LONG = {'ſb': '\ue003', 'ſh': '\ue004', 'ſi': '\ue005', 'ſk': '\ue006', 'ſl': '\ue007', 'ſſi': '\ue008', 'ſſl': '\ue009',
         'ſt': 'ﬅ'}
 LINING = {d: chr(0xE010 + int(d)) for d in '0123456789'}
+FF_OLD = '\ue00b'     # Caslon Old Face Italic's old-fashioned ff, beside its long s's ligatures
 # a swash capital (Thorowgood Italic's ball-terminal A M N V W Y): a private-use character, U+E100 plus the letter's
 # code; its glyph is named A.swsh and so on
-SW = {c: chr(0xE100 + ord(c)) for c in 'AMNVWY'}
+SW = {c: chr(0xE100 + ord(c)) for c in 'ABCDEGJKMNPRTVWY' + 'hkvw'}
+# (Caslon Old Face Italic's are A B C D E G J K M N P R T V Y, and its alternate lower case h k v w; its ſh with the
+# looped h, too, as ſh's swash, U+E00A)
+SW['ſh'] = '\ue00a'
 
 FACES = {
     'BaskervilleOldFace': dict(
@@ -101,4 +105,17 @@ FACES = {
                (14, ' '.join(['ſ'] + [LONG[x] for x in ('ſb', 'ſh', 'ſt', 'ſi', 'ſk', 'ſl', 'ſſi', 'ſſl')]
                              + [LINING[d] for d in '1234567890']))],
         more=True),           # its SMALL CAPS line, 12 to 6 point, below
+    'CaslonOldFaceItalic': dict(
+        page=31, scan='1959StephensonBlake_0034.jp2',
+        ink=0.7, kerned=True, oldstyle=True, slant=16.5,     # degrees: 16-17 on its capitals' lines
+        # each swash capital and alternate lower-case letter beside its plain form
+        lines=[(14, ''.join(c + SW[c] if c in 'ABCDEGJKMN' else c for c in 'ABCDEFGHIJKLMNO')),
+               (14, ''.join(c + SW[c] if c in 'PRTVY' else c for c in 'PQRSTUVWXYZÆŒ') + QU + '&'),
+               (14, ''.join(c + SW[c] if c in 'hkvw' else c for c in 'abcdefghijklmnopqrstuvwxyzæœ')
+                + 'ﬁﬀﬂﬃﬄ' + CT + Qu),
+               (14, '1234567890£$ ,.:;-!?’('),
+               (14, None),    # its captions
+               (14, ' '.join(['ſ', LONG['ſb'], SW['ſh'], LONG['ſh'], LONG['ſi'], LONG['ſl'], LONG['ſk'], LONG['ſt'],
+                              FF_OLD, LONG['ſſi'], LONG['ſſl']] + [LINING[d] for d in '1234567890']))],
+        more=True),           # its 12 to 6 point, below
 }

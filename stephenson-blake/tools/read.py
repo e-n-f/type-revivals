@@ -261,7 +261,7 @@ def read_line(ink, a, b, size, text, kerned=False, oldstyle=False):
         for _ in range(3):
             slope, icpt = np.polyfit(fx[keep], fy[keep], 1)
             r = fy - (icpt + slope * fx); keep = np.abs(r) < max(2.0, 2.5 * np.median(np.abs(r[keep])))
-    elif feet and oldstyle: slope, icpt = 0.0, float(np.median([y for _, y in feet]))
+    elif feet and oldstyle: return out, ('feet', feet)     # (fitted in read(), at the page's slope)
     else: slope, icpt = 0.0, float(np.median([o['y1'] for o in out]))
     for o in out: o['base'] = float(icpt + slope * (o['x0'] + o['x1']) / 2)
     return out, (slope, icpt)
@@ -283,6 +283,15 @@ def read(face):
             o['line'] = li
             o['gray'] = g[o['y0']:o['y1'], o['x0']:o['x1']].copy()
         occ += os_; lines.append(dict(top=a, bottom=b, size=size, text=text, fit=fit))
+    # a line of one or two flat feet: its baseline at the median slope of the page's other lines, through them
+    slopes = [L['fit'][0] for L in lines if L['fit'] and L['fit'][0] != 'feet']
+    for li, L in enumerate(lines):
+        if L['fit'] and L['fit'][0] == 'feet':
+            slope = float(np.median(slopes)) if slopes else 0.0
+            icpt = float(np.median([y - slope * x for x, y in L['fit'][1]]))
+            L['fit'] = (slope, icpt)
+            for o in occ:
+                if o['line'] == li: o['base'] = icpt + slope * (o['x0'] + o['x1']) / 2
     return dict(occ=occ, lines=lines, scan=F['scan'], shear=shear)
 
 

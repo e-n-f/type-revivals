@@ -14,6 +14,7 @@ no longer casts type.
 | SB Bodoni | 36, 30 and 24 point, with 18, 14 and 12 | 20 (and 21's 10 point, for spacing) |
 | SB Bodoni Italic | 24 point, with 18 and 12 | 21 |
 | SB Caslon Old Face | 14 point | 30 |
+| SB Caslon Old Face Italic | 14 point | 31 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -45,6 +46,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Caslon Old Face**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCaslonOldFace-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCaslonOldFace-Regular.ttf)  
 ![SB Caslon Old Face](specimen/fonts/SBCaslonOldFace-Regular.png)
+
+**SB Caslon Old Face Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCaslonOldFace-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCaslonOldFace-Italic.ttf)  
+![SB Caslon Old Face Italic](specimen/fonts/SBCaslonOldFace-Italic.png)
 
 <!-- /downloads -->
 
@@ -105,6 +109,14 @@ its old-fashioned ligatures ſb ſh ſi ſk ſl ſſi ſſl ﬅ, which `liga` ma
 under U or u (`Q_U`, `Q_u`) and the c‑t ligature are in `dlig`. The page shows no quote: its apostrophe is its comma
 raised to the capitals' height, as the founders cast it, and the double quote two of them.
 
+Caslon Old Face Italic, also from 14 point, has the roman's old-style and uniform figures, long s ligatures, Q͜U
+and Q͜u, and c‑t. Its page also sets fifteen swash capitals, A B C D E G J K M N P R T V Y, and four alternate lower-case
+letters, h k v w, each beside its plain form, with a ſh with the looped h among the long s's ligatures. They are in
+the font as `A.swsh`, `h.swsh`, `longs_h.swsh` and so on, reached by the `swsh` and `salt` features. Its
+old-fashioned ff, set among the long s's ligatures, is the same sort as its ﬀ, so it is left out. A swash's tail
+reaches under the next letter: the swashes' sides are fitted to their own gaps, so that the swash R's tail is the R's
+and not the S's after it. The apostrophe, set once on the page (before a parenthesis), is spaced as the comma is.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -134,6 +146,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Bodoni | 448 | 9.4 units (half within 4.4) | 490 |
 | SB Bodoni Italic | 163 | 13.6 units (half within 4.6) | 497 |
 | SB Caslon Old Face | 81 | 1.8 units | 505 |
+| SB Caslon Old Face Italic | 100 | 2.0 units | 506 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

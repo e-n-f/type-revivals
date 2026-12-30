@@ -50,10 +50,10 @@ def compare(face):
         # by the letters it is reached from and its feature: a swash by swsh, a uniform figure by lnum, c-t and Q-U
         # by dlig, the long s's ligatures by liga
         x, text = 40, L['text']
-        spell = {S.CT: 'ct', S.QU: 'QU', S.Qu: 'Qu', **{v: k for k, v in S.LONG.items() if v != 'ﬅ'}}
+        spell = {S.CT: 'ct', S.QU: 'QU', S.Qu: 'Qu', S.FF_OLD: 'ff', **{v: k for k, v in S.LONG.items() if v != 'ﬅ'}}
         lined = {v: d for d, v in S.LINING.items()}
         tag = lambda c: 'swsh' if c in SWASH else 'lnum' if c in lined else ''
-        spelt = lambda c: SWASH.get(c) or lined.get(c) or spell.get(c, c)
+        spelt = lambda c: spell.get(SWASH.get(c, c), SWASH.get(c)) or lined.get(c) or spell.get(c, c)
         runs = [(k, ''.join(spelt(c) for c in grp)) for k, grp in __import__('itertools').groupby(text, tag)]
         for ft, run in runs:
             f = ['liga', 'dlig'] + ([ft] if ft else [])
