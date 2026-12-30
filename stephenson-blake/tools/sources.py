@@ -223,6 +223,15 @@ FACES = {
                (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (14, 'ÆŒ& 1234567890£$ ,.:;-!?’)]'),
                (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃ')],
         more=True),           # 12 point and smaller, below
+    'WindsorElongated': dict(
+        page=76, scan='1959StephensonBlake_0079.jp2',
+        ink=0.6,
+        lines=[(36, 'ABCDEFGHIJKLMNOPQ'), (36, 'abcdefghijklmnopqrstuv'),
+               (30, 'RSTUVWXYZÆŒ&123456789'), (30, 'abcdefghijklmnopqrstuvwxyz'),
+               (24, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (24, 'abcdefghijklmnopqrstuvwxyzæœ1234£'),
+               (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ ,.:;-!?'), (18, 'abcdefghijklmnopqrstuvwxyzæœ& 1234567890£$'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (14, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$ ,.:;-!?’ ([')],
+        more=True),           # 14 point text, and 12 point and smaller, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
