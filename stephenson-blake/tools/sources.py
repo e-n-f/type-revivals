@@ -647,6 +647,19 @@ FACES = {
                (10, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ ,.:;-!?’ (')],
         erase=[(5250, 4810, 5275, 4835)],   # (a speck below its 18 point ﬄ)
         more=True),           # its 10 point text, and 8 and 6 point in two columns, below
+    'CondensedSansSerifsNo7': dict(
+        page=123, scan='1959StephensonBlake_0128.jp2',
+        ink=0.6,
+        # (its 94 to 36 point on page 122, not read; its text not read; its 14 and 12 point's [ and Q reach into the
+        # lower case below, and their two lines are parted)
+        lines=[(30, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (30, 'abcdefghijklmnopqrstuvwxyzæœﬁﬃ'),
+               (24, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (24, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
+               (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& !,.:;-?’'), (18, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ123456'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ ÆŒ&.,:;-!?’ ( ['), (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 1234567890£$'),
+               (14, None), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’ ( ['),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 1234567890£$')],
+        touching=(6, 8), part=True,
+        more=True),           # its 12 point text, and 10 to 6 point, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
