@@ -1005,6 +1005,18 @@ FACES = {
                  dict(x=(2950, 6000), top=7990,
                       lines=[(10, 'ABCDEFGHIJKLMNO'), (10, 'PQRSTUVWXYZ&'), (10, 'abcdefghijklmnopqrstuvwxyz ﬁﬀﬂ'),
                              (10, 'ﬃﬄ' + CT + 'ﬆ 1234567890£ ,.:;-!?’')])]),
+    'Bologna': dict(
+        page=181, scan='1959StephensonBlake_0186.jp2',
+        ink=0.6, oldstyle=True,
+        # (its 36 point Titling's capitals, cut to fill the body, measuring as 46, against the same letters in its
+        # other sizes; its 's sort erased; its hyphen a wavy one, like ~)
+        lines=[(46, 'ABCDEFGHIJ'), (46, 'KLMNOPQRS'), (36, 'TUVWXYZÆŒ&'), (36, Qu + QU + ' 1234567890£'),
+               (36, 'abcdefghijklmnopqrst'), (24, 'ABCDEFGHIJKLMNOPQRS'), (24, 'TUVWXYZ' + QU + Qu + '& 123456£'),
+               (24, 'abcdefghijklmnopqrstuvwxyzﬁﬀﬂ'), (18, 'ABCDEFGHIJKLMNOPQRSTUV'),
+               (18, 'WXYZÆŒ' + QU + Qu + '& 1234567890£$'), (18, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'), (14, QU + Qu + '& 1234567890£$'),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ ,.:;-!?’—([')],
+        erase=[(4186, 8428, 4282, 8653)]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
