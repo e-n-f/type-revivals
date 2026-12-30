@@ -54,6 +54,7 @@ no longer casts type.
 | SB Verona Bold | 48 point, with 42 down to 12 | 50 |
 | SB Verona Bold Italic | 24 point, with 18, 14 and 12 | 51 |
 | SB Vibia Titling | 48 point, with 42 down to 18 | 24 |
+| SB Granby Light Italic | 48 point, with 42 down to 8 | 101 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -205,6 +206,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Vibia Titling**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVibiaTitling-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVibiaTitling-Regular.ttf)  
 ![SB Vibia Titling](specimen/fonts/SBVibiaTitling-Regular.png)
+
+**SB Granby Light Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyLight-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyLight-Italic.ttf)  
+![SB Granby Light Italic](specimen/fonts/SBGranbyLight-Italic.png)
 
 <!-- /downloads -->
 
@@ -457,6 +461,12 @@ figures, & and punctuation from 18 point; the smaller sizes are thinned to the 4
 only, so its lower case keys give the capitals. A speck between the 18 point 3 and 4 is cleared by hand. . : - !
 are spaced alike on both sides.
 
+SB Granby Light Italic is drawn from page 101's 48 point (A–E, a–e), then each smaller size in turn for the
+rest, its figures and punctuation from 18, 10 and 8 point; the smaller sizes are thinned to the 48 point's stems.
+The page's 14 to 8 point stand in two columns, which now lean with an italic page's shear. Its punctuation is
+shown only at 8 point, with no full stop and its double quotes as pairs of singles: its full stop is the colon's
+lower dot, and each double quote two singles. : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -526,6 +536,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Verona Bold | 261 | 8.8 units (half within 4.4) | 583 |
 | SB Verona Bold Italic | 209 | 16.5 units (half within 5.5) | 589 |
 | SB Vibia Titling | 106 | 10.3 units (half within 3.6) | 653 |
+| SB Granby Light Italic | 316 | 10.8 units (half within 5.1) | 456 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

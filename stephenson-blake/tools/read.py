@@ -325,7 +325,11 @@ def read(face):
     # (its size labels are shorter); the lines below those listed are left out
     for C in F.get('columns', ()):
         (x0, x1), y0 = C['x'], C['top']
-        ci = np.zeros_like(ink); ci[y0:, x0:x1] = ink[y0:, x0:x1]
+        ci = np.zeros_like(ink)
+        if shear:                  # (an italic page is sheared upright: its columns' sides lean with it)
+            for y in range(y0, ink.shape[0]):
+                d = int(round(shear[0] * (y - shear[1]))) + PAD; ci[y, x0 + d:x1 + d] = ink[y, x0 + d:x1 + d]
+        else: ci[y0:, x0:x1] = ink[y0:, x0:x1]
         cb = bands(ci, tall=0.5 * em_px(min(sz for sz, _ in C['lines'])))[:len(C['lines'])]
         if len(cb) != len(C['lines']):
             raise SystemExit(f'{face}: column {C["x"]}: {len(cb)} lines of type found, {len(C["lines"])} expected: {cb}')
