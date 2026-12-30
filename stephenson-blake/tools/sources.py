@@ -549,6 +549,18 @@ FACES = {
                (14, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$'), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;!?’ ( ['),
                (12, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
         more=True),           # its 12 point text, and 10 to 6 point in two columns, below
+    'GranbyExtraBold': dict(
+        page=111, scan='1959StephensonBlake_0116.jp2',
+        ink=0.6,
+        # (its 72 to 42 point on page 110, not read; its 24 point Small Face, the smaller face on the same body, and its
+        # 12 point text, not read; its 10 point's double quotes are printed as pairs of singles)
+        lines=[(30, 'ABCDEFGHIJKLM'), (30, 'abcdefghijklmno'), (24, 'NOPQRSTUVWXYZÆ&'), (24, 'pqrstuvwxyz1234567£'),
+               (24, None), (24, None), (18, 'ABCDEFGHIJKLMNOPQRSTUVWXZ'), (18, 'abcdefghijklmnopqrstuvwxyz 980£'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&,.:;!?'), (14, 'abcdefghijklmnopqrstuvwxyzæœ 123456789£'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;!?’ ( ['), (12, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$'),
+               (12, None), (10, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!? ’ ‘ ‘ ’ ’ ( ['),
+               (10, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
+        more=True),           # its 10 point text, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
