@@ -11,7 +11,8 @@ no longer casts type.
 | SB Thorowgood Italic | 12 point | 87 |
 | SB Modern No. 20 | 24 point, with 30, 18 and 14 | 12 |
 | SB Modern No. 20 Italic | 18 point, with 14 and 10 | 14 |
-| SB Bodoni | 36, 30 and 24 point, with 18, 14 and 12 | 20 |
+| SB Bodoni | 36, 30 and 24 point, with 18, 14 and 12 | 20 (and 21's 10 point, for spacing) |
+| SB Bodoni Italic | 24 point, with 18 and 12 | 21 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -37,6 +38,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Bodoni**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBodoni-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBodoni-Regular.ttf)  
 ![SB Bodoni](specimen/fonts/SBBodoni-Regular.png)
+
+**SB Bodoni Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBodoni-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBodoni-Italic.ttf)  
+![SB Bodoni Italic](specimen/fonts/SBBodoni-Italic.png)
 
 <!-- /downloads -->
 
@@ -75,7 +79,17 @@ roman's, has the stroke the full height, so the font's $ is taken from 10 point.
 Bodoni's sizes are one design: 36, 30 and 24 point agree within 1 per cent, and 18 to 12 point are 2 to 4 per
 cent wider. SB Bodoni is drawn from the three large sizes, at 400 to 600 pixels to the em (36 point's K–V and n–z,
 30 point's A–G, W–Z, Æ Œ and a–m, 24 point's H–J and figures), with ﬁ ﬀ ﬂ from 18 point, ﬃ ﬄ from 14, and from
-12 point & and the signs its page alone shows: `* † ‡ § ‖ ¶ ℔ ℞ @` (℔ the pound weight, ℞ the prescription). 24 and 30 point, at about 390 and 490 pixels to the em, are
+12 point & and the signs its page alone shows: `* † ‡ § ‖ ¶ ℔ ℞ @` (℔ the pound weight, ℞ the prescription).
+
+Bodoni's alphabets set e only between d and f, and no letter before an f, so they can't tell e's right side
+from f's left. Its 10 point lines at the foot of page 21, two of them running text ("Each of them the said James
+Blake ..."), set e between h and m, and o before f; their gaps go into Bodoni's spacing, at 10 point's own
+tracking, though no letter is drawn from them.
+
+Bodoni Italic's sizes agree within 2 to 4 per cent: SB Bodoni Italic is drawn from 24 point (A–Q, a–x), 18
+point (the rest, the figures and signs, and a closing parenthesis, the only one the catalogue shows) and 12
+point (& - “ and the opening parenthesis). Its page shows no single quote: the opening one is the opening double
+quote's left mark, and the closing one that turned, as is the closing double quote. 24 and 30 point, at about 390 and 490 pixels to the em, are
 preferred to the smaller sizes: a Didone's hairlines are thin.
 
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
@@ -104,7 +118,8 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Thorowgood Italic | 83 | 4.8 units | 826 |
 | SB Modern No. 20 | 166 | 12.3 units (half within 4.9) | 496 |
 | SB Modern No. 20 Italic | 167 | 21.4 units (half within 5.6) | 484 |
-| SB Bodoni | 296 | 8.0 units (half within 4.0) | 496 |
+| SB Bodoni | 448 | 9.4 units (half within 4.4) | 490 |
+| SB Bodoni Italic | 163 | 13.6 units (half within 4.6) | 497 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
@@ -126,7 +141,7 @@ weight.
   stroke goes to the sort whose descender it ends. Its 18 point lower case isn't read: it prints too broken, and
   isn't needed. Modern No. 20's hairlines, and its italic's (read upright at 16°), are read at the same lighter grey. A
   sort broken in two large halves at a hairline (the italic's 14 point M) is joined, and a speck far from any
-  sort is left out. The two bars of Bodoni's ‖ are joined. The binding edge of a left-hand
+  sort is left out. The two bars of Bodoni's ‖, and the two marks of a double quote, are joined. The binding edge of a left-hand
   page, where the scan shows the tabs of the next leaves, is left out.
 - [`tools/build.py`](tools/build.py) traces each character's print at the chosen size, sets the letters and
   figures level on their lines, solves the spacing and writes the fonts. An italic's outlines are turned back

@@ -67,4 +67,23 @@ FACES = {
                (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
                (12, '1234567890£$ ,.:;-!?’([ *†‡§‖¶℔℞@')],
         more=True),           # the page number, below
+    'BodoniItalic': dict(
+        page=21, scan='1959StephensonBlake_0024.jp2',
+        ink=0.6, kerned=True,
+        slant=12.0,           # degrees, 12-12.5 on every line
+        lines=[(24, 'ABCDEFGHIJKLMNOPQ'), (24, 'abcdefghijklmnopqrstuvwx'), (18, 'RSTUVWXYZÆŒ ABCDEFGHIJK'),
+               (18, 'yzæœﬁﬀﬂﬃﬄ 1234567890£$ ,.:;!?)'), (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 12356'), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'), (12, '1234567890£$ ,.:;-!?“(')],
+        more=True),           # 10 to 6 point, and the roman's 10 to 6 point, below
+    # the roman's 10 point lines at the foot of the italic's page, upright: its running text sets the letters in
+    # words, which the alphabets' lines don't (e between h and m, o before f); for spacing only
+    'BodoniText': dict(
+        page=21, scan='1959StephensonBlake_0024.jp2',
+        ink=0.6,
+        lines=[(10, None)] * 13 + [
+               (10, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (10, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 1234567890£$'),
+               (10, '“Each of them the said James Blake and John Stephenson shall'),
+               (10, 'employ himself regularly and assiduously in the management')],
+        more=True),           # 8 and 6 point, below
 }

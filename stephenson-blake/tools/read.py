@@ -177,13 +177,18 @@ def read_line(ink, a, b, size, text, kerned=False):
     if len(gs) > len(chars):
         gs = [G for k, G in enumerate(gs) if sum(st[i, 4] for i in G['ids']) >= 0.002 * E * E or
               min([G['x0'] - H['x1'] for H in gs[:k]] + [H['x0'] - G['x1'] for H in gs[k + 1:]]) < 0.1 * E]
-    # a sort printed as two pieces side by side, the parallel sign ‖: its two bars, narrow and close, joined
-    for _ in range(chars.count('‖')):
-        bars = [k for k in range(len(gs) - 1) if max(gs[k]['x1'] - gs[k]['x0'], gs[k + 1]['x1'] - gs[k + 1]['x0'])
-                < 0.06 * E and gs[k + 1]['x0'] - gs[k]['x1'] < 0.2 * E]
-        if len(gs) > len(chars) and bars:
-            k = bars[0]; A, B = gs[k], gs[k + 1]
-            gs[k:k + 2] = [dict(ids=A['ids'] + B['ids'], x0=A['x0'], x1=B['x1'])]
+    # a sort printed as two pieces side by side, joined: the parallel sign ‖'s two bars, narrow and close; a double
+    # quote's two marks, close and high above the baseline
+    bottom = lambda G: max(st[i, 1] + st[i, 3] for i in G['ids'])
+    foot = np.median([bottom(G) for G in gs]) if gs else 0
+    for c, wide, high in (('‖', 0.06, False), ('“', 0.25, True), ('”', 0.25, True)):
+        for _ in range(chars.count(c)):
+            two = [k for k in range(len(gs) - 1) if max(gs[k]['x1'] - gs[k]['x0'], gs[k + 1]['x1'] - gs[k + 1]['x0'])
+                   < wide * E and gs[k + 1]['x0'] - gs[k]['x1'] < 0.2 * E
+                   and (not high or max(bottom(gs[k]), bottom(gs[k + 1])) < foot - 0.2 * E)]
+            if len(gs) > len(chars) and two:
+                k = two[0]; A, B = gs[k], gs[k + 1]
+                gs[k:k + 2] = [dict(ids=A['ids'] + B['ids'], x0=A['x0'], x1=B['x1'])]
     # a sort printed in pieces (Baskerville Old Face 24 pt y's right arm, Thorowgood 18 pt k's arm): a small group joined to the neighbour it nearly
     # touches, the nearest first
     area = lambda G: sum(st[i, 4] for i in G['ids'])

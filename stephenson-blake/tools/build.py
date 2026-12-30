@@ -24,39 +24,41 @@ BUILD = R.BUILD
 UPM = 1000
 # Each font's version (raised whenever the font changes)
 VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'ThorowgoodItalic': '1.000', 'ModernNo20': '1.000',
-            'ModernNo20Italic': '1.000', 'Bodoni': '1.000'}
+            'ModernNo20Italic': '1.000', 'Bodoni': '1.000',
+            'BodoniItalic': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
-         'Bodoni': 'Bodoni'}
-STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic'}               # (Regular otherwise)
+         'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni'}
+STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic'}               # (Regular otherwise)
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
 # differently (Baskerville Old Face's capitals 750 units high on their body at 30-72 point, 679 at 24; its lower
 # case wider for its height), so one size is used throughout.
 # Thorowgood's sizes differ more: its capitals 690-796 units high at 12-60 point, its 30 point O 703 units wide and
 # its 12 point 923; only 12 point shows every character.
-SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12, 'ModernNo20': 24, 'ModernNo20Italic': 18, 'Bodoni': 36}
+SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12, 'ModernNo20': 24, 'ModernNo20Italic': 18, 'Bodoni': 36, 'BodoniItalic': 24}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
 # (and its largest prints with a lower case); its 36 point is cut narrower, and with its 48 point is passed over.
 # After 24 point, 30 point (twice the pixels of 14 point to the em); at 14 point a pixel's blur is a tenth of a stem.
-SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bodoni': [36, 30, 24, 18, 14, 12]}
+SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bodoni': [36, 30, 24, 18, 14, 12],
+           'BodoniItalic': [24, 18, 12]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 PREFER = {'ModernNo20Italic': {'$': 10}}
 # characters to be drawn from one size together: the first of SOURCES that shows them all (Modern No. 20's 30 point
 # has only the figures 1 to 6)
-TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'Bodoni': ['1234567890']}
-BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30}
+TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'Bodoni': ['1234567890'], 'BodoniItalic': ['1234567890']}
+BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
-SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5}
+SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
 GAMMA = {'ThorowgoodItalic': 0.5, 'ModernNo20': 0.7, 'ModernNo20Italic': 0.85}
 # faces whose prints' grown edges stop short of a neighbour's ink: Thorowgood Italic's serif tips and balls come
 # within 3 px of the next letter's
-APART = {'ThorowgoodItalic', 'ModernNo20', 'ModernNo20Italic'}
+APART = {'ThorowgoodItalic', 'ModernNo20', 'ModernNo20Italic', 'BodoniItalic'}
 NAME = {S.CT: 'c_t', '’': 'quoteright', '£': 'sterling', '&': 'ampersand', '$': 'dollar', 'æ': 'ae', 'œ': 'oe',
         'Æ': 'AE', 'Œ': 'OE', 'ﬀ': 'f_f', 'ﬁ': 'f_i', 'ﬂ': 'f_l', 'ﬃ': 'f_f_i', 'ﬄ': 'f_f_l'}
 LIGATURE = {'ﬀ': 'ff', 'ﬁ': 'fi', 'ﬂ': 'fl', 'ﬃ': 'ffi', 'ﬄ': 'ffl', S.CT: 'ct'}
@@ -67,6 +69,9 @@ LEFT = {'stem': 'BDEFHIKLMNPRbhiklmnpruÆ', 'round': 'CGOQacdegoqœæŒ' + S.CT,
 RIGHT = {'stem': 'HIMNUadhilmnqu' + 'ﬁﬂﬃﬄ', 'round': 'BDOQPbop', 'diag': 'AKRVWXYkvwxy',
          'open': 'CEFLTZceæœÆŒrst', 'fig': '1234567890'}
 SYMMETRIC = set('AHIMNOTUVWXYovwx')
+# a face's lines on another page, read as a face of their own, for its spacing alone: Bodoni's 10 point running
+# text, which sets e between h and m and o before f, as its alphabets don't
+ALSO = {'Bodoni': ['BodoniText']}
 
 
 def psname_of(face):
@@ -197,7 +202,7 @@ def spacing(occ, widths, sc, primary):
     for li, L in by.items():
         L = sorted(L, key=lambda o: o['x0'])
         for a, b in zip(L, L[1:]):
-            if a['word'] != b['word']: continue
+            if a['word'] != b['word'] or a['ch'] not in widths or b['ch'] not in widths: continue
             k = UPM / R.em_px(a['size']) * sc[a['size']][0]
             track = [(('track', a['size']), 1)] if ('track', a['size']) in ix else []
             eq([(('R', a['ch']), 1), (('L', b['ch']), 1)] + track, (b['x0'] - a['x1']) * k, 1.0); n += 1
@@ -230,7 +235,12 @@ def build(face):
     size = SIZE[face]
     srcs = SOURCES.get(face, [size])
     occ = [o for o in data['occ'] if o['size'] in srcs]
-    sc = scales(face, data['occ'], srcs)
+    # lines read from another page for the spacing alone, each its own line
+    also = []
+    for i, other in enumerate(ALSO.get(face, [])):
+        for o in pickle.load(open(os.path.join(BUILD, f'read-{other}.pkl'), 'rb'))['occ']:
+            if o['size'] not in srcs: also.append(dict(o, line=1000 * (i + 1) + o['line']))
+    sc = scales(face, data['occ'] + also, srcs + sorted({o['size'] for o in also}, reverse=True))
     # the page's paper and its solid ink, for the prints' grey levels
     allg = np.concatenate([o['gray'][o['mask']] for o in occ])
     solid = float(np.percentile(allg, 5))
@@ -270,17 +280,29 @@ def build(face):
                     if 0.95 * cap < top < cap - 3:
                         glyphs[n] = stretched(glyphs[n], cap / top); grown.append(f'{c}+{cap - top:.0f}')
             if grown: print('   to the capitals\' height:', ' '.join(grown))
-    sb = spacing(occ, ink_w, sc, srcs[0])
+    sb = spacing(occ + also, ink_w, sc, srcs[0])
     adv = {}
     for n, ch in chars.items():
         x0 = bounds(glyphs[n])[0]
         l, r = sb[ch]
         glyphs[n] = shift(glyphs[n], l - x0)
         adv[n] = int(round(l + ink_w[ch] + r))
-    # the closing parenthesis and bracket: the opening ones turned (the book shows only those); the opening single
-    # quote: the closing one turned
-    for a, b in (('(', ')'), ('[', ']'), ('’', '‘')):
-        if gname(a) in glyphs:
+    # the closing parenthesis and bracket: the opening ones turned (the book shows only those, but for Bodoni
+    # Italic's closing parenthesis); the opening single quote: the closing one turned; the closing double quote: the
+    # opening one turned (Bodoni Italic's page shows only that)
+    # Bodoni Italic's page shows no single quote: its opening one is the opening double quote's left mark, set with
+    # the double quote's bearings, and the closing one that turned
+    q = gname('“')
+    if q in glyphs and gname('‘') not in glyphs and gname('’') not in glyphs:
+        cs = sorted(glyphs[q], key=lambda c: bounds([c])[0])
+        mid = (bounds(glyphs[q])[0] + bounds(glyphs[q])[2]) / 2
+        left = [c for c in cs if (bounds([c])[0] + bounds([c])[2]) / 2 < mid]
+        right = [c for c in cs if (bounds([c])[0] + bounds([c])[2]) / 2 >= mid]
+        if left and right:
+            glyphs[gname('‘')] = left; chars[gname('‘')] = '‘'
+            adv[gname('‘')] = int(round(adv[q] - (bounds(right)[0] - bounds(left)[0])))
+    for a, b in (('(', ')'), ('[', ']'), ('’', '‘'), ('‘', '’'), ('“', '”')):
+        if gname(a) in glyphs and gname(b) not in glyphs:
             p = glyphs[gname(a)]; bx = bounds(p)
             glyphs[gname(b)] = turned(p, adv[gname(a)] / 2, (bx[1] + bx[3]) / 2); adv[gname(b)] = adv[gname(a)]
             chars[gname(b)] = b
@@ -296,7 +318,8 @@ def build(face):
     adv['.notdef'] = 600
     # (the c-t ligature only by dlig, the swashes by swsh and salt: their private-use characters are only the page's)
     cmap = {ord(ch): n for n, ch in chars.items() if not 0xE000 <= ord(ch) < 0xF900}
-    cmap[ord(' ')] = 'space'; cmap[0xA0] = 'space'; cmap[ord("'")] = gname('’')
+    cmap[ord(' ')] = 'space'; cmap[0xA0] = 'space'
+    if gname('’') in glyphs: cmap[ord("'")] = gname('’')
     box = lambda ch: bounds(glyphs[gname(ch)])
     info = dict(cap=float(np.median([box(c)[3] for c in 'HIEFLT'])), xh=float(np.median([box(c)[3] for c in 'xzvw'])))
     info['scales'] = {int(k): tuple(float(x) for x in v) for k, v in sc.items()}
