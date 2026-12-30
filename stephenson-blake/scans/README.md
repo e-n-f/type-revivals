@@ -51,6 +51,7 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0059.jp2` | 56 | Clearface Extra Bold |
 | `1959StephensonBlake_0056.jp2` | 53 | Verona Extra Bold |
 | `1959StephensonBlake_0052.jp2` | 49 | Verona Italic |
+| `1959StephensonBlake_0053.jp2` | 50 | Verona Bold |
 
 The pages are scanned at 1200 pixels to the inch, about 6100 × 9600. The scan's leaf is the catalogue's page plus
 3 for pages 3–55; leaves 59–61 are an inset (pages 56 and 56b); then the page plus 5 to about page 212, and plus

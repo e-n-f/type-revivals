@@ -51,6 +51,7 @@ no longer casts type.
 | SB Clear Extra Bold | 48 point, with 42 down to 14 | 56 |
 | SB Verona Extra Bold | 48 point, with 42 down to 12 | 53 |
 | SB Verona Italic | 36 point, with 30 down to 12 | 49 |
+| SB Verona Bold | 48 point, with 42 down to 12 | 50 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -172,6 +173,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Vibia**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVibia-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVibia-Regular.ttf)  
 ![SB Vibia](specimen/fonts/SBVibia-Regular.png)
+
+**SB Verona Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVerona-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVerona-Bold.ttf)  
+![SB Verona Bold](specimen/fonts/SBVerona-Bold.png)
 
 **SB Verona Bold Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVeronaBoldCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVeronaBoldCondensed-Regular.ttf)  
 ![SB Verona Bold Condensed](specimen/fonts/SBVeronaBoldCondensed-Regular.png)
@@ -430,6 +434,11 @@ figures from 12 point, the first size to show all ten. It has the page's ct and 
 swash N and T as alternates. Its f is cast without an overhang, as the page sets it ("abcdef ghi" at every size).
 . : - ! are spaced alike on both sides.
 
+SB Verona Bold is drawn from page 50's 48 point (A–D, a–e), then each smaller size in turn for the rest; its
+figures from 24 point. Its 48 and 42 point are set tighter than the sizes below them, so its bearings are fitted to
+the 24 point's gaps; its 12 point punctuation and lower case are parted blob by blob, as the ( and [ reach down
+beside the line below. . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -496,6 +505,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Clear Extra Bold | 160 | 5.7 units (half within 2.4) | 668 |
 | SB Verona Extra Bold | 217 | 12.1 units (half within 3.4) | 680 |
 | SB Verona Italic | 247 | 11.8 units (half within 5.8) | 558 |
+| SB Verona Bold | 261 | 8.8 units (half within 4.4) | 583 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
