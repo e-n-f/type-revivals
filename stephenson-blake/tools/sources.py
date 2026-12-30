@@ -813,6 +813,18 @@ FACES = {
                (24, 'YZÆŒ& 1234567890£$ ,.:;-!?’('), (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'),
                (18, '1234567890£$ ,.:;-!?’ ABCDEFGHIJKLMN')],
         more=True),           # 12 to 6 point below
+    'GrotesqueNo4': dict(
+        page=146, scan='1959StephensonBlake_0151.jp2',
+        ink=0.6,
+        # (capitals only; its 36 and 30 point one alphabet between them; 10 point and smaller not read.  Its 12 point's
+        # co sort is left out)
+        lines=[(36, 'ABCDEFGH'), (30, 'IJKLMNOPQRS'), (30, 'TUVWXYZ&123'),
+               (24, 'ABCDEFGHIJKLMN'), (24, 'OPQRSTUVWXYZ&'),
+               (18, 'ABCDEFGHIJKLMNOPQ'), (18, 'RSTUVWXYZÆŒ& 234£'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTU'), (14, 'VWXYZÆŒ&1234567890£$ !?'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXY'), (12, 'ZÆŒ & 1234567890£$ ,.:;-!?’( ABC')],
+        erase=[(1420, 6800, 1700, 7010)],   # (its 12 point's co sort)
+        more=True),           # 10 to 6 point below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

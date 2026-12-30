@@ -84,6 +84,7 @@ no longer casts type.
 | SB Condensed Sans Serifs No. 8 | 36 point, with 30, 24 and 18 | 142 |
 | SB Grotesque No. 7 | 24 point, with 18, 12 and 10 | 143 |
 | SB Condensed Sans Serifs No. 4 | 36 point, with 30, 24 and 18 | 145 |
+| SB Grotesque No. 4 | 36 point, with 30, 24, 18, 14 and 12 | 146 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -322,6 +323,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Condensed Sans Serifs No. 4**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo4-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo4-Regular.ttf)  
 ![SB Condensed Sans Serifs No. 4](specimen/fonts/SBCondensedSansSerifsNo4-Regular.png)
+
+**SB Grotesque No. 4**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo4-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo4-Regular.ttf)  
+![SB Grotesque No. 4](specimen/fonts/SBGrotesqueNo4-Regular.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -669,6 +673,8 @@ SB Grotesque No. 7, a face of capitals only, is drawn from page 143's 24 point (
 
 SB Condensed Sans Serifs No. 4, a face of capitals only, is drawn from page 145's 36 point, then 30, 24 and 18 point for the rest; its 60 to 42 point, on page 144, are not read. , . : - ! are spaced alike on both sides.
 
+SB Grotesque No. 4, a face of capitals only, is drawn from page 146's 36 point (A–H), then 30, 24, 18, 14 and 12 point for the rest; its 10 and 6 point are not read. Its 12 point's co sort is erased from the scan, and left out. , . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -768,6 +774,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Condensed Sans Serifs No. 8 | 105 | 6.2 units (half within 2.9) | 554 |
 | SB Grotesque No. 7 | 175 | 12.9 units (half within 5.5) | 922 |
 | SB Condensed Sans Serifs No. 4 | 164 | 10.6 units (half within 4.9) | 424 |
+| SB Grotesque No. 4 | 169 | 18.5 units (half within 4.8) | 735 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
