@@ -891,6 +891,15 @@ FACES = {
         lines=[(60, None), (48, None), (36, None), (30, None),
                (36, 'ABCDEFGHIJ'), (30, 'KLMNOPQRSTUVW'), (14, 'ABCDEFGHIJKLMNOPQRSTUVWXY'),
                (14, 'ZÆŒ& 1234567890£$ ,.:;-!?’')]),
+    'OldFaceOpen': dict(
+        page=157, scan='1959StephensonBlake_0162.jp2',
+        ink=0.6,
+        # (capitals, figures and points only; its 60 to 30 point one alphabet between them, its 42 point capitals, 0.93
+        # of the others' height, read as 39 point)
+        lines=[(60, 'ABCD'), (48, 'EFGHIJK'), (39, 'LMNOPQ'), (30, 'RSTUVWXYZ'), (24, 'ABCDEFGHIJKL'),
+               (18, 'ABCDEFGHIJKLMNOP'), (18, 'QRSTUVWXYZ& 1234£'), (14, 'ABCDEFGHIJKLMNOPQRST'),
+               (14, 'UVWXYZÆŒ& 123456789£'), (12, 'ABCDEFGHIJKLMNOPQRSTUVW'),
+               (12, 'XYZÆŒ& 1234567890£$ ,.:;-!?’')]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
