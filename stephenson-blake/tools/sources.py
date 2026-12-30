@@ -21,6 +21,7 @@ SW = {c: chr(0xE100 + ord(c)) for c in 'ABCDEGJKMNPRSTVWY' + 'hkvw'}
 # (Old Style No. 5 Italic's are A D E M N P R S T; Caslon Old Face Italic's are A B C D E G J K M N P R T V Y, and its alternate lower case h k v w; its ſh with the
 # looped h, too, as ſh's swash, U+E00A)
 SW['ſh'] = '\ue00a'
+SW['¶'] = '\ue00c'      # (Cheltenham's pilcrow with a curled tail)
 
 FACES = {
     'BaskervilleOldFace': dict(
@@ -139,6 +140,16 @@ FACES = {
                (14, 'ABCDEFGHIJKLMNOPQRSTUV'), (14, 'abcdefghijklmnopqrstuvwxyzæœ 1234'),
                (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (12, 'ÆŒ& 1234567890£$'), (12, 'abcdefghijklmnopqrstuvwxyzæœ ,.:;-!?’'),
                (12, 'Special characters: ' + ' '.join(SW[c] for c in 'ADEMNPRST'))],
+        more=True),           # 10 to 6 point, below
+    'Cheltenham': dict(
+        page=40, scan='1959StephensonBlake_0043.jp2',
+        ink=0.6,
+        lines=[(36, 'ABCDEF abcdefgh'), (30, 'GHIJKLMNOPQRS'), (30, 'ijklmnopqrstuvwxyzæœﬁﬀ'),
+               (24, 'TUVWXYZÆŒ' + Qu + '&AB'), (24, 'ﬂﬃﬄ' + CT + 'ﬆ 1234567890£$ ,.:;!?’'),
+               (18, 'ABCDEFGHIJKLMNOPQRSTU'), (18, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬄﬃ'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWX'), (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ' + CT + 'ﬆ 1234'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ' + CT + 'ﬆ' + Qu),
+               (12, '1234567890£$ ,.:;-!?’([' + SW['¶'] + '¶')],
         more=True),           # 10 to 6 point, below
     'CaslonOldFaceItalic': dict(
         page=31, scan='1959StephensonBlake_0034.jp2',

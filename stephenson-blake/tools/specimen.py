@@ -52,11 +52,12 @@ def compare(face):
         x, text = 40, L['text']
         spell = {S.CT: 'ct', S.QU: 'QU', S.Qu: 'Qu', S.FF_OLD: 'ff', **{v: k for k, v in S.LONG.items() if v != 'ﬅ'}}
         lined = {v: d for d, v in S.LINING.items()}
-        tag = lambda c: 'swsh' if c in SWASH else 'lnum' if c in lined else ''
+        dligs = {S.CT, S.QU, S.Qu}
+        tag = lambda c: 'swsh' if c in SWASH else 'lnum' if c in lined else 'dlig' if c in dligs else ''
         spelt = lambda c: spell.get(SWASH.get(c, c), SWASH.get(c)) or lined.get(c) or spell.get(c, c)
         runs = [(k, ''.join(spelt(c) for c in grp)) for k, grp in __import__('itertools').groupby(text, tag)]
         for ft, run in runs:
-            f = ['liga', 'dlig'] + ([ft] if ft else [])
+            f = ['liga'] + ([ft] if ft else [])     # (dlig only for its own sorts: Cheltenham's alphabet sets s t)
             dr.text((x, base - top), run, font=F, fill=0, anchor='ls', features=f)
             x += dr.textlength(run, font=F, features=f)
         cap = Image.new('L', (scan.width, 56), 255)
