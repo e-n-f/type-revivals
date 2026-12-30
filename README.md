@@ -779,6 +779,9 @@ notes on its sources.
 **SB Typewriter No. 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTypewriterNo2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTypewriterNo2-Regular.ttf)  
 ![SB Typewriter No. 2](stephenson-blake/specimen/fonts/SBTypewriterNo2-Regular.png)
 
+**SB Typewriter No. 3**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTypewriterNo3-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTypewriterNo3-Regular.ttf)  
+![SB Typewriter No. 3](stephenson-blake/specimen/fonts/SBTypewriterNo3-Regular.png)
+
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](stephenson-blake/specimen/fonts/SBGranbyCondensed-Bold.png)
 

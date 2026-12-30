@@ -105,6 +105,7 @@ no longer casts type.
 | SB Bologna | 36 point Titling, 36, 24, 18 and 14 point | 181 |
 | SB Typewriter | 10 point | 182 |
 | SB Typewriter No. 2 | 12 point No. 2 | 182 |
+| SB Typewriter No. 3 | 12 point No. 3 | 182 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -403,6 +404,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Typewriter No. 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTypewriterNo2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTypewriterNo2-Regular.ttf)  
 ![SB Typewriter No. 2](specimen/fonts/SBTypewriterNo2-Regular.png)
+
+**SB Typewriter No. 3**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTypewriterNo3-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTypewriterNo3-Regular.ttf)  
+![SB Typewriter No. 3](specimen/fonts/SBTypewriterNo3-Regular.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -910,6 +914,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Bologna | 271 | 5.9 units (half within 2.9) | 445 |
 | SB Typewriter | fixed pitch | one width, 659 units | 659 |
 | SB Typewriter No. 2 | fixed pitch | one width, 590 units | 590 |
+| SB Typewriter No. 3 | fixed pitch | one width, 612 units | 612 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
