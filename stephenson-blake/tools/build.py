@@ -45,7 +45,8 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
     'Planting': '1.000',
     'PlantingItalic': '1.000',
     'Time': '1.000',
-    'TimeItalic': '1.000'}
+    'TimeItalic': '1.000',
+    'TimeBold': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
@@ -68,8 +69,9 @@ NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thoro
     'Planting': 'Planting',
     'PlantingItalic': 'Planting',
     'Time': 'Time',
-    'TimeItalic': 'Time'}
-STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
+    'TimeItalic': 'Time',
+    'TimeBold': 'Time'}
+STYLE = {'TimeBold': 'Bold', 'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic',
     'OldStyleNo2Italic': 'Italic',
     'PlantingItalic': 'Italic',
@@ -97,7 +99,8 @@ SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12,
     'Planting': 18,
     'PlantingItalic': 18,
     'Time': 48,
-    'TimeItalic': 24}
+    'TimeItalic': 24,
+    'TimeBold': 36}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -123,11 +126,12 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
     'Planting': [18, 14, 12],
     'PlantingItalic': [18, 14, 12],
     'Time': [48, 36, 30, 24, 18],
-    'TimeItalic': [24, 18, 14]}
+    'TimeItalic': [24, 18, 14],
+    'TimeBold': [36, 30, 24, 18, 14]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 # (Consort Bold Condensed's 30 point f overhangs the g after it, unlike its smaller sizes' f, whose spacing is fitted)
-PREFER = {'ConsortBoldCondensed': {'f': 18}, 'ModernNo20Italic': {'$': 10}}
+PREFER = {'TimeBold': {'f': 24}, 'ConsortBoldCondensed': {'f': 18}, 'ModernNo20Italic': {'$': 10}}
 # a character taken from a given line (counted from 0) instead: Modern No. 17 Italic's alphabet sets u against the
 # v, which takes the end of its last stroke, and b against the a, which leaves a sliver on it; its text shows both clear
 PREFER_LINE = {'ModernNo17Italic': {'u': 5, 'b': 7}}
@@ -152,7 +156,8 @@ TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'B
     'Planting': ['1234567890'],
     'PlantingItalic': ['1234567890'],
     'Time': ['1234567890'],
-    'TimeItalic': ['1234567890']}
+    'TimeItalic': ['1234567890'],
+    'TimeBold': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18,
     'OldStyleNo2': 18,
     'OldStyleNo2Italic': 18,
@@ -170,7 +175,8 @@ BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 
     'Planting': 12,
     'PlantingItalic': 12,
     'Time': 18,
-    'TimeItalic': 18}
+    'TimeItalic': 18,
+    'TimeBold': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
 SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
     'OldStyleNo2': 2.5,
@@ -189,7 +195,8 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
     'Planting': 2.5,
     'PlantingItalic': 2.5,
     'Time': 2.5,
-    'TimeItalic': 2.5}
+    'TimeItalic': 2.5,
+    'TimeBold': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -240,7 +247,8 @@ SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'Cheltenham
     'Planting': '.:-!',
     'PlantingItalic': '.:-!',
     'Time': '.:-!',
-    'TimeItalic': '.:-!'}
+    'TimeItalic': '.:-!',
+    'TimeBold': '.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CaslonOldFaceItalic': {'’': ','},
@@ -590,7 +598,7 @@ feature salt {{ {swsh} }} salt;
 def font(face, otf=True, data=None):
     glyphs, adv, cmap, info = data or build(face)
     family = 'SB ' + NAMES[face]; style = STYLE.get(face, 'Regular'); full = full_name(face)
-    italic = style == 'Italic'
+    italic = style == 'Italic'; bold = style == 'Bold'
     psname = psname_of(face)
     VERSION = VERSIONS[face]
     order = ['.notdef', 'space'] + sorted(n for n in glyphs if n not in ('.notdef', 'space'))
@@ -623,15 +631,16 @@ def font(face, otf=True, data=None):
         'uniqueFontIdentifier': f'{psname};{VERSION}', 'fullName': full,
         'psName': psname, 'version': f'Version {VERSION}',
         'copyright': "Traced from Stephenson Blake's 1959 Specimens of Printing Types.",
-        'description': f"A revival of Stephenson Blake's foundry type {NAMES[face]}{' Italic' if italic else ''}, "
+        'description': f"A revival of Stephenson Blake's foundry type {NAMES[face]}{' ' + style if style != 'Regular' else ''}, "
                        f"traced from its {sizes_text(face)}.",
     })
     fb.setupOS2(sTypoAscender=asc, sTypoDescender=desc, sTypoLineGap=0,
                 usWinAscent=int(np.ceil(max(ymax, asc))), usWinDescent=int(np.ceil(max(-ymin, -desc))),
-                sxHeight=int(round(info['xh'])), sCapHeight=int(round(info['cap'])), usWeightClass=400,
-                achVendID='NONE', fsType=0, fsSelection=(0x01 if italic else 0x40) | 0x80, version=4)
+                sxHeight=int(round(info['xh'])), sCapHeight=int(round(info['cap'])), usWeightClass=700 if bold else 400,
+                achVendID='NONE', fsType=0, fsSelection=(0x01 if italic else 0x20 if bold else 0x40) | 0x80, version=4)
     fb.setupPost(isFixedPitch=0, italicAngle=-S.FACES[face].get('slant', 0))
     if italic: fb.font['head'].macStyle = 2
+    if bold: fb.font['head'].macStyle = 1
     fb.font['head'].fontRevision = float(VERSION)
     have = set(order)
     lig = lambda lc: f'sub {" ".join(gname(c) for c in lc)} by {gname(next(k for k, v in LIGATURE.items() if v == lc))};'

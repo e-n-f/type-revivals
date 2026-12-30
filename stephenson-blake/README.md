@@ -38,6 +38,7 @@ no longer casts type.
 | SB Planting Italic | 18 point, with 14 and 12 | 25 |
 | SB Time | 48 point, with 36, 30, 24 and 18 | 36 |
 | SB Time Italic | 24 point, with 18 and 14 | 38 |
+| SB Time Bold | 36 point, with 30, 24, 18 and 14 | 39 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -141,6 +142,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Time Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Italic.ttf)  
 ![SB Time Italic](specimen/fonts/SBTime-Italic.png)
+
+**SB Time Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Bold.ttf)  
+![SB Time Bold](specimen/fonts/SBTime-Bold.png)
 
 <!-- /downloads -->
 
@@ -317,6 +321,12 @@ SB Time Italic, a revival of Stephenson Blake's Times Italic under another name,
 (A–P, a–w), then 18 and 14 point for the rest; its figures from 14 point, the first size to show all ten. ﬁ ﬀ ﬂ ﬃ ﬄ
 are in `liga`; . : - ! are spaced alike on both sides.
 
+SB Time Bold, a revival of Stephenson Blake's Times Bold under another name, is drawn from page 39's 36 point (A–K,
+a–o), then 30, 24, 18 and 14 point for the rest; its figures from 14 point, the first size to show all ten. Its f is
+from 24 point: the 36 point's hood overhangs, and set the f too far from the letter after it. It's the first bold
+here, with weight class 700 and the bold style bits. ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced alike on both
+sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -370,6 +380,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Planting Italic | 182 | 9.4 units (half within 4.4) | 487 |
 | SB Time | 174 | 13.9 units (half within 3.1) | 500 |
 | SB Time Italic | 164 | 12.9 units (half within 5.2) | 521 |
+| SB Time Bold | 215 | 7.8 units (half within 2.9) | 471 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
