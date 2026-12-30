@@ -363,6 +363,15 @@ FACES = {
         columns=[dict(x=(0, 3050), top=5850, lines=[(18, 'ABCDEFGHIJKLM'), (18, 'abcdefghijklmnopqr')]),
                  dict(x=(3050, 6070), top=5850, lines=[(14, 'NOPQRSTUVWXYZ&'), (14, '1234567890£$ ,.:;-!?“'),
                                                        (14, 'stuvwxyzæœﬁﬀﬂﬃﬄ')])]),
+    'VeronaBoldCondensed': dict(
+        page=52, scan='1959StephensonBlake_0055.jp2',
+        ink=0.6,
+        lines=[(48, 'ABCDabcdefg'), (42, 'EFGHIJhijklmn'), (36, 'KLMNO opqrstuv'), (30, 'PQRSTUVwxyzæœ 12'),
+               (24, 'WXYZÆŒ&abcdefghijkm'), (18, 'ABCDEFGHIJKLMNOPQRSTUVW'), (18, 'abcdefghijklmnopqrstuvwxyzæœ&!?'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆ&'), (14, 'abcdefghijklmnopqrstuvwxyzæœ 123456789£'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&,.:;-!?’(['), (12, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
+        touching=(9,), part=True,   # its 12 point capitals' ( and [ reach down beside the lower case below
+        more=True),           # 12 point text, and 10 point in two columns, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

@@ -44,6 +44,7 @@ no longer casts type.
 | SB Cheltenham Bold | 30 point, with 24, 18, 14 and 12 | 45 |
 | SB Cheltenham Bold Italic | 30 point, with 24, 18, 14 and 12 | 46 |
 | SB Vibia | 48 point, with 42 down to 14 | 22 |
+| SB Verona Bold Condensed | 48 point, with 42 down to 12 | 52 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -165,6 +166,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Vibia**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVibia-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVibia-Regular.ttf)  
 ![SB Vibia](specimen/fonts/SBVibia-Regular.png)
+
+**SB Verona Bold Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVeronaBoldCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVeronaBoldCondensed-Regular.ttf)  
+![SB Verona Bold Condensed](specimen/fonts/SBVeronaBoldCondensed-Regular.png)
 
 <!-- /downloads -->
 
@@ -367,6 +371,11 @@ from page 22's 48 point (A–E, a–f), then each smaller size in turn for the r
 right-hand column, which gives its figures (all ten, so that they match), hyphen and “. The smaller sizes print
 heavier, so their glyphs are thinned to the 48 point's stems. . : - ! are spaced alike on both sides.
 
+SB Verona Bold Condensed is drawn from page 52's 48 point (A–D, a–g), then each smaller size in turn for the
+rest; its figures from 12 point, the only size to show the 0, and its punctuation too. The 12 point capitals'
+( and [ hang down beside the lower case below, so the two lines are parted blob by blob rather than at a row.
+. : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -426,6 +435,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Cheltenham Bold | 247 | 11.1 units (half within 4.7) | 587 |
 | SB Cheltenham Bold Italic | 237 | 17.9 units (half within 6.4) | 667 |
 | SB Vibia | 185 | 8.3 units (half within 3.6) | 512 |
+| SB Verona Bold Condensed | 255 | 8.6 units (half within 4.9) | 493 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

@@ -283,6 +283,15 @@ def read(face):
         a_, b_ = bs[k]; rows = ink[a_:b_, LEFT:].sum(1); lo, hi = int(0.3 * (b_ - a_)), int(0.7 * (b_ - a_))
         cut = a_ + lo + int(np.argmin(rows[lo:hi]))
         bs[k:k + 1] = [(a_, cut), (cut, b_)]
+        # (or, for a face that asks, each line kept whole and given the band's ink by blob, a blob going to the line
+        # holding most of it: Verona Bold Condensed's ( and [ reaching down beside the lower case below, left whole)
+        if F.get('part'):
+            n, lab, _, _ = cv2.connectedComponentsWithStats(ink[a_:b_].astype(np.uint8), connectivity=8)
+            above = np.bincount(lab[:cut - a_].ravel(), minlength=n) > np.bincount(lab[cut - a_:].ravel(), minlength=n)
+            above[0] = False
+            up = above[lab]
+            bs[k:k + 2] = [(a_, b_, ('part', up)), (a_, b_, ('part', ~up & ink[a_:b_]))]
+            continue
         # (the foot of a tail cut off at the parting, short and starting at its row, left with the line above, for a
         # face that asks: Old Style No. 2 Italic's Q over the $ below)
         if not F.get('drop_cut'): continue
@@ -294,10 +303,13 @@ def read(face):
     if len(bs) != len(F['lines']):
         raise SystemExit(f'{face}: {len(bs)} lines of type found, {len(F["lines"])} expected: {bs}')
     occ, lines = [], []
-    for li, ((a, b), (size, text)) in enumerate(zip(bs, F['lines'])):
+    for li, (band, (size, text)) in enumerate(zip(bs, F['lines'])):
+        (a, b), mine = band[:2], ink
+        if len(band) > 2:                # (a parted line: the band's ink its own blobs only)
+            mine = ink.copy(); mine[a:b] = band[2][1]
         if text is None:                 # a line not read (it counts among the bands, and is passed over)
             lines.append(dict(top=a, bottom=b, size=size, text=None, fit=None)); continue
-        os_, fit = read_line(ink, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False))
+        os_, fit = read_line(mine, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False))
         for o in os_:
             o['line'] = li
             o['gray'] = g[o['y0']:o['y1'], o['x0']:o['x1']].copy()
