@@ -908,6 +908,16 @@ FACES = {
         lines=[(48, 'ABCDE'), (48, 'FGHIJ'), (36, 'KLMNOPQ'), (36, 'RSTUVW'), (27, 'XYZ& 123456'),
                (27, '7890£$ ,.:;-!?’'), (24, 'ABCDEFGHIJK'), (24, 'LMNOPQRSTUV'), (24, 'WXYZ& ,.:;-!?’'),
                (24, '1234567890£$')]),
+    'Dominus': dict(
+        page=159, scan='1959StephensonBlake_0164.jp2',
+        ink=0.6,
+        # (its 48, 36 and 30 point one fount between them)
+        lines=[(48, 'ABCD abcd'), (36, 'EFGHIJKLMN'), (36, 'efghijklmnopqr'), (30, 'OPQRSTUVWXY'),
+               (30, 'stuvwxyz 123456£'), (24, 'ABCDEFGHIJKLMNO'), (24, 'abcdefghijklmnopqrst'),
+               (18, 'PQRSTUVWXYZ& ,.:;-!?’ AB'), (18, 'uvwxyz 1234567890£$ abc'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVW'), (14, 'abcdefghijklmnopqrstuvwxyz ,.:;-!?’'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&'), (12, 'abcdefghijklmnopqrstuvwxyz'),
+               (12, '1234567890£$ ,.:;-!?’')]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

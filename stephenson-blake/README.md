@@ -94,6 +94,7 @@ no longer casts type.
 | SB Sans Serifs Shaded | 36, 30 and 14 point | 156 |
 | SB Old Face Open | 60, 48, 42 and 30 point, with 24 to 12 | 157 |
 | SB Thorne Shaded | 48, 36 and 30 point, with 24 | 158 |
+| SB Dominus | 48, 36 and 30 point, with 24 to 12 | 159 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -362,6 +363,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Thorne Shaded**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBThorneShaded-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBThorneShaded-Regular.ttf)  
 ![SB Thorne Shaded](specimen/fonts/SBThorneShaded-Regular.png)
+
+**SB Dominus**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBDominus-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBDominus-Regular.ttf)  
+![SB Dominus](specimen/fonts/SBDominus-Regular.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -729,6 +733,8 @@ SB Old Face Open, a face of capitals, is drawn from page 157's 60, 48, 42 and 30
 
 SB Thorne Shaded, a shaded fat face of capitals, is drawn from page 158's 48, 36 and 30 point (one alphabet between them) and its 24 point. Its 30 point, 0.91 of the others' height, is read as 27 point. , . : - ! are spaced alike on both sides.
 
+SB Dominus, a shaded roman, is drawn from page 159's 48, 36 and 30 point (one fount between them), then its 24, 18, 14 and 12 point. Its lines are labelled by their capitals' heights, the page's size labels being hard to place against them. , . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -838,6 +844,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Sans Serifs Shaded | 66 | 10.6 units (half within 3.2) | 677 |
 | SB Old Face Open | 143 | 13.8 units (half within 6.4) | 654 |
 | SB Thorne Shaded | 81 | 11.7 units (half within 4.2) | 930 |
+| SB Dominus | 244 | 7.9 units (half within 4.5) | 631 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

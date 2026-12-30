@@ -94,6 +94,7 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0161.jp2` | 156 | Sans Serifs Shaded |
 | `1959StephensonBlake_0162.jp2` | 157 | Old Face Open |
 | `1959StephensonBlake_0163.jp2` | 158 | Thorne Shaded |
+| `1959StephensonBlake_0164.jp2` | 159 | Dominus |
 
 The pages are scanned at 1200 pixels to the inch, about 6100 × 9600. The scan's leaf is the catalogue's page plus
 3 for pages 3–55; leaves 59–61 are an inset (pages 56 and 56b); then the page plus 5 to about page 212, and plus
