@@ -579,6 +579,16 @@ FACES = {
         lines=[(72, 'ABCD'), (60, 'EFGHIJK'), (48, 'LMNOPQ'), (36, 'RSTUVWXYZÆ'), (30, 'ABCDEFGHIJKL'),
                (24, 'ABCDEFGHIJKLMN'), (24, 'OPQRSTUVWXYZ'), (24, 'ÆŒ& ,.:;-!?’()'), (24, '1234567890£$')],
         pieces=True),
+    'GranbyInlined': dict(
+        page=115, scan='1959StephensonBlake_0120.jp2',
+        ink=0.6,
+        # (its 72 and 60 point on page 114's facing page, not shown; its points and stops are cut through by the inline,
+        # printing as two halves; its 36 point lower case not read, its inlined r and s too close to part)
+        lines=[(48, 'ABCDEFGH'), (48, 'abcdefghij'), (36, 'IJKLMNOPQRS'), (36, None),
+               (30, 'TUVWXYZÆŒ& !?'), (30, 'xyzæœ12345678£'), (24, 'ABCDEFGHIJKLMNOPQRST'),
+               (24, 'UVWXYZÆŒ& 1234567890'), (24, 'abcdefghijklmnopqrstuvwx'), (18, 'ABCDEFGHIJKLMNOPQRSTUVWX'),
+               (18, 'YZÆŒ& 1234567890£$ ,.:;-!?’'), (18, 'abcdefghijklmnopqrstuvwxyzæœ')],
+        pieces=True),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

@@ -64,6 +64,7 @@ no longer casts type.
 | SB Granby Extra Bold | 30 point, with 24, 18, 14, 12 and 10 | 111 |
 | SB Granby Elephant | 36 point, with 30, 24, 18, 14 and 12 | 113 |
 | SB Granby Shadow | 72 point, with 60, 48, 36, 30 and 24 | 114 |
+| SB Granby Inlined | 48 point, with 36, 30, 24 and 18 | 115 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -242,6 +243,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Granby Shadow**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyShadow-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyShadow-Regular.ttf)  
 ![SB Granby Shadow](specimen/fonts/SBGranbyShadow-Regular.png)
+
+**SB Granby Inlined**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyInlined-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyInlined-Regular.ttf)  
+![SB Granby Inlined](specimen/fonts/SBGranbyInlined-Regular.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -538,6 +542,8 @@ Granby Elephant's 72 to 48 point are on page 112, not read. A speck of the page 
 
 Granby Shadow has capitals, figures and punctuation only. Each letter prints as its face and its shadow apart, so for this face the reader joins the closest pieces until there is one group to each character. Its 60 point H's right stem was read as the I, so H, I and J come from 30 point.
 
+Granby Inlined's points and stops print as two halves, cut by the inline, and are joined as Granby Shadow's pieces are. Its 36 point lower case is not read: its r and s lie too close to part.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -617,6 +623,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Granby Extra Bold | 324 | 11.6 units (half within 5.6) | 498 |
 | SB Granby Elephant | 236 | 12.3 units (half within 6.5) | 577 |
 | SB Granby Shadow | 80 | 20.5 units (half within 2.3) | 740 |
+| SB Granby Inlined | 180 | 6.2 units (half within 3.6) | 532 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
