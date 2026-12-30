@@ -336,6 +336,15 @@ FACES = {
                (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (14, 'ÆŒ& 1234567890£$ ,.:;-!?’('),
                (14, 'abcdefghijklmnopqrstuvwxyzæœ')],
         more=True),           # 12 and 8 point, in two columns, and another face, below
+    'CheltenhamBold': dict(
+        page=45, scan='1959StephensonBlake_0048.jp2',
+        ink=0.6,
+        lines=[(30, 'LMNOPQRSTUVW'), (30, 'pqrstuvwxyzæœ1234'), (24, 'ABCDEFGHIJKLMNOP'),
+               (24, 'abcdefghijklmnopqrstuvw'), (18, 'ABCDEFGHIJKLMNOPQRST'), (18, 'abcdefghijklmnopqrstuvwxyz23'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWX'), (14, 'YZÆŒ& 1234567890£$ ,.:;-!?’(['),
+               (14, 'abcdefghijklmnopqrrstuvwxyzæœ'), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&'),
+               (12, 'abcdefghijklmnopqrstuvwxyz 1234567890£$')],
+        more=True),           # 12 point text, and 10 point, below (its 72 to 36 point are on page 44)
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

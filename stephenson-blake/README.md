@@ -41,6 +41,7 @@ no longer casts type.
 | SB Time Bold | 36 point, with 30, 24, 18 and 14 | 39 |
 | SB Winchester Medium | 24 point, with 18, 14 and 12 | 42 |
 | SB Winchester Medium Italic | 24 point, with 18 and 14 | 43 |
+| SB Cheltenham Bold | 30 point, with 24, 18, 14 and 12 | 45 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -153,6 +154,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Winchester Medium Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWinchesterMedium-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWinchesterMedium-Italic.ttf)  
 ![SB Winchester Medium Italic](specimen/fonts/SBWinchesterMedium-Italic.png)
+
+**SB Cheltenham Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCheltenham-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCheltenham-Bold.ttf)  
+![SB Cheltenham Bold](specimen/fonts/SBCheltenham-Bold.png)
 
 <!-- /downloads -->
 
@@ -342,6 +346,10 @@ shows two r's alike. . : ! are spaced alike on both sides.
 SB Winchester Medium Italic is drawn from page 43's 24 point (A–J, a–k), then 18 and 14 point for the rest; its
 figures from 18 point. . : - ! are spaced alike on both sides.
 
+SB Cheltenham Bold is drawn from page 45's 30 point (L–W, p–œ, 1–4), then 24, 18, 14 and 12 point for the
+rest; its figures from 14 point. Its 72 to 36 point, on page 44, are left out. . : - ! are spaced alike on
+both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -398,6 +406,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Time Bold | 215 | 7.8 units (half within 2.9) | 471 |
 | SB Winchester Medium | 229 | 8.1 units (half within 4.1) | 588 |
 | SB Winchester Medium Italic | 135 | 7.0 units (half within 3.4) | 581 |
+| SB Cheltenham Bold | 247 | 11.1 units (half within 4.7) | 587 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
