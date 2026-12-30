@@ -191,6 +191,9 @@ KEYS_R = ['+ * / @ £ $ & ¾ ( ) ? !', 'Q W E R T Y U I O P "', 'A S D F G H J K
 # the element: its underscore (first in the fourth line) is struck twice, the second a line lower: not used
 ELEMENT = ['§/(&"Z%\')=;', 'BHKENTLCDUX', 'WSIÄ!ÜOARVM', '·YQPÖJ:?`FG',
            '90652z48731', 'bhkentlcdux', 'wsiä.üoarvm', '-yqpöjß,´fg']
+#  i: GP Technologies, "Typewriter Element and Printwheel Catalog", page 21 (about 1180 dpi), halved as read
+GP21 = 'gp-technologies-0022.jpg'
+RESAMPLE[GP21] = 600 / 1180
 FACES['PolygoPica'] = [
     ('selectric-f-polygo-pica.jpg', (0, 278, 0, 380), 10, ELEMENT, REF),
     ('selectric-e-10.jpg', (480, 850, 1418, 1650), 10, ['1234567890'], TEXT),
@@ -225,7 +228,15 @@ FACES['PolygoElite'] = [
         'There is a wide range of IBM typefaces for various applications.',
         'Each typeface is designed for maximum clarity and legibility.'], dict(LO, blur=0.6)),
     ('selectric-d-0011.jp2', (10, 310, 922, 1035), 12, KEYS_L, dict(LO, H=55, tall=0.5, blur=0.6)),
-    ('selectric-d-0011.jp2', (485, 785, 922, 1035), 12, KEYS_R, dict(LO, H=55, blur=0.6))]
+    ('selectric-d-0011.jp2', (485, 785, 922, 1035), 12, KEYS_R, dict(LO, H=55, blur=0.6)),
+    # GP Technologies' catalogue (about 1180 dpi): a paragraph, the alphabets, and every sign of the keyboard,
+    # the $ @ £ * + ¼ ½ ¾ among them that the brochure's halftone and the green sheet don't show
+    (GP21, (700, 6450, 3740, 5090), 12, [
+        "The Polygo Elite type style's non-serif characters",
+        'allow for easy reading in densely typed correspondence,',
+        'offset material, statistical reports, and text material.',
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz',
+        '+*/@£$&¾()_?!:"%1234567890-=¼;\',.½'], dict(blur=1.0))]
 
 # ------------------------------------------------------------------------------------------------ later faces
 # Two later IBM catalogues, at about 1200 dpi, resampled to 600 as they are read (blurred by a pixel first, so

@@ -31,7 +31,7 @@ BUILD = os.path.join(ROOT, 'build')
 # (one version up for the levelling of every face but Script and Olde World: common/level.py)
 VERSIONS = {f: '1.004' for f in S.FACES}
 VERSIONS.update(ANSIOCR='1.004', AN3360='1.003', BookfaceAcademic72='1.005', LargeElite72='1.005',
-                PrintingPublishing2='1.002', PolygoPica='1.001', PolygoElite='1.001', Script='1.003')
+                PrintingPublishing2='1.002', PolygoPica='1.001', PolygoElite='1.002', Script='1.003')
 VERSIONS.update(Courier12Italic='1.005', LightItalic='1.005')   # full names without "Italic Italic"
 NEW = ['AutoElite', 'OCRB', 'OratorLA', 'Presentor', 'PrintingPublishing3', 'Artisan10', 'Courier15', 'Gothic15',
        'Prestige15', 'Micro', 'OldeWorld', 'Rhetoric']
@@ -197,9 +197,9 @@ def numerator_from(frac, src):
 STROKE_FROM = {'PolygoPica': 'selectric-e-10.jpg', 'PolygoElite': 'selectric-e-12.jpg'}
 
 
-# Characters left out of a face: Polygo Elite's signs printed nowhere but in the brochure's halftone, where they
-# can't be made out
-OMIT = {'PolygoElite': '$@£*+¼½¾'}
+# Characters left out of a face.  (Polygo Elite's $ @ £ * + ¼ ½ ¾, once printed nowhere but in the brochure's
+# halftone, are now from GP Technologies' catalogue)
+OMIT = {}
 # Prints not used for a character: the hyphen of Polygo Pica's element print, a short oval twice as thick as
 # the hyphens of the brochure's text and keyboard.  (Polygo Elite's brochure is a halftone, its hyphens too faint)
 # Faces whose capitals are all of one height by design (OCR B, a standard drawn for machine reading), each print
@@ -236,7 +236,9 @@ SHIFT = {('AN3360', 'j'): -45, ('PrestigeElite72', 't'): 65}
 # stands off the baseline and whose tail ends on it, as its prints show, had been levelled by its top to 26
 # units over the line
 DROP = {('OCRB', 'Q'): 26}
-NOT_FROM = {('PolygoPica', '-'): 'selectric-f-polygo-pica.jpg'}
+# Polygo Elite's = of the element print: its bars thinner and closer than the catalogue's clear print's, the two
+# averaged into a faint pair
+NOT_FROM = {('PolygoPica', '-'): 'selectric-f-polygo-pica.jpg', ('PolygoElite', '='): 'selectric-f-polygo-elite.jpg'}
 
 
 def thickness(a, level=0.5):
