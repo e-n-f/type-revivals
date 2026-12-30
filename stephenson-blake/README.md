@@ -37,6 +37,7 @@ no longer casts type.
 | SB Planting | 18 point, with 14 and 12 | 25 |
 | SB Planting Italic | 18 point, with 14 and 12 | 25 |
 | SB Time | 48 point, with 36, 30, 24 and 18 | 36 |
+| SB Time Italic | 24 point, with 18 and 14 | 38 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -137,6 +138,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Time**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Regular.ttf)  
 ![SB Time](specimen/fonts/SBTime-Regular.png)
+
+**SB Time Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Italic.ttf)  
+![SB Time Italic](specimen/fonts/SBTime-Italic.png)
 
 <!-- /downloads -->
 
@@ -309,6 +313,10 @@ a–l), then 36, 30, 24 and 18 point for the rest; its figures from 18 point. It
 where a sort overhangs its neighbour (f over g at 24 point, j under i at 18), which the fit counts for less. ﬁ ﬀ ﬂ ﬃ
 ﬄ are in `liga`; . : - ! are spaced alike on both sides.
 
+SB Time Italic, a revival of Stephenson Blake's Times Italic under another name, is drawn from page 38's 24 point
+(A–P, a–w), then 18 and 14 point for the rest; its figures from 14 point, the first size to show all ten. ﬁ ﬀ ﬂ ﬃ ﬄ
+are in `liga`; . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -361,6 +369,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Planting | 180 | 6.8 units (half within 3.3) | 479 |
 | SB Planting Italic | 182 | 9.4 units (half within 4.4) | 487 |
 | SB Time | 174 | 13.9 units (half within 3.1) | 500 |
+| SB Time Italic | 164 | 12.9 units (half within 5.2) | 521 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

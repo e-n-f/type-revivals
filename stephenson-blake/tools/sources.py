@@ -306,6 +306,13 @@ FACES = {
                (30, 'RSTUVWXYZÆŒ'), (30, 'zæœﬁﬀﬂﬃﬄ2345678'), (24, 'ABCDEFGHIJKLMNO'),
                (24, 'abcdefghijklmnopqrstuv'), (18, 'ABCDEFGHIJKLMNOPQRST'), (18, 'UVWXYZÆŒ&'),
                (18, 'abcdefghijklmnopqrstuvwxyzæœ'), (18, 'ﬁﬀﬂﬃﬄ 1234567890£$ ,.:;-!?([')]),
+    'TimeItalic': dict(
+        page=38, scan='1959StephensonBlake_0041.jp2',
+        ink=0.6, kerned=True, slant=16.0,     # degrees: 15.25-16.25 on its lines
+        lines=[(24, 'ABCDEFGHIJKLMNOP'), (24, 'abcdefghijklmnopqrstuvw'), (18, 'QRSTUVWXYZÆŒ&123456789'),
+               (18, 'abcdefghijklmnopqrstuvwxyzæœ ﬁﬂ'), (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆ'),
+               (14, 'Œ& 1234567890£$ ,.:;-!?‘’'), (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ')],
+        more=True),           # 12 point and smaller, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
