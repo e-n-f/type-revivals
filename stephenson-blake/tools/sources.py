@@ -193,6 +193,15 @@ FACES = {
                (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'), (12, 'abcdefghijklmnopqrstuvwxyzæœ' + CT + 'ﬆ&'),
                (12, '1234567890£$ ,.:;-?!’)]')],
         more=True),           # 12 point text, and 10 to 6 point, below
+    'CaslonOldFaceHeavy': dict(
+        page=32, scan='1959StephensonBlake_0035.jp2',
+        ink=0.6,
+        lines=[(48, 'ABCDabcd'), (36, 'EFGHIJefghijk'), (30, 'KLMNOPlmnopq'),
+               (24, 'QRSTUVWXYZÆŒ!'), (24, 'rstuvwxyzæœ 234567£'),
+               (18, 'ABCDEFGHIJKLMNOPQRS'), (18, 'abcdefghijklmnopqrstuvw xyz'),     # (w and x set a space apart)
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVW'), (14, 'XYZÆŒ& 1234567890£$ ,.:;-!?’(['),
+               (14, None)],      # (its k and l touch, and a speck past the œ makes up the count: passed over)
+        more=True),           # 12 and 10 point, and smaller, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
