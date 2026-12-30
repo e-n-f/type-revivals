@@ -91,6 +91,7 @@ no longer casts type.
 | SB Chisel | 48, 36 and 30 point, with its L from 60 | 153 |
 | SB Chisel Expanded | 36, 30 and 18 point | 155 |
 | SB Fry's Ornamented | 60, 48, 36 and 30 point | 156 |
+| SB Sans Serifs Shaded | 36, 30 and 14 point | 156 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -351,11 +352,11 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 **SB Fry's Ornamented**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBFrysOrnamented-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBFrysOrnamented-Regular.ttf)  
 ![SB Fry's Ornamented](specimen/fonts/SBFrysOrnamented-Regular.png)
 
-**SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
-![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
-
 **SB Sans Serifs Shaded**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBSansSerifsShaded-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBSansSerifsShaded-Regular.ttf)  
 ![SB Sans Serifs Shaded](specimen/fonts/SBSansSerifsShaded-Regular.png)
+
+**SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
+![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
 
 <!-- /downloads -->
 
@@ -714,6 +715,8 @@ SB Chisel Expanded is drawn from page 155's 36, 30 and 18 point, which share no 
 
 SB Fry's Ornamented, a face of capitals only (no figures or points are shown), is drawn from page 156's 60, 48, 36 and 30 point, one alphabet between them. Its 36 and 30 point capitals, 0.97 and 0.80 of the others' height, are read as 35 and 24 point. PostScript names now leave out apostrophes, and the descender depth no longer needs a comma.
 
+SB Sans Serifs Shaded, a white capital with a shadow, is drawn from page 156's 36, 30 and 14 point. Its hairline outline prints broken, so its ink is darkened (GAMMA 0.4) before tracing, and the bits left are cleared (DESPECK, now with a least area per face). , . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -820,6 +823,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Chisel | 135 | 9.1 units (half within 4.4) | 536 |
 | SB Chisel Expanded | 104 | 16.2 units (half within 2.2) | 1186 |
 | SB Fry's Ornamented | 22 | 1.0 units (half within 0.6) | 0 |
+| SB Sans Serifs Shaded | 66 | 10.6 units (half within 3.2) | 677 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
