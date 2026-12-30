@@ -88,6 +88,7 @@ no longer casts type.
 | SB Grotesque No. 3 | 48, 36 and 30 point, with 24, 18, 14 and 12 | 147 |
 | SB Condensed Sans Serifs No. 37 | 36 point, with 30, 24 and 18 | 149 |
 | SB Echo | 84, 72, 60 and 48 point | 151 |
+| SB Chisel | 48, 36 and 30 point, with its L from 60 | 153 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -338,6 +339,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Echo**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBEcho-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBEcho-Regular.ttf)  
 ![SB Echo](specimen/fonts/SBEcho-Regular.png)
+
+**SB Chisel**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBChisel-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBChisel-Regular.ttf)  
+![SB Chisel](specimen/fonts/SBChisel-Regular.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -693,6 +697,8 @@ SB Condensed Sans Serifs No. 37, a face of capitals only, is drawn from page 149
 
 SB Echo, an outline capital with its shadow, is drawn from page 151's 84, 72 and 60 point (one alphabet between them) and its 48 point, which shows Æ, Œ, the figures and the points. , . : - ! are spaced alike on both sides.
 
+SB Chisel, a shaded and inlined roman, is drawn from page 153's 48, 36 and 30 point. Its L, which that page doesn't show, is taken from page 152's 60 point, read for it alone (build.py's new JOIN). , . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -796,6 +802,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Grotesque No. 3 | 135 | 13.8 units (half within 7.4) | 743 |
 | SB Condensed Sans Serifs No. 37 | 175 | 7.3 units (half within 3.7) | 398 |
 | SB Echo | 51 | 2.5 units (half within 0.9) | 589 |
+| SB Chisel | 135 | 9.1 units (half within 4.4) | 536 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
