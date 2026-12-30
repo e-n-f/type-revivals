@@ -709,6 +709,21 @@ FACES = {
                (14, None), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ& 1234567890£$ ,.:;-!?’'),
                (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ')],
         more=True),           # its 12 point text, and 10 to 6 point, below
+    'GrotesqueNo9': dict(
+        page=133, scan='1959StephensonBlake_0138.jp2',
+        ink=0.6,
+        # (its 72 to 36 point on page 132, not read; its text, and 8 and 6 point, not read; its 24 point shown from R and
+        # t only, following on from its 30 point)
+        lines=[(30, 'ABCDEFGHIJKLMNOPQ'), (30, 'abcdefghijklmnopqrs'),
+               (24, 'RSTUVWXYZÆŒ& ,.:;-!?’ ( [ $'), (24, 'tuvwxyzæœ 1234567890£'),
+               (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (18, 'abcdefghijklmnopqrstuvwxyz 12£'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (14, 'abcdefghijklmnopqrstuvwxyzæœ'),
+               (14, '1234567890£$ ,.:;-!?’ ( ['),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’ ( ['),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$'), (12, None), (12, None),
+               (10, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’ ( ['),
+               (10, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
+        more=True),           # its 10 point text, and 8 and 6 point in two columns, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
