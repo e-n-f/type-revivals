@@ -37,6 +37,10 @@ VERSIONS = {f: '1.000' for group in (S.AVS, S.FACES) for f in sorted(group, key=
 # (the AVS faces' sign lines read again: they had been read a character out of step)
 VERSIONS.update(dict.fromkeys(S.AVS, '1.001'))
 VERSIONS['CondensedMicrotype'] = '1.002'           # (its P, B and j turned upright; its line spacing restored)
+# (a neighbour's ink taken out of prints seen once or twice, the x's serif flags among it; Pica Gothic Shiftless's
+# figures set on the line; the baselines of lines with old-style figures fitted without their hanging feet)
+VERSIONS.update(dict.fromkeys(['DistinctivePica', 'WideElite', 'Stymie', 'Comet', 'PicaGothicShiftless', 'RomanGothic', 'EliteCorrespondenceGothic', 'EsteemPica', 'WideEliteVictoria', 'PicaVictoria', 'Italic', 'Microtype', 'DistinctiveElite', 'UniversalElite', 'EliteGothic', 'EliteGothicHeavyFace', 'EliteStymieHeavyFace', 'FinancialGothicHeavyFace', 'SansSerifElite', 'Voyager', 'EsteemElite', 'EliteVictoria', 'EliteItalic', 'ExtraCondensedEliteGothic'], '1.001'))
+VERSIONS['CondensedMicrotype'] = '1.003'
 ITALIC = {'Italic': -12.0, 'EliteItalic': -12.0, 'MonzaScript': -10.0, 'OxfordScript': -10.0, 'Baudin': -12.0,
           'Raphael': -12.0}
 CAPS_ONLY = S.CAPS_ONLY               # the lower-case keys type the capitals (or there are none)
@@ -142,9 +146,9 @@ def register(occs, k):
     return [dict(o, X0=o['X0'] + (dx - mx) / k, Y0=o['Y0'] + (dy - my) / k) for o, (dx, dy) in zip(occs, shifts)]
 
 
-def average(occs, k):
+def average(occs, k, ims=None):
     """the occurrences, placed and registered, averaged as they are (no further alignment)"""
-    ims = [place(o, k) for o in occs]
+    ims = ims or [place(o, k) for o in occs]
     if len(ims) == 1: return ims[0]
     import cv2
     x0 = min(i.x0 for i in ims); top = max(i.top for i in ims)
@@ -193,6 +197,28 @@ def turned(im, deg):
                im.top + pad)
 
 
+def unjoined(o, k, ims, counts, line):
+    """o placed, without its neighbours' ink: where a neighbour touched it, part of the neighbour's ink is in its
+    crop (the w's right serif at the x's top left in Stymie, Esteem Pica, Comet; the y's tail under Condensed
+    Microtype's x).  Ink outside o's cell (or within 3 px of its edge), where the neighbour has ink in its own
+    cell, is dropped: o's own ink beyond its cell, over an empty one or a space, stays"""
+    im = place(o, k)
+    ink = im.ink.copy()
+    xs = im.x0 + np.arange(ink.shape[1])                          # font units from the cell's centre
+    for n in line:
+        side = n['cell'] - o['cell']
+        if abs(side) != 1 or n['ch'] not in ims: continue
+        T = ims[n['ch']].shift(side * ADV, 0)
+        M = np.float32([[1, 0, T.x0 - im.x0], [0, 1, im.top - T.top]])
+        t = cv2.warpAffine(T.ink, M, (ink.shape[1], ink.shape[0]), flags=cv2.INTER_LINEAR) > 0.3
+        # (the neighbour's ink in its own cell only: its own reach into o's, from one print, may be o's)
+        t &= ((xs < -ADV / 2) if side < 0 else (xs > ADV / 2))[None, :]
+        t = cv2.dilate(t.astype(np.uint8), np.ones((int(3 * k) | 1,) * 2, np.uint8)).astype(bool)   # (3 px)
+        out = (xs < -ADV / 2 + 3 * k) if side < 0 else (xs > ADV / 2 - 3 * k)
+        ink[t & out[None, :]] = 0
+    return Img(ink, im.x0, im.top)
+
+
 def build(face):
     data = pickle.load(open(os.path.join(BUILD, f'occ-{face}.pkl'), 'rb'))
     p = float(np.median([q for q, _ in data['pitches']])); pitch = data['pitches'][0][1]
@@ -207,11 +233,23 @@ def build(face):
         by.setdefault(o['ch'], []).append(o)
     glyphs, adv, counts = {}, {}, {}
     ims = {}
+    kept = {}
     for ch, occs in by.items():
-        occs = register(clean(occs), k); counts[ch] = len(occs)
+        occs = register(clean(occs), k); counts[ch] = len(occs); kept[ch] = occs
         ims[ch] = average(occs, k)
-        if ch in TURNED.get(face, {}):
-            ims[ch] = turned(ims[ch], TURNED[face][ch]); print(f'   {ch}: turned {TURNED[face][ch]:+.1f} degrees')
+    # (then, for a character seen once or twice, its neighbours' ink taken out: nothing outvotes it.  Not in the
+    # scripts, whose letters reach into their neighbours' cells by design: Oxford Script's D lost its bowl)
+    if units is None and face not in UNLEVELLED:
+        lines = {}
+        for o in data['occ']: lines.setdefault(o['line'], []).append(o)
+        for ch, occs in kept.items():
+            if len(occs) >= 3: continue
+            placed = [unjoined(o, k, ims, counts, lines[o['line']]) for o in occs]
+            if any(not np.array_equal(a.ink, place(o, k).ink) for a, o in zip(placed, occs)):
+                print(f'   {ch}: a neighbour\'s ink taken out')
+                ims[ch] = average(occs, k, placed)
+    for ch in TURNED.get(face, {}):
+        ims[ch] = turned(ims[ch], TURNED[face][ch]); print(f'   {ch}: turned {TURNED[face][ch]:+.1f} degrees')
     for ch, im in ims.items():
         if ch in UNDOTTED and face not in UNLEVELLED and unspecked(im) is not im:
             im = unspecked(im); print(f'   {ch}: a speck removed')

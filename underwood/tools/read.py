@@ -258,6 +258,14 @@ def read_block(scan, box, pitch, texts, opts={}):
             if ch in BASE:
                 m = np.any(cs[k], axis=0); ys, xs = np.nonzero(m)
                 feet.append((c0 + k * pl, ys.max() + 1))
+        # (old-style figures: where the 3 4 5 7 9 stand well below the 1 2 0, as Pica Gothic Shiftless's do,
+        # they hang below the line, and their feet aren't on it)
+        foot = {}
+        for (ch, k), f in zip([q for q in pairs if q[0] in BASE], feet): foot.setdefault(ch, []).append(f[1])
+        lo = [v for c in '34579' for v in foot.get(c, [])]; on = [v for c in '120' for v in foot.get(c, [])]
+        if lo and on and np.median(lo) - np.median(on) > 0.15 * H:
+            feet = [f for (ch, k), f in zip([q for q in pairs if q[0] in BASE], feet) if ch not in '34579']
+            print(f'   {scan} line {li}: old-style figures, their feet off the line', file=sys.stderr)
         a, b = L['base'], 0.0
         # (a line with fewer than four: level, through their median; a line mostly of descenders, as in a
         # print of an element, has its tall characters' feet well below the baseline)

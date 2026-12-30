@@ -59,7 +59,9 @@ The 35 monospaced faces:
 
 The files are `fonts/otf/Underwood<Face>-Regular.otf` (cubic outlines, unhinted) and
 `fonts/ttf/Underwood<Face>-Regular.ttf` (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)),
-with `-Italic` for Underwood Italic, Elite Italic, Monza Script, Oxford Script, Baudin and Raphael. All are at version 1.000. The
+with `-Italic` for Underwood Italic, Elite Italic, Monza Script, Oxford Script, Baudin and Raphael. The six AVS faces and most of the
+monospaced ones are at version 1.001, Condensed Microtype at 1.003; Bulletin, the three Giant Primers, Stymie Gothic,
+Pica Gothic, Special Roman Gothic, Elite Gothic Heavy Face 10, Monza Script and Oxford Script at 1.000. The
 source is described in [`scans/README.md`](scans/README.md).
 
 Not made yet: the catalogue's check-perforating face (Pica Gothic Check Perforating, of dots), its page of figures,
@@ -259,7 +261,9 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    dpi, are halved to 600 dpi as they are read. The reader finds the lines, fits the block's pitch and each line's
    phase (the lattice that puts the most character centres in the middle of a cell), and puts every piece of ink in
    the cell of its centre; the occupied cells fall into runs, which are matched to the text's words by their
-   lengths. Each line then fits its own pitch and phase to its characters, and its baseline as a sloped line.
+   lengths. Each line then fits its own pitch and phase to its characters, and its baseline as a sloped line
+   through its characters' feet. (Where a line's `3 4 5 7 9` stand well below its `1 2 0`, as old-style figures do,
+   their feet aren't taken for the line's: Pica Gothic Shiftless's figure line has no letters to outvote them.)
 2. **Averaging and tracing** (`build.py`, `common/glyphs.py`, `common/trace.py`). Every occurrence of a
    character, measured from the centre of its cell, is scaled to font units and aligned to the others by phase
    correlation. Occurrences of the wrong size or shape are dropped, the rest averaged, and the 50 % ink contour
@@ -267,7 +271,10 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    lies far from where the others sit in their cells, or (from the paragraph) if it doesn't look like the
    character's keyboard-line print. A line's first character is typed a little left of the line's cells (by up to
    9 px in Elite Gothic Heavy Face, where the carriage had just returned): where a character has prints elsewhere,
-   a line-initial print more than 4 px from them is dropped.
+   a line-initial print more than 4 px from them is dropped. A print seen only once or twice can carry a piece of
+   a neighbour that touched it (the serif of a `w` on the `x` after it): where the ink beyond its cell, or within
+   3 px of the cell's edge, lies on the neighbour's own ink in the neighbour's cell (its average, placed one cell
+   over), it is taken out. Not in the two scripts, whose letters reach into the next cell by design.
 3. **Levelling** (`common/level.py`), as for the Selectric faces: each letter and figure is moved up or down onto
    its class's line (flat feet, round bottoms, capitals' tops, x-height, ascenders, figures). The faces with small
    capitals or capitals on the lower-case keys level them on their own lines. A small or faint piece of ink wholly
