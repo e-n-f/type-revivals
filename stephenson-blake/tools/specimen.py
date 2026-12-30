@@ -10,7 +10,7 @@ import os, sys, pickle, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import read as R, sources as S
-from build import VERSIONS, SIZE, psname_of, full_name, SWASH
+from build import VERSIONS, SIZE, SOURCES, psname_of, full_name, SWASH, sizes_text
 ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'specimen')
 LABEL = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -25,12 +25,16 @@ def fontpath(face):
 
 def compare(face):
     d = pickle.load(open(os.path.join(R.BUILD, f'read-{face}.pkl'), 'rb'))
-    g = R.gray(d['scan']); size = SIZE[face]; E = R.em_px(size)
-    F = ImageFont.truetype(fontpath(face), int(round(E)), layout_engine=ImageFont.Layout.RAQM)
+    g = R.gray(d['scan']); srcs = SOURCES.get(face, [SIZE[face]])
+    sc = pickle.load(open(os.path.join(R.BUILD, f'glyphs-{face}.pkl'), 'rb'))[3].get('scales', {SIZE[face]: (1, 1)})
     lab = ImageFont.truetype(LABEL, 40)
     rows = []
     for li, L in enumerate(d['lines']):
-        if L['size'] != size: continue
+        size = L['size']
+        if size not in srcs or L['text'] is None: continue
+        # the font at the print's scale: its em is the size's em over the size's vertical scale
+        E = R.em_px(size)
+        F = ImageFont.truetype(fontpath(face), int(round(E / sc[size][1])), layout_engine=ImageFont.Layout.RAQM)
         occ = [o for o in d['occ'] if o['line'] == li]
         x0 = min(o['x0'] for o in occ); x1 = max(o['x1'] for o in occ)
         base = float(np.median([o['base'] for o in occ]))
@@ -54,7 +58,8 @@ def compare(face):
         rows += [cap, scan, font]
     W = max(r.width for r in rows); H = sum(r.height for r in rows) + 80
     out = Image.new('L', (W, H), 255); dr = ImageDraw.Draw(out)
-    dr.text((0, 10), f'{full_name(face)}: the page\'s {size} point lines, and the font beneath each', font=lab, fill=0)
+    what = f'the lines of its {sizes_text(face)}' if face in SOURCES else f'the page\'s {SIZE[face]} point lines'
+    dr.text((0, 10), f'{full_name(face)}: {what}, and the font beneath each', font=lab, fill=0)
     y = 80
     for r in rows: out.paste(r, (0, y)); y += r.height
     out.resize((W // 2, H // 2), Image.LANCZOS).save(os.path.join(OUT, f'compare-{face}.png'))

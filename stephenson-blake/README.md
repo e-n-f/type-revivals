@@ -9,6 +9,7 @@ no longer casts type.
 | SB Baskerville Old Face | 24 point | 19 |
 | SB Thorowgood | 12 point | 86 |
 | SB Thorowgood Italic | 12 point | 87 |
+| SB Modern No. 20 | 24 point, with 30, 18 and 14 | 12 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for SB Thorowgood Italic. Each face's version is given in
@@ -25,6 +26,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Thorowgood Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBThorowgood-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBThorowgood-Italic.ttf)  
 ![SB Thorowgood Italic](specimen/fonts/SBThorowgood-Italic.png)
+
+**SB Modern No. 20**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo20-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo20-Regular.ttf)  
+![SB Modern No. 20](specimen/fonts/SBModernNo20-Regular.png)
 
 <!-- /downloads -->
 
@@ -45,13 +49,23 @@ its 30 point O is 703 units wide where its 12 point O is 923. Only its 12 point 
 Thorowgood is drawn from them, at about 200 pixels to the em: coarser than Baskerville Old Face, but enough
 for a fat face's heavy strokes. Its italic is drawn from its 12 point lines too.
 
+Modern No. 20's page shows no size complete: 24 point has capitals A–Q and the whole lower case, 30 point R–Z, Æ
+Œ, æ œ, the ligatures and figures 1–6, 18 point all the figures and the signs, 14 point the rest of the capitals
+but Y. Its 14, 18 and 30 point are cut alike, agreeing in their heights and widths to within about 2 per cent; its
+24 point is the same design 14 per cent smaller on its body. So SB Modern No. 20 is drawn from four sizes: each
+character from the first of 24, 30, 18 and 14 point that shows it (the figures all from 18 point, together), each
+size scaled to 18 point's body by the median ratio of the heights of the characters the sizes share, and to 24
+point's proportions by the ratio of their widths. 24 and 30 point, at about 390 and 490 pixels to the em, are
+preferred to the smaller sizes: a Didone's hairlines are thin.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
 Characters the page doesn't show are made as a compositor would make them: the closing parenthesis and bracket
 are the opening ones turned half round, and the opening quote the closing one. Baskerville Old Face's c‑t ligature is reached by the `dlig`
 feature; ﬀ ﬁ ﬂ ﬃ ﬄ are in `liga`. Nothing else is added: there are no accented
-letters, and no `"`, `/`, `%`, `*` or `@` (nor brackets in Baskerville Old Face, whose page has none).
+letters, and no `"`, `/`, `%`, `*` or `@` (nor brackets in Baskerville Old Face, whose page has none, nor
+parentheses or brackets in Modern No. 20).
 
 ## Size and spacing
 
@@ -68,8 +82,12 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Baskerville Old Face | 78 | 1.7 units | 505 |
 | SB Thorowgood | 78 | 2.3 units | 831 |
 | SB Thorowgood Italic | 83 | 4.8 units | 826 |
+| SB Modern No. 20 | 166 | 12.3 units (half within 4.9) | 496 |
 
-The italic's gaps fit less closely: its sorts are kerned, and overhang one another.
+The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
+from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
+they disagree (24 point's kerned j reaches under the i, and doesn't at 14) a gap far off the fit is given less
+weight.
 
 ## Method
 
@@ -84,13 +102,15 @@ The italic's gaps fit less closely: its sorts are kerned, and overhang one anoth
   and broken, so its ink is taken at a lighter grey (0.7 rather than 0.5). Its touching sorts are cut along a
   path through the least ink rather than a straight column. A kerned f's ball that printed apart from its
   stroke goes to the sort whose descender it ends. Its 18 point lower case isn't read: it prints too broken, and
-  isn't needed.
+  isn't needed. Modern No. 20's hairlines are read at the same lighter grey. The binding edge of a left-hand
+  page, where the scan shows the tabs of the next leaves, is left out.
 - [`tools/build.py`](tools/build.py) traces each character's print at the chosen size, sets the letters and
   figures level on their lines, solves the spacing and writes the fonts. An italic's outlines are turned back
   to its slant. Thorowgood Italic's grey hairlines are strengthened before tracing (its ink raised to the power
-  0.5), and its prints' edges stop short of their neighbours' ink.
+  0.5, Modern No. 20's to 0.7, which keeps its stems within a few per cent of the print's), and their prints' edges
+  stop short of their neighbours' ink.
 - [`tools/specimen.py`](tools/specimen.py) draws [`specimen/compare-<Face>.png`](specimen/), the page's lines
-  as scanned with the font set beneath each from the same left edge, and `specimen/text-<Face>.png`.
+  as scanned with the font set beneath each from the same left edge (each size at its scale), and `specimen/text-<Face>.png`.
 
 ```bash
 python3 tools/read.py && python3 tools/build.py && python3 tools/specimen.py

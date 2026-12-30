@@ -23,24 +23,35 @@ ROOT = os.path.join(HERE, '..')
 BUILD = R.BUILD
 UPM = 1000
 # Each font's version (raised whenever the font changes)
-VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'ThorowgoodItalic': '1.000'}
-NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood'}
+VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'ThorowgoodItalic': '1.000', 'ModernNo20': '1.000'}
+NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
+         'ModernNo20': 'Modern No. 20'}
 STYLE = {'ThorowgoodItalic': 'Italic'}               # (Regular otherwise)
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
 # differently (Baskerville Old Face's capitals 750 units high on their body at 30-72 point, 679 at 24; its lower
 # case wider for its height), so one size is used throughout.
 # Thorowgood's sizes differ more: its capitals 690-796 units high at 12-60 point, its 30 point O 703 units wide and
 # its 12 point 923; only 12 point shows every character.
-SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12}
+SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12, 'ModernNo20': 24}
+# A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
+# that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
+# their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
+# (and its largest prints with a lower case); its 36 point is cut narrower, and with its 48 point is passed over.
+# After 24 point, 30 point (twice the pixels of 14 point to the em); at 14 point a pixel's blur is a tenth of a stem.
+SOURCES = {'ModernNo20': [24, 30, 18, 14]}
+# characters to be drawn from one size together: the first of SOURCES that shows them all (Modern No. 20's 30 point
+# has only the figures 1 to 6)
+TOGETHER = {'ModernNo20': ['1234567890']}
+BODY = {'ModernNo20': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
-SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0}
-# the prints' ink raised to this power before tracing: Thorowgood Italic's hairlines (its serifs, the hooks its f
-# terminals hang from) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
+SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0}
+# the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
+# the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
-GAMMA = {'ThorowgoodItalic': 0.5}
+GAMMA = {'ThorowgoodItalic': 0.5, 'ModernNo20': 0.7}
 # faces whose prints' grown edges stop short of a neighbour's ink: Thorowgood Italic's serif tips and balls come
 # within 3 px of the next letter's
-APART = {'ThorowgoodItalic'}
+APART = {'ThorowgoodItalic', 'ModernNo20'}
 NAME = {S.CT: 'c_t', '’': 'quoteright', '£': 'sterling', '&': 'ampersand', '$': 'dollar', 'æ': 'ae', 'œ': 'oe',
         'Æ': 'AE', 'Œ': 'OE', 'ﬀ': 'f_f', 'ﬁ': 'f_i', 'ﬂ': 'f_l', 'ﬃ': 'f_f_i', 'ﬄ': 'f_f_l'}
 LIGATURE = {'ﬀ': 'ff', 'ﬁ': 'fi', 'ﬂ': 'fl', 'ﬃ': 'ffi', 'ﬄ': 'ffl', S.CT: 'ct'}
@@ -54,7 +65,14 @@ SYMMETRIC = set('AHIMNOTUVWXYovwx')
 
 
 def psname_of(face):
-    return 'SB' + NAMES[face].replace(' ', '') + '-' + STYLE.get(face, 'Regular')
+    return 'SB' + NAMES[face].replace(' ', '').replace('.', '') + '-' + STYLE.get(face, 'Regular')
+
+
+def sizes_text(face):
+    """the sizes a font is drawn from, in words: '24 point specimen', '24, 18, 14 and 30 point specimens'"""
+    ss = [str(x) for x in SOURCES.get(face, [SIZE[face]])]
+    if len(ss) == 1: return f'{ss[0]} point specimen'
+    return f'{", ".join(ss[:-1])} and {ss[-1]} point specimens'
 
 
 def full_name(face):
@@ -80,17 +98,47 @@ def ink_of(o, paper, solid, face):
     return a
 
 
-def raster(o, paper, solid, face):
-    """the print's ink at a font unit to the pixel, padded; (ink, x of its left in units from the ink's left, y of
-    its top in units above the baseline)"""
+def raster(o, paper, solid, face, sc=(1.0, 1.0)):
+    """the print's ink at a font unit to the pixel, padded, its size's scale (sx, sy) applied; (ink, x of its left
+    in units from the ink's left, y of its top in units above the baseline)"""
     k = UPM / R.em_px(o['size'])
     a = np.pad(ink_of(o, paper, solid, face), 4)
-    big = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
-    return np.clip(big, 0, 1), -4 * k, (o['base'] - (o['y0'] - 4)) * k
+    big = cv2.resize(a, None, fx=k * sc[0], fy=k * sc[1], interpolation=cv2.INTER_CUBIC)
+    return np.clip(big, 0, 1), -4 * k * sc[0], (o['base'] - (o['y0'] - 4)) * k * sc[1]
 
 
-def outline(o, paper, solid, face):
-    ink, left, top = raster(o, paper, solid, face)
+def scales(face, occ, srcs):
+    """each size's scale (sx, sy) onto the face's units.  One size: none.  Several (Modern No. 20's 24 point is a
+    smaller face on its body than its 14, 18 and 30): heights and widths are compared between sizes over the
+    characters they share, and fitted (in logarithms) to the BODY size's; the first size, drawn from most, keeps
+    its own proportions, scaled by its height, and the others are scaled to its proportions."""
+    if len(srcs) == 1: return {srcs[0]: (1.0, 1.0)}
+    body = BODY[face]; sizes = list(dict.fromkeys(srcs + [body]))
+    ext = {}
+    for o in occ:
+        if o['size'] in sizes:
+            k = UPM / R.em_px(o['size'])
+            ext[(o['ch'], o['size'])] = ((o['x1'] - o['x0']) * k, (o['y1'] - o['y0']) * k)
+    fit = []
+    for axis in (0, 1):
+        rows, rhs = [], []
+        for i, a in enumerate(sizes):
+            for b in sizes[i + 1:]:
+                sh = [c for (c, s_) in ext if s_ == a and (c, b) in ext]
+                if not sh: continue
+                r = np.zeros(len(sizes)); r[sizes.index(b)] = 1; r[sizes.index(a)] = -1
+                rows.append(r * len(sh) ** 0.5)
+                rhs.append(np.median([np.log(ext[(c, a)][axis] / ext[(c, b)][axis]) for c in sh]) * len(sh) ** 0.5)
+        r = np.zeros(len(sizes)); r[sizes.index(body)] = 100; rows.append(r); rhs.append(0)
+        fit.append(np.exp(np.linalg.lstsq(np.array(rows), np.array(rhs), rcond=None)[0]))
+    wx, hy = fit; P = sizes.index(srcs[0])
+    out = {s_: (wx[i] * hy[P] / wx[P], hy[i]) for i, s_ in enumerate(sizes) if s_ in srcs}
+    print('   scales:', ', '.join(f'{s_} pt x{v[0]:.3f} y{v[1]:.3f}' for s_, v in out.items()))
+    return out
+
+
+def outline(o, paper, solid, face, sc=(1.0, 1.0)):
+    ink, left, top = raster(o, paper, solid, face, sc)
     segs = trace.trace(ink, SIGMA[face])
     return [[(s[0],) + tuple((q[0] + left, q[1] + top) for q in s[1:]) for s in c] for c in segs]
 
@@ -108,16 +156,22 @@ def turned(contours, cx, cy):
     return [[(s[0],) + tuple((2 * cx - q[0], 2 * cy - q[1]) for q in s[1:]) for s in c] for c in contours]
 
 
-def spacing(occ, widths):
+def spacing(occ, widths, sc, primary):
     """side bearings for every character, by least squares: each gap between two sorts set together is the first's
     right side bearing plus the second's left; sides of a class are drawn towards the class's own value, a
-    symmetric letter's two sides towards each other, the figures to one width (cast on one set)"""
+    symmetric letter's two sides towards each other, the figures to one width (cast on one set).  With prints of
+    several sizes, each size but the primary one has a tracking of its own added to its gaps (a small size is
+    fitted looser on its body than a large one), so that the bearings are the primary size's."""
     chars = sorted(widths)
     ix = {}
     for c in chars: ix[('L', c)] = len(ix); ix[('R', c)] = len(ix)
     for side, cls in (('L', LEFT), ('R', RIGHT)):
         for name in cls: ix[(side, 'cls', name)] = len(ix)
     ix['fig'] = len(ix); ix['all'] = len(ix)
+    sizes = sorted({o['size'] for o in occ}, reverse=True)
+    if len(sizes) > 1:
+        for s_ in sizes:
+            if s_ != primary: ix[('track', s_)] = len(ix)
     rows, rhs, wts = [], [], []
     def eq(terms, v, w):
         r = np.zeros(len(ix))
@@ -130,8 +184,9 @@ def spacing(occ, widths):
         L = sorted(L, key=lambda o: o['x0'])
         for a, b in zip(L, L[1:]):
             if a['word'] != b['word']: continue
-            k = UPM / R.em_px(a['size'])
-            eq([(('R', a['ch']), 1), (('L', b['ch']), 1)], (b['x0'] - a['x1']) * k, 1.0); n += 1
+            k = UPM / R.em_px(a['size']) * sc[a['size']][0]
+            track = [(('track', a['size']), 1)] if ('track', a['size']) in ix else []
+            eq([(('R', a['ch']), 1), (('L', b['ch']), 1)] + track, (b['x0'] - a['x1']) * k, 1.0); n += 1
     for side, cls in (('L', LEFT), ('R', RIGHT)):
         member = {c: name for name, cs in cls.items() for c in cs}
         for c in chars:
@@ -143,30 +198,50 @@ def spacing(occ, widths):
     A = np.array(rows) * np.array(wts)[:, None]; b = np.array(rhs) * np.array(wts)
     x, *_ = np.linalg.lstsq(A, b, rcond=None)
     res = (np.array(rows) @ x - np.array(rhs))[:n]
-    print(f'   spacing: {n} gaps, residual {np.sqrt(np.mean(res ** 2)):.1f} units rms; figures {x[ix["fig"]]:.0f} wide')
+    if len(sizes) > 1:
+        # prints of different sizes disagree here and there (a kerned j's tail reaching under the i at 24 point
+        # and not at 14): a gap more than 10 units off the fit counts for less (Huber's weights), twice over
+        for _ in range(2):
+            w = np.array(wts, float); w[:n] *= np.minimum(1.0, 10.0 / np.maximum(np.abs(res), 1e-9))
+            x, *_ = np.linalg.lstsq(np.array(rows) * w[:, None], np.array(rhs) * w, rcond=None)
+            res = (np.array(rows) @ x - np.array(rhs))[:n]
+        print(f'   spacing: half the gaps fitted to within {np.median(np.abs(res)):.1f} units')
+    print(f'   spacing: {n} gaps, residual {np.sqrt(np.mean(res ** 2)):.1f} units rms; figures {x[ix["fig"]]:.0f} wide'
+          + ''.join(f'; {s_} pt tracked {x[ix[("track", s_)]]:+.0f}' for s_ in sizes if ('track', s_) in ix))
     return {c: (x[ix[('L', c)]], x[ix[('R', c)]]) for c in chars}
 
 
 def build(face):
     data = pickle.load(open(os.path.join(BUILD, f'read-{face}.pkl'), 'rb'))
     size = SIZE[face]
-    occ = [o for o in data['occ'] if o['size'] == size]
+    srcs = SOURCES.get(face, [size])
+    occ = [o for o in data['occ'] if o['size'] in srcs]
+    sc = scales(face, data['occ'], srcs)
     # the page's paper and its solid ink, for the prints' grey levels
     allg = np.concatenate([o['gray'][o['mask']] for o in occ])
     solid = float(np.percentile(allg, 5))
     paper = float(np.median(np.concatenate([o['gray'][~cv2.dilate(o['mask'].astype(np.uint8), np.ones((9, 9))).astype(bool)]
                                             for o in occ])))
-    print(f'{face}: {len(occ)} prints at {size} point; paper {paper:.2f}, ink {solid:.2f}')
-    glyphs, ink_w = {}, {}
+    print(f'{face}: {len(occ)} prints at {", ".join(map(str, srcs))} point; paper {paper:.2f}, ink {solid:.2f}')
+    # each character from the first of the sizes that shows it
+    pick = {}
     for o in occ:
-        c = outline(o, paper, solid, face)
-        glyphs[gname(o['ch'])] = c
-        ink_w[o['ch']] = (o['x1'] - o['x0']) * UPM / R.em_px(size)
+        if o['ch'] not in pick or srcs.index(o['size']) <= srcs.index(pick[o['ch']]['size']): pick[o['ch']] = o
+    for group in TOGETHER.get(face, []):
+        s_ = next(s_ for s_ in srcs if all(any(o['ch'] == c and o['size'] == s_ for o in occ) for c in group))
+        for o in occ:
+            if o['ch'] in group and o['size'] == s_: pick[o['ch']] = o
+    glyphs, ink_w = {}, {}
+    for ch, o in pick.items():
+        glyphs[gname(ch)] = outline(o, paper, solid, face, sc[o['size']])
+        ink_w[ch] = (o['x1'] - o['x0']) * UPM / R.em_px(o['size']) * sc[o['size']][0]
+    if len(srcs) > 1:
+        print('   from:', ', '.join(f"{s_} pt {''.join(c for c, o in pick.items() if o['size'] == s_)}" for s_ in srcs))
     # levelled: each letter and figure onto its class's line (the prints sit a unit or two off)
-    chars = {gname(o['ch']): o['ch'] for o in occ}
+    chars = {gname(ch): ch for ch in pick}
     moved = level(glyphs, lambda ch: gname(ch))
     print('   levelled:', ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 3))
-    sb = spacing(occ, ink_w)
+    sb = spacing(occ, ink_w, sc, srcs[0])
     adv = {}
     for n, ch in chars.items():
         x0 = bounds(glyphs[n])[0]
@@ -195,6 +270,7 @@ def build(face):
     cmap[ord(' ')] = 'space'; cmap[0xA0] = 'space'; cmap[ord("'")] = gname('’')
     box = lambda ch: bounds(glyphs[gname(ch)])
     info = dict(cap=float(np.median([box(c)[3] for c in 'HIEFLT'])), xh=float(np.median([box(c)[3] for c in 'xzvw'])))
+    info['scales'] = {int(k): tuple(float(x) for x in v) for k, v in sc.items()}
     return glyphs, adv, cmap, info
 
 
@@ -243,7 +319,7 @@ def font(face, otf=True, data=None):
         'psName': psname, 'version': f'Version {VERSION}',
         'copyright': "Traced from Stephenson Blake's 1959 Specimens of Printing Types.",
         'description': f"A revival of Stephenson Blake's foundry type {NAMES[face]}{' Italic' if italic else ''}, "
-                       f"traced from its {SIZE[face]} point specimen.",
+                       f"traced from its {sizes_text(face)}.",
     })
     fb.setupOS2(sTypoAscender=asc, sTypoDescender=desc, sTypoLineGap=0,
                 usWinAscent=int(np.ceil(max(ymax, asc))), usWinDescent=int(np.ceil(max(-ymin, -desc))),

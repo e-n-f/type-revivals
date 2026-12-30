@@ -20,6 +20,7 @@ SCANS, BUILD = os.path.join(ROOT, 'scans'), os.path.join(ROOT, 'build')
 DPI = 1200
 POINT = 0.013837                     # inch
 LEFT = 300                           # px: the binding's holes are left of this
+EDGE = 450                           # px at a page's right edge passed over: the binding's holes and tabs
 TALL = 150                           # px: a band of ink taller than this is a line of type, not a label
 # characters whose feet are flat on the baseline
 FLAT = set('ABDEFHIKLMNPRTXZÆŒhiklmnrxz12457')
@@ -43,6 +44,7 @@ def page(face):
     """the face's page, grey; an italic one upright, and the shear's (tan, middle row)"""
     F = S.FACES[face]
     g = gray(F['scan'])
+    g[:, g.shape[1] - EDGE:] = 1.0             # (a left-hand page's binding is at its right)
     if not F.get('slant'): return g, None
     g = g.copy(); g[:, :LEFT] = 1.0
     t = np.tan(np.radians(F['slant'])); y0 = g.shape[0] / 2

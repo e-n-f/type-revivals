@@ -36,4 +36,12 @@ FACES = {
                (12, SW['A'] + 'ABCDEFGHIJKL' + SW['M'] + 'M' + SW['N'] + 'NOPQ'),
                (12, 'RSTU' + SW['V'] + 'V' + SW['W'] + 'WX' + SW['Y'] + 'YZÆŒ&'),
                (12, 'abcdefghijklmnopqrstuvwxyzæœ'), (12, 'ﬁﬀﬂﬃﬄ 1234567890£$ ,.:;-!?’(')]),
+    'ModernNo20': dict(
+        page=12, scan='1959StephensonBlake_0015.jp2',
+        ink=0.7,              # its hairlines print grey, and break at 0.5 (a p's bowl from its stem)
+        lines=[(48, 'ABCDEFG'), (48, 'abcdefghijk'), (36, 'HIJKLMNOPQ'), (36, 'lmnopqrstuvwxy'),
+               (30, 'RSTUVWXYZÆŒ'), (30, 'zæœﬁﬀﬂﬃﬄ123456£'), (24, 'ABCDEFGHIJKLMNOPQ?'),
+               (24, 'abcdefghijklmnopqrstuvwxyz'), (18, 'ABCDEFGHIJKLMNOPQRS9'),
+               (18, 'æœﬁﬀﬂﬃﬄ& 1234567890£$ ,.:;-!?’'), (14, 'ABCDEFGHIJKLMNOPQRSTUVWXZ'),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ &')]),
 }
