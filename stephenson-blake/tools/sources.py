@@ -724,6 +724,22 @@ FACES = {
                (10, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’ ( ['),
                (10, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
         more=True),           # its 10 point text, and 8 and 6 point in two columns, below
+    'GrotesqueNo9Italic': dict(
+        page=135, scan='1959StephensonBlake_0140.jp2',
+        ink=0.6, slant=12.0,  # degrees, on its 30 point capitals
+        # (its 72 to 36 point on page 134, not read; its text, and 8 and 6 point, not read; its 24 point shown from Q and
+        # t only, following on from its 30 point; its 18 point lower case wants q)
+        lines=[(30, 'ABCDEFGHIJKLMNOP'), (30, 'abcdefghijklmnopqrs'),
+               (24, 'QRSTUVWXYZÆŒ&,.:;-!?’$'), (24, 'tuvwxyzæœ 1234567890£'),
+               (18, 'ABCDEFGHIJKLMNOPQRSTUVWXY'), (18, 'abcdefghijklmnoprstuvwxyzæœ,.:;!'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (14, 'abcdefghijklmnopqrstuvwxyzæœ'),
+               (14, '1234567890£$ ,.:;-!?’ ('),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’ ('),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$'), (12, None), (12, None),
+               (10, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’ ('),
+               (10, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
+        touching=(13,), part=True,
+        more=True),           # its 10 point text, and 8 and 6 point, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

@@ -76,6 +76,7 @@ no longer casts type.
 | SB Grotesque No. 18 | 30 point, with 24, 18, 14, 12 and 10 | 129 |
 | SB Condensed Sans Serifs No. 6 | 30 point, with 24, 18, 14 and 12 | 131 |
 | SB Grotesque No. 9 | 30 point, with 24, 18, 14, 12 and 10 | 133 |
+| SB Grotesque No. 9 Italic | 30 point, with 24, 18, 14, 12 and 10 | 135 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -290,6 +291,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Grotesque No. 9**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo9-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo9-Regular.ttf)  
 ![SB Grotesque No. 9](specimen/fonts/SBGrotesqueNo9-Regular.png)
+
+**SB Grotesque No. 9 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo9-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo9-Italic.ttf)  
+![SB Grotesque No. 9 Italic](specimen/fonts/SBGrotesqueNo9-Italic.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -621,6 +625,8 @@ SB Condensed Sans Serifs No. 6 is drawn from page 131's 30 point (A–U, a–x),
 
 SB Grotesque No. 9 is drawn from page 133's 30 point (A–Q, a–s), then 24, 18, 14, 12 and 10 point for the rest; its 72 to 36 point, on page 132, are not read. It has no ligatures. , . : - ! are spaced alike on both sides.
 
+SB Grotesque No. 9 Italic is drawn from page 135's 30 point (A–P, a–s), read upright at 12°, then 24, 18, 14, 12 and 10 point for the rest; its 72 to 36 point, on page 134, are not read. Its 10 point lines share a band and are parted. It has no ligatures. , . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -712,6 +718,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Grotesque No. 18 | 324 | 9.6 units (half within 4.2) | 560 |
 | SB Condensed Sans Serifs No. 6 | 315 | 13.3 units (half within 5.6) | 400 |
 | SB Grotesque No. 9 | 341 | 9.7 units (half within 4.5) | 478 |
+| SB Grotesque No. 9 Italic | 346 | 11.5 units (half within 5.3) | 546 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
