@@ -877,6 +877,20 @@ FACES = {
         lines=[(36, 'OPQRST'), (36, 'UVWXY'), (36, 'vwxyz&'), (36, '1234567'), (30, 'ABCDEF'), (30, 'GHIJKLM'),
                (30, 'abcdefghi'), (30, 'jklmnopq'), (18, 'NOPQRSTU'), (18, 'VWXYZÆ&'), (18, 'Œ ,.:;-!?’ rstuv'),
                (18, 'wxyzæœ 12'), (18, '34567890£$')]),
+    'FrysOrnamented': dict(
+        page=156, scan='1959StephensonBlake_0161.jp2',
+        ink=0.6,
+        # (capitals only, its 60 to 30 point one alphabet between them; Sans Serifs Shaded below.  Its 36 and 30 point
+        # capitals, 0.97 and 0.80 of the others' height, read as 35 and 24 point)
+        lines=[(60, 'ABCD'), (48, 'EFGHIJ'), (35, 'KLMNOPQ'), (24, 'RSTUVWXYZ'),
+               (36, None), (30, None), (14, None), (14, None)]),
+    'SansSerifsShaded': dict(
+        page=156, scan='1959StephensonBlake_0161.jp2',
+        ink=0.6,
+        # (capitals, figures and points only; Fry's Ornamented above)
+        lines=[(60, None), (48, None), (36, None), (30, None),
+               (36, 'ABCDEFGHIJ'), (30, 'KLMNOPQRSTUVW'), (14, 'ABCDEFGHIJKLMNOPQRSTUVWXY'),
+               (14, 'ZÆŒ& 1234567890£$ ,.:;-!?’')]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

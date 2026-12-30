@@ -97,7 +97,9 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
     'CondensedSansSerifsNo37': '1.000',
     'Echo': '1.000',
     'Chisel': '1.000',
-    'ChiselExpanded': '1.000'}
+    'ChiselExpanded': '1.000',
+    'FrysOrnamented': '1.000',
+    'SansSerifsShaded': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
@@ -172,7 +174,9 @@ NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thoro
     'CondensedSansSerifsNo37': 'Condensed Sans Serifs No. 37',
     'Echo': 'Echo',
     'Chisel': 'Chisel',
-    'ChiselExpanded': 'Chisel Expanded'}
+    'ChiselExpanded': 'Chisel Expanded',
+    'FrysOrnamented': "Fry's Ornamented",
+    'SansSerifsShaded': 'Sans Serifs Shaded'}
 STYLE = {'GranbyBoldCondensed': 'Bold', 'GranbyBold': 'Bold', 'VeronaBoldItalic': 'Bold Italic', 'VeronaBold': 'Bold', 'ClearBoldItalic': 'Bold Italic', 'ClearBold': 'Bold', 'CheltenhamBoldItalic': 'Bold Italic', 'CheltenhamBold': 'Bold', 'TimeBold': 'Bold', 'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic',
     'OldStyleNo2Italic': 'Italic',
@@ -262,7 +266,9 @@ SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12,
     'CondensedSansSerifsNo37': 36,
     'Echo': 84,
     'Chisel': 48,
-    'ChiselExpanded': 36}
+    'ChiselExpanded': 36,
+    'FrysOrnamented': 60,
+    'SansSerifsShaded': 36}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -340,7 +346,9 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
     'CondensedSansSerifsNo37': [36, 30, 24, 18],
     'Echo': [84, 72, 60, 48],
     'Chisel': [48, 36, 30, 60],
-    'ChiselExpanded': [36, 30, 18, 42]}
+    'ChiselExpanded': [36, 30, 18, 42],
+    'FrysOrnamented': [60, 48, 35, 24],
+    'SansSerifsShaded': [36, 30, 14]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 # (Consort Bold Condensed's 30 point f overhangs the g after it, unlike its smaller sizes' f, whose spacing is fitted)
@@ -432,7 +440,8 @@ TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'B
     'CondensedSansSerifsNo37': ['1234567890'],
     'Echo': ['1234567890'],
     'Chisel': ['1234567890'],
-    'ChiselExpanded': ['1234567890']}
+    'ChiselExpanded': ['1234567890'],
+    'SansSerifsShaded': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18,
     'OldStyleNo2': 18,
     'OldStyleNo2Italic': 18,
@@ -502,7 +511,9 @@ BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 
     'CondensedSansSerifsNo37': 18,
     'Echo': 18,
     'Chisel': 18,
-    'ChiselExpanded': 18}
+    'ChiselExpanded': 18,
+    'FrysOrnamented': 18,
+    'SansSerifsShaded': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
 SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
     'OldStyleNo2': 2.5,
@@ -573,7 +584,9 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
     'CondensedSansSerifsNo37': 2.5,
     'Echo': 2.5,
     'Chisel': 2.5,
-    'ChiselExpanded': 2.5}
+    'ChiselExpanded': 2.5,
+    'FrysOrnamented': 2.5,
+    'SansSerifsShaded': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -581,7 +594,7 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
 # and its italic's o and z, Modern No. 17's Z: the page shows them only once)
 CHAR_GAMMA = {'ModernNo17Italic': {c: 0.6 for c in 'dhr'}, 'VibiaItalic': {c: 0.6 for c in 'Hkl'}, 'CaslonOldFace': {'B': 0.6}, 'CaslonOldFaceItalic': {'o': 0.6, 'z': 0.6}, 'ModernNo17': {'Z': 0.45},
               'BaskervilleOldFace': {'y': 0.6}}
-GAMMA = {'ThorowgoodItalic': 0.5, 'ModernNo20': 0.7, 'ModernNo20Italic': 0.85}
+GAMMA = {'SansSerifsShaded': 0.4, 'ThorowgoodItalic': 0.5, 'ModernNo20': 0.7, 'ModernNo20Italic': 0.85}
 # faces whose prints' grown edges stop short of a neighbour's ink: Thorowgood Italic's serif tips and balls come
 # within 3 px of the next letter's
 APART = {'ThorowgoodItalic', 'ModernNo20', 'ModernNo20Italic', 'BodoniItalic'}
@@ -680,7 +693,9 @@ SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'Cheltenham
     'CondensedSansSerifsNo37': ',.:-!',
     'Echo': ',.:-!',
     'Chisel': ',.:-!',
-    'ChiselExpanded': ',.:-!'}
+    'ChiselExpanded': ',.:-!',
+    'FrysOrnamented': ',.:-!',
+    'SansSerifsShaded': ',.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CondensedSansSerifsNo10': {'’': ','},  # (its ’ shown once, at 14 point, too loose)
@@ -700,7 +715,7 @@ JOIN = {'Chisel': ['ChiselLarge'], 'ChiselExpanded': ['ChiselExpandedLarge']}
 
 
 def psname_of(face):
-    return 'SB' + NAMES[face].replace(' ', '').replace('.', '') + '-' + STYLE.get(face, 'Regular').replace(' ', '')
+    return 'SB' + NAMES[face].replace(' ', '').replace('.', '').replace("'", '') + '-' + STYLE.get(face, 'Regular').replace(' ', '')
 
 
 def sizes_text(face):
@@ -804,7 +819,8 @@ def scales(face, occ, srcs):
 
 # faces whose prints carry specks of the page traced as contours of their own (Granby Elephant's 36 point d, a dot
 # below its bowl): contours of less than 400 square units, a tenth of the least full stop's, passed over
-DESPECK = {'GranbyElephant'}
+DESPECK = {'GranbyElephant': 400, 'SansSerifsShaded': 3000}   # (each face's least area kept, in square units: Sans Serifs
+# Shaded's broken hairline outline leaving bits)
 
 
 def outline(o, paper, solid, face, sc=(1.0, 1.0), thin=0.0):
@@ -814,7 +830,7 @@ def outline(o, paper, solid, face, sc=(1.0, 1.0), thin=0.0):
         def area(c):
             ps = [q for sg in c for q in sg[1:]]
             return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ps, ps[1:] + ps[:1]))) / 2
-        segs = [c for c in segs if area(c) >= 400]
+        segs = [c for c in segs if area(c) >= DESPECK[face]]
     return [[(s[0],) + tuple((q[0] + left, q[1] + top) for q in s[1:]) for s in c] for c in segs]
 
 
@@ -1105,7 +1121,7 @@ def font(face, otf=True, data=None):
     fb.setupHorizontalMetrics({n: (adv[n], lsb[n]) for n in order})
     # the line: the body, an em, as the type is cast; the descent to the lowest descender
     # (a face of capitals only: the Q's tail and the comma, its lowest)
-    desc = int(np.floor(min(bounds(glyphs[gname(c)])[1] for c in ('gjpqy' if gname('g') in glyphs else 'Q,;')))) - 10
+    desc = int(np.floor(min(bounds(glyphs[gname(c)])[1] for c in ('gjpqy' if gname('g') in glyphs else 'Q,;') if gname(c) in glyphs))) - 10
     asc = UPM + desc
     fb.setupHorizontalHeader(ascent=asc, descent=desc, lineGap=0)
     fb.setupNameTable({
