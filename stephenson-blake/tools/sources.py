@@ -835,6 +835,15 @@ FACES = {
                (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (12, 'ÆŒ & 1234567890£$ ,.:;-!?’( ABCDE')],
         erase=[(1320, 6720, 1590, 6940)],   # (its 12 point's co sort)
         more=True),           # 10 to 6 point below
+    'CondensedSansSerifsNo37': dict(
+        page=149, scan='1959StephensonBlake_0154.jp2',
+        ink=0.6,
+        # (capitals only; its 72 to 42 point on page 148, and 14 point and smaller, not read; its 30 point figures want 9)
+        lines=[(36, 'ABCDEFGHIJKLMNOPQR'), (36, 'STUVWXYZÆŒ& 12345'), (30, 'ABCDEFGHIJKLMNOPQRSTUV'),
+               (30, 'WXYZÆŒ& 123456780£$ ,.:;'), (24, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'),
+               (24, 'ÆŒ& 1234567890£$ ,.:;-!?’ ( ['), (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'),
+               (18, '1234567890£$ ,.:;-!?’( ABCDEFGHIJKLM')],
+        more=True),           # 14 to 8 point, in two columns, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
