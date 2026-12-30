@@ -482,6 +482,23 @@ FACES = {
                  dict(x=(3250, 5800), top=7100,
                       lines=[(12, 'ABCDEFGHIJKLMNOPQRSTUVWX'), (12, 'YZÆŒ& 1234567890£$ ,.:;-!?’'),
                              (12, 'abcdefghijklmnopqrstuvwxyzæœ')])]),
+    'GranbyItalic': dict(
+        page=104, scan='1959StephensonBlake_0109.jp2',
+        ink=0.6, slant=8.5,   # degrees: 8.25-8.75 on its lines
+        # (its 24 point, Large Face and Small Face on the one body, not read)
+        lines=[(48, 'ABCD abcde'), (42, 'EFGHIJ fghijkl'), (36, 'KLMNOP mnopqr'), (30, 'QRSTUVW stuvwxy'),
+               (24, None), (24, None), (24, None)],
+        more=True,            # its 18 to 6 point, in two columns, below
+        # (its 12 point capitals want J; its 8 point's double quotes are printed as pairs of singles)
+        columns=[dict(x=(300, 3030), top=6150,
+                      lines=[(18, 'ABCDEFGHIJKLM'), (18, 'abcdefghijklmnopr'), (12, 'ABCDEFGHIKLMNOPQRST'),
+                             (12, 'UVWXYZ& 1234567890£'), (12, 'abcdefghijklmnopqrstuvwxy'),
+                             (8, 'ABCDEFGHIJKLMNOPQRSTUVWXY'), (8, 'ZÆŒ& 1234567890£$ ,.:;-!? ’ ‘ ‘ ’ ’ ('),
+                             (8, 'abcdefghijklmnopqrstuvwxyzæœ')]),
+                 dict(x=(3030, 5800), top=6150,
+                      lines=[(14, 'ABCDEFGHIJKLMNO'), (14, 'PQRSTUVWXYZ&123'), (14, 'abcdefghijklmnopqrst'),
+                             (10, 'ABCDEFGHIJKLMNOPQRS'), (10, 'TUVWXYZ& 1234567890£$'),
+                             (10, 'abcdefghijklmnopqrstuvwxy')])]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
