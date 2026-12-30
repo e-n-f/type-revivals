@@ -48,7 +48,7 @@ on a 15-pitch one. The fonts are monospaced to match, so text set in them lines 
 The files are `fonts/otf/Selectric<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/Selectric<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px), with `-Italic` for Courier
 12 Italic, Light Italic and Script. The text faces are at version 1.004 (Bookface Academic 72, Large Elite 72, Courier 12 Italic and Light Italic
-at 1.005; Script at 1.003), ANSI OCR at 1.004, AN3 360 at 1.003, Printing and Publishing 2 at 1.002, Polygo Pica, Polygo Elite and
+at 1.005; Script at 1.003), ANSI OCR at 1.004, AN3 360 at 1.003, Printing and Publishing 2 and Polygo Elite at 1.002, Polygo Pica and
 the twelve later faces at 1.001, but Olde World at 1.000. The sources are listed in
 [`scans/README.md`](scans/README.md).
 
@@ -198,8 +198,8 @@ Each face has what its brochure line shows: A–Z, a–z, the figures, and `! @ 
 
 - **Selectric Polygo Pica** and **Selectric Polygo Elite** have no `#` or `¢`; they have `£` and `¾` instead,
   as on their elements, and from their German elements `Ä Ö Ü ä ö ü ß §` and the accents `` ` `` and `´` (as
-  spacing characters). Polygo Elite has no `$ @ £ * + ¼ ½ ¾`: they are printed only in a halftone where they
-  can't be made out. Polygo Elite is not Polygo Pica made smaller: the two are drawn differently (the ß most
+  spacing characters). Polygo Elite's `$ @ £ * + ¼ ½ ¾`, printed in IBM's brochure only in a halftone, come
+  from a later catalogue of GP Technologies'. Polygo Elite is not Polygo Pica made smaller: the two are drawn differently (the ß most
   plainly).
 
 The twelve later faces have what their catalogue lines show:
@@ -271,7 +271,7 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    360's j and Prestige Elite 72's t, set off-centre, are moved across their cells. Script and Olde World, with no
    flat feet or tops to go by, aren't levelled.
 
-3. **Polygo Pica and Polygo Elite** come from coarser sources than the others (d, e and f in
+3. **Polygo Pica and Polygo Elite** come mostly from coarser sources than the others (d, e and f in
    `scans/README.md`): a paragraph and the keyboard in a brochure at about 150 dpi, a German specimen sheet at
    300 dpi, and a print of each German element at 240–290 dpi. Each block is resampled (bicubic) to 600 dpi
    before it is read, by the factor that brings its cells to 60 or 50 px. The brochure's prints are used only for
@@ -280,7 +280,9 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    it seems), and is scaled to match. Polygo Pica's element print is heavier than the specimen sheet's, and an
    average of prints that differ is softer than any of them: so every letter and figure is set to the stroke
    thickness of the sheet's prints, at the level of its averaged ink that gives it, and the signs at the
-   letters' median level. With one or two prints of most capitals and signs, and those at half the others'
+   letters' median level. Polygo Elite has a fourth source, GP Technologies' catalogue at about 1180 dpi (i),
+   halved like g and h: a paragraph, the alphabets and every sign of the keyboard, its only clear print of
+   `$ @ £ * + ¼ ½ ¾` (its `=` is used in place of the element print's, whose bars are thinner and closer). With one or two prints of most capitals and signs, and those at half the others'
    resolution, these two are less certain in their details than the other faces.
 
 4. **The later faces** come from two catalogues scanned at about 1200 dpi (g and h in `scans/README.md`), each
