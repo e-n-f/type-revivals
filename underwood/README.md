@@ -59,9 +59,8 @@ The 35 monospaced faces:
 
 The files are `fonts/otf/Underwood<Face>-Regular.otf` (cubic outlines, unhinted) and
 `fonts/ttf/Underwood<Face>-Regular.ttf` (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)),
-with `-Italic` for Underwood Italic, Elite Italic, Monza Script, Oxford Script, Baudin and Raphael. The six AVS faces and most of the
-monospaced ones are at version 1.001, Condensed Microtype at 1.003; Bulletin, the three Giant Primers, Stymie Gothic,
-Pica Gothic, Special Roman Gothic, Elite Gothic Heavy Face 10, Monza Script and Oxford Script at 1.000. The
+with `-Italic` for Underwood Italic, Elite Italic, Monza Script, Oxford Script, Baudin and Raphael. The faces are at versions 1.000 to
+1.004, each given in `VERSIONS` in [`tools/build.py`](tools/build.py), with what changed. The
 source is described in [`scans/README.md`](scans/README.md).
 
 Not made yet: the catalogue's check-perforating face (Pica Gothic Check Perforating, of dots), its page of figures,
@@ -263,7 +262,8 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    the cell of its centre; the occupied cells fall into runs, which are matched to the text's words by their
    lengths. Each line then fits its own pitch and phase to its characters, and its baseline as a sloped line
    through its characters' feet. (Where a line's `3 4 5 7 9` stand well below its `1 2 0`, as old-style figures do,
-   their feet aren't taken for the line's: Pica Gothic Shiftless's figure line has no letters to outvote them.)
+   their feet aren't taken for the line's: Pica Gothic Shiftless's figure line, and Avon's and Baudin's, have no
+   letters to outvote them.)
 2. **Averaging and tracing** (`build.py`, `common/glyphs.py`, `common/trace.py`). Every occurrence of a
    character, measured from the centre of its cell, is scaled to font units and aligned to the others by phase
    correlation. Occurrences of the wrong size or shape are dropped, the rest averaged, and the 50 % ink contour
@@ -274,11 +274,18 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    a line-initial print more than 4 px from them is dropped. A print seen only once or twice can carry a piece of
    a neighbour that touched it (the serif of a `w` on the `x` after it): where the ink beyond its cell, or within
    3 px of the cell's edge, lies on the neighbour's own ink in the neighbour's cell (its average, placed one cell
-   over), it is taken out. Not in the two scripts, whose letters reach into the next cell by design.
+   over), it is taken out. Not in the two scripts, whose letters reach into the next cell by design. The rest of
+   the neighbour's stroke, inside the print's cell, has no neighbour's print to match (each print is cut at its
+   cell's edge): in an upright `x`, in its upper half, on the rows the neighbour's ink reaches the edge, ink within
+   12 px of the edge that the `x`'s other side doesn't mirror is taken out too (the top of the `w`'s right arm,
+   drooping from Esteem Pica's `x`).
 3. **Levelling** (`common/level.py`), as for the Selectric faces: each letter and figure is moved up or down onto
    its class's line (flat feet, round bottoms, capitals' tops, x-height, ascenders, figures). The faces with small
    capitals or capitals on the lower-case keys level them on their own lines. A small or faint piece of ink wholly
-   above or below a letter or figure is taken for a mark on the page and left out. Monza Script and Oxford Script,
+   above or below a letter or figure is taken for a mark on the page and left out. A `1` or `2` seen once
+   can sit further off the line than levelling follows (40 units, which keeps a design's own overhang): one
+   within 80 units is set on it, as they stand on the line in lining and old-style figures alike (Giant Primer
+   Alternate's `1`, first in its line, was struck 8 px high). Monza Script and Oxford Script,
    with no flat feet or tops to go by, aren't levelled.
 4. **The AVS faces** (`avs.py`). Their characters aren't in cells, so each line is cut into characters instead:
    its pieces of ink, those that overlap sideways taken together (a dot with the stem nearest it), matched to the

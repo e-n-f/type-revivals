@@ -254,7 +254,8 @@ def read_block(scan, box, texts):
                 if i and text[i - 1] != ' ': word += 1
             else: wi.append(word)
         # the baseline, sloped: through the feet of the characters that sit on it
-        feet = [(g['cx'], g['y'] + g['h']) for g, ch in zip(chars, want) if ch in R.BASE]
+        on = [(g, ch) for g, ch in zip(chars, want) if ch in R.BASE]
+        feet = R.on_line([ch for _, ch in on], [(g['cx'], g['y'] + g['h']) for g, _ in on], H, f'{scan} line {li}')
         b, a = np.polyfit(*np.array(feet, float).T, 1) if len(feet) >= 4 else (0.0, L['base'])
         for idx, (g, ch) in enumerate(zip(chars, want)):
             m = g['m']

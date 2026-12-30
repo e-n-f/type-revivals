@@ -214,6 +214,18 @@ def align(words, runs):
         i, j = b[1], b[2]
     return out, C[n, m]
 
+
+def on_line(chs, feet, H, where=''):
+    """the feet (x, y) of the characters chs that a baseline goes through: where a line's 3 4 5 7 9 stand well below
+    its 1 2 0, as old-style figures do, theirs are left out (a line of figures has no letters to outvote them)"""
+    foot = {}
+    for ch, f in zip(chs, feet): foot.setdefault(ch, []).append(f[1])
+    lo = [v for c in '34579' for v in foot.get(c, [])]; on = [v for c in '120' for v in foot.get(c, [])]
+    if lo and on and np.median(lo) - np.median(on) > 0.15 * H:
+        print(f'   {where}: old-style figures, their feet off the line', file=sys.stderr)
+        return [f for ch, f in zip(chs, feet) if ch not in '34579']
+    return feet
+
 def read_block(scan, box, pitch, texts, opts={}):
     """opts: ref, which lines are reference prints for their characters ('last2', the default: the alphabet
     lines; 'all'; 'none'); hi, False for a print too coarse to use where the character has finer ones; scale,
@@ -258,14 +270,7 @@ def read_block(scan, box, pitch, texts, opts={}):
             if ch in BASE:
                 m = np.any(cs[k], axis=0); ys, xs = np.nonzero(m)
                 feet.append((c0 + k * pl, ys.max() + 1))
-        # (old-style figures: where the 3 4 5 7 9 stand well below the 1 2 0, as Pica Gothic Shiftless's do,
-        # they hang below the line, and their feet aren't on it)
-        foot = {}
-        for (ch, k), f in zip([q for q in pairs if q[0] in BASE], feet): foot.setdefault(ch, []).append(f[1])
-        lo = [v for c in '34579' for v in foot.get(c, [])]; on = [v for c in '120' for v in foot.get(c, [])]
-        if lo and on and np.median(lo) - np.median(on) > 0.15 * H:
-            feet = [f for (ch, k), f in zip([q for q in pairs if q[0] in BASE], feet) if ch not in '34579']
-            print(f'   {scan} line {li}: old-style figures, their feet off the line', file=sys.stderr)
+        feet = on_line([q[0] for q in pairs if q[0] in BASE], feet, H, f'{scan} line {li}')
         a, b = L['base'], 0.0
         # (a line with fewer than four: level, through their median; a line mostly of descenders, as in a
         # print of an element, has its tall characters' feet well below the baseline)

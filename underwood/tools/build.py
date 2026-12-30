@@ -41,6 +41,12 @@ VERSIONS['CondensedMicrotype'] = '1.002'           # (its P, B and j turned upri
 # figures set on the line; the baselines of lines with old-style figures fitted without their hanging feet)
 VERSIONS.update(dict.fromkeys(['DistinctivePica', 'WideElite', 'Stymie', 'Comet', 'PicaGothicShiftless', 'RomanGothic', 'EliteCorrespondenceGothic', 'EsteemPica', 'WideEliteVictoria', 'PicaVictoria', 'Italic', 'Microtype', 'DistinctiveElite', 'UniversalElite', 'EliteGothic', 'EliteGothicHeavyFace', 'EliteStymieHeavyFace', 'FinancialGothicHeavyFace', 'SansSerifElite', 'Voyager', 'EsteemElite', 'EliteVictoria', 'EliteItalic', 'ExtraCondensedEliteGothic'], '1.001'))
 VERSIONS['CondensedMicrotype'] = '1.003'
+# (the x's flag, the rest of the w's arm, taken out by the x's symmetry; Avon's and Baudin's figures, old style,
+# set on the line; a 1 or 2 further off the line than levelling follows set on it)
+VERSIONS.update(dict.fromkeys(['Avon', 'Baudin', 'DistinctivePica', 'WideElite', 'Stymie', 'Comet', 'EsteemPica',
+                               'PicaVictoria', 'Microtype', 'DistinctiveElite', 'UniversalElite', 'EliteStymieHeavyFace',
+                               'EsteemElite', 'EliteVictoria', 'ExtraCondensedEliteGothic'], '1.002'))
+VERSIONS.update(GiantPrimerAlternate='1.001', CondensedMicrotype='1.004')
 ITALIC = {'Italic': -12.0, 'EliteItalic': -12.0, 'MonzaScript': -10.0, 'OxfordScript': -10.0, 'Baudin': -12.0,
           'Raphael': -12.0}
 CAPS_ONLY = S.CAPS_ONLY               # the lower-case keys type the capitals (or there are none)
@@ -197,7 +203,7 @@ def turned(im, deg):
                im.top + pad)
 
 
-def unjoined(o, k, ims, counts, line):
+def unjoined(o, k, ims, counts, line, italic=False):
     """o placed, without its neighbours' ink: where a neighbour touched it, part of the neighbour's ink is in its
     crop (the w's right serif at the x's top left in Stymie, Esteem Pica, Comet; the y's tail under Condensed
     Microtype's x).  Ink outside o's cell (or within 3 px of its edge), where the neighbour has ink in its own
@@ -216,7 +222,34 @@ def unjoined(o, k, ims, counts, line):
         t = cv2.dilate(t.astype(np.uint8), np.ones((int(3 * k) | 1,) * 2, np.uint8)).astype(bool)   # (3 px)
         out = (xs < -ADV / 2 + 3 * k) if side < 0 else (xs > ADV / 2 - 3 * k)
         ink[t & out[None, :]] = 0
+        # An upright x's ink further in, in its upper half, on the rows where the neighbour's reaches the shared
+        # edge, that its other side doesn't mirror: the rest of the neighbour's stroke (the top of the w's right
+        # arm, drooping from Esteem Pica's x's top-left serif).  (Not its lower half: a leaning print's arms
+        # don't quite mirror there, and Condensed Microtype's lost a piece of a serif)
+        if o['ch'] in SYMMETRIC and not italic:
+            edge = (np.abs(xs - side * ADV / 2) < 3 * k)[None, :]
+            rows = cv2.dilate((t & edge).any(1).astype(np.uint8)[:, None], np.ones((int(2 * k) | 1, 1), np.uint8))[:, 0] > 0
+            r = np.nonzero((ink > 0.5).any(1))[0]
+            if len(r): rows[(r[0] + r[-1]) // 2:] = False
+            band = (np.abs(xs - side * ADV / 2) < 12 * k)[None, :]
+            w = (ink > 0.5).sum(0).astype(float); cx = float((w * xs).sum() / max(w.sum(), 1))   # its middle
+            src = np.clip(np.round(2 * cx - xs - im.x0).astype(int), 0, ink.shape[1] - 1)       # mirrored columns
+            mirror = ink[:, src] > 0.5
+            mirror = cv2.dilate(mirror.astype(np.uint8), np.ones((int(3 * k) | 1,) * 2, np.uint8)).astype(bool)
+            ink[rows[:, None] & band & ~mirror] = 0
     return Img(ink, im.x0, im.top)
+
+
+
+# letters whose two sides mirror each other (only the x: the capitals touch in the alphabet lines, and their
+# serifs aren't always alike)
+SYMMETRIC = {'x'}
+TAIL = 40                              # (common/level.py's: an edge further than this off its line isn't followed)
+
+
+def foot(contours):
+    """the bottom of a glyph's outline"""
+    bp = BoundsPen(None); draw(bp, contours); return bp.bounds[1]
 
 
 def build(face):
@@ -244,7 +277,7 @@ def build(face):
         for o in data['occ']: lines.setdefault(o['line'], []).append(o)
         for ch, occs in kept.items():
             if len(occs) >= 3: continue
-            placed = [unjoined(o, k, ims, counts, lines[o['line']]) for o in occs]
+            placed = [unjoined(o, k, ims, counts, lines[o['line']], face in ITALIC) for o in occs]
             if any(not np.array_equal(a.ink, place(o, k).ink) for a, o in zip(placed, occs)):
                 print(f'   {ch}: a neighbour\'s ink taken out')
                 ims[ch] = average(occs, k, placed)
@@ -260,6 +293,16 @@ def build(face):
     if face not in UNLEVELLED:
         moved = level(glyphs, gname, small_caps=face in SMALL_CAPS)
         print('   levelled:', ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 5))
+        # A 1 or 2, seen once, can sit further off the line than levelling follows (40 units, for a design's own
+        # overhang): Giant Primer Alternate's 1, first in its line, was struck 8 px high, Universal Elite's 1 and 2
+        # 4-5 px low.  They stand on the line in lining and old-style figures alike: within 80 units, set on it
+        feet = [foot(glyphs[gname(c)]) for c in 'ABDEFHIKLMNPRTXYZ' if glyphs.get(gname(c))]
+        base = float(np.median(feet)) if feet else 0.0
+        for c in '12':
+            n = gname(c)
+            if glyphs.get(n) and TAIL < abs(base - foot(glyphs[n])) <= 2 * TAIL:
+                dy = base - foot(glyphs[n]); print(f'   {c}: set on the line, {dy:+.0f}')
+                glyphs[n] = [[(s[0],) + tuple((q[0], q[1] + dy) for q in s[1:]) for s in cn] for cn in glyphs[n]]
     # (the AVS space: 4 units, as the gaps between the paragraph's words measure)
     glyphs['space'] = []; adv['space'] = ADV if units is None else 4 * AVS_UNIT
     glyphs['.notdef'] = [[('L', (100, 0), (100, 600)), ('L', (100, 600), (500, 600)), ('L', (500, 600), (500, 0)),
