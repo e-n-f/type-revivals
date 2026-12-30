@@ -11,6 +11,7 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0014.jp2` | 11 | Modern No. 17 Italic |
 | `1959StephensonBlake_0015.jp2` | 12 | Modern No. 20 |
 | `1959StephensonBlake_0017.jp2` | 14 | Modern No. 20 Italic |
+| `1959StephensonBlake_0020.jp2` | 17 | Old Style No. 5 |
 | `1959StephensonBlake_0022.jp2` | 19 | Baskerville Old Face |
 | `1959StephensonBlake_0023.jp2` | 20 | Bodoni |
 | `1959StephensonBlake_0024.jp2` | 21 | Bodoni Italic; Bodoni's 10 point lines, for its spacing |

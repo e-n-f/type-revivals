@@ -17,6 +17,7 @@ no longer casts type.
 | SB Caslon Old Face Italic | 14 point | 31 |
 | SB Modern No. 17 | 12 point | 10 |
 | SB Modern No. 17 Italic | 12 point | 11 |
+| SB Old Style No. 5 | 30 point, with 24, 18 and 14 | 17 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -57,6 +58,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Modern No. 17 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo17-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo17-Italic.ttf)  
 ![SB Modern No. 17 Italic](specimen/fonts/SBModernNo17-Italic.png)
+
+**SB Old Style No. 5**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo5-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo5-Regular.ttf)  
+![SB Old Style No. 5](specimen/fonts/SBOldStyleNo5-Regular.png)
 
 <!-- /downloads -->
 
@@ -130,6 +134,12 @@ alphabets, at about 200 pixels to the em. SB Modern No. 17 Italic is drawn from 
 lines of 12 point text below them, which set its letters in words and show its parentheses; its u and b are taken
 from the text, where they print clear of their neighbours.
 
+Old Style No. 5's 72 to 36 point are on page 16, and its 30 to 6 point on page 17; its sizes agree within 2 to 4
+per cent. SB Old Style No. 5 is drawn from page 17's 30 point (A–L, a–q, at about 500 pixels to the em), then 24
+point (M–Y, r–z, æ œ), 18 point (the !) and 14 point (Z, Æ Œ &, the figures, £ $ and the punctuation). Its 14
+point 2 is left where it prints: the point of its spur dips below its flat foot. The page shows no ﬁ or ﬂ, so the
+font has none.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -162,6 +172,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Caslon Old Face Italic | 100 | 2.0 units | 506 |
 | SB Modern No. 17 | 79 | 1.6 units | 505 |
 | SB Modern No. 17 Italic | 236 | 4.7 units | 506 |
+| SB Old Style No. 5 | 172 | 16.6 units (half within 4.9) | 500 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

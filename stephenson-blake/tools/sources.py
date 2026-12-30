@@ -122,6 +122,14 @@ FACES = {
                (12, 'Sheﬃeld society of his day for his exceptional skill'),
                (12, 'and enterprise, but as a workman neither he nor his')],
         more=True),           # 10 to 5 point, below
+    'OldStyleNo5': dict(
+        page=17, scan='1959StephensonBlake_0020.jp2',
+        ink=0.6,
+        lines=[(30, 'ABCDEFGHIJKL'), (30, 'abcdefghijklmnopq'), (24, 'MNOPQRSTUVWXY'), (24, 'rstuvwxyzæœ1234567'),
+               (18, 'ABCDEFGHIJKLMNOPQR!'), (18, 'abcdefghijklmnopqrstuvwxyz'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUV'), (14, 'WXYZÆŒ& 1234567890£$'),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœ ,.:;-!?’(')],
+        more=True),           # 12 to 6 point, below (and 72 to 36 point on page 16)
     'CaslonOldFaceItalic': dict(
         page=31, scan='1959StephensonBlake_0034.jp2',
         ink=0.7, kerned=True, oldstyle=True, slant=16.5,     # degrees: 16-17 on its capitals' lines
