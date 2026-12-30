@@ -57,6 +57,7 @@ no longer casts type.
 | SB Granby Light Italic | 48 point, with 42 down to 8 | 101 |
 | SB Granby Light Condensed | 48 point, with 36 down to 12 | 99 |
 | SB Granby Italic | 48 point, with 42 down to 8 | 104 |
+| SB Granby | 30 point, with 24 down to 12 | 103 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -145,6 +146,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Elongated Sans Serifs**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBElongatedSansSerifs-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBElongatedSansSerifs-Regular.ttf)  
 ![SB Elongated Sans Serifs](specimen/fonts/SBElongatedSansSerifs-Regular.png)
+
+**SB Granby**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranby-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranby-Regular.ttf)  
+![SB Granby](specimen/fonts/SBGranby-Regular.png)
 
 **SB Granby Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyLight-Regular.ttf)  
 ![SB Granby Light](specimen/fonts/SBGranbyLight-Regular.png)
@@ -493,6 +497,11 @@ point's stems. Its 24 point, Large Face and Small Face on the one body, is not r
 taken from 18 point. Its double quotes, printed as pairs of singles, are two of the single. . : - ! are spaced alike
 on both sides.
 
+SB Granby is drawn from page 103's 30 point (A–M, a–p), then 24 point Large Face, 18, 14 and 12 point for the
+rest, its figures from 24 and 14 point; its 72 to 36 point, on page 102, are not read. The smaller sizes are thinned
+to the 30 point's stems. All its quotes are cast as raised commas, the double ones as pairs: its opening quotes are
+the closing ones turned. , . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -565,6 +574,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Granby Light Italic | 316 | 10.8 units (half within 5.2) | 456 |
 | SB Granby Light Condensed | 338 | 8.7 units (half within 4.7) | 379 |
 | SB Granby Italic | 304 | 11.1 units (half within 4.6) | 486 |
+| SB Granby | 258 | 9.2 units (half within 4.6) | 502 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
