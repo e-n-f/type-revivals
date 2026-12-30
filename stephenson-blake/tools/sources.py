@@ -321,6 +321,21 @@ FACES = {
                (18, 'abcdefghijklmnopqrstuvwxyzﬁﬀﬂ'), (14, 'ABCDEFGHIJKLMNOPQRSTUVWXY'),
                (14, 'ZÆŒ& 1234567890£$ ,.:;-!?‘’(['), (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ')],
         more=True),           # 12 point and smaller, below
+    'WinchesterMedium': dict(
+        page=42, scan='1959StephensonBlake_0045.jp2',
+        ink=0.6,
+        lines=[(24, 'ABCDEFGHIJKLMNOPQR'), (24, 'abcdefghijklmnopqrstuvwxy'), (18, 'STUVWXZÆŒ& 124567890£$'),
+               (18, 'abcdefghijklmnopqrstuvwxyzæœ :!?'), (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆ'),
+               (14, 'Œ& 1234567890£$ ,.:;!?’(['), (14, 'abcdefghijklmnopqrrstuvwxyzæœ'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (12, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
+        more=True),           # 12 point text, and 10 point, below
+    'WinchesterMediumItalic': dict(
+        page=43, scan='1959StephensonBlake_0046.jp2',
+        ink=0.6, kerned=True, slant=9.0,      # degrees: 8.75-9.0 on its lines
+        lines=[(24, 'ABCDEFGHIJ abcdefghijk'), (18, 'KLMNOPQRSTUVWXYZÆŒ'), (18, 'lmnopqrstuvwxyzæœ1234567890'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (14, 'ÆŒ& 1234567890£$ ,.:;-!?’('),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœ')],
+        more=True),           # 12 and 8 point, in two columns, and another face, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

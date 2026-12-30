@@ -39,6 +39,7 @@ no longer casts type.
 | SB Time | 48 point, with 36, 30, 24 and 18 | 36 |
 | SB Time Italic | 24 point, with 18 and 14 | 38 |
 | SB Time Bold | 36 point, with 30, 24, 18 and 14 | 39 |
+| SB Winchester Medium | 24 point, with 18, 14 and 12 | 42 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -107,11 +108,11 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 **SB Caslon Old Face Heavy**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCaslonOldFaceHeavy-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCaslonOldFaceHeavy-Regular.ttf)  
 ![SB Caslon Old Face Heavy](specimen/fonts/SBCaslonOldFaceHeavy-Regular.png)
 
-**SB Consort Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBConsortBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBConsortBold-Regular.ttf)  
-![SB Consort Bold](specimen/fonts/SBConsortBold-Regular.png)
-
 **SB Consort Bold Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBConsortBoldCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBConsortBoldCondensed-Regular.ttf)  
 ![SB Consort Bold Condensed](specimen/fonts/SBConsortBoldCondensed-Regular.png)
+
+**SB Consort Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBConsortBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBConsortBold-Regular.ttf)  
+![SB Consort Bold](specimen/fonts/SBConsortBold-Regular.png)
 
 **SB Windsor Elongated**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWindsorElongated-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWindsorElongated-Regular.ttf)  
 ![SB Windsor Elongated](specimen/fonts/SBWindsorElongated-Regular.png)
@@ -119,11 +120,11 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 **SB Bold Latin**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBoldLatin-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBoldLatin-Regular.ttf)  
 ![SB Bold Latin](specimen/fonts/SBBoldLatin-Regular.png)
 
-**SB Keyboard**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBKeyboard-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBKeyboard-Regular.ttf)  
-![SB Keyboard](specimen/fonts/SBKeyboard-Regular.png)
-
 **SB Keyboard Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBKeyboardLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBKeyboardLight-Regular.ttf)  
 ![SB Keyboard Light](specimen/fonts/SBKeyboardLight-Regular.png)
+
+**SB Keyboard**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBKeyboard-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBKeyboard-Regular.ttf)  
+![SB Keyboard](specimen/fonts/SBKeyboard-Regular.png)
 
 **SB Elongated Sans Serifs**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBElongatedSansSerifs-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBElongatedSansSerifs-Regular.ttf)  
 ![SB Elongated Sans Serifs](specimen/fonts/SBElongatedSansSerifs-Regular.png)
@@ -140,11 +141,17 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 **SB Time**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Regular.ttf)  
 ![SB Time](specimen/fonts/SBTime-Regular.png)
 
+**SB Time Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Bold.ttf)  
+![SB Time Bold](specimen/fonts/SBTime-Bold.png)
+
 **SB Time Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Italic.ttf)  
 ![SB Time Italic](specimen/fonts/SBTime-Italic.png)
 
-**SB Time Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Bold.ttf)  
-![SB Time Bold](specimen/fonts/SBTime-Bold.png)
+**SB Winchester Medium**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWinchesterMedium-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWinchesterMedium-Regular.ttf)  
+![SB Winchester Medium](specimen/fonts/SBWinchesterMedium-Regular.png)
+
+**SB Winchester Medium Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWinchesterMedium-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWinchesterMedium-Italic.ttf)  
+![SB Winchester Medium Italic](specimen/fonts/SBWinchesterMedium-Italic.png)
 
 <!-- /downloads -->
 
@@ -327,6 +334,10 @@ from 24 point: the 36 point's hood overhangs, and set the f too far from the let
 here, with weight class 700 and the bold style bits. ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced alike on both
 sides.
 
+SB Winchester Medium is drawn from page 42's 24 point (A–R, a–y), then 18, 14 and 12 point for the rest; its
+figures from 18 point (but its 3, from 14). The page shows no hyphen, so the font has none. Its 14 point lower case
+shows two r's alike. . : ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -381,6 +392,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Time | 174 | 13.9 units (half within 3.1) | 500 |
 | SB Time Italic | 164 | 12.9 units (half within 5.2) | 521 |
 | SB Time Bold | 215 | 7.8 units (half within 2.9) | 471 |
+| SB Winchester Medium | 229 | 8.1 units (half within —) | 588 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
