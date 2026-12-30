@@ -793,6 +793,17 @@ FACES = {
                (24, 'ABCDEFGHIJKLMNOPQRS'), (21, 'TUVWXYZÆŒ& 12345678£'),
                (18, 'ABCDEFGHIJKLMNOPQRSTUVW'), (16, 'XYZÆŒ& 1234567890£$ ,.:;-!?’ ( AB')],
         more=True),           # its 14 point, capitals and small capitals, below; 12 and 8 point on page 143
+    'GrotesqueNo7': dict(
+        page=143, scan='1959StephensonBlake_0148.jp2',
+        ink=0.6,
+        # (capitals only; capitals and small capitals, the small capitals 0.82 to 0.86 of the capitals' height, read as
+        # the capitals of a size of their own: 24 point's 20, 18's 15 and 12's 11.  Its 10 point's small capitals, and 6
+        # and 5 point, not read)
+        lines=[(24, 'ABCDEFGHIJKL'), (24, 'MNOPQRSTUV'), (20, 'WXYZ&12345678'),
+               (18, 'ABCDEFGHIJKLMNO'), (18, 'PQRSTUVWXYZÆŒ'), (15, 'ABCDEFGHIJKLMNOPQR'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUV'), (12, 'WXYZÆŒ& 1234567890£$ ,.:;!'), (11, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'),
+               (10, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ& ,.:;-!?’')],
+        more=True),           # the rest of 10 point, 6 and 5, and Condensed Sans Serifs No. 8's 12 and 8, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
