@@ -31,6 +31,7 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0066.jp2` | 61 | Consort Bold |
 | `1959StephensonBlake_0079.jp2` | 74 | Windsor Elongated |
 | `1959StephensonBlake_0088.jp2` | 83 | Bold Latin |
+| `1959StephensonBlake_0093.jp2` | 88 | Keyboard Light |
 
 The pages are scanned at 1200 pixels to the inch, about 6100 × 9600. The scan's leaf is the catalogue's page plus
 3 for pages 3–55; leaves 59–61 are an inset (pages 56 and 56b); then the page plus 5 to about page 212, and plus

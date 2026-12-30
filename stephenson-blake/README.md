@@ -30,6 +30,7 @@ no longer casts type.
 | SB Consort Bold | 36 point, with 30, 24, 18 and 14 | 61 |
 | SB Windsor Elongated | 36 point, with 30, 24, 18 and 14 | 74 |
 | SB Bold Latin | 24 point, with 18 and 12 | 83 |
+| SB Keyboard Light | 72 point, with 60, 48, 36, 30, 24 and 18 | 88 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -109,6 +110,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Bold Latin**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBoldLatin-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBoldLatin-Regular.ttf)  
 ![SB Bold Latin](specimen/fonts/SBBoldLatin-Regular.png)
+
+**SB Keyboard Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBKeyboardLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBKeyboardLight-Regular.ttf)  
+![SB Keyboard Light](specimen/fonts/SBKeyboardLight-Regular.png)
 
 <!-- /downloads -->
 
@@ -246,6 +250,10 @@ point. (Page 82 shows its 48 to 30 point, but no figures, ligatures or punctuati
 letterspaced on the page, and are fitted with a tracking of their own. ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced
 alike on both sides.
 
+SB Keyboard Light is drawn from page 88's 72 point (A–F, a–h), then 60, 48, 36, 30, 24 and 18 point for the rest;
+its figures from 18 point, the first size to show all ten. Its rows of punctuation are letterspaced on the page,
+and are fitted with a tracking of their own. The page shows no ligatures. . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -291,6 +299,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Consort Bold | 200 | 11.1 units (half within 3.7) | 624 |
 | SB Windsor Elongated | 285 | 8.9 units (half within 4.6) | 327 |
 | SB Bold Latin | 181 | 11.2 units (half within 3.7) | 683 |
+| SB Keyboard Light | 237 | 4.3 units (half within 2.8) | 263 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
