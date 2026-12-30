@@ -26,9 +26,10 @@ no longer casts type.
 | SB Westminster Old Style | 24 point, with 18, 14 and 12 | 35 |
 | SB Verona | 36 point, with 30, 24, 18, 14 and 12 | 48 |
 | SB Caslon Old Face Heavy | 48 point, with 36, 30, 24, 18 and 14 | 32 |
-| SB Consort Bold Condensed | 30 point, with 24, 18, 14 and 12 | 62 |
-| SB Consort Bold | 36 point, with 30, 24, 18 and 14 | 63 |
-| SB Windsor Elongated | 36 point, with 30, 24, 18 and 14 | 76 |
+| SB Consort Bold Condensed | 30 point, with 24, 18, 14 and 12 | 60 |
+| SB Consort Bold | 36 point, with 30, 24, 18 and 14 | 61 |
+| SB Windsor Elongated | 36 point, with 30, 24, 18 and 14 | 74 |
+| SB Bold Latin | 24 point, with 18 and 12 | 83 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -105,6 +106,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Windsor Elongated**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWindsorElongated-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWindsorElongated-Regular.ttf)  
 ![SB Windsor Elongated](specimen/fonts/SBWindsorElongated-Regular.png)
+
+**SB Bold Latin**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBoldLatin-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBoldLatin-Regular.ttf)  
+![SB Bold Latin](specimen/fonts/SBBoldLatin-Regular.png)
 
 <!-- /downloads -->
 
@@ -224,18 +228,23 @@ SB Caslon Old Face Heavy is drawn from page 32's 48 point (A–D, a–d), then 3
 rest; its figures from 14 point. The page shows no ligatures. Its 14 point lower case is passed over: its k and l
 touch. . : - ! are spaced alike on both sides.
 
-SB Consort Bold Condensed is drawn from page 62's 30 point (A–N, a–u), then 24, 18, 14 and 12 point for the rest;
+SB Consort Bold Condensed is drawn from page 60's 30 point (A–N, a–u), then 24, 18, 14 and 12 point for the rest;
 its figures from 24 point. Its f is 18 point's: the 30 point f's hood reaches over the g after it, and the smaller
 sizes' doesn't. Its 14 point figures' line touches the lower case below, and is parted at its emptiest row.
 ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced alike on both sides.
 
-SB Consort Bold is drawn from page 63's 36 point (A–J but I, a–m but l), then 30, 24, 18 and 14 point for the rest;
+SB Consort Bold is drawn from page 61's 36 point (A–J but I, a–m but l), then 30, 24, 18 and 14 point for the rest;
 its figures from 14 point, the first size to show all ten. ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced alike on
 both sides.
 
-SB Windsor Elongated is drawn from page 76's 36 point (A–Q, a–v), then 30, 24, 18 and 14 point for the rest; its
+SB Windsor Elongated is drawn from page 74's 36 point (A–Q, a–v), then 30, 24, 18 and 14 point for the rest; its
 figures from 18 point, the first size to show all ten. Its rows of punctuation are letterspaced on the page, and are
 fitted with a tracking of their own. The page shows no ligatures. . : - ! are spaced alike on both sides.
+
+SB Bold Latin is drawn from page 83's 24 point (A–N, a–z), then 18 and 12 point for the rest; its figures from 18
+point. (Page 82 shows its 48 to 30 point, but no figures, ligatures or punctuation.) Its rows of punctuation are
+letterspaced on the page, and are fitted with a tracking of their own. ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced
+alike on both sides.
 
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
@@ -281,6 +290,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Consort Bold Condensed | 280 | 14.6 units (half within 5.4) | 526 |
 | SB Consort Bold | 200 | 11.1 units (half within 3.7) | 624 |
 | SB Windsor Elongated | 285 | 8.9 units (half within 4.6) | 327 |
+| SB Bold Latin | 181 | 11.2 units (half within 3.7) | 683 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

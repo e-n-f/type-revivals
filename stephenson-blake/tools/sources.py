@@ -203,7 +203,7 @@ FACES = {
                (14, None)],      # (its k and l touch, and a speck past the œ makes up the count: passed over)
         more=True),           # 12 and 10 point, and smaller, below
     'ConsortBoldCondensed': dict(
-        page=62, scan='1959StephensonBlake_0065.jp2',
+        page=60, scan='1959StephensonBlake_0065.jp2',
         ink=0.6,
         touching=(7,),        # its 14 point figures' line and lower case touch
         lines=[(30, 'ABCDEFGHIJKLMN'), (30, 'abcdefghijklmnopqrstu'), (24, 'OPQRSTUVWXYZÆŒ,.:;-!?’'),
@@ -214,7 +214,7 @@ FACES = {
                (12, '1234567890£$ ,.:;-!?’([')],
         more=True),           # 12 point text, and 10 to 6 point, below
     'ConsortBold': dict(
-        page=63, scan='1959StephensonBlake_0066.jp2',
+        page=61, scan='1959StephensonBlake_0066.jp2',
         ink=0.6,
         lines=[(36, 'ABCDEFGHJ'), (36, 'abcdefghijkm'),        # (its 36 point shows no I or l)
                (30, 'KLMNOPQRST'), (30, 'nopqrstuvwxyz'),
@@ -224,7 +224,7 @@ FACES = {
                (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃ')],
         more=True),           # 12 point and smaller, below
     'WindsorElongated': dict(
-        page=76, scan='1959StephensonBlake_0079.jp2',
+        page=74, scan='1959StephensonBlake_0079.jp2',
         ink=0.6,
         lines=[(36, 'ABCDEFGHIJKLMNOPQ'), (36, 'abcdefghijklmnopqrstuv'),
                (30, 'RSTUVWXYZÆŒ&123456789'), (30, 'abcdefghijklmnopqrstuvwxyz'),
@@ -232,6 +232,14 @@ FACES = {
                (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ ,.:;-!?'), (18, 'abcdefghijklmnopqrstuvwxyzæœ& 1234567890£$'),
                (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (14, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$ ,.:;-!?’ ([')],
         more=True),           # 14 point text, and 12 point and smaller, below
+    'BoldLatin': dict(
+        page=83, scan='1959StephensonBlake_0088.jp2',
+        ink=0.6,
+        lines=[(24, 'ABCDEFGHIJKLMN'), (24, 'abcdefghijklmnopqrs'), (24, 'tuvwxyzæœﬁﬀﬂﬃﬄ&'),
+               (18, 'ABCDEFGHIJKLMNOPQR'), (18, 'abcdefghijklmnopqrstuvwxy'), (18, '1234567890£$& ,.:;-’!?'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (12, 'ÆŒ& 1234567890£$ ,.:;-!?’'),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœ ﬁﬀﬂﬃﬄ')],
+        more=True),           # 12 point text, and 10 to 6 point, below (its 48 to 30 point are on page 82)
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
