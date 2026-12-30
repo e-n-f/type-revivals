@@ -178,6 +178,12 @@ def read_line(ink, a, b, size, text, kerned=False, oldstyle=False):
     if len(gs) > len(chars):
         gs = [G for k, G in enumerate(gs) if sum(st[i, 4] for i in G['ids']) >= 0.002 * E * E or
               min([G['x0'] - H['x1'] for H in gs[:k]] + [H['x0'] - G['x1'] for H in gs[k + 1:]]) < 0.1 * E]
+    # and a small mark beyond either end of the line, more than 1.5 em from it (Modern No. 17 Italic's figures)
+    while len(gs) > len(chars) and len(gs) > 1:
+        area = lambda G: sum(st[i, 4] for i in G['ids'])
+        if area(gs[0]) < 0.01 * E * E and gs[1]['x0'] - gs[0]['x1'] > 1.5 * E: gs = gs[1:]
+        elif area(gs[-1]) < 0.01 * E * E and gs[-1]['x0'] - gs[-2]['x1'] > 1.5 * E: gs = gs[:-1]
+        else: break
     # a sort printed as two pieces side by side, joined: the parallel sign ‖'s two bars, narrow and close; a double
     # quote's two marks, close and high above the baseline
     bottom = lambda G: max(st[i, 1] + st[i, 3] for i in G['ids'])

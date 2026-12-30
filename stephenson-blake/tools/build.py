@@ -26,20 +26,21 @@ UPM = 1000
 VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'ThorowgoodItalic': '1.000', 'ModernNo20': '1.000',
             'ModernNo20Italic': '1.000', 'Bodoni': '1.000',
             'BodoniItalic': '1.000', 'CaslonOldFace': '1.000',
-            'CaslonOldFaceItalic': '1.000', 'ModernNo17': '1.000'}
+            'CaslonOldFaceItalic': '1.000', 'ModernNo17': '1.000', 'ModernNo17Italic': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
-         'CaslonOldFaceItalic': 'Caslon Old Face', 'ModernNo17': 'Modern No. 17'}
+         'CaslonOldFaceItalic': 'Caslon Old Face', 'ModernNo17': 'Modern No. 17',
+         'ModernNo17Italic': 'Modern No. 17'}
 STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
-         'CaslonOldFaceItalic': 'Italic'}               # (Regular otherwise)
+         'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic'}               # (Regular otherwise)
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
 # differently (Baskerville Old Face's capitals 750 units high on their body at 30-72 point, 679 at 24; its lower
 # case wider for its height), so one size is used throughout.
 # Thorowgood's sizes differ more: its capitals 690-796 units high at 12-60 point, its 30 point O 703 units wide and
 # its 12 point 923; only 12 point shows every character.
 SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12, 'ModernNo20': 24, 'ModernNo20Italic': 18, 'Bodoni': 36, 'BodoniItalic': 24,
-        'CaslonOldFace': 14, 'CaslonOldFaceItalic': 14, 'ModernNo17': 12}
+        'CaslonOldFace': 14, 'CaslonOldFaceItalic': 14, 'ModernNo17': 12, 'ModernNo17Italic': 12}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -50,12 +51,15 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 PREFER = {'ModernNo20Italic': {'$': 10}}
+# a character taken from a given line (counted from 0) instead: Modern No. 17 Italic's alphabet sets u against the
+# v, which takes the end of its last stroke, and b against the a, which leaves a sliver on it; its text shows both clear
+PREFER_LINE = {'ModernNo17Italic': {'u': 5, 'b': 7}}
 # characters to be drawn from one size together: the first of SOURCES that shows them all (Modern No. 20's 30 point
 # has only the figures 1 to 6)
 TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'Bodoni': ['1234567890'], 'BodoniItalic': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
-SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0}
+SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -276,6 +280,8 @@ def build(face):
             if o['ch'] in group and o['size'] == s_: pick[o['ch']] = o
     for ch, s_ in PREFER.get(face, {}).items():
         pick[ch] = next(o for o in occ if o['ch'] == ch and o['size'] == s_)
+    for ch, li in PREFER_LINE.get(face, {}).items():
+        pick[ch] = next(o for o in occ if o['ch'] == ch and o['line'] == li)
     glyphs, ink_w = {}, {}
     for ch, o in pick.items():
         glyphs[gname(ch)] = outline(o, paper, solid, face, sc[o['size']])

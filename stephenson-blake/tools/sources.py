@@ -111,6 +111,17 @@ FACES = {
         lines=[(12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
                (12, '1234567890£$ ,.:;-!?’)')],
         more=True),           # its running text (with small capitals and italic), and 10 to 5 point, below
+    'ModernNo17Italic': dict(
+        page=11, scan='1959StephensonBlake_0014.jp2',
+        ink=0.7, kerned=True, slant=16.0,     # degrees: 15.5-16.5 on its lines of text
+        lines=[(12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ&'),
+               (12, '1234567890£$ ,.:;-!?’'),
+               (12, 'Few records are left to-day of the other two partners'),
+               (12, 'of Blake, Garnett & Co. John Stephenson (1790-'),
+               (12, '1864) was a young man well known in the small'),
+               (12, 'Sheﬃeld society of his day for his exceptional skill'),
+               (12, 'and enterprise, but as a workman neither he nor his')],
+        more=True),           # 10 to 5 point, below
     'CaslonOldFaceItalic': dict(
         page=31, scan='1959StephensonBlake_0034.jp2',
         ink=0.7, kerned=True, oldstyle=True, slant=16.5,     # degrees: 16-17 on its capitals' lines

@@ -8,6 +8,7 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | File | Catalogue page | Used for |
 |---|---|---|
 | `1959StephensonBlake_0013.jp2` | 10 | Modern No. 17 |
+| `1959StephensonBlake_0014.jp2` | 11 | Modern No. 17 Italic |
 | `1959StephensonBlake_0015.jp2` | 12 | Modern No. 20 |
 | `1959StephensonBlake_0017.jp2` | 14 | Modern No. 20 Italic |
 | `1959StephensonBlake_0022.jp2` | 19 | Baskerville Old Face |

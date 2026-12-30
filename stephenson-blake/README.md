@@ -16,6 +16,7 @@ no longer casts type.
 | SB Caslon Old Face | 14 point | 30 |
 | SB Caslon Old Face Italic | 14 point | 31 |
 | SB Modern No. 17 | 12 point | 10 |
+| SB Modern No. 17 Italic | 12 point | 11 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -53,6 +54,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Modern No. 17**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo17-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo17-Regular.ttf)  
 ![SB Modern No. 17](specimen/fonts/SBModernNo17-Regular.png)
+
+**SB Modern No. 17 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo17-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo17-Italic.ttf)  
+![SB Modern No. 17 Italic](specimen/fonts/SBModernNo17-Italic.png)
 
 <!-- /downloads -->
 
@@ -122,7 +126,9 @@ reaches under the next letter: the swashes' sides are fitted to their own gaps, 
 and not the S's after it. The apostrophe, set once on the page (before a parenthesis), is spaced as the comma is.
 
 Modern No. 17 is a text face, shown at 12 point and smaller: SB Modern No. 17 is drawn from its 12 point
-alphabets, at about 200 pixels to the em.
+alphabets, at about 200 pixels to the em. SB Modern No. 17 Italic is drawn from its 12 point alphabets and the five
+lines of 12 point text below them, which set its letters in words and show its parentheses; its u and b are taken
+from the text, where they print clear of their neighbours.
 
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
@@ -155,6 +161,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Caslon Old Face | 81 | 1.8 units | 505 |
 | SB Caslon Old Face Italic | 100 | 2.0 units | 506 |
 | SB Modern No. 17 | 79 | 1.6 units | 505 |
+| SB Modern No. 17 Italic | 236 | 4.7 units | 506 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
