@@ -24,6 +24,7 @@ no longer casts type.
 | SB Old Style No. 2 | 30 point, with 24, 18, 14 and 12 | 6 |
 | SB Old Style No. 2 Italic | 30 point, with 24, 18, 14 and 12 | 7 |
 | SB Westminster Old Style | 24 point, with 18, 14 and 12 | 35 |
+| SB Verona | 36 point, with 30, 24, 18, 14 and 12 | 48 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -85,6 +86,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Westminster Old Style**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWestminsterOldStyle-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWestminsterOldStyle-Regular.ttf)  
 ![SB Westminster Old Style](specimen/fonts/SBWestminsterOldStyle-Regular.png)
+
+**SB Verona**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVerona-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVerona-Regular.ttf)  
+![SB Verona](specimen/fonts/SBVerona-Regular.png)
 
 <!-- /downloads -->
 
@@ -196,6 +200,10 @@ SB Westminster Old Style is drawn from page 35's 24 point (A–P, a–x), then 1
 figures from 14 point. Its Q͜U, Q͜u and c‑t are in `dlig`; the page shows no ﬁ or ﬂ, so the font has none. Its
 pilcrow is the plain ¶. . : - ! are spaced alike on both sides.
 
+SB Verona is drawn from page 48's 36 point (A–E, a–h), then 30, 24, 18, 14 and 12 point for the rest; its figures
+from 12 point, the only size to show them. Its c‑t and s‑t are in `dlig`; the page shows no ﬁ or ﬂ, so the font has
+none. . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -235,6 +243,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Old Style No. 2 | 257 | 15.8 units (half within 6.7) | 485 |
 | SB Old Style No. 2 Italic | 257 | 25.1 units (half within 9.2) | 497 |
 | SB Westminster Old Style | 223 | 10.9 units (half within 4.7) | 498 |
+| SB Verona | 259 | 9.0 units (half within 5.0) | 496 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
