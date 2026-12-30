@@ -33,6 +33,7 @@ no longer casts type.
 | SB Keyboard Light | 72 point, with 60, 48, 36, 30, 24 and 18 | 88 |
 | SB Keyboard | 72 point, with 60, 48, 36, 30, 24 and 18 | 89 |
 | SB Elongated Sans Serifs | 48 point, with 36, 30, 24, 22, 20 and 18 | 150 |
+| SB Granby Light | 48 point, with 42, 36, 30, 18, 14, 12 and 10 | 100 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -121,6 +122,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Elongated Sans Serifs**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBElongatedSansSerifs-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBElongatedSansSerifs-Regular.ttf)  
 ![SB Elongated Sans Serifs](specimen/fonts/SBElongatedSansSerifs-Regular.png)
+
+**SB Granby Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyLight-Regular.ttf)  
+![SB Granby Light](specimen/fonts/SBGranbyLight-Regular.png)
 
 <!-- /downloads -->
 
@@ -271,6 +275,13 @@ and 18 point for the rest; its figures and punctuation from 18 point. Its capita
 titling face's do. Its periods and colons are tall, narrow bars, as on the page. Its rows of punctuation are
 letterspaced on the page, and are fitted with a tracking of their own. . : - ! are spaced alike on both sides.
 
+SB Granby Light is drawn from page 100's 48 point (A–E, a–e), then 42, 36, 30 and 18 point for the rest of its
+letters; its figures and punctuation from 10 point, Æ Œ $ from 12. Its 14 to 8 point are set two to a row, and are
+read column by column (`columns` in `sources.py`). Its 24 point, a Large Face and a Small Face on the one body,
+isn't read. Its smaller sizes are cut with heavier strokes (its stems are about 50 units at 48 to 30 point, 63 at
+18 and 75 at 14 to 10), so a character from them is thinned to the 48 point's stems, punctuation by half as much
+(`MATCH_STEMS` in `build.py`). The page shows no ligatures. . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -319,6 +330,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Keyboard Light | 237 | 4.3 units (half within 2.8) | 263 |
 | SB Keyboard | 230 | 4.9 units (half within 2.9) | 283 |
 | SB Elongated Sans Serifs | 169 | 7.9 units (half within 3.8) | 364 |
+| SB Granby Light | 286 | 9.1 units (half within 4.8) | 459 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

@@ -264,6 +264,22 @@ FACES = {
                (20, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'), (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.'),
                (18, ':;-!?’ 1234567890£$ ABCDEFGHIJKLMN')],
         more=True),           # 12 to 6 point, in two columns, below
+    'GranbyLight': dict(
+        page=100, scan='1959StephensonBlake_0105.jp2',
+        ink=0.6,
+        # (its 24 point, Large Face and Small Face on the one body, not read)
+        lines=[(48, 'ABCDE abcde'), (42, 'FGHIJK fghijklm'), (36, 'LMNOPQ nopqrst'), (30, 'RSTUVWX uvwxyzæœ'),
+               (24, None), (24, None), (24, None),
+               (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&'), (18, 'abcdefghijklmnopqrstuvwxyz 1234567£')],
+        more=True,            # its 14 to 8 point, in two columns, below
+        # (the 10 point's $ is printed as an S)
+        columns=[dict(x=(300, 2970), top=7000,
+                      lines=[(14, 'ABCDEFGHIJKLMNOPQ'), (14, 'RSTUVWXYZ 12345678£'), (14, 'abcdefghijklmnopqrstuvw'),
+                             (10, 'ABCDEFGHIJKLMNOPQRSTUV'), (10, 'WXYZÆŒ&1234567890£S ,.:;-!?’'),
+                             (10, 'abcdefghijklmnopqrstuvwxyzæœ')]),
+                 dict(x=(2970, 5620), top=7000,
+                      lines=[(12, 'ABCDEFGHIJKLMNOPQR'), (12, 'STUVWXYZÆŒ& 12345£$'),
+                             (12, 'abcdefghijklmnopqrstuvwxy')])]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

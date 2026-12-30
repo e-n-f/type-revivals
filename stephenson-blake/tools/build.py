@@ -40,7 +40,8 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
     'BoldLatin': '1.000',
     'KeyboardLight': '1.000',
     'Keyboard': '1.000',
-    'ElongatedSansSerifs': '1.000'}
+    'ElongatedSansSerifs': '1.000',
+    'GranbyLight': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
@@ -58,7 +59,8 @@ NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thoro
     'BoldLatin': 'Bold Latin',
     'KeyboardLight': 'Keyboard Light',
     'Keyboard': 'Keyboard',
-    'ElongatedSansSerifs': 'Elongated Sans Serifs'}
+    'ElongatedSansSerifs': 'Elongated Sans Serifs',
+    'GranbyLight': 'Granby Light'}
 STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic',
     'OldStyleNo2Italic': 'Italic'}               # (Regular otherwise)
@@ -80,7 +82,8 @@ SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12,
     'BoldLatin': 24,
     'KeyboardLight': 72,
     'Keyboard': 72,
-    'ElongatedSansSerifs': 48}
+    'ElongatedSansSerifs': 48,
+    'GranbyLight': 48}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -101,7 +104,8 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
     'BoldLatin': [24, 18, 12],
     'KeyboardLight': [72, 60, 48, 36, 30, 24, 18],
     'Keyboard': [72, 60, 48, 36, 30, 24, 18],
-    'ElongatedSansSerifs': [48, 36, 30, 24, 22, 20, 18]}
+    'ElongatedSansSerifs': [48, 36, 30, 24, 22, 20, 18],
+    'GranbyLight': [48, 42, 36, 30, 18, 14, 12, 10]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 # (Consort Bold Condensed's 30 point f overhangs the g after it, unlike its smaller sizes' f, whose spacing is fitted)
@@ -125,7 +129,8 @@ TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'B
     'BoldLatin': ['1234567890'],
     'KeyboardLight': ['1234567890'],
     'Keyboard': ['1234567890'],
-    'ElongatedSansSerifs': ['1234567890']}
+    'ElongatedSansSerifs': ['1234567890'],
+    'GranbyLight': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18,
     'OldStyleNo2': 18,
     'OldStyleNo2Italic': 18,
@@ -138,7 +143,8 @@ BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 
     'BoldLatin': 18,
     'KeyboardLight': 24,
     'Keyboard': 24,
-    'ElongatedSansSerifs': 18}
+    'ElongatedSansSerifs': 18,
+    'GranbyLight': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
 SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
     'OldStyleNo2': 2.5,
@@ -152,7 +158,8 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
     'BoldLatin': 2.5,
     'KeyboardLight': 2.5,
     'Keyboard': 2.5,
-    'ElongatedSansSerifs': 2.5}
+    'ElongatedSansSerifs': 2.5,
+    'GranbyLight': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -198,7 +205,8 @@ SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'Cheltenham
     'BoldLatin': '.:-!',
     'KeyboardLight': '.:-!',
     'Keyboard': '.:-!',
-    'ElongatedSansSerifs': '.:-!'}
+    'ElongatedSansSerifs': '.:-!',
+    'GranbyLight': '.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CaslonOldFaceItalic': {'’': ','},
@@ -247,13 +255,36 @@ def ink_of(o, paper, solid, face):
     return a
 
 
-def raster(o, paper, solid, face, sc=(1.0, 1.0)):
-    """the print's ink at a font unit to the pixel, padded, its size's scale (sx, sy) applied; (ink, x of its left
-    in units from the ink's left, y of its top in units above the baseline)"""
+def raster(o, paper, solid, face, sc=(1.0, 1.0), thin=0.0):
+    """the print's ink at a font unit to the pixel, padded, its size's scale (sx, sy) applied, and its strokes made
+    thin units thinner; (ink, x of its left in units from the ink's left, y of its top in units above the baseline)"""
     k = UPM / R.em_px(o['size'])
     a = np.pad(ink_of(o, paper, solid, face), 4)
     big = cv2.resize(a, None, fx=k * sc[0], fy=k * sc[1], interpolation=cv2.INTER_CUBIC)
+    if thin >= 1:
+        w = int(round(thin)) + 1
+        big = cv2.erode(big, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (w, w)))
     return np.clip(big, 0, 1), -4 * k * sc[0], (o['base'] - (o['y0'] - 4)) * k * sc[1]
+
+
+# faces whose smaller sizes are cut (and print) with heavier strokes than their first: Granby Light's stems are
+# about 50 units at 48 to 30 point, 63 at 18 and 75 at 14 to 10.  A character from such a size is thinned to the
+# first size's stems (punctuation by half as much), and stays centred on its sort
+MATCH_STEMS = {'GranbyLight'}
+STEMMED = 'bdhklmnprBDEFHIKLNPR'
+
+
+def stems(occ, sc):
+    """each size's median stem, in units: the left stem's ink across, 30 per cent up the letters of STEMMED"""
+    out = {}
+    for o in occ:
+        if o['ch'] not in STEMMED or o['size'] not in sc: continue
+        xs = np.flatnonzero(o['mask'][int(round(0.3 * (o['base'] - o['y0'])))])
+        if not len(xs): continue
+        run = 1
+        while run < len(xs) and xs[run] == xs[0] + run: run += 1
+        out.setdefault(o['size'], []).append(run * UPM / R.em_px(o['size']) * sc[o['size']][0])
+    return {s_: float(np.median(v)) for s_, v in out.items()}
 
 
 def scales(face, occ, srcs):
@@ -286,8 +317,8 @@ def scales(face, occ, srcs):
     return out
 
 
-def outline(o, paper, solid, face, sc=(1.0, 1.0)):
-    ink, left, top = raster(o, paper, solid, face, sc)
+def outline(o, paper, solid, face, sc=(1.0, 1.0), thin=0.0):
+    ink, left, top = raster(o, paper, solid, face, sc, thin)
     segs = trace.trace(ink, SIGMA[face])
     return [[(s[0],) + tuple((q[0] + left, q[1] + top) for q in s[1:]) for s in c] for c in segs]
 
@@ -404,9 +435,18 @@ def build(face):
         pick[ch] = next(o for o in occ if o['ch'] == ch and o['size'] == s_)
     for ch, li in PREFER_LINE.get(face, {}).items():
         pick[ch] = next(o for o in occ if o['ch'] == ch and o['line'] == li)
+    thin, thinned = {}, {}
+    if face in MATCH_STEMS:
+        st_ = stems(occ, sc)
+        thin = {s_: max(0.0, w - st_[srcs[0]]) for s_, w in st_.items()}
+        print('   stems:', ', '.join(f'{s_} pt {w:.0f}' for s_, w in sorted(st_.items(), reverse=True)),
+              '(thinned to the first)')
     glyphs, ink_w = {}, {}
     for ch, o in pick.items():
-        glyphs[gname(ch)] = outline(o, paper, solid, face, sc[o['size']])
+        # (punctuation by half: a dot thinned as much as a stem would shrink to a speck)
+        t_ = thin.get(o['size'], 0.0) * (0.5 if ch in ',.:;-!?’' else 1.0)
+        thinned[ch] = t_ if t_ >= 1 else 0.0
+        glyphs[gname(ch)] = outline(o, paper, solid, face, sc[o['size']], thinned[ch])
         ink_w[ch] = (o['x1'] - o['x0']) * UPM / R.em_px(o['size']) * sc[o['size']][0]
     if len(srcs) > 1:
         print('   from:', ', '.join(f"{s_} pt {''.join(c for c, o in pick.items() if o['size'] == s_)}" for s_ in srcs))
@@ -446,7 +486,7 @@ def build(face):
     for n, ch in chars.items():
         x0 = bounds(glyphs[n])[0]
         l, r = sb[ch]
-        glyphs[n] = shift(glyphs[n], l - x0)
+        glyphs[n] = shift(glyphs[n], l + thinned.get(ch, 0.0) / 2 - x0)
         adv[n] = int(round(l + ink_w[ch] + r))
     # the closing parenthesis and bracket: the opening ones turned (the book shows only those, but for Bodoni
     # Italic's closing parenthesis); the opening single quote: the closing one turned; the closing double quote: the

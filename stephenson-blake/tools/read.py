@@ -62,7 +62,7 @@ def unsheared_x(x, y, shear):
     return x - t * (y - y0) - PAD
 
 
-def bands(ink):
+def bands(ink, tall=TALL):
     """the page's lines of type: (top, bottom) rows"""
     on = ink[:, LEFT:].sum(1) > 3
     out, i = [], 0
@@ -70,7 +70,7 @@ def bands(ink):
         if on[i]:
             j = i
             while j < len(on) and on[j]: j += 1
-            if j - i > TALL: out.append((i, j))
+            if j - i > tall: out.append((i, j))
             i = j
         else: i += 1
     return out
@@ -302,6 +302,25 @@ def read(face):
             o['line'] = li
             o['gray'] = g[o['y0']:o['y1'], o['x0']:o['x1']].copy()
         occ += os_; lines.append(dict(top=a, bottom=b, size=size, text=text, fit=fit))
+    # the page's columns, below its full-width lines (Granby Light's 14 to 8 point, two to a row): each read as a page
+    # of its own, its ink outside its columns and above its top row cleared, its lines numbered on from the page's.
+    # A column's small sizes are shorter than TALL: its lines of type are those taller than half its least size's em
+    # (its size labels are shorter); the lines below those listed are left out
+    for C in F.get('columns', ()):
+        (x0, x1), y0 = C['x'], C['top']
+        ci = np.zeros_like(ink); ci[y0:, x0:x1] = ink[y0:, x0:x1]
+        cb = bands(ci, tall=0.5 * em_px(min(sz for sz, _ in C['lines'])))[:len(C['lines'])]
+        if len(cb) != len(C['lines']):
+            raise SystemExit(f'{face}: column {C["x"]}: {len(cb)} lines of type found, {len(C["lines"])} expected: {cb}')
+        for (a, b), (size, text) in zip(cb, C['lines']):
+            li = len(lines)
+            if text is None:
+                lines.append(dict(top=a, bottom=b, size=size, text=None, fit=None)); continue
+            os_, fit = read_line(ci, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False))
+            for o in os_:
+                o['line'] = li
+                o['gray'] = g[o['y0']:o['y1'], o['x0']:o['x1']].copy()
+            occ += os_; lines.append(dict(top=a, bottom=b, size=size, text=text, fit=fit))
     # a line of one or two flat feet: its baseline at the median slope of the page's other lines, through them
     slopes = [L['fit'][0] for L in lines if L['fit'] and L['fit'][0] != 'feet']
     for li, L in enumerate(lines):
