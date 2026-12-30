@@ -526,6 +526,18 @@ FACES = {
                              (10, 'Œ& 1234567890£$ ,.:;-!? ’ ‘ ‘ ’ ’ ( ['), (10, 'abcdefghijklmnopqrstuvwxyzæœ')]),
                  dict(x=(3180, 5800), top=6950,
                       lines=[(12, 'ABCDEFGHIJKLNOPQRSTUVW'), (12, 'XYZÆŒ& 1234567890£$')])]),
+    'GranbyBold': dict(
+        page=107, scan='1959StephensonBlake_0112.jp2',
+        ink=0.6,
+        # (its 72 to 36 point on page 106, not read; its 24 point Small Face, the smaller face on the same body, not
+        # read)
+        lines=[(30, 'ABCDEFGHIJKLM'), (30, 'abcdefghijklmnop'), (24, 'NOPQRSTUVWXYZÆ&'), (24, 'qrstuvwxyz 12345678£'),
+               (24, None), (24, None), (18, 'ABCDEFGHIJKLMNOPQRSTUVWX'), (18, 'abcdefghijklmnopqrstuvwxyz23456'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;!'), (14, 'abcdefghijklmnopqrstuvwxyzæœ 123456789£'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’(['),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$ abc')],
+        touching=(10,), part=True,  # its 12 point capitals' [ reaches into the lower case below
+        more=True),           # its 10 to 5 point, in two columns, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
