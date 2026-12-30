@@ -354,6 +354,15 @@ FACES = {
                (14, 'abcdefghijklmnopqrstuvwxyzæœ'), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&'),
                (12, 'abcdefghijklmnopqrstuvwxyz 1234567890£$')],
         more=True),           # 12 point text, and 10 point, below
+    'Vibia': dict(
+        page=22, scan='1959StephensonBlake_0025.jp2',
+        ink=0.6,
+        lines=[(48, 'ABCDEabcdef'), (42, 'FGHIJKLghijklm'), (36, 'MNOPQRnopqrstu'), (30, 'STUVWXYZÆŒ&123'),
+               (30, 'vwxyzæœﬁﬀﬂﬃﬄ,.:;!?’('), (24, 'ABCDEFGHIJKLMNOPQRS'), (24, 'abcdefghijklmnopqrstuvwxyz')],
+        more=True,            # the columns, and 12 to 6 point, below
+        columns=[dict(x=(0, 3050), top=5850, lines=[(18, 'ABCDEFGHIJKLM'), (18, 'abcdefghijklmnopqr')]),
+                 dict(x=(3050, 6070), top=5850, lines=[(14, 'NOPQRSTUVWXYZ&'), (14, '1234567890£$ ,.:;-!?“'),
+                                                       (14, 'stuvwxyzæœﬁﬀﬂﬃﬄ')])]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
