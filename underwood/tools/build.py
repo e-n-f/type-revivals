@@ -36,6 +36,7 @@ NAMES.update(EliteGothicHeavyFace10='Elite Gothic Heavy Face 10', PicaGothicShif
 VERSIONS = {f: '1.000' for group in (S.AVS, S.FACES) for f in sorted(group, key=lambda f: NAMES[f].lower())}
 # (the AVS faces' sign lines read again: they had been read a character out of step)
 VERSIONS.update(dict.fromkeys(S.AVS, '1.001'))
+VERSIONS['CondensedMicrotype'] = '1.001'           # (its P, B and j turned upright)
 ITALIC = {'Italic': -12.0, 'EliteItalic': -12.0, 'MonzaScript': -10.0, 'OxfordScript': -10.0, 'Baudin': -12.0,
           'Raphael': -12.0}
 CAPS_ONLY = S.CAPS_ONLY               # the lower-case keys type the capitals (or there are none)
@@ -176,6 +177,22 @@ def unspecked(im):
     return Img(ink, im.x0, im.top)
 
 
+# A single print that leans on its page, turned upright (degrees, counterclockwise): by how much more its stem
+# leans than its line's others.  Condensed Microtype's P and B lean 0.8 and 1.1 degrees to the right of its
+# capitals (themselves 0.5), its j 1.1 to the right of its lower case
+TURNED = {'CondensedMicrotype': {'P': 0.8, 'B': 1.1, 'j': 1.1}}
+
+
+def turned(im, deg):
+    """im turned by deg degrees (counterclockwise) about its ink's middle"""
+    b = im.bbox(); h, w = im.ink.shape; pad = int(0.02 * max(h, w)) + 2
+    ink = np.pad(im.ink, pad)
+    c = ((b[0] + b[2]) / 2 - im.x0 + pad, im.top - (b[1] + b[3]) / 2 + pad)
+    M = cv2.getRotationMatrix2D(c, deg, 1.0)
+    return Img(cv2.warpAffine(ink, M, (ink.shape[1], ink.shape[0]), flags=cv2.INTER_LINEAR), im.x0 - pad,
+               im.top + pad)
+
+
 def build(face):
     data = pickle.load(open(os.path.join(BUILD, f'occ-{face}.pkl'), 'rb'))
     p = float(np.median([q for q, _ in data['pitches']])); pitch = data['pitches'][0][1]
@@ -193,6 +210,8 @@ def build(face):
     for ch, occs in by.items():
         occs = register(clean(occs), k); counts[ch] = len(occs)
         ims[ch] = average(occs, k)
+        if ch in TURNED.get(face, {}):
+            ims[ch] = turned(ims[ch], TURNED[face][ch]); print(f'   {ch}: turned {TURNED[face][ch]:+.1f} degrees')
     for ch, im in ims.items():
         if ch in UNDOTTED and face not in UNLEVELLED and unspecked(im) is not im:
             im = unspecked(im); print(f'   {ch}: a speck removed')
