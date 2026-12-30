@@ -202,6 +202,17 @@ FACES = {
                (14, 'ABCDEFGHIJKLMNOPQRSTUVW'), (14, 'XYZÆŒ& 1234567890£$ ,.:;-!?’(['),
                (14, None)],      # (its k and l touch, and a speck past the œ makes up the count: passed over)
         more=True),           # 12 and 10 point, and smaller, below
+    'ConsortBoldCondensed': dict(
+        page=62, scan='1959StephensonBlake_0065.jp2',
+        ink=0.6,
+        touching=(7,),        # its 14 point figures' line and lower case touch
+        lines=[(30, 'ABCDEFGHIJKLMN'), (30, 'abcdefghijklmnopqrstu'), (24, 'OPQRSTUVWXYZÆŒ,.:;-!?’'),
+               (24, 'vwxyzæœﬃ&1234567890£$'), (18, 'ABCDEFGHIJKLMNOPQRSTUV'), (18, 'abcdefghijklmnopqrstuvwxyzﬁﬃﬄ'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (14, 'ÆŒ& 1234567890£$ ,.:;-!?’(['),
+               (14, 'abcdefghijklmnopqrstuvwxyzﬁﬀﬂﬃﬄ'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
+               (12, '1234567890£$ ,.:;-!?’([')],
+        more=True),           # 12 point text, and 10 to 6 point, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
