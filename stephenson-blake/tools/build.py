@@ -96,7 +96,8 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
     'GrotesqueNo3': '1.000',
     'CondensedSansSerifsNo37': '1.000',
     'Echo': '1.000',
-    'Chisel': '1.000'}
+    'Chisel': '1.000',
+    'ChiselExpanded': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
@@ -170,7 +171,8 @@ NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thoro
     'GrotesqueNo3': 'Grotesque No. 3',
     'CondensedSansSerifsNo37': 'Condensed Sans Serifs No. 37',
     'Echo': 'Echo',
-    'Chisel': 'Chisel'}
+    'Chisel': 'Chisel',
+    'ChiselExpanded': 'Chisel Expanded'}
 STYLE = {'GranbyBoldCondensed': 'Bold', 'GranbyBold': 'Bold', 'VeronaBoldItalic': 'Bold Italic', 'VeronaBold': 'Bold', 'ClearBoldItalic': 'Bold Italic', 'ClearBold': 'Bold', 'CheltenhamBoldItalic': 'Bold Italic', 'CheltenhamBold': 'Bold', 'TimeBold': 'Bold', 'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic',
     'OldStyleNo2Italic': 'Italic',
@@ -259,7 +261,8 @@ SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12,
     'GrotesqueNo3': 48,
     'CondensedSansSerifsNo37': 36,
     'Echo': 84,
-    'Chisel': 48}
+    'Chisel': 48,
+    'ChiselExpanded': 36}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -336,7 +339,8 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
     'GrotesqueNo3': [48, 36, 30, 24, 18, 14, 12],
     'CondensedSansSerifsNo37': [36, 30, 24, 18],
     'Echo': [84, 72, 60, 48],
-    'Chisel': [48, 36, 30, 60]}
+    'Chisel': [48, 36, 30, 60],
+    'ChiselExpanded': [36, 30, 18, 42]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 # (Consort Bold Condensed's 30 point f overhangs the g after it, unlike its smaller sizes' f, whose spacing is fitted)
@@ -427,7 +431,8 @@ TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'B
     'GrotesqueNo3': ['1234567890'],
     'CondensedSansSerifsNo37': ['1234567890'],
     'Echo': ['1234567890'],
-    'Chisel': ['1234567890']}
+    'Chisel': ['1234567890'],
+    'ChiselExpanded': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18,
     'OldStyleNo2': 18,
     'OldStyleNo2Italic': 18,
@@ -496,7 +501,8 @@ BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 
     'GrotesqueNo3': 18,
     'CondensedSansSerifsNo37': 18,
     'Echo': 18,
-    'Chisel': 18}
+    'Chisel': 18,
+    'ChiselExpanded': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
 SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
     'OldStyleNo2': 2.5,
@@ -566,7 +572,8 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
     'GrotesqueNo3': 2.5,
     'CondensedSansSerifsNo37': 2.5,
     'Echo': 2.5,
-    'Chisel': 2.5}
+    'Chisel': 2.5,
+    'ChiselExpanded': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -672,7 +679,8 @@ SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'Cheltenham
     'GrotesqueNo3': ',.:-!',
     'CondensedSansSerifsNo37': ',.:-!',
     'Echo': ',.:-!',
-    'Chisel': ',.:-!'}
+    'Chisel': ',.:-!',
+    'ChiselExpanded': ',.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CondensedSansSerifsNo10': {'’': ','},  # (its ’ shown once, at 14 point, too loose)
@@ -687,8 +695,8 @@ SYMMETRIC = set('AHIMNOTUVWXYovwx')
 # text, which sets e between h and m and o before f, as its alphabets don't
 ALSO = {'Bodoni': ['BodoniText']}
 # a face's lines on another page, read as a face of their own, and drawn from as its own: Chisel's L, shown only on
-# page 152, at 60 point
-JOIN = {'Chisel': ['ChiselLarge']}
+# page 152, at 60 point; Chisel Expanded's 42 point, to link its sizes on page 155, which share no characters
+JOIN = {'Chisel': ['ChiselLarge'], 'ChiselExpanded': ['ChiselExpandedLarge']}
 
 
 def psname_of(face):

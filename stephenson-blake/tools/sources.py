@@ -865,6 +865,18 @@ FACES = {
         # (Chisel's 72 and 60 point, read for its L alone)
         lines=[(72, None), (72, None), (72, None), (60, 'FGHIJKL')],
         more=True),           # its 60 point lower case and figures, below
+    'ChiselExpandedLarge': dict(
+        page=154, scan='1959StephensonBlake_0159.jp2',
+        ink=0.6,
+        # (Chisel Expanded's 48 and 42 point, its 42 point read to link the sizes of page 155, which share no characters)
+        lines=[(48, None), (48, None), (48, None), (48, None), (42, 'GHIJ'), (42, 'KLMN'), (42, 'klmno'),
+               (42, 'pqrstu'), (42, '2345£')]),
+    'ChiselExpanded': dict(
+        page=155, scan='1959StephensonBlake_0160.jp2',
+        ink=0.6,
+        lines=[(36, 'OPQRST'), (36, 'UVWXY'), (36, 'vwxyz&'), (36, '1234567'), (30, 'ABCDEF'), (30, 'GHIJKLM'),
+               (30, 'abcdefghi'), (30, 'jklmnopq'), (18, 'NOPQRSTU'), (18, 'VWXYZÆ&'), (18, 'Œ ,.:;-!?’ rstuv'),
+               (18, 'wxyzæœ 12'), (18, '34567890£$')]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
