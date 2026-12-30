@@ -931,6 +931,15 @@ FACES = {
                (10, 'abcdefghijklmnopqrstuvwxyzﬁﬀﬂﬃﬄ 1234567890£$')],
         erase=[(4708, 1136, 4846, 1263), (3991, 2618, 4096, 2717), (3200, 3827, 3286, 3910), (2707, 5083, 2784, 5156)],
         more=True),           # its 10 point text, and Union Pearl, below
+    'LondonScript': dict(
+        page=169, scan='1959StephensonBlake_0174.jp2',
+        ink=0.6, slant=11.5,
+        # (its 24 and 14 point lines of ligatures, and 14 point, not read)
+        lines=[(48, 'ABCDEFGH'), (48, 'abcdefghijklm'), (36, 'IJKLMNOPQR'), (36, 'nopqrstuvwxyz&'),
+               (30, 'STUVWXYZ123456'), (30, 'abcdefghijklmnopqrstu'), (24, 'ABCDEFGHIJKLMNOP'), (24, None),
+               (18, 'QRSTUVWXYZ& 1234567890£$'), (18, 'abcdefghijklmnopqrstuvwxyz ,.:;-!?’“”'), (14, None),
+               (14, None)],
+        erase=[(3305, 6975, 3385, 7165)]),   # (a foundry mark, S.B.&Co., set sideways between & and 1)
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

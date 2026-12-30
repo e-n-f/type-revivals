@@ -96,6 +96,7 @@ no longer casts type.
 | SB Thorne Shaded | 48, 36 and 30 point, with 24 | 158 |
 | SB Dominus | 48, 36 and 30 point, with 24 to 12 | 159 |
 | SB Recherché | 24, 18, 12 and 10 point | 168 |
+| SB London Script | 48, 36, 30, 24 and 18 point | 169 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -370,6 +371,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Recherché**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBRecherche-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBRecherche-Regular.ttf)  
 ![SB Recherché](specimen/fonts/SBRecherche-Regular.png)
+
+**SB London Script**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBLondonScript-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBLondonScript-Regular.ttf)  
+![SB London Script](specimen/fonts/SBLondonScript-Regular.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -741,6 +745,8 @@ SB Dominus, a shaded roman, is drawn from page 159's 48, 36 and 30 point (one fo
 
 SB Recherché is drawn from page 168's 24, 18, 12 and 10 point. Its Q is shown only before u, its long tail running under the u; the u's are erased from the scan, and the gap after Q isn't used for spacing. PostScript and file names now drop accents (SBRecherche-Regular). , . : - ! are spaced alike on both sides.
 
+SB London Script, a brush script whose letters stand apart, is drawn from page 169's 48, 36, 30, 24 and 18 point, slanted 11.5 degrees. Its lines of ligatures (ch, ff, th, tt and others) and its 14 point are not read, and a foundry mark printed sideways on its 18 point line is erased. , . : - ! and the figures are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -852,6 +858,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Thorne Shaded | 81 | 11.7 units (half within 4.2) | 930 |
 | SB Dominus | 244 | 7.9 units (half within 4.5) | 631 |
 | SB Recherché | 278 | 9.8 units (half within 4.1) | 423 |
+| SB London Script | 144 | 11.3 units (half within 5.1) | 502 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
