@@ -35,6 +35,7 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0094.jp2` | 89 | Keyboard |
 | `1959StephensonBlake_0155.jp2` | 150 | Elongated Sans Serifs |
 | `1959StephensonBlake_0105.jp2` | 100 | Granby Light |
+| `1959StephensonBlake_0028.jp2` | 25 | Plantin |
 
 The pages are scanned at 1200 pixels to the inch, about 6100 × 9600. The scan's leaf is the catalogue's page plus
 3 for pages 3–55; leaves 59–61 are an inset (pages 56 and 56b); then the page plus 5 to about page 212, and plus

@@ -280,6 +280,14 @@ FACES = {
                  dict(x=(2970, 5620), top=7000,
                       lines=[(12, 'ABCDEFGHIJKLMNOPQR'), (12, 'STUVWXYZÆŒ& 12345£$'),
                              (12, 'abcdefghijklmnopqrstuvwxy')])]),
+    'Planting': dict(
+        page=25, scan='1959StephensonBlake_0028.jp2',
+        ink=0.6, oldstyle=True,
+        lines=[(18, 'ABCDEFGHIJKLMNOPQRST'), (18, 'abcdefghijklmnopqrstuvwxyzæœ'),
+               (14, 'UVWXYZÆŒ& ABCDEFGHIJKLMN'), (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ ?!'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ&'),
+               (12, '1234567890£$ ,.:;-?!’)]')],
+        more=True),           # 10 to 6 point, and its italic, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

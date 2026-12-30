@@ -34,6 +34,7 @@ no longer casts type.
 | SB Keyboard | 72 point, with 60, 48, 36, 30, 24 and 18 | 89 |
 | SB Elongated Sans Serifs | 48 point, with 36, 30, 24, 22, 20 and 18 | 150 |
 | SB Granby Light | 48 point, with 42, 36, 30, 18, 14, 12 and 10 | 100 |
+| SB Planting | 18 point, with 14 and 12 | 25 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -125,6 +126,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Granby Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyLight-Regular.ttf)  
 ![SB Granby Light](specimen/fonts/SBGranbyLight-Regular.png)
+
+**SB Planting**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBPlanting-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBPlanting-Regular.ttf)  
+![SB Planting](specimen/fonts/SBPlanting-Regular.png)
 
 <!-- /downloads -->
 
@@ -282,6 +286,11 @@ isn't read. Its smaller sizes are cut with heavier strokes (its stems are about 
 18 and 75 at 14 to 10), so a character from them is thinned to the 48 point's stems, punctuation by half as much
 (`MATCH_STEMS` in `build.py`). The page shows no ligatures. . : - ! are spaced alike on both sides.
 
+SB Planting, a revival of Stephenson Blake's Plantin under another name, is drawn from page 25's 18 point (A–T,
+a–z), then 14 and 12 point for the rest; its figures from 12 point. Its figures are old-style, kept at their printed
+heights (1 2 0 at the x-height, 3 4 5 7 9 hanging, 6 8 rising). ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced alike on
+both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -331,6 +340,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Keyboard | 230 | 4.9 units (half within 2.9) | 283 |
 | SB Elongated Sans Serifs | 169 | 7.9 units (half within 3.8) | 364 |
 | SB Granby Light | 286 | 9.1 units (half within 4.8) | 459 |
+| SB Planting | 180 | 6.8 units (half within 3.3) | 479 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
