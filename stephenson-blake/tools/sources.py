@@ -900,6 +900,14 @@ FACES = {
                (18, 'ABCDEFGHIJKLMNOP'), (18, 'QRSTUVWXYZ& 1234£'), (14, 'ABCDEFGHIJKLMNOPQRST'),
                (14, 'UVWXYZÆŒ& 123456789£'), (12, 'ABCDEFGHIJKLMNOPQRSTUVW'),
                (12, 'XYZÆŒ& 1234567890£$ ,.:;-!?’')]),
+    'ThorneShaded': dict(
+        page=158, scan='1959StephensonBlake_0163.jp2',
+        ink=0.6,
+        # (capitals, figures and points only; its 48, 36 and 30 point one alphabet between them, its 30 point capitals,
+        # 0.91 of the others' height, read as 27 point)
+        lines=[(48, 'ABCDE'), (48, 'FGHIJ'), (36, 'KLMNOPQ'), (36, 'RSTUVW'), (27, 'XYZ& 123456'),
+               (27, '7890£$ ,.:;-!?’'), (24, 'ABCDEFGHIJK'), (24, 'LMNOPQRSTUV'), (24, 'WXYZ& ,.:;-!?’'),
+               (24, '1234567890£$')]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
