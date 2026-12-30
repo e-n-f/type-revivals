@@ -389,6 +389,14 @@ FACES = {
                (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (14, 'abcdefghijklmnopqrstuvwxyz&'),
                (14, '1234567890£$ ,.:;-!?’([')],
         more=True),           # 12 and 8 point, in two columns, below
+    'ClearBoldItalic': dict(
+        page=55, scan='1959StephensonBlake_0058.jp2',
+        ink=0.6, kerned=True, slant=15.25,    # degrees: 14.75-15.5 on its lines
+        lines=[(48, 'ABCDabcde'), (42, 'EFGH fghijkl'), (36, 'IJKLM mnopqrs'), (30, 'NOPQRStuvwxyz&'),
+               (24, 'TUVWXYZabcdefghijk'), (18, 'ABCDEFGHIJKLMNOPRST'), (18, 'abcdefghijklmnopqrstuvwxyz&'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUV'), (14, 'WXYZ& 1234567890£$ ,.:;-!?’('),
+               (14, 'abcdefghijklmnopqrstuvwxyz')],
+        more=True),           # 12 and 8 point, in two columns, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
