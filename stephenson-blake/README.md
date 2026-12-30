@@ -15,6 +15,7 @@ no longer casts type.
 | SB Bodoni Italic | 24 point, with 18 and 12 | 21 |
 | SB Caslon Old Face | 14 point | 30 |
 | SB Caslon Old Face Italic | 14 point | 31 |
+| SB Modern No. 17 | 12 point | 10 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -49,6 +50,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Caslon Old Face Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCaslonOldFace-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCaslonOldFace-Italic.ttf)  
 ![SB Caslon Old Face Italic](specimen/fonts/SBCaslonOldFace-Italic.png)
+
+**SB Modern No. 17**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo17-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo17-Regular.ttf)  
+![SB Modern No. 17](specimen/fonts/SBModernNo17-Regular.png)
 
 <!-- /downloads -->
 
@@ -117,6 +121,9 @@ old-fashioned ff, set among the long s's ligatures, is the same sort as its ﬀ,
 reaches under the next letter: the swashes' sides are fitted to their own gaps, so that the swash R's tail is the R's
 and not the S's after it. The apostrophe, set once on the page (before a parenthesis), is spaced as the comma is.
 
+Modern No. 17 is a text face, shown at 12 point and smaller: SB Modern No. 17 is drawn from its 12 point
+alphabets, at about 200 pixels to the em.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -147,6 +154,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Bodoni Italic | 163 | 13.6 units (half within 4.6) | 497 |
 | SB Caslon Old Face | 81 | 1.8 units | 505 |
 | SB Caslon Old Face Italic | 100 | 2.0 units | 506 |
+| SB Modern No. 17 | 79 | 1.6 units | 505 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

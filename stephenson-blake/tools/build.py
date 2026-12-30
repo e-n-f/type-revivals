@@ -26,11 +26,11 @@ UPM = 1000
 VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'ThorowgoodItalic': '1.000', 'ModernNo20': '1.000',
             'ModernNo20Italic': '1.000', 'Bodoni': '1.000',
             'BodoniItalic': '1.000', 'CaslonOldFace': '1.000',
-            'CaslonOldFaceItalic': '1.000'}
+            'CaslonOldFaceItalic': '1.000', 'ModernNo17': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
-         'CaslonOldFaceItalic': 'Caslon Old Face'}
+         'CaslonOldFaceItalic': 'Caslon Old Face', 'ModernNo17': 'Modern No. 17'}
 STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic'}               # (Regular otherwise)
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
@@ -39,7 +39,7 @@ STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItal
 # Thorowgood's sizes differ more: its capitals 690-796 units high at 12-60 point, its 30 point O 703 units wide and
 # its 12 point 923; only 12 point shows every character.
 SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12, 'ModernNo20': 24, 'ModernNo20Italic': 18, 'Bodoni': 36, 'BodoniItalic': 24,
-        'CaslonOldFace': 14, 'CaslonOldFaceItalic': 14}
+        'CaslonOldFace': 14, 'CaslonOldFaceItalic': 14, 'ModernNo17': 12}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -55,7 +55,7 @@ PREFER = {'ModernNo20Italic': {'$': 10}}
 TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'Bodoni': ['1234567890'], 'BodoniItalic': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
-SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0}
+SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel

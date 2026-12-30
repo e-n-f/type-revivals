@@ -105,6 +105,12 @@ FACES = {
                (14, ' '.join(['ſ'] + [LONG[x] for x in ('ſb', 'ſh', 'ſt', 'ſi', 'ſk', 'ſl', 'ſſi', 'ſſl')]
                              + [LINING[d] for d in '1234567890']))],
         more=True),           # its SMALL CAPS line, 12 to 6 point, below
+    'ModernNo17': dict(
+        page=10, scan='1959StephensonBlake_0013.jp2',
+        ink=0.6,
+        lines=[(12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
+               (12, '1234567890£$ ,.:;-!?’)')],
+        more=True),           # its running text (with small capitals and italic), and 10 to 5 point, below
     'CaslonOldFaceItalic': dict(
         page=31, scan='1959StephensonBlake_0034.jp2',
         ink=0.7, kerned=True, oldstyle=True, slant=16.5,     # degrees: 16-17 on its capitals' lines
