@@ -15,4 +15,10 @@ FACES = {
                (30, 'OPQRSTUVWXY'), (30, 'vwxyzæœ ﬀﬂﬃﬄ' + CT),
                (24, 'ABCDEFGHIJKLMNO'), (24, 'PQRSTUVWXYZÆŒ&'), (24, 'abcdefghijklmnopqrstuvwxy'),
                (24, 'zæœﬁﬀﬂﬃﬄ' + CT), (24, '1234567890£$ ,.:;-!?’(')]),
+    'ThorowgoodRoman': dict(
+        page=86, scan='1959StephensonBlake_0091.jp2',
+        lines=[(60, 'AB abc'), (48, 'CDEdefgh'), (36, 'FGHIJKLM'), (36, 'ijklmnopqrs'), (30, 'NOPQRSTUVW'),
+               (30, 'tuvwxyzﬁﬀﬂﬃﬄ'), (18, 'XYZŒÆ&1234567890£'), (18, 'abcdefghijklmnopqrstu'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTU'), (12, 'VWXYZÆŒ&'), (12, 'abcdefghijklmnopqrstuvwxyzæœ'),
+               (12, 'ﬁﬀﬂﬃﬄ 1234567890£$ ,.:;-!?’([')]),
 }

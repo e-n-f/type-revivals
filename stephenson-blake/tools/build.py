@@ -23,13 +23,16 @@ ROOT = os.path.join(HERE, '..')
 BUILD = R.BUILD
 UPM = 1000
 # Each font's version (raised whenever the font changes)
-VERSIONS = {'BaskervilleOldFace': '1.000'}
-NAMES = {'BaskervilleOldFace': 'Baskerville Old Face'}
+VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000'}
+NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood'}
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
 # differently (Baskerville Old Face's capitals 750 units high on their body at 30-72 point, 679 at 24; its lower
 # case wider for its height), so one size is used throughout.
-SIZE = {'BaskervilleOldFace': 24}
-SIGMA = 2.5                          # smoothing of the traced ink, font units (about a pixel of the scan at 24 pt)
+# Thorowgood's sizes differ more: its capitals 690-796 units high at 12-60 point, its 30 point O 703 units wide and
+# its 12 point 923; only 12 point shows every character.
+SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12}
+# the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
+SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0}
 NAME = {S.CT: 'c_t', '’': 'quoteright', '£': 'sterling', '&': 'ampersand', '$': 'dollar', 'æ': 'ae', 'œ': 'oe',
         'Æ': 'AE', 'Œ': 'OE', 'ﬀ': 'f_f', 'ﬁ': 'f_i', 'ﬂ': 'f_l', 'ﬃ': 'f_f_i', 'ﬄ': 'f_f_l'}
 LIGATURE = {'ﬀ': 'ff', 'ﬁ': 'fi', 'ﬂ': 'fl', 'ﬃ': 'ffi', 'ﬄ': 'ffl', S.CT: 'ct'}
@@ -40,6 +43,10 @@ LEFT = {'stem': 'BDEFHIKLMNPRbhiklmnpruÆ', 'round': 'CGOQacdegoqœæŒ' + S.CT,
 RIGHT = {'stem': 'HIMNUadhilmnqu' + 'ﬁﬂﬃﬄ', 'round': 'BDOQPbop', 'diag': 'AKRVWXYkvwxy',
          'open': 'CEFLTZceæœÆŒrst', 'fig': '1234567890'}
 SYMMETRIC = set('AHIMNOTUVWXYovwx')
+
+
+def psname_of(face):
+    return 'SB' + NAMES[face].replace(' ', '') + '-Regular'
 
 
 def gname(ch):
@@ -61,9 +68,9 @@ def raster(o, paper, solid):
     return np.clip(big, 0, 1), -4 * k, (o['base'] - (o['y0'] - 4)) * k
 
 
-def outline(o, paper, solid):
+def outline(o, paper, solid, sigma):
     ink, left, top = raster(o, paper, solid)
-    segs = trace.trace(ink, SIGMA)
+    segs = trace.trace(ink, sigma)
     return [[(s[0],) + tuple((q[0] + left, q[1] + top) for q in s[1:]) for s in c] for c in segs]
 
 
@@ -131,7 +138,7 @@ def build(face):
     print(f'{face}: {len(occ)} prints at {size} point; paper {paper:.2f}, ink {solid:.2f}')
     glyphs, ink_w = {}, {}
     for o in occ:
-        c = outline(o, paper, solid)
+        c = outline(o, paper, solid, SIGMA[face])
         glyphs[gname(o['ch'])] = c
         ink_w[o['ch']] = (o['x1'] - o['x0']) * UPM / R.em_px(size)
     # levelled: each letter and figure onto its class's line (the prints sit a unit or two off)
@@ -145,16 +152,13 @@ def build(face):
         l, r = sb[ch]
         glyphs[n] = shift(glyphs[n], l - x0)
         adv[n] = int(round(l + ink_w[ch] + r))
-    # the closing parenthesis: the opening one turned (the book shows only the opening one)
-    if gname('(') in glyphs:
-        p = glyphs[gname('(')]; bx = bounds(p)
-        glyphs[gname(')')] = turned(p, adv[gname('(')] / 2, (bx[1] + bx[3]) / 2); adv[gname(')')] = adv[gname('(')]
-        chars[gname(')')] = ')'
-    # the opening single quote: the closing one turned
-    if gname('’') in glyphs:
-        q = glyphs[gname('’')]; bx = bounds(q)
-        glyphs['quoteleft'] = turned(q, adv[gname('’')] / 2, (bx[1] + bx[3]) / 2); adv['quoteleft'] = adv[gname('’')]
-        chars['quoteleft'] = '‘'
+    # the closing parenthesis and bracket: the opening ones turned (the book shows only those); the opening single
+    # quote: the closing one turned
+    for a, b in (('(', ')'), ('[', ']'), ('’', '‘')):
+        if gname(a) in glyphs:
+            p = glyphs[gname(a)]; bx = bounds(p)
+            glyphs[gname(b)] = turned(p, adv[gname(a)] / 2, (bx[1] + bx[3]) / 2); adv[gname(b)] = adv[gname(a)]
+            chars[gname(b)] = b
     glyphs['space'] = []; adv['space'] = 250                  # (a quarter of an em, a middling word space)
     glyphs['.notdef'] = [[('L', (100, 0), (100, 700)), ('L', (100, 700), (500, 700)), ('L', (500, 700), (500, 0)),
                           ('L', (500, 0), (100, 0))]]
@@ -176,7 +180,7 @@ feature dlig {{ {dlig} }} dlig;
 def font(face, otf=True, data=None):
     glyphs, adv, cmap, info = data or build(face)
     family = 'SB ' + NAMES[face]; style = 'Regular'; full = family
-    psname = 'SB' + face + '-' + style
+    psname = psname_of(face)
     VERSION = VERSIONS[face]
     order = ['.notdef', 'space'] + sorted(n for n in glyphs if n not in ('.notdef', 'space'))
     fb = FontBuilder(UPM, isTTF=not otf)

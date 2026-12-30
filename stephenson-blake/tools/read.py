@@ -82,13 +82,13 @@ def read_line(ink, a, b, size, text):
     keep = [i for i in range(1, n) if st[i, 4] >= speck and st[i, 0] >= LEFT]
     gs = groups_of(lab, st, keep)
     chars = [c for c in text if c != ' ']
-    # a sort printed in pieces (24 pt y's right arm, broken off): a small group joined to the neighbour it nearly
+    # a sort printed in pieces (Baskerville Old Face 24 pt y's right arm, Thorowgood 18 pt k's arm): a small group joined to the neighbour it nearly
     # touches, the nearest first
     area = lambda G: sum(st[i, 4] for i in G['ids'])
     while len(gs) > len(chars):
         med = np.median([area(G) for G in gs])
         pairs = [(gs[k + 1]['x0'] - gs[k]['x1'], k) for k in range(len(gs) - 1)
-                 if min(area(gs[k]), area(gs[k + 1])) < 0.3 * med]
+                 if min(area(gs[k]), area(gs[k + 1])) < 0.6 * med]
         if not pairs: break
         gap, k = min(pairs)
         if gap > 0.03 * E: break

@@ -10,7 +10,7 @@ import os, sys, pickle, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import read as R, sources as S
-from build import VERSIONS, NAMES, SIZE
+from build import VERSIONS, NAMES, SIZE, psname_of
 ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'specimen')
 LABEL = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -20,7 +20,7 @@ TEXT = ("Stephenson Blake's Caslon Letter Foundry, Sheffield, cast this face as 
 
 
 def fontpath(face):
-    return os.path.join(ROOT, 'fonts', 'otf', f'SB{face}-Regular.otf')
+    return os.path.join(ROOT, 'fonts', 'otf', psname_of(face) + '.otf')
 
 
 def compare(face):
@@ -53,7 +53,7 @@ def compare(face):
 
 def text(face):
     lab = ImageFont.truetype(LABEL, 22)
-    out = Image.new('L', (1800, 1100), 255); dr = ImageDraw.Draw(out); y = 20
+    out = Image.new('L', (1800, 2400), 255); dr = ImageDraw.Draw(out); y = 20
     for px in (72, 44, 28):
         F = ImageFont.truetype(fontpath(face), px, layout_engine=ImageFont.Layout.RAQM)
         dr.text((20, y), f'{px} px', font=lab, fill=120); y += 34

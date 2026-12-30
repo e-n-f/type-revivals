@@ -7,6 +7,7 @@ no longer casts type.
 | Font | Drawn from | Catalogue page |
 |---|---|---|
 | SB Baskerville Old Face | 24 point | 19 |
+| SB Thorowgood | 12 point | 86 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)). Each face's version is given in
@@ -17,6 +18,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Baskerville Old Face**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBaskervilleOldFace-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBaskervilleOldFace-Regular.ttf)  
 ![SB Baskerville Old Face](specimen/fonts/SBBaskervilleOldFace-Regular.png)
+
+**SB Thorowgood**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBThorowgood-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBThorowgood-Regular.ttf)  
+![SB Thorowgood](specimen/fonts/SBThorowgood-Regular.png)
 
 <!-- /downloads -->
 
@@ -32,28 +36,36 @@ body at 30–72 point and 679 at 24, and its large lower case is wider for its h
 of each letter would mix these, so each font is drawn from a single size, the largest that shows every character
 (24 point for Baskerville Old Face, at 1200 pixels to the inch about 400 pixels to the em).
 
-Characters the page doesn't show are made as a compositor would make them: the closing parenthesis is the opening
-one turned half round, and the opening quote the closing one. The c‑t ligature is in the private use area
-(U+E000) and in the `dlig` feature; ﬀ ﬁ ﬂ ﬃ ﬄ are in `liga`. Nothing else is added: there are no accented
-letters, and no `"`, `/`, `%`, `*`, `[` `]` or `@`.
+Thorowgood's sizes differ still more. Its capitals stand 690 to 796 units high on the body from size to size, and
+its 30 point O is 703 units wide where its 12 point O is 923. Only its 12 point lines show every character, so SB
+Thorowgood is drawn from them, at about 200 pixels to the em: coarser than Baskerville Old Face, but enough
+for a fat face's heavy strokes.
+
+Characters the page doesn't show are made as a compositor would make them: the closing parenthesis and bracket
+are the opening ones turned half round, and the opening quote the closing one. Baskerville Old Face's c‑t ligature is in the private use
+area (U+E000) and in the `dlig` feature; ﬀ ﬁ ﬂ ﬃ ﬄ are in `liga`. Nothing else is added: there are no accented
+letters, and no `"`, `/`, `%`, `*` or `@` (nor brackets in Baskerville Old Face, whose page has none).
 
 ## Size and spacing
 
 The em is the body: 1000 units are the type's point size in the American point (0.013837 inch) that British
 founders also cast to. The ascent and descent together are the body, so the fonts set solid, as the catalogue's
-lines are.
+lines are. The word space is a quarter em.
 
 The side bearings are measured from the page. The specimen lines are set solid, sort against sort, so each gap
-between two letters is the first's right side bearing plus the second's left. With 78 such gaps for 84 characters
-the bearings are found by least squares, held towards their neighbours' by a weak tie (sides alike in shape, such
-as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on one width, 505 units, as they
-are cast). The gaps are fitted to 1.7 units rms. The word space is a quarter em.
+between two letters is the first's right side bearing plus the second's left. With these gaps the bearings are found by least squares, held towards their neighbours' by a weak tie (sides alike in shape, such
+as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on one width, as they are cast).
+
+| Font | Gaps | Fitted to, rms | Figures' width |
+|---|---|---|---|
+| SB Baskerville Old Face | 78 | 1.7 units | 505 |
+| SB Thorowgood | 78 | 2.3 units | 831 |
 
 ## Method
 
 - [`tools/sources.py`](tools/sources.py): each face's page, and the text of each of its lines.
 - [`tools/read.py`](tools/read.py) finds the lines of type on the page, cuts each into its characters (joining
-  a letter's dot or a print broken in pieces, cutting sorts that touch, such as the ligatures' shared
+  a letter's dot or a print broken in pieces (Baskerville's 24 point y, Thorowgood's 18 point k), cutting sorts that touch, such as the ligatures' shared
   crossbars) and matches them to the line's text, and fits each line's baseline through the flat-footed letters.
   `build/read-<Face>.png` shows the reading.
 - [`tools/build.py`](tools/build.py) traces each character's print at the chosen size, sets the letters and
