@@ -467,6 +467,21 @@ FACES = {
                       lines=[(12, 'ABCDEFGHIJKLMNOPQ'), (12, 'RSTUVWXYZ& 123456£'),
                              (12, 'abcdefghijklmnopqrstuvwxy'), (8, 'ABCDEFGHIJKLMNOPQRSTUVW'),
                              (8, 'XYZÆŒ& 1234567890£$ ,::;-!? ’ ‘ ‘ ’ ’ (')])]),
+    'GranbyLightCondensed': dict(
+        page=99, scan='1959StephensonBlake_0104.jp2',
+        ink=0.6,
+        # (its 24 point Small Face, the smaller face on the same body, not read)
+        lines=[(48, 'ABCDEF abcdefghi'), (36, 'GHIJKLMNO jklmnopqrs'), (30, 'PQRSTUVWXYZÆŒ& :;!? $'),
+               (30, 'tuvwxyzæœ 1234567890£'), (24, 'ABCDEFGHIJKLMNOPQRSTUVWXY'),
+               (24, 'abcdefghijklmnopqrstuvwxyzæœ :!?'), (24, None), (24, None),
+               (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’'), (18, 'abcdefghijklmnopqrstuvwxyzæœ1234567890£$ ([')],
+        more=True,            # its 14 to 8 point, in two columns, below
+        columns=[dict(x=(300, 3250), top=7100,
+                      lines=[(14, 'ABCDEFGHIJKLMNOPQRSTUVW'), (14, 'XYZÆŒ&1234567890£$,.:;-!?'),
+                             (14, 'abcdefghijklmnopqrstuvwxyzæœ’')]),
+                 dict(x=(3250, 5800), top=7100,
+                      lines=[(12, 'ABCDEFGHIJKLMNOPQRSTUVWX'), (12, 'YZÆŒ& 1234567890£$ ,.:;-!?’'),
+                             (12, 'abcdefghijklmnopqrstuvwxyzæœ')])]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
