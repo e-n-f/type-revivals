@@ -62,7 +62,10 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
     'VeronaBold': '1.000',
     'VeronaBoldItalic': '1.000',
     'VibiaTitling': '1.000',
-    'GranbyLightItalic': '1.000'}
+    'GranbyLightItalic': '1.000',
+    'GranbyLightCondensed': '1.000',
+    'GranbyItalic': '1.000',
+    'Granby': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
@@ -102,7 +105,10 @@ NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thoro
     'VeronaBold': 'Verona',
     'VeronaBoldItalic': 'Verona',
     'VibiaTitling': 'Vibia Titling',
-    'GranbyLightItalic': 'Granby Light'}
+    'GranbyLightItalic': 'Granby Light',
+    'GranbyLightCondensed': 'Granby Light Condensed',
+    'GranbyItalic': 'Granby',
+    'Granby': 'Granby'}
 STYLE = {'VeronaBoldItalic': 'Bold Italic', 'VeronaBold': 'Bold', 'ClearBoldItalic': 'Bold Italic', 'ClearBold': 'Bold', 'CheltenhamBoldItalic': 'Bold Italic', 'CheltenhamBold': 'Bold', 'TimeBold': 'Bold', 'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
          'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic',
     'OldStyleNo2Italic': 'Italic',
@@ -111,7 +117,8 @@ STYLE = {'VeronaBoldItalic': 'Bold Italic', 'VeronaBold': 'Bold', 'ClearBoldItal
     'WinchesterMediumItalic': 'Italic',
     'VibiaItalic': 'Italic',
     'VeronaItalic': 'Italic',
-    'GranbyLightItalic': 'Italic'}               # (Regular otherwise)
+    'GranbyLightItalic': 'Italic',
+    'GranbyItalic': 'Italic'}               # (Regular otherwise)
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
 # differently (Baskerville Old Face's capitals 750 units high on their body at 30-72 point, 679 at 24; its lower
 # case wider for its height), so one size is used throughout.
@@ -152,7 +159,10 @@ SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12,
     'VeronaBold': 48,
     'VeronaBoldItalic': 24,
     'VibiaTitling': 48,
-    'GranbyLightItalic': 48}
+    'GranbyLightItalic': 48,
+    'GranbyLightCondensed': 48,
+    'GranbyItalic': 48,
+    'Granby': 30}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -195,13 +205,22 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
     'VeronaBold': [48, 42, 36, 30, 24, 18, 14, 12],
     'VeronaBoldItalic': [24, 18, 14, 12],
     'VibiaTitling': [48, 42, 36, 30, 24, 18],
-    'GranbyLightItalic': [48, 42, 36, 30, 18, 14, 12, 10, 8]}
+    'GranbyLightItalic': [48, 42, 36, 30, 18, 14, 12, 10, 8],
+    'GranbyLightCondensed': [48, 36, 30, 24, 18, 14, 12],
+    'GranbyItalic': [48, 42, 36, 30, 18, 14, 12, 10, 8],
+    'Granby': [30, 24, 18, 14, 12]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 # (Consort Bold Condensed's 30 point f overhangs the g after it, unlike its smaller sizes' f, whose spacing is fitted)
-PREFER = {'Vibia': {c: 14 for c in '123'}, 'TimeBold': {'f': 24}, 'ConsortBoldCondensed': {'f': 18}, 'ModernNo20Italic': {'$': 10}}
+# Characters whose print at the size drawn from has lost a hairline in tracing, from another size, which may be one
+# not otherwise drawn from: Baskerville Old Face's D (the joint of its top) and y (its arms' joint), Modern No. 20
+# Italic's T, Old Style No. 2 Italic's E and G, Thorowgood Italic's x (its lower right hairline)
+PREFER = {'Vibia': {c: 14 for c in '123'}, 'TimeBold': {'f': 24}, 'ConsortBoldCondensed': {'f': 18},
+          'ModernNo20Italic': {'$': 10, 'T': 24}, 'BaskervilleOldFace': {'D': 60, 'y': 30},
+          'OldStyleNo2Italic': {'E': 18, 'G': 14}, 'ThorowgoodItalic': {'x': 30}}
 # a character taken from a given line (counted from 0) instead: Modern No. 17 Italic's alphabet sets u against the
 # v, which takes the end of its last stroke, and b against the a, which leaves a sliver on it; its text shows both clear
+ALIGN_TOP = {'Cheltenham': {'j': 'i'}}
 PREFER_LINE = {'ModernNo17Italic': {'u': 5, 'b': 7}}
 # characters to be drawn from one size together: the first of SOURCES that shows them all (Modern No. 20's 30 point
 # has only the figures 1 to 6)
@@ -241,7 +260,10 @@ TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'B
     'VeronaBold': ['1234567890'],
     'VeronaBoldItalic': ['1234567890'],
     'VibiaTitling': ['1234567890'],
-    'GranbyLightItalic': ['1234567890']}
+    'GranbyLightItalic': ['1234567890'],
+    'GranbyLightCondensed': ['1234567890'],
+    'GranbyItalic': ['1234567890'],
+    'Granby': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18,
     'OldStyleNo2': 18,
     'OldStyleNo2Italic': 18,
@@ -276,7 +298,10 @@ BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 
     'VeronaBold': 18,
     'VeronaBoldItalic': 18,
     'VibiaTitling': 18,
-    'GranbyLightItalic': 18}
+    'GranbyLightItalic': 18,
+    'GranbyLightCondensed': 18,
+    'GranbyItalic': 18,
+    'Granby': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
 SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
     'OldStyleNo2': 2.5,
@@ -312,10 +337,17 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
     'VeronaBold': 2.5,
     'VeronaBoldItalic': 2.5,
     'VibiaTitling': 2.5,
-    'GranbyLightItalic': 2.5}
+    'GranbyLightItalic': 2.5,
+    'GranbyLightCondensed': 2.5,
+    'GranbyItalic': 2.5,
+    'Granby': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
+# single characters whose one print has a hairline too faint to trace whole, raised further (Caslon Old Face's B
+# and its italic's o and z, Modern No. 17's Z: the page shows them only once)
+CHAR_GAMMA = {'CaslonOldFace': {'B': 0.6}, 'CaslonOldFaceItalic': {'o': 0.6, 'z': 0.6}, 'ModernNo17': {'Z': 0.45},
+              'BaskervilleOldFace': {'y': 0.6}}
 GAMMA = {'ThorowgoodItalic': 0.5, 'ModernNo20': 0.7, 'ModernNo20Italic': 0.85}
 # faces whose prints' grown edges stop short of a neighbour's ink: Thorowgood Italic's serif tips and balls come
 # within 3 px of the next letter's
@@ -380,7 +412,10 @@ SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'Cheltenham
     'VeronaBold': '.:-!',
     'VeronaBoldItalic': '.:-!',
     'VibiaTitling': '.:-!',
-    'GranbyLightItalic': ':-!'}
+    'GranbyLightItalic': ':-!',
+    'GranbyLightCondensed': '.:-!',
+    'GranbyItalic': '.:-!',
+    'Granby': ',.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CaslonOldFaceItalic': {'’': ','},
@@ -425,7 +460,7 @@ def ink_of(o, paper, solid, face):
     if face in APART:
         other = (o['gray'] < S.FACES[face].get('ink', 0.5)) & ~o['mask']
         m &= ~cv2.dilate(other.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
-    a = np.clip((paper - o['gray']) / (paper - solid), 0, 1) ** GAMMA.get(face, 1.0) * m
+    a = np.clip((paper - o['gray']) / (paper - solid), 0, 1) ** CHAR_GAMMA.get(face, {}).get(o['ch'], GAMMA.get(face, 1.0)) * m
     return a
 
 
@@ -447,7 +482,7 @@ def raster(o, paper, solid, face, sc=(1.0, 1.0), thin=0.0):
 # the size whose gaps the bearings are fitted to, where not the size drawn from: Clear Bold's 48 point is set
 # tighter than every size below it (each of them tracked some 20 units looser), too tight for text
 TRACK_FROM = {'ClearBold': 18, 'ClearBoldItalic': 18, 'VeronaBold': 24}
-MATCH_STEMS = {'GranbyLightItalic', 'VibiaTitling', 'VibiaItalic', 'Vibia', 'GranbyLight'}
+MATCH_STEMS = {'Granby', 'GranbyItalic', 'GranbyLightCondensed', 'GranbyLightItalic', 'VibiaTitling', 'VibiaItalic', 'Vibia', 'GranbyLight'}
 STEMMED = 'bdhklmnprBDEFHIKLNPR'
 
 
@@ -456,7 +491,7 @@ def stems(occ, sc):
     out = {}
     for o in occ:
         if o['ch'] not in STEMMED or o['size'] not in sc: continue
-        xs = np.flatnonzero(o['mask'][int(round(0.3 * (o['base'] - o['y0'])))])
+        xs = np.flatnonzero(o['mask'][int(round(0.7 * (o['base'] - o['y0'])))])   # (row 0 the print's top)
         if not len(xs): continue
         run = 1
         while run < len(xs) and xs[run] == xs[0] + run: run += 1
@@ -609,6 +644,16 @@ def build(face):
         for o in occ:
             if o['ch'] in group and o['size'] == s_: pick[o['ch']] = o
     for ch, s_ in PREFER.get(face, {}).items():
+        if s_ not in srcs:
+            # a size not drawn from otherwise: scaled to the first size over the characters both show
+            if s_ not in sc:
+                k = lambda z: UPM / R.em_px(z)
+                ext = lambda z: {o['ch']: ((o['x1'] - o['x0']) * k(z), (o['y1'] - o['y0']) * k(z))
+                                 for o in data['occ'] if o['size'] == z}
+                a_, b_ = ext(srcs[0]), ext(s_); sh = [c for c in a_ if c in b_]
+                sc[s_] = tuple(float(np.median([a_[c][i] / b_[c][i] for c in sh])) * sc[srcs[0]][i] for i in (0, 1))
+            pick[ch] = next(o for o in data['occ'] if o['ch'] == ch and o['size'] == s_)
+            continue
         pick[ch] = next(o for o in occ if o['ch'] == ch and o['size'] == s_)
     for ch, li in PREFER_LINE.get(face, {}).items():
         pick[ch] = next(o for o in occ if o['ch'] == ch and o['line'] == li)
@@ -688,6 +733,11 @@ def build(face):
         if left and right:
             glyphs[gname('‘')] = left; chars[gname('‘')] = '‘'
             adv[gname('‘')] = int(round(adv[q] - (bounds(right)[0] - bounds(left)[0])))
+    # a character raised or lowered to set its top level with another's: Cheltenham's j, cast to print a little
+    # lower than its i at every size (by 0.06 em at 30 point)
+    for a, b in ALIGN_TOP.get(face, {}).items():
+        if gname(a) in glyphs and gname(b) in glyphs:
+            glyphs[gname(a)] = shift(glyphs[gname(a)], 0, bounds(glyphs[gname(b)])[3] - bounds(glyphs[gname(a)])[3])
     # Granby Light Italic's page shows its quotes only singly, and no full stop: each double quote two of the single,
     # set apart as the page's closing pair, and the full stop the colon's lower dot, on the colon's body
     for one, two in (('‘', '“'), ('’', '”')):

@@ -467,6 +467,13 @@ The page's 14 to 8 point stand in two columns, which now lean with an italic pag
 shown only at 8 point, with no full stop and its double quotes as pairs of singles: its full stop is the colon's
 lower dot, and each double quote two singles. : - ! are spaced alike on both sides.
 
+Where a character's print at the size drawn from lost a hairline in tracing, it is drawn from another size, scaled
+to the first over the characters both show: Baskerville Old Face's D (from 60 point) and y (30 point), Modern No. 20
+Italic's T (24 point), Old Style No. 2 Italic's E (18 point) and G (14 point), and Thorowgood Italic's x (30 point).
+Where the page shows a character only once, its faint hairlines are raised instead: Caslon Old Face's B, its italic's o
+and z, and Modern No. 17's Z. Cheltenham's j, cast to print a little lower than its i at every size, is set level
+with it. A face whose page shows only a closing quote has double quotes of two of it, set apart as Caslon's are.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -536,7 +543,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Verona Bold | 261 | 8.8 units (half within 4.4) | 583 |
 | SB Verona Bold Italic | 209 | 16.5 units (half within 5.5) | 589 |
 | SB Vibia Titling | 106 | 10.3 units (half within 3.6) | 653 |
-| SB Granby Light Italic | 316 | 10.8 units (half within 5.1) | 456 |
+| SB Granby Light Italic | 316 | 10.8 units (half within 5.2) | 456 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
