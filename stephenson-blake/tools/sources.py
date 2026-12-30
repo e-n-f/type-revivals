@@ -602,6 +602,17 @@ FACES = {
                (10, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’ ( [')],
         touching=(4,), part=True,
         more=True),           # its 10 point lower case and text, and 8 and 6 point in two columns, below
+    'GrotesqueNo6': dict(
+        page=118, scan='1959StephensonBlake_0123.jp2',
+        ink=0.6,
+        # (its 12 and 10 point text not read)
+        lines=[(36, 'ABCDEFGHIJKL'), (36, 'abcdefghijklmn'), (30, 'MNOPQRSTUVWX'), (30, 'opqrstuvwxyzæœﬁ'),
+               (24, 'XYZÆŒ&1234567890£'), (24, 'abcdefghijklmnopqrstuv'), (18, 'ABCDEFGHIJKLMNOPQRSTU'),
+               (18, 'abcdefghijklmnopqrstuvwxyz'), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 4'), (12, None),
+               (10, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’ [ ('),
+               (10, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 567890£$')],
+        more=True),           # its 10 point text, and 8 and 6 point in two columns, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
