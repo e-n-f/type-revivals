@@ -248,6 +248,14 @@ FACES = {
                (24, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;!?'), (24, 'abcdefghijklmnopqrstuvwxyzæœ 123456789£'),
                (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’(['), (18, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
         more=True),           # 14 point and smaller, below
+    'Keyboard': dict(
+        page=89, scan='1959StephensonBlake_0094.jp2',
+        ink=0.6,
+        lines=[(72, 'ABCDEFabcdefg'), (60, 'GHIJKLM hijklmn'), (48, 'NOPQRSTUV opqrstuvw'),
+               (36, 'WXYZÆŒ& xyzæœ12345678£'), (30, 'ABCDEFGHIJKLMN abcdefghijklmno'),
+               (24, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;!?'), (24, 'abcdefghijklmnopqrstuvwxyzæœ 123456789£'),
+               (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!?’(['), (18, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
+        more=True),           # 14 point and smaller, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
