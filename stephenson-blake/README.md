@@ -71,6 +71,7 @@ no longer casts type.
 | SB Condensed Sans Serifs No. 10 | 42 point, with 30, 24, 18, 14 and 12 | 120 |
 | SB Condensed Sans Serifs Italic | 36 point, with 24, 18, 12 and 10 | 121 |
 | SB Condensed Sans Serifs No. 7 | 30 point, with 24, 18, 14 and 12 | 123 |
+| SB Condensed Sans Serifs No. 12 | 30 point Large Face, with 24, 18 and 14 | 125 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -270,6 +271,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Condensed Sans Serifs No. 7**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo7-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo7-Regular.ttf)  
 ![SB Condensed Sans Serifs No. 7](specimen/fonts/SBCondensedSansSerifsNo7-Regular.png)
+
+**SB Condensed Sans Serifs No. 12**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo12-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo12-Regular.ttf)  
+![SB Condensed Sans Serifs No. 12](specimen/fonts/SBCondensedSansSerifsNo12-Regular.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -591,6 +595,8 @@ SB Condensed Sans Serifs Italic is drawn from page 121's 36 point (A–M, a–p)
 
 SB Condensed Sans Serifs No. 7 is drawn from page 123's 30 point (A–Z, a–z), then 24, 18, 14 and 12 point for the rest; its 94 to 36 point, on page 122, are not read. Its 14 and 12 point capitals reach into the lower case below, and the two lines are parted. It has the ligatures fi ff fl ffi ffl. , . : - ! are spaced alike on both sides.
 
+SB Condensed Sans Serifs No. 12 is drawn from page 125's 30 point Large Face (A–Y, a–z), then 24, 18 and 14 point for the rest; its 60 to 36 point, on page 124, and its 30 point Small Face are not read. Its 14 point capitals reach into the lower case below, and the two lines are parted. It has the ligatures fi ff fl ffi ffl. , . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -677,6 +683,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Condensed Sans Serifs No. 10 | 388 | 15.8 units (half within 5.2) | 471 |
 | SB Condensed Sans Serifs Italic | 287 | 14.6 units (half within 6.1) | 481 |
 | SB Condensed Sans Serifs No. 7 | 343 | 8.7 units (half within 4.4) | 367 |
+| SB Condensed Sans Serifs No. 12 | 262 | 6.3 units (half within 4.3) | 348 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
