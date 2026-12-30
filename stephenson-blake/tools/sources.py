@@ -844,6 +844,13 @@ FACES = {
                (24, 'ÆŒ& 1234567890£$ ,.:;-!?’ ( ['), (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'),
                (18, '1234567890£$ ,.:;-!?’( ABCDEFGHIJKLM')],
         more=True),           # 14 to 8 point, in two columns, below
+    'Echo': dict(
+        page=151, scan='1959StephensonBlake_0156.jp2',
+        ink=0.6,
+        # (capitals, figures and punctuation only, its 84 to 60 point one alphabet between them; an outline letter with
+        # its shadow)
+        lines=[(84, 'ABCDE'), (72, 'FGHIJKL'), (60, 'MNOPQRS'), (60, 'TUVWXYZ'), (48, 'ABCDEFGŒÆ'),
+               (48, '&£$,.:;!?-‘’('), (48, '1234567890')]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
