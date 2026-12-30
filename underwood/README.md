@@ -274,17 +274,20 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
    above or below a letter or figure is taken for a mark on the page and left out. Monza Script and Oxford Script,
    with no flat feet or tops to go by, aren't levelled.
 4. **The AVS faces** (`avs.py`). Their characters aren't in cells, so each line is cut into characters instead:
-   its pieces of ink, those that overlap sideways taken together (an i and its dot), matched to the line's text in
-   order. Where characters touch (two italic capitals), a group is cut in two at its thinnest column; where a sign
-   is in pieces, two groups are joined; a speck of the page is passed over, whichever reading's widths best fit the
-   characters' expected ones. The widths come from the distances between neighbours in a word: the centres of two
+   its pieces of ink, those that overlap sideways taken together (a dot with the stem nearest it), matched to the
+   line's text in order. Where characters touch (two italic capitals), a group is cut in two at its thinnest
+   column; where a sign is in pieces (an asterisk's arms), two or three groups are joined; a speck of the page is
+   passed over, whichever reading's ink widths best fit the characters' expected ones. A sign's ink is matched to
+   its own width, not its slug's (a full stop's ink is 1 unit of its 4), or a line of signs is read a character
+   out of step. The widths come from the distances between neighbours in a word: the centres of two
    neighbours' ink are  (w_a + w_b) / 2 + d_b − d_a  apart, w a character's width and d the offset of its ink in
    its slug. All six faces' pairs, about 1300, are fitted together, in units of each face's unit in pixels (14.94–
    15.01 px at 600 dpi: 1/40 inch). Every width comes out near 2, 4, 6 or 8 units, and fits better taken as one of
    those (0.15 unit rms) than as any whole number. The figures are made one width (4). Each face's letters are then
    tried 2 units narrower and wider against its own pairs: only Kent's and Windsor's I, a bare stroke, comes out
    2. The gaps between the paragraph's words then measure 4.0 ± 0.2 units (8 after a full stop, typed with two
-   spaces): the space is 4. Each print's slug is placed from its word's start, and the build averages a print's
+   spaces): the space is 4. Each print's slug is placed from its word's start (or from where a half-space was
+   typed within it: two of the sign lines have one), and the build averages a print's
    place in its slug as it does a fixed-pitch print's in its cell.
 
 The catalogue shows each face once, so the capitals but those of the paragraph, the figures and the signs have

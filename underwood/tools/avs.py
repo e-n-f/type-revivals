@@ -33,12 +33,30 @@ def characters(L, ink, lab):
     def f(i):
         while par[i] != i: par[i] = par[par[i]]; i = par[i]
         return i
+    def ov(a, b): return min(a['x'] + a['w'], b['x'] + b['w']) - max(a['x'], b['x'])
+    # A small piece, a dot, joins only the one large piece nearest it: Baudin's italic i's dot is over the j's
+    # box more than its own stem's, and went with the j
+    # (a dot: small and round, not a rule, as of Raphael's +-, long and thin)
+    small = [c['a'] < 0.3 * np.median([d['a'] for d in cs]) and max(c['w'], c['h']) < 2.5 * min(c['w'], c['h'])
+             for c in cs] if cs else []
+    def pts(c):
+        ys, xs = np.nonzero(lab[c['y']:c['y'] + c['h'], c['x']:c['x'] + c['w']] == c['id'])
+        return np.stack([ys + c['y'], xs + c['x']], 1).astype(float)
+    def gap(a, b):           # (the least distance between their ink)
+        pa, pb = pts(a), pts(b)
+        return float(np.sqrt(((pa[:, None, :] - pb[None, :, :]) ** 2).sum(-1)).min())
     for i in range(len(cs)):
+        if small[i]:
+            # (the nearest of those it overlaps by a quarter of the narrower: an italic stem's top leans right,
+            # under its dot, more than the stem's box shows)
+            best = [(gap(cs[i], cs[j]), j) for j in range(len(cs))
+                    if j != i and not small[j] and ov(cs[i], cs[j]) > 0.25 * min(cs[i]['w'], cs[j]['w'])]
+            if best: par[f(i)] = f(min(best)[1]); continue
         for j in range(i + 1, len(cs)):
-            a, b = cs[i], cs[j]
-            if b['x'] > a['x'] + a['w']: continue
-            ov = min(a['x'] + a['w'], b['x'] + b['w']) - max(a['x'], b['x'])
-            if ov > 0.34 * min(a['w'], b['w']): par[f(i)] = f(j)
+            if small[i] != small[j] and (small[j] and any(
+                    not small[k] and ov(cs[j], cs[k]) > 0.25 * min(cs[j]['w'], cs[k]['w']) for k in range(len(cs)))):
+                continue          # (j, small, goes with its own large piece)
+            if ov(cs[i], cs[j]) > 0.34 * min(cs[i]['w'], cs[j]['w']): par[f(i)] = f(j)
     groups = {}
     for i, c in enumerate(cs): groups.setdefault(f(i), []).append(c)
     out = []
@@ -62,12 +80,20 @@ for _c in 'LRX¢': ROUGH[_c] = 5
 for _c in 'BCDEFHKNOPSTUVYZmw': ROUGH[_c] = 6
 for _c in 'AGMQW': ROUGH[_c] = 7
 ROUGH['@'] = 8; ROUGH['!'] = ROUGH[';'] = 3
+# The signs' ink, in units: much narrower than their slugs, unlike a letter's (a full stop's ink is 1 unit of its 4).
+# Matched by their slugs' widths, a line of signs is read out of step: @ and # taken together as the @, and
+# every sign after it as its neighbour's
+# (each the median of the faces whose sign lines read right first: Kent, Pintori, Raphael)
+INK = {'±': 3.5, '@': 4.4, '#': 3.3, '$': 3.5, '%': 3.5, '¢': 3.0, '&': 4.3, '*': 2.9, '(': 1.4, ')': 1.4,
+       '_': 4.3, '+': 3.5, '°': 1.9, '"': 2.3, ':': 1.1, '?': 2.7, '.': 1.1, ',': 1.1, '-': 2.9, '=': 3.7,
+       '!': 1.1, "'": 0.9, ';': 1.1, '/': 3.5}
 WIDTHS = (2, 4, 6, 8)                               # the machine's widths, in units
 UNIT = 15.0                                         # px at 600 dpi
 
 
 def expect(ch):
     """a character's expected ink width, px"""
+    if ch in INK: return INK[ch] * UNIT
     return max(6.0, (ROUGH.get(ch, 4) - 0.9) * UNIT)
 
 
@@ -80,14 +106,46 @@ def merge(a, b):
                 a=a['a'] + b['a'])
 
 
-def split(g, frac, ink):
-    """a group of two touching characters cut at its thinnest column near frac of its width"""
+def split(g, e1, e2, ink):
+    """a group of two touching characters, e1 and e2 px wide as expected, cut at its thinnest column near where
+    those widths put the cut.  Where the thinnest columns run on, a bridge (the crossbar of Baudin's +-, run on to
+    its @), the bridge goes with the character it continues"""
     cols = g['m'].sum(0).astype(float)
-    c0 = int(round(frac * g['w'])); lo, hi = max(1, c0 - g['w'] // 6), min(g['w'] - 1, c0 + g['w'] // 6)
+    c0 = int(round(e1 / (e1 + e2) * g['w'])); lo, hi = max(1, c0 - g['w'] // 6), min(g['w'] - 1, c0 + g['w'] // 6)
     cut = lo + int(np.argmin(cols[lo:hi])) if hi > lo else c0
-    out = []
+    thin = cols[cut] + 1
+    a = cut
+    while a - 1 >= 1 and cols[a - 1] <= thin: a -= 1
+    b = cut
+    while b + 1 <= g['w'] - 1 and cols[b + 1] <= thin: b += 1
+    # (the bridge goes with the side it continues: a stroke there in the same rows, as the +-'s crossbar; on the
+    # other it meets a taller stroke, the @'s bowl)
+    rows = g['m'][:, a:b + 1].any(1)
+    def cont(c):
+        if c < 0 or c >= g['w']: return 0.0
+        col = g['m'][:, c]
+        return (rows & col).sum() / max(1, col.sum())
+    if a < b and (a > 1 or b < g['w'] - 2): cut = b + 1 if cont(a - 1) >= cont(b + 1) else a
+    halves = []
     for a, b in ((0, cut), (cut, g['w'])):
-        m = np.zeros_like(g['m']); m[:, a:b] = g['m'][:, a:b]
+        m = np.zeros_like(g['m']); m[:, a:b] = g['m'][:, a:b]; halves.append(m)
+    # a piece apart from the rest, a dot, goes whole to the half whose other ink is nearer it, whichever side of
+    # the cut it lies: Baudin's i, its stem run into the j's tail, has its dot right of the cut, over the j
+    n, lab, st, _ = cv2.connectedComponentsWithStats(g['m'].astype(np.uint8), connectivity=8)
+    if n > 2:
+        big = int(np.argmax(st[1:, cv2.CC_STAT_AREA])) + 1
+        w, h = st[:, cv2.CC_STAT_WIDTH], st[:, cv2.CC_STAT_HEIGHT]
+        small = [k for k in range(1, n) if k != big and st[k, cv2.CC_STAT_AREA] < 0.25 * st[big, cv2.CC_STAT_AREA]
+                 and max(w[k], h[k]) < 2.5 * min(w[k], h[k])]       # (round: not Raphael's +-'s rule)
+        rest = [h & ~np.isin(lab, small) for h in halves]
+        if all(r.any() for r in rest):
+            dist = [cv2.distanceTransform((~r).astype(np.uint8), cv2.DIST_L2, 3) for r in rest]
+            for k in small:
+                piece = lab == k
+                near = int(np.argmin([d[piece].min() for d in dist]))
+                for i, h in enumerate(halves): halves[i] = (h & ~piece) | (piece if i == near else False)
+    out = []
+    for m in halves:
         ys, xs = np.nonzero(m)
         if not len(xs): return None
         y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
@@ -99,12 +157,17 @@ def split(g, frac, ink):
 
 def matched(chars, want, ink):
     """the line's groups made one per character of want: a group may be two touching characters (cut apart),
-    or two groups one character (a sign in pieces), and a small group may be a speck of the page; the least costly such reading, by how far each width is from
+    or two or three groups one character (a sign in pieces), and a small group may be a speck of the page; the least costly such reading, by how far each width is from
     its character's expected one.  None if nothing fits"""
     n, m = len(chars), len(want)
     INF = 1e9; C = np.full((n + 1, m + 1), INF); B = {}; C[0, 0] = 0
     typical = float(np.median([g['a'] for g in chars])) if chars else 0.0
-    def c1(w, ch): e = expect(ch); return abs(w - e) / e
+    # (a width's error weighs K times a cut or a join: else a line of signs of like widths is read a
+    # character out of step, at small cost each, rather than with the one cut two touching signs need)
+    # (and as a fraction of at least 2 units: a narrow sign's few pixels more, an italic parenthesis's, are
+    # no great error)
+    K = 4.0
+    def c1(w, ch): e = expect(ch); return K * abs(w - e) / max(e, 2 * UNIT)
     def cost1(g, ch):     # (a speck isn't a letter or figure)
         return c1(g['w'], ch) + (2.0 if g['a'] < 0.12 * typical and ch.isalnum() else 0.0)
     for i in range(n + 1):
@@ -115,16 +178,20 @@ def matched(chars, want, ink):
                 v = c + cost1(chars[i], want[j])
                 if v < C[i + 1, j + 1]: C[i + 1, j + 1] = v; B[(i + 1, j + 1)] = (1, 1)
             if i < n:                                               # a speck of the page, passed over
-                v = c + (0.3 if chars[i]['a'] < 0.12 * typical else 5.0)
+                v = c + (0.3 if chars[i]['a'] < 0.12 * typical else 10.0)
                 if v < C[i + 1, j]: C[i + 1, j] = v; B[(i + 1, j)] = (1, 0)
             if i < n and j + 1 < m:                                 # a group of two characters
                 e = expect(want[j]) + expect(want[j + 1])
-                v = c + 1.0 + abs(chars[i]['w'] - e) / e
+                v = c + 1.0 + K * abs(chars[i]['w'] - e) / max(e, 2 * UNIT)
                 if v < C[i + 1, j + 2]: C[i + 1, j + 2] = v; B[(i + 1, j + 2)] = (1, 2)
             if i + 1 < n and j < m:                                 # a character in two groups
                 g = chars[i + 1]['x'] + chars[i + 1]['w'] - chars[i]['x']
                 v = c + 1.0 + c1(g, want[j])
                 if v < C[i + 2, j + 1]: C[i + 2, j + 1] = v; B[(i + 2, j + 1)] = (2, 1)
+            if i + 2 < n and j < m:                                 # in three (Avon's *: its arms apart)
+                g = chars[i + 2]['x'] + chars[i + 2]['w'] - chars[i]['x']
+                v = c + 1.5 + c1(g, want[j])
+                if v < C[i + 3, j + 1]: C[i + 3, j + 1] = v; B[(i + 3, j + 1)] = (3, 1)
     if C[n, m] >= INF: return None
     out = []; i, j = n, m
     while (i, j) != (0, 0):
@@ -132,13 +199,30 @@ def matched(chars, want, ink):
         if dj == 0: pass
         elif (di, dj) == (1, 1): out.append(chars[i - 1])
         elif di == 2: out.append(merge(chars[i - 2], chars[i - 1]))
+        elif di == 3: out.append(merge(merge(chars[i - 3], chars[i - 2]), chars[i - 1]))
         else:
             e1, e2 = expect(want[j - 2]), expect(want[j - 1])
-            parts = split(chars[i - 1], e1 / (e1 + e2), ink)
+            parts = split(chars[i - 1], e1, e2, ink)
             if parts is None: return None
             out += parts[::-1]
         i, j = i - di, j - dj
     return out[::-1]
+
+
+def trim(crop):
+    """a crop without the slivers at its sides: a piece of a neighbour (the end of Baudin's +-'s rule, cut off with
+    its @), or a speck of the page beside a character (Baudin's j).  A piece under 6% of the ink at the crop's
+    left or right end is dropped; a dot of an i, j, : or ?, far more, stays"""
+    m = (crop > 0.02).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, connectivity=8)
+    if n <= 2: return crop
+    area = st[1:, cv2.CC_STAT_AREA]; total = area.sum()
+    xs = np.nonzero(m.any(axis=0))[0]; lo, hi = xs[0], xs[-1]
+    for k in range(1, n):
+        x0, w = st[k, cv2.CC_STAT_LEFT], st[k, cv2.CC_STAT_WIDTH]
+        if area[k - 1] < 0.06 * total and (x0 <= lo + 3 or x0 + w - 1 >= hi - 3):
+            crop = np.where(lab == k, 0, crop)
+    return crop
 
 
 def read_block(scan, box, texts):
@@ -181,7 +265,14 @@ def read_block(scan, box, texts):
             full[g['y'] - Y0:g['y'] - Y0 + g['h'], g['x'] - X0:g['x'] - X0 + g['w']] = grown[:g['h'], :g['w']] | m
             # (the grown mask's own margin: grown again on the padded canvas)
             full = cv2.dilate(full.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool) & (ink[Y0:Y1, X0:X1] > 0.02)
+            # (but not a neighbour's ink, within those few pixels of it: what another group has, or, of a group cut
+            # in two, the other part)
+            own = np.zeros_like(full)
+            own[g['y'] - Y0:g['y'] - Y0 + g['h'], g['x'] - X0:g['x'] - X0 + g['w']] = m
+            other = (lab[Y0:Y1, X0:X1] > 0) & ~own
+            full &= ~cv2.dilate(other.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) | own
             crop = np.where(full, ink[Y0:Y1, X0:X1], 0).astype(np.float32)
+            crop = trim(crop)
             occ.append(dict(ch=ch, ink=crop, X0=X0, Y0=Y0, factor=FACTOR, base=float(a + b * g['cx']),
                             cx=g['cx'], w=g['w'], x0=g['cx'], line=(scan, box, li), word=(scan, box, li, wi[idx]),
                             idx=idx, ref=li >= len(texts) - 4, first=idx == 0, scan=scan, top=g['y'],
@@ -348,8 +439,18 @@ def place_slugs(occ, U):
     p, units, d = U['pitch'], U['units'], U['offset']
     by = {}
     for o in occ: by.setdefault(o['word'], []).append(o)
+    runs = []
     for os_ in by.values():
         os_.sort(key=lambda o: o['idx'])
+        # (a word broken where its neighbours are more than 1.5 units further apart than their widths allow:
+        # a half-space typed there, as after Avon's " and Windsor's ', the rest of the line 2 units on)
+        run = [os_[0]]
+        for a, b in zip(os_, os_[1:]):
+            far = (b['cx'] - d.get(b['ch'], 0.0)) - (a['cx'] - d.get(a['ch'], 0.0)) - p * (units[a['ch']] + units[b['ch']]) / 2
+            if far > 1.5 * p: runs.append(run); run = []
+            run.append(b)
+        runs.append(run)
+    for os_ in runs:
         pos, P = 0.0, []
         for o in os_:
             P.append(pos + units[o['ch']] / 2); pos += units[o['ch']]

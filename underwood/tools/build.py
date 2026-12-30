@@ -34,6 +34,8 @@ NAMES.update(EliteGothicHeavyFace10='Elite Gothic Heavy Face 10', PicaGothicShif
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
 # (in the README's order: the AVS faces, then the monospaced ones, each alphabetically by name)
 VERSIONS = {f: '1.000' for group in (S.AVS, S.FACES) for f in sorted(group, key=lambda f: NAMES[f].lower())}
+# (the AVS faces' sign lines read again: they had been read a character out of step)
+VERSIONS.update(dict.fromkeys(S.AVS, '1.001'))
 ITALIC = {'Italic': -12.0, 'EliteItalic': -12.0, 'MonzaScript': -10.0, 'OxfordScript': -10.0, 'Baudin': -12.0,
           'Raphael': -12.0}
 CAPS_ONLY = S.CAPS_ONLY               # the lower-case keys type the capitals (or there are none)
