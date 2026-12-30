@@ -940,6 +940,24 @@ FACES = {
                (18, 'QRSTUVWXYZ& 1234567890£$'), (18, 'abcdefghijklmnopqrstuvwxyz ,.:;-!?’“”'), (14, None),
                (14, None)],
         erase=[(3305, 6975, 3385, 7165)]),   # (a foundry mark, S.B.&Co., set sideways between & and 1)
+    'SaxonBlackLarge': dict(
+        page=176, scan='1959StephensonBlake_0181.jp2',
+        ink=0.6,
+        # (its 72 point measuring as 90, against the same letters in its other sizes)
+        lines=[(90, 'ABCD'), (90, 'abcdefgh'), (60, 'EFGHIJK'), (60, 'ijklmnopqrs'), (48, 'LMNOPQR'),
+               (48, 'tuvwxyzæœﬁﬂﬀ'), (48, 'ﬃﬄ ,.:;-!?’ 234')],
+        touching=[5], part=True),   # (its 48 point y's tail reaching down beside the ligatures below)
+    'SaxonBlack': dict(
+        page=177, scan='1959StephensonBlake_0182.jp2',
+        ink=0.6,
+        # (its 30 and 24 point measuring as 27 and 22; its 12 point text, and its 10 and 8 point in two columns, not
+        # read; its 72, 60 and 48 point on page 176)
+        lines=[(36, 'STUVWXYZ&$'), (36, 'abcdefghijklmnopqr'), (27, 'ABCDEFGHIJKLM'),
+               (27, 'stuvwxyzæœﬁﬀﬂﬃﬄ ,.:;-!?’'), (22, 'NOPQRSTUVWXYZ12345'), (22, 'abcdefghijklmnopqrstuvwxyzﬁﬀ'),
+               (18, 'ABCDEFGHIJKLMNOPQRST'), (18, 'UVWXYZ& 1234567890£$ ,.:;-!?’'),
+               (18, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&'),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 12345678£$'), (12, None), (12, None)],
+        more=True),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

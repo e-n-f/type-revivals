@@ -88,7 +88,9 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0152.jp2` | 147 | Grotesque No. 3 |
 | `1959StephensonBlake_0154.jp2` | 149 | Condensed Sans Serifs No. 37 |
 | `1959StephensonBlake_0156.jp2` | 151 | Echo |
+| `1959StephensonBlake_0157.jp2` | 152 | Chisel (its 72 and 60 point) |
 | `1959StephensonBlake_0158.jp2` | 153 | Chisel |
+| `1959StephensonBlake_0159.jp2` | 154 | Chisel Expanded (its 48 and 42 point) |
 | `1959StephensonBlake_0160.jp2` | 155 | Chisel Expanded |
 | `1959StephensonBlake_0161.jp2` | 156 | Fry's Ornamented |
 | `1959StephensonBlake_0161.jp2` | 156 | Sans Serifs Shaded |
@@ -97,6 +99,8 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0164.jp2` | 159 | Dominus |
 | `1959StephensonBlake_0173.jp2` | 168 | Recherché |
 | `1959StephensonBlake_0174.jp2` | 169 | London Script |
+| `1959StephensonBlake_0181.jp2` | 176 | Saxon Black (its 72, 60 and 48 point) |
+| `1959StephensonBlake_0182.jp2` | 177 | Saxon Black |
 
 The pages are scanned at 1200 pixels to the inch, about 6100 × 9600. The scan's leaf is the catalogue's page plus
 3 for pages 3–55; leaves 59–61 are an inset (pages 56 and 56b); then the page plus 5 to about page 212, and plus
