@@ -18,6 +18,7 @@ no longer casts type.
 | SB Modern No. 17 | 12 point | 10 |
 | SB Modern No. 17 Italic | 12 point | 11 |
 | SB Old Style No. 5 | 30 point, with 24, 18 and 14 | 17 |
+| SB Old Style No. 5 Italic | 36 point, with 30, 24, 18, 14 and 12 | 18 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -61,6 +62,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Old Style No. 5**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo5-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo5-Regular.ttf)  
 ![SB Old Style No. 5](specimen/fonts/SBOldStyleNo5-Regular.png)
+
+**SB Old Style No. 5 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo5-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo5-Italic.ttf)  
+![SB Old Style No. 5 Italic](specimen/fonts/SBOldStyleNo5-Italic.png)
 
 <!-- /downloads -->
 
@@ -140,6 +144,13 @@ point (M–Y, r–z, æ œ), 18 point (the !) and 14 point (Z, Æ Œ &, the figu
 point 2 is left where it prints: the point of its spur dips below its flat foot. The page shows no ﬁ or ﬂ, so the
 font has none.
 
+SB Old Style No. 5 Italic is drawn from page 18's 36 point (A–E, a–f), then 30, 24, 18, 14 and 12 point for the
+rest; its figures, wide set as the page shows them, from 24 point. Its 18 and 14 point capitals' Q and J reach down
+into the lower case below, so those lines are parted at their emptiest row. Its nine swash capitals, A D E M N P R
+S T, shown at 12 point as "special characters", are reached by `swsh` and `salt`; set apart by spaces on the page,
+they take their plain letters' side bearings. Its punctuation, set once each in a row, can't tell one mark's right
+side from the next one's left, so . : - ! are spaced alike on both sides. It has no ligatures: the page shows none.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -173,6 +184,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Modern No. 17 | 79 | 1.6 units | 505 |
 | SB Modern No. 17 Italic | 236 | 4.7 units | 506 |
 | SB Old Style No. 5 | 172 | 16.6 units (half within 4.9) | 500 |
+| SB Old Style No. 5 Italic | 242 | 25.3 units (half within 6.8) | 667 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

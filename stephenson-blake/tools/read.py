@@ -277,6 +277,12 @@ def read(face):
     F = S.FACES[face]
     g, shear = page(face); ink = g < F.get('ink', 0.5)
     bs = bands(ink)
+    # two lines of type touching (Old Style No. 5 Italic's Q and J reaching down into the ascenders below): the band
+    # cut at its emptiest row between 30 and 70 per cent of its height
+    for k in sorted(F.get('touching', ()), reverse=True):
+        a_, b_ = bs[k]; rows = ink[a_:b_, LEFT:].sum(1); lo, hi = int(0.3 * (b_ - a_)), int(0.7 * (b_ - a_))
+        cut = a_ + lo + int(np.argmin(rows[lo:hi]))
+        bs[k:k + 1] = [(a_, cut), (cut, b_)]
     if F.get('more'): bs = bs[:len(F['lines'])]     # the page's smaller sizes, below the lines read, left out
     if len(bs) != len(F['lines']):
         raise SystemExit(f'{face}: {len(bs)} lines of type found, {len(F["lines"])} expected: {bs}')

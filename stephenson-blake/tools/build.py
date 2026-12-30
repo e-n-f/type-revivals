@@ -27,28 +27,30 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
             'ModernNo20Italic': '1.000', 'Bodoni': '1.000',
             'BodoniItalic': '1.000', 'CaslonOldFace': '1.000',
             'CaslonOldFaceItalic': '1.000', 'ModernNo17': '1.000', 'ModernNo17Italic': '1.000',
-            'OldStyleNo5': '1.000'}
+            'OldStyleNo5': '1.000', 'OldStyleNo5Italic': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
          'CaslonOldFaceItalic': 'Caslon Old Face', 'ModernNo17': 'Modern No. 17',
-         'ModernNo17Italic': 'Modern No. 17', 'OldStyleNo5': 'Old Style No. 5'}
+         'ModernNo17Italic': 'Modern No. 17', 'OldStyleNo5': 'Old Style No. 5',
+         'OldStyleNo5Italic': 'Old Style No. 5'}
 STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
-         'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic'}               # (Regular otherwise)
+         'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic'}               # (Regular otherwise)
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
 # differently (Baskerville Old Face's capitals 750 units high on their body at 30-72 point, 679 at 24; its lower
 # case wider for its height), so one size is used throughout.
 # Thorowgood's sizes differ more: its capitals 690-796 units high at 12-60 point, its 30 point O 703 units wide and
 # its 12 point 923; only 12 point shows every character.
 SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12, 'ModernNo20': 24, 'ModernNo20Italic': 18, 'Bodoni': 36, 'BodoniItalic': 24,
-        'CaslonOldFace': 14, 'CaslonOldFaceItalic': 14, 'ModernNo17': 12, 'ModernNo17Italic': 12, 'OldStyleNo5': 30}
+        'CaslonOldFace': 14, 'CaslonOldFaceItalic': 14, 'ModernNo17': 12, 'ModernNo17Italic': 12, 'OldStyleNo5': 30, 'OldStyleNo5Italic': 36}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
 # (and its largest prints with a lower case); its 36 point is cut narrower, and with its 48 point is passed over.
 # After 24 point, 30 point (twice the pixels of 14 point to the em); at 14 point a pixel's blur is a tenth of a stem.
 SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bodoni': [36, 30, 24, 18, 14, 12],
-           'BodoniItalic': [24, 18, 12], 'OldStyleNo5': [30, 24, 18, 14]}
+           'BodoniItalic': [24, 18, 12], 'OldStyleNo5': [30, 24, 18, 14],
+           'OldStyleNo5Italic': [36, 30, 24, 18, 14, 12]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 PREFER = {'ModernNo20Italic': {'$': 10}}
@@ -58,10 +60,10 @@ PREFER_LINE = {'ModernNo17Italic': {'u': 5, 'b': 7}}
 # characters to be drawn from one size together: the first of SOURCES that shows them all (Modern No. 20's 30 point
 # has only the figures 1 to 6)
 TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'Bodoni': ['1234567890'], 'BodoniItalic': ['1234567890'],
-            'OldStyleNo5': ['1234567890']}
-BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18}
+            'OldStyleNo5': ['1234567890'], 'OldStyleNo5Italic': ['1234567890']}
+BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
-SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5}
+SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -88,9 +90,14 @@ RIGHT = {'stem': 'HIMNUadhilmnqu' + 'ﬁﬂﬃﬄ' + S.QU + S.Qu + ''.join(S.LON
          'round': 'BDOQPbop' + S.LONG['ſb'], 'diag': 'AKRVWXYkvwxy' + S.LONG['ſk'],
          'open': 'CEFLTZceæœÆŒrst' + S.LONG['ſt'], 'fig': '1234567890' + LINED}
 FREE_SWASH = {'CaslonOldFaceItalic'}
+# marks whose two sides are alike, where the page sets each once in a row of punctuation that can't tell one's right
+# side from the next one's left (Old Style No. 5 Italic's)
+SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
-SAME_SIDES = {'CaslonOldFaceItalic': {'’': ','}}
+SAME_SIDES = {'CaslonOldFaceItalic': {'’': ','},
+              # Old Style No. 5 Italic's swashes, set apart by spaces: their plain letters' sides
+              'OldStyleNo5Italic': {S.SW[c]: c for c in 'ADEMNPRST'}}
 UNLEVELLED = {'CaslonOldFace': '1234567890', 'CaslonOldFaceItalic': '1234567890',
               'OldStyleNo5': '2'}     # (its 14 point 2's spur dips below its flat foot)
 SQUARED = {'CaslonOldFace': '12068', 'CaslonOldFaceItalic': '12068'}
@@ -201,7 +208,7 @@ def turned(contours, cx, cy):
     return [[(s[0],) + tuple((2 * cx - q[0], 2 * cy - q[1]) for q in s[1:]) for s in c] for c in contours]
 
 
-def spacing(occ, widths, sc, primary, free=()):
+def spacing(occ, widths, sc, primary, free=(), symmetric=''):
     """side bearings for every character, by least squares: each gap between two sorts set together is the first's
     right side bearing plus the second's left; sides of a class are drawn towards the class's own value, a
     symmetric letter's two sides towards each other, the figures to one width (cast on one set).  With prints of
@@ -238,7 +245,7 @@ def spacing(occ, widths, sc, primary, free=()):
             if c in member: eq([((side, c), 1), ((side, 'cls', member[c]), -1)], 0, 0.5)
             else: eq([((side, c), 1), ('all', -1)], 0, 0.01 if c in free else 0.15)
     for c in chars:
-        if c in SYMMETRIC: eq([(('L', c), 1), (('R', c), -1)], 0, 0.7)
+        if c in SYMMETRIC or c in symmetric: eq([(('L', c), 1), (('R', c), -1)], 0, 0.7)
         if c in '1234567890' + LINED: eq([(('L', c), 1), (('R', c), 1), ('fig', -1)], -widths[c], 3.0)
     A = np.array(rows) * np.array(wts)[:, None]; b = np.array(rhs) * np.array(wts)
     x, *_ = np.linalg.lstsq(A, b, rcond=None)
@@ -320,7 +327,8 @@ def build(face):
             if grown: print('   to the capitals\' height:', ' '.join(grown))
     # (Caslon Old Face Italic's swashes, each set between plain letters, their sides their own gaps': a swash R's
     # tail, reaching under the S after it, is the R's and not the S's)
-    sb = spacing(occ + also, ink_w, sc, srcs[0], free=set(SWASH) if face in FREE_SWASH else ())
+    sb = spacing(occ + also, ink_w, sc, srcs[0], free=set(SWASH) if face in FREE_SWASH else (),
+                 symmetric=SYMMETRIC_MORE.get(face, ''))
     for a, b in SAME_SIDES.get(face, {}).items():
         if a in sb and b in sb: sb[a] = sb[b]
     adv = {}

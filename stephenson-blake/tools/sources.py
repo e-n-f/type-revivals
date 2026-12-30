@@ -17,8 +17,8 @@ LINING = {d: chr(0xE010 + int(d)) for d in '0123456789'}
 FF_OLD = '\ue00b'     # Caslon Old Face Italic's old-fashioned ff, beside its long s's ligatures
 # a swash capital (Thorowgood Italic's ball-terminal A M N V W Y): a private-use character, U+E100 plus the letter's
 # code; its glyph is named A.swsh and so on
-SW = {c: chr(0xE100 + ord(c)) for c in 'ABCDEGJKMNPRTVWY' + 'hkvw'}
-# (Caslon Old Face Italic's are A B C D E G J K M N P R T V Y, and its alternate lower case h k v w; its ſh with the
+SW = {c: chr(0xE100 + ord(c)) for c in 'ABCDEGJKMNPRSTVWY' + 'hkvw'}
+# (Old Style No. 5 Italic's are A D E M N P R S T; Caslon Old Face Italic's are A B C D E G J K M N P R T V Y, and its alternate lower case h k v w; its ſh with the
 # looped h, too, as ſh's swash, U+E00A)
 SW['ſh'] = '\ue00a'
 
@@ -130,6 +130,16 @@ FACES = {
                (14, 'ABCDEFGHIJKLMNOPQRSTUV'), (14, 'WXYZÆŒ& 1234567890£$'),
                (14, 'abcdefghijklmnopqrstuvwxyzæœ ,.:;-!?’(')],
         more=True),           # 12 to 6 point, below (and 72 to 36 point on page 16)
+    'OldStyleNo5Italic': dict(
+        page=18, scan='1959StephensonBlake_0021.jp2',
+        ink=0.6, kerned=True, slant=17.0,     # degrees: 16.5-17.5 on its lines
+        touching=(5, 6),      # its 18 and 14 point capitals' Q and J touch the lower case below
+        lines=[(36, 'ABCDEabcdef'), (30, 'FGHIJKLMNOP'), (30, 'ghijklmnopqrstuvw'), (24, 'QRSTUVWXYZÆŒ'),
+               (24, 'xyzæœ1234567890£'), (18, 'ABCDEFGHIJKLMNOPQ'), (18, 'abcdefghijklmnopqrstuvwxyz'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUV'), (14, 'abcdefghijklmnopqrstuvwxyzæœ 1234'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (12, 'ÆŒ& 1234567890£$'), (12, 'abcdefghijklmnopqrstuvwxyzæœ ,.:;-!?’'),
+               (12, 'Special characters: ' + ' '.join(SW[c] for c in 'ADEMNPRST'))],
+        more=True),           # 10 to 6 point, below
     'CaslonOldFaceItalic': dict(
         page=31, scan='1959StephensonBlake_0034.jp2',
         ink=0.7, kerned=True, oldstyle=True, slant=16.5,     # degrees: 16-17 on its capitals' lines
