@@ -56,4 +56,15 @@ FACES = {
                # the full height as the roman's does; 14 point's shows only a stub above and below
                (10, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 1234567890£$')],
         more=True),           # 10 point's running text, and 8 to 5 point, below, not read
+    'Bodoni': dict(
+        page=20, scan='1959StephensonBlake_0023.jp2',
+        ink=0.6,
+        lines=[(48, 'ABCDEFGHIJ'), (48, 'abcdefghijklm'), (36, 'KLMNOPQRSTUV'), (36, 'nopqrstuvwxyzæœ!'),
+               (30, 'WXYZÆŒABCDEFG'), (30, 'abcdefghijklmnopqrstu'), (24, 'HIJKLMNOPQRSTUVWXY'),
+               (24, 'vwxyzæœ1234567890£$ .:;!?'), (18, 'ABCDEFGHIJKLMNOPQRSTUVW'),
+               (18, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂ'), (14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'),
+               (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
+               (12, '1234567890£$ ,.:;-!?’([ *†‡§‖¶℔℞@')],
+        more=True),           # the page number, below
 }
