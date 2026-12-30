@@ -24,6 +24,7 @@ EDGE = 450                           # px at a page's right edge passed over: th
 TALL = 150                           # px: a band of ink taller than this is a line of type, not a label
 # characters whose feet are flat on the baseline
 FLAT = set('ABDEFHIKLMNPRTXZÆŒhiklmnrxz12457')
+FLAT |= {S.LINING[d] for d in '12457'}          # (Caslon Old Face's uniform figures)
 
 
 def em_px(size):
@@ -163,7 +164,7 @@ def split_seam(G, lab, n):
     return out[:1] + split_seam(out[1], lab, n - 1)
 
 
-def read_line(ink, a, b, size, text, kerned=False):
+def read_line(ink, a, b, size, text, kerned=False, oldstyle=False):
     sub = ink[a:b]
     n, lab, st, _ = cv2.connectedComponentsWithStats(sub.astype(np.uint8), 8)
     E = em_px(size)
@@ -213,6 +214,25 @@ def read_line(ink, a, b, size, text, kerned=False):
         if gap > -0.05 * E: break
         A, B = gs[k], gs[k + 1]
         gs[k:k + 2] = [dict(ids=A['ids'] + B['ids'], x0=min(A['x0'], B['x0']), x1=max(A['x1'], B['x1']))]
+    # sorts that overlap without touching (Caslon's j, its tail under the i before it): a group of two or more large
+    # pieces side by side, split between them, its small pieces going to the nearer, before any cut
+    while len(gs) < len(chars):
+        big = lambda G: [i for i in G['ids'] if st[i, 4] > 0.003 * E * E]
+        cands = []
+        for k, G in enumerate(gs):
+            b_ = sorted(big(G), key=lambda i: st[i, 0] + st[i, 2] / 2)
+            if len(b_) < 2: continue
+            cx = [st[i, 0] + st[i, 2] / 2 for i in b_]
+            j = int(np.argmax(np.diff(cx)))
+            if cx[j + 1] - cx[j] > 0.15 * E: cands.append((len(G['ids']), cx[j + 1] - cx[j], k, b_[:j + 1], b_[j + 1:]))
+        if not cands: break
+        *_, k, L_, R_ = max(cands)      # (the group of most pieces first: i j's stems and dots, before Q͜u)
+        mid = (max(st[i, 0] + st[i, 2] / 2 for i in L_) + min(st[i, 0] + st[i, 2] / 2 for i in R_)) / 2
+        L_, R_ = list(L_), list(R_)
+        for i in gs[k]['ids']:
+            if i not in L_ and i not in R_: (L_ if st[i, 0] + st[i, 2] / 2 < mid else R_).append(i)
+        part = lambda ids: dict(ids=ids, x0=min(st[i, 0] for i in ids), x1=max(st[i, 0] + st[i, 2] for i in ids))
+        gs[k:k + 1] = [part(L_), part(R_)]
     # touching sorts: the widest groups, relative to their height, cut until the counts agree
     while len(gs) < len(chars):
         w = [(G['x1'] - G['x0']) / max(1, np.ptp([st[i, 1] for i in G['ids']] + [st[i, 1] + st[i, 3] for i in G['ids']]))
@@ -233,12 +253,15 @@ def read_line(ink, a, b, size, text, kerned=False):
         ys, xs = np.nonzero(m)
         out.append(dict(ch=ch, size=size, word=w, x0=int(xs.min()), x1=int(xs.max()) + 1, y0=int(ys.min()) + a,
                         y1=int(ys.max()) + 1 + a, mask=m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]))
-    feet = [((o['x0'] + o['x1']) / 2, o['y1']) for o in out if o['ch'] in FLAT]
+    # (old-style figures, some hanging below the line, aren't flat feet; one or two feet alone, a level line by them)
+    feet = [((o['x0'] + o['x1']) / 2, o['y1']) for o in out
+            if o['ch'] in FLAT and not (oldstyle and o['ch'] in '3457')]
     if len(feet) >= 3:
         fx, fy = np.array(feet, float).T; keep = np.ones(len(fx), bool)
         for _ in range(3):
             slope, icpt = np.polyfit(fx[keep], fy[keep], 1)
             r = fy - (icpt + slope * fx); keep = np.abs(r) < max(2.0, 2.5 * np.median(np.abs(r[keep])))
+    elif feet and oldstyle: slope, icpt = 0.0, float(np.median([y for _, y in feet]))
     else: slope, icpt = 0.0, float(np.median([o['y1'] for o in out]))
     for o in out: o['base'] = float(icpt + slope * (o['x0'] + o['x1']) / 2)
     return out, (slope, icpt)
@@ -255,7 +278,7 @@ def read(face):
     for li, ((a, b), (size, text)) in enumerate(zip(bs, F['lines'])):
         if text is None:                 # a line not read (it counts among the bands, and is passed over)
             lines.append(dict(top=a, bottom=b, size=size, text=None, fit=None)); continue
-        os_, fit = read_line(ink, a, b, size, text, kerned=F.get('kerned', False))
+        os_, fit = read_line(ink, a, b, size, text, kerned=F.get('kerned', False), oldstyle=F.get('oldstyle', False))
         for o in os_:
             o['line'] = li
             o['gray'] = g[o['y0']:o['y1'], o['x0']:o['x1']].copy()

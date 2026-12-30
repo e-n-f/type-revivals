@@ -12,6 +12,7 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0022.jp2` | 19 | Baskerville Old Face |
 | `1959StephensonBlake_0023.jp2` | 20 | Bodoni |
 | `1959StephensonBlake_0024.jp2` | 21 | Bodoni Italic; Bodoni's 10 point lines, for its spacing |
+| `1959StephensonBlake_0033.jp2` | 30 | Caslon Old Face |
 | `1959StephensonBlake_0091.jp2` | 86 | Thorowgood Roman |
 | `1959StephensonBlake_0092.jp2` | 87 | Thorowgood Italic |
 

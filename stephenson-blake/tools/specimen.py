@@ -46,11 +46,17 @@ def compare(face):
         w = x1 - x0 + 80 + lean
         scan = Image.fromarray((np.clip(g[top:bot, xs - 40:xs - 40 + w], 0, 1) * 255).astype(np.uint8))
         font = Image.new('L', scan.size, 255); dr = ImageDraw.Draw(font)
-        # the font's line starts where the scan's first ink does, at the baseline; a swash by the swsh feature
-        x, text = 40, L['text'].replace(S.CT, 'ct')
-        runs = [(k, ''.join(SWASH.get(c, c) for c in grp)) for k, grp in __import__('itertools').groupby(text, lambda c: c in SWASH)]
-        for sw, run in runs:
-            f = ['liga', 'dlig'] + (['swsh'] if sw else [])
+        # the font's line starts where the scan's first ink does, at the baseline; a sort with no character of its own
+        # by the letters it is reached from and its feature: a swash by swsh, a uniform figure by lnum, c-t and Q-U
+        # by dlig, the long s's ligatures by liga
+        x, text = 40, L['text']
+        spell = {S.CT: 'ct', S.QU: 'QU', S.Qu: 'Qu', **{v: k for k, v in S.LONG.items() if v != 'ﬅ'}}
+        lined = {v: d for d, v in S.LINING.items()}
+        tag = lambda c: 'swsh' if c in SWASH else 'lnum' if c in lined else ''
+        spelt = lambda c: SWASH.get(c) or lined.get(c) or spell.get(c, c)
+        runs = [(k, ''.join(spelt(c) for c in grp)) for k, grp in __import__('itertools').groupby(text, tag)]
+        for ft, run in runs:
+            f = ['liga', 'dlig'] + ([ft] if ft else [])
             dr.text((x, base - top), run, font=F, fill=0, anchor='ls', features=f)
             x += dr.textlength(run, font=F, features=f)
         cap = Image.new('L', (scan.width, 56), 255)

@@ -25,17 +25,18 @@ UPM = 1000
 # Each font's version (raised whenever the font changes)
 VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'ThorowgoodItalic': '1.000', 'ModernNo20': '1.000',
             'ModernNo20Italic': '1.000', 'Bodoni': '1.000',
-            'BodoniItalic': '1.000'}
+            'BodoniItalic': '1.000', 'CaslonOldFace': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
-         'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni'}
+         'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face'}
 STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic'}               # (Regular otherwise)
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
 # differently (Baskerville Old Face's capitals 750 units high on their body at 30-72 point, 679 at 24; its lower
 # case wider for its height), so one size is used throughout.
 # Thorowgood's sizes differ more: its capitals 690-796 units high at 12-60 point, its 30 point O 703 units wide and
 # its 12 point 923; only 12 point shows every character.
-SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12, 'ModernNo20': 24, 'ModernNo20Italic': 18, 'Bodoni': 36, 'BodoniItalic': 24}
+SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12, 'ModernNo20': 24, 'ModernNo20Italic': 18, 'Bodoni': 36, 'BodoniItalic': 24,
+        'CaslonOldFace': 14}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -51,7 +52,7 @@ PREFER = {'ModernNo20Italic': {'$': 10}}
 TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'Bodoni': ['1234567890'], 'BodoniItalic': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
-SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5}
+SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -62,12 +63,22 @@ APART = {'ThorowgoodItalic', 'ModernNo20', 'ModernNo20Italic', 'BodoniItalic'}
 NAME = {S.CT: 'c_t', '’': 'quoteright', '£': 'sterling', '&': 'ampersand', '$': 'dollar', 'æ': 'ae', 'œ': 'oe',
         'Æ': 'AE', 'Œ': 'OE', 'ﬀ': 'f_f', 'ﬁ': 'f_i', 'ﬂ': 'f_l', 'ﬃ': 'f_f_i', 'ﬄ': 'f_f_l'}
 LIGATURE = {'ﬀ': 'ff', 'ﬁ': 'fi', 'ﬂ': 'fl', 'ﬃ': 'ffi', 'ﬄ': 'ffl', S.CT: 'ct'}
+# Caslon Old Face's: Q with its tail under U or u, and the long s's ligatures; its uniform figures, as .lf
+NAME.update({S.QU: 'Q_U', S.Qu: 'Q_u', 'ſ': 'longs'})
+NAME.update({v: 'longs_' + '_'.join(k[1:]).replace('ſ', 'longs') for k, v in S.LONG.items()})
+NAME.update({v: ('zero one two three four five six seven eight nine'.split())[int(d)] + '.lf'
+             for d, v in S.LINING.items()})
+LIGATURE.update({S.QU: 'QU', S.Qu: 'Qu'})
+LIGATURE.update({v: k for k, v in S.LONG.items()})
+LINED = ''.join(S.LINING.values())
 
 # Side classes for spacing: sides alike in shape get alike side bearings, unless the gaps say otherwise
-LEFT = {'stem': 'BDEFHIKLMNPRbhiklmnpruÆ', 'round': 'CGOQacdegoqœæŒ' + S.CT, 'diag': 'AVWXYvwxy',
-        'f': 'fﬀﬁﬂﬃﬄ', 'fig': '1234567890'}
-RIGHT = {'stem': 'HIMNUadhilmnqu' + 'ﬁﬂﬃﬄ', 'round': 'BDOQPbop', 'diag': 'AKRVWXYkvwxy',
-         'open': 'CEFLTZceæœÆŒrst', 'fig': '1234567890'}
+LEFT = {'stem': 'BDEFHIKLMNPRbhiklmnpruÆ', 'round': 'CGOQacdegoqœæŒ' + S.CT + S.QU + S.Qu, 'diag': 'AVWXYvwxy',
+        'f': 'fﬀﬁﬂﬃﬄſ' + ''.join(S.LONG.values()), 'fig': '1234567890' + LINED}
+RIGHT = {'stem': 'HIMNUadhilmnqu' + 'ﬁﬂﬃﬄ' + S.QU + S.Qu + ''.join(S.LONG[k] for k in ('ſh', 'ſi', 'ſl', 'ſſi', 'ſſl')),
+         'round': 'BDOQPbop' + S.LONG['ſb'], 'diag': 'AKRVWXYkvwxy' + S.LONG['ſk'],
+         'open': 'CEFLTZceæœÆŒrst' + S.LONG['ſt'], 'fig': '1234567890' + LINED}
+UNLEVELLED = {'CaslonOldFace': '1234567890'}
 SYMMETRIC = set('AHIMNOTUVWXYovwx')
 # a face's lines on another page, read as a face of their own, for its spacing alone: Bodoni's 10 point running
 # text, which sets e between h and m and o before f, as its alphabets don't
@@ -213,7 +224,7 @@ def spacing(occ, widths, sc, primary):
             else: eq([((side, c), 1), ('all', -1)], 0, 0.15)
     for c in chars:
         if c in SYMMETRIC: eq([(('L', c), 1), (('R', c), -1)], 0, 0.7)
-        if c in '1234567890': eq([(('L', c), 1), (('R', c), 1), ('fig', -1)], -widths[c], 3.0)
+        if c in '1234567890' + LINED: eq([(('L', c), 1), (('R', c), 1), ('fig', -1)], -widths[c], 3.0)
     A = np.array(rows) * np.array(wts)[:, None]; b = np.array(rhs) * np.array(wts)
     x, *_ = np.linalg.lstsq(A, b, rcond=None)
     res = (np.array(rows) @ x - np.array(rhs))[:n]
@@ -265,7 +276,16 @@ def build(face):
         print('   from:', ', '.join(f"{s_} pt {''.join(c for c, o in pick.items() if o['size'] == s_)}" for s_ in srcs))
     # levelled: each letter and figure onto its class's line (the prints sit a unit or two off)
     chars = {gname(ch): ch for ch in pick}
-    moved = level(glyphs, lambda ch: gname(ch))
+    # (characters left where they print: Caslon Old Face's figures, whose 1 2 0 stand at the x-height, 3 4 5 7 9 hang
+    # and 6 8 rise, unlike the old-style figures level() knows, whose 2 is as tall as 6 and 8 and whose 4 doesn't hang)
+    moved = level(glyphs, lambda ch: gname(ch) if ch not in UNLEVELLED.get(face, '') else None)
+    # (but those figures' feet that stand on the line squared to it: 1 and 2 flat, 0 6 8 round, by o c e s's overshoot)
+    if face in UNLEVELLED:
+        over = np.median([bounds(glyphs[gname(c)])[1] for c in 'oces' if gname(c) in glyphs])
+        for c in '12068':
+            if c in UNLEVELLED[face] and gname(c) in glyphs:
+                dy = (0 if c in '12' else over) - bounds(glyphs[gname(c)])[1]
+                glyphs[gname(c)] = shift(glyphs[gname(c)], 0, dy); moved[c] = dy
     print('   levelled:', ' '.join(f'{c}{d:+.0f}' for c, d in moved.items() if abs(d) >= 3))
     if len(srcs) > 1:
         # a flat-topped capital from another size than the first, stretched upward to the first size's capitals'
@@ -292,6 +312,15 @@ def build(face):
     # opening one turned (Bodoni Italic's page shows only that)
     # Bodoni Italic's page shows no single quote: its opening one is the opening double quote's left mark, set with
     # the double quote's bearings, and the closing one that turned
+    # Caslon Old Face's page shows no quote: its closing single quote (the apostrophe) is its comma raised to the
+    # capitals' height, as the founders cast it, and its closing double quote two of them, half a mark apart
+    if gname('’') not in glyphs and gname('“') not in glyphs and ',' in ink_w and 'H' in ink_w:
+        bx = bounds(glyphs[gname(',')]); dy = bounds(glyphs['H'])[3] - bx[3]
+        up = shift(glyphs[gname(',')], 0, dy)
+        glyphs[gname('’')] = up; chars[gname('’')] = '’'; adv[gname('’')] = adv[gname(',')]
+        step = (bx[2] - bx[0]) * 1.5
+        glyphs[gname('”')] = up + shift(up, step); chars[gname('”')] = '”'
+        adv[gname('”')] = int(round(adv[gname(',')] + step))
     q = gname('“')
     if q in glyphs and gname('‘') not in glyphs and gname('’') not in glyphs:
         cs = sorted(glyphs[q], key=lambda c: bounds([c])[0])
@@ -301,7 +330,7 @@ def build(face):
         if left and right:
             glyphs[gname('‘')] = left; chars[gname('‘')] = '‘'
             adv[gname('‘')] = int(round(adv[q] - (bounds(right)[0] - bounds(left)[0])))
-    for a, b in (('(', ')'), ('[', ']'), ('’', '‘'), ('‘', '’'), ('“', '”')):
+    for a, b in (('(', ')'), ('[', ']'), ('’', '‘'), ('‘', '’'), ('“', '”'), ('”', '“')):
         if gname(a) in glyphs and gname(b) not in glyphs:
             p = glyphs[gname(a)]; bx = bounds(p)
             glyphs[gname(b)] = turned(p, adv[gname(a)] / 2, (bx[1] + bx[3]) / 2); adv[gname(b)] = adv[gname(a)]
@@ -330,6 +359,7 @@ FEA = """languagesystem DFLT dflt;
 languagesystem latn dflt;
 feature liga {{ {liga} }} liga;
 feature dlig {{ {dlig} }} dlig;
+feature lnum {{ {lnum} }} lnum;
 feature swsh {{ {swsh} }} swsh;
 feature salt {{ {swsh} }} salt;
 """
@@ -381,12 +411,16 @@ def font(face, otf=True, data=None):
     if italic: fb.font['head'].macStyle = 2
     fb.font['head'].fontRevision = float(VERSION)
     have = set(order)
-    lig = lambda lc: f'sub {" ".join(lc)} by {gname(next(k for k, v in LIGATURE.items() if v == lc))};'
+    lig = lambda lc: f'sub {" ".join(gname(c) for c in lc)} by {gname(next(k for k, v in LIGATURE.items() if v == lc))};'
     liga = ' '.join(lig(s) for s in ('ffi', 'ffl', 'ff', 'fi', 'fl')
                     if gname(next(k for k, v in LIGATURE.items() if v == s)) in have)
-    dlig = lig('ct') if 'c_t' in have else ''
+    dlig = ' '.join(lig(s) for s in ('ct', 'QU', 'Qu') if gname(next(k for k, v in LIGATURE.items() if v == s)) in have)
+    # the long s's ligatures, wanted wherever a long s is set
+    liga = ' '.join(lig(s) for s in ('ſſi', 'ſſl', 'ſb', 'ſh', 'ſi', 'ſk', 'ſl', 'ſt')
+                    if gname(next(k for k, v in LIGATURE.items() if v == s)) in have) + ' ' + liga
+    lnum = ' '.join(f'sub {gname(d)} by {gname(v)};' for d, v in S.LINING.items() if gname(v) in have)
     swsh = ' '.join(f'sub {n[:-5]} by {n};' for n in sorted(have) if n.endswith('.swsh'))
-    addOpenTypeFeaturesFromString(fb.font, FEA.format(liga=liga, dlig=dlig, swsh=swsh))
+    addOpenTypeFeaturesFromString(fb.font, FEA.format(liga=liga, dlig=dlig, swsh=swsh, lnum=lnum))
     d = os.path.join(ROOT, 'fonts', 'otf' if otf else 'ttf')
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, f'{psname}.{"otf" if otf else "ttf"}')

@@ -8,6 +8,12 @@ not read.  A size's label
 """
 
 CT = '\ue000'          # the c-t ligature (a private-use character; its glyph is named c_t)
+# Caslon Old Face's sorts with no Unicode character of their own, each a private-use character: Q with its tail
+# under U or u; the long s's ligatures (but ſt, which has its own, U+FB05); its uniform (lining) figures
+QU, Qu = '\ue001', '\ue002'
+LONG = {'ſb': '\ue003', 'ſh': '\ue004', 'ſi': '\ue005', 'ſk': '\ue006', 'ſl': '\ue007', 'ſſi': '\ue008', 'ſſl': '\ue009',
+        'ſt': 'ﬅ'}
+LINING = {d: chr(0xE010 + int(d)) for d in '0123456789'}
 # a swash capital (Thorowgood Italic's ball-terminal A M N V W Y): a private-use character, U+E100 plus the letter's
 # code; its glyph is named A.swsh and so on
 SW = {c: chr(0xE100 + ord(c)) for c in 'AMNVWY'}
@@ -86,4 +92,13 @@ FACES = {
                (10, '“Each of them the said James Blake and John Stephenson shall'),
                (10, 'employ himself regularly and assiduously in the management')],
         more=True),           # 8 and 6 point, below
+    'CaslonOldFace': dict(
+        page=30, scan='1959StephensonBlake_0033.jp2',
+        ink=0.6,
+        oldstyle=True,        # its figures old style: 3 4 5 7 9 hang below the line
+        lines=[(14, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ'), (14, QU + '& 1234567890£$ ,.:;-!?(['),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ' + CT + Qu),
+               (14, ' '.join(['ſ'] + [LONG[x] for x in ('ſb', 'ſh', 'ſt', 'ſi', 'ſk', 'ſl', 'ſſi', 'ſſl')]
+                             + [LINING[d] for d in '1234567890']))],
+        more=True),           # its SMALL CAPS line, 12 to 6 point, below
 }

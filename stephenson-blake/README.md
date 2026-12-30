@@ -13,6 +13,7 @@ no longer casts type.
 | SB Modern No. 20 Italic | 18 point, with 14 and 10 | 14 |
 | SB Bodoni | 36, 30 and 24 point, with 18, 14 and 12 | 20 (and 21's 10 point, for spacing) |
 | SB Bodoni Italic | 24 point, with 18 and 12 | 21 |
+| SB Caslon Old Face | 14 point | 30 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -41,6 +42,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Bodoni Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBodoni-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBodoni-Italic.ttf)  
 ![SB Bodoni Italic](specimen/fonts/SBBodoni-Italic.png)
+
+**SB Caslon Old Face**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCaslonOldFace-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCaslonOldFace-Regular.ttf)  
+![SB Caslon Old Face](specimen/fonts/SBCaslonOldFace-Regular.png)
 
 <!-- /downloads -->
 
@@ -92,6 +96,15 @@ point (& - “ and the opening parenthesis). Its page shows no single quote: the
 quote's left mark, and the closing one that turned, as is the closing double quote. 24 and 30 point, at about 390 and 490 pixels to the em, are
 preferred to the smaller sizes: a Didone's hairlines are thin.
 
+Caslon Old Face is drawn from its 14 point lines, the only ones with every sort (about 230 pixels to the em).
+Its figures are old style, as Caslon cut them: 1 2 0 stand at the x‑height, 3 4 5 7 9 hang below the line and 6 8
+rise above it. Each figure stays at the height it prints, rather than being levelled with the letters, except that
+the feet of 1 and 2 are set on the line and the bottoms of 0 6 8 at the round letters' overshoot. Beside them on
+the page are its uniform figures, which the `lnum` feature reaches (`one.lf` and so on), and the long s, ſ, with
+its old-fashioned ligatures ſb ſh ſi ſk ſl ſſi ſſl ﬅ, which `liga` makes wherever a long s is set. Q with its tail
+under U or u (`Q_U`, `Q_u`) and the c‑t ligature are in `dlig`. The page shows no quote: its apostrophe is its comma
+raised to the capitals' height, as the founders cast it, and the double quote two of them.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -120,6 +133,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Modern No. 20 Italic | 167 | 21.4 units (half within 5.6) | 484 |
 | SB Bodoni | 448 | 9.4 units (half within 4.4) | 490 |
 | SB Bodoni Italic | 163 | 13.6 units (half within 4.6) | 497 |
+| SB Caslon Old Face | 81 | 1.8 units | 505 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
