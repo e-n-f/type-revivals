@@ -918,6 +918,19 @@ FACES = {
                (14, 'ABCDEFGHIJKLMNOPQRSTUVW'), (14, 'abcdefghijklmnopqrstuvwxyz ,.:;-!?’'),
                (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&'), (12, 'abcdefghijklmnopqrstuvwxyz'),
                (12, '1234567890£$ ,.:;-!?’')]),
+    'Recherche': dict(
+        page=168, scan='1959StephensonBlake_0173.jp2',
+        ink=0.6,
+        # (its Q shown only before u, its tail running under it: the u's erased, and the gap after Q not used; its 12
+        # and 10 point text not read; Union Pearl below)
+        lines=[(24, 'ABCDEFGHIJKLMNOPQ'), (24, 'RSTUVWXYZ& 123456789£$'), (24, 'abcdefghijklmnopqrstuvwxyzæœ ﬃ'),
+               (18, 'ABCDEFGHIJKLMNOPQ RSTU'), (18, 'VWXYZ& 1234567890£$ ,.:;-!?’'),
+               (18, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'), (12, 'ABCDEFGHIJKLMNOPQ RSTUVWXYZ& ,.:;'),
+               (12, 'abcdefghijklmnopqrstuvwxyzﬁﬀﬂﬃﬄ 1234567890£'), (12, None),
+               (10, 'ABCDEFGHIJKLMNOPQ RSTUVWXYZ& ,.:;-!?’('),
+               (10, 'abcdefghijklmnopqrstuvwxyzﬁﬀﬂﬃﬄ 1234567890£$')],
+        erase=[(4708, 1136, 4846, 1263), (3991, 2618, 4096, 2717), (3200, 3827, 3286, 3910), (2707, 5083, 2784, 5156)],
+        more=True),           # its 10 point text, and Union Pearl, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

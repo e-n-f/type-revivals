@@ -95,6 +95,7 @@ no longer casts type.
 | SB Old Face Open | 60, 48, 42 and 30 point, with 24 to 12 | 157 |
 | SB Thorne Shaded | 48, 36 and 30 point, with 24 | 158 |
 | SB Dominus | 48, 36 and 30 point, with 24 to 12 | 159 |
+| SB Recherché | 24, 18, 12 and 10 point | 168 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -366,6 +367,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Dominus**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBDominus-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBDominus-Regular.ttf)  
 ![SB Dominus](specimen/fonts/SBDominus-Regular.png)
+
+**SB Recherché**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBRecherche-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBRecherche-Regular.ttf)  
+![SB Recherché](specimen/fonts/SBRecherche-Regular.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -735,6 +739,8 @@ SB Thorne Shaded, a shaded fat face of capitals, is drawn from page 158's 48, 36
 
 SB Dominus, a shaded roman, is drawn from page 159's 48, 36 and 30 point (one fount between them), then its 24, 18, 14 and 12 point. Its lines are labelled by their capitals' heights, the page's size labels being hard to place against them. , . : - ! are spaced alike on both sides.
 
+SB Recherché is drawn from page 168's 24, 18, 12 and 10 point. Its Q is shown only before u, its long tail running under the u; the u's are erased from the scan, and the gap after Q isn't used for spacing. PostScript and file names now drop accents (SBRecherche-Regular). , . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -845,6 +851,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Old Face Open | 143 | 13.8 units (half within 6.4) | 654 |
 | SB Thorne Shaded | 81 | 11.7 units (half within 4.2) | 930 |
 | SB Dominus | 244 | 7.9 units (half within 4.5) | 631 |
+| SB Recherché | 278 | 9.8 units (half within 4.1) | 423 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
