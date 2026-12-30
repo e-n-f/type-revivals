@@ -141,6 +141,18 @@ FACES = {
                (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), (12, 'ÆŒ& 1234567890£$'), (12, 'abcdefghijklmnopqrstuvwxyzæœ ,.:;-!?’'),
                (12, 'Special characters: ' + ' '.join(SW[c] for c in 'ADEMNPRST'))],
         more=True),           # 10 to 6 point, below
+    'CheltenhamItalic': dict(
+        page=41, scan='1959StephensonBlake_0044.jp2',
+        ink=0.6, kerned=True, slant=13.0,
+        lines=[(36, 'ABCDEFabcdefgh'), (30, 'GHIJKLMNOPQRS'), (30, 'ijklmnopqrstuvwxyzæœ'),
+               (24, 'TUVWXYZÆŒ' + Qu + '& !?('), (24, 'ﬁﬀﬂﬃﬄ' + CT + ' 1234567890£$'),
+               (18, 'ABCDEFGHIJKLMNOPQRST'), (18, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂ'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWX'), (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ' + CT + '&'),
+               # its 12 point shows swash capitals and alternate h v w, each after its plain letter
+               (12, ''.join(c + SW[c] if c in 'ABDEGMNPR' else c for c in 'ABCDEFGHIJKLMNOPQR')),
+               (12, ''.join(c + SW[c] if c in 'TV' else c for c in 'STUVWXYZÆŒ') + Qu + '& 1234567890£$'),
+               (12, ''.join(c + SW[c] if c in 'hvw' else c for c in 'abcdefghijklmnopqrstuvwxyzæœ') + 'ﬁﬀﬂﬃﬄ ,.:;-!?’(')],
+        more=True),           # 10 to 6 point, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

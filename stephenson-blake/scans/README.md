@@ -19,6 +19,7 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0033.jp2` | 30 | Caslon Old Face |
 | `1959StephensonBlake_0034.jp2` | 31 | Caslon Old Face Italic |
 | `1959StephensonBlake_0043.jp2` | 40 | Cheltenham |
+| `1959StephensonBlake_0044.jp2` | 41 | Cheltenham Italic |
 | `1959StephensonBlake_0091.jp2` | 86 | Thorowgood Roman |
 | `1959StephensonBlake_0092.jp2` | 87 | Thorowgood Italic |
 
