@@ -44,4 +44,16 @@ FACES = {
                (24, 'abcdefghijklmnopqrstuvwxyz'), (18, 'ABCDEFGHIJKLMNOPQRS9'),
                (18, 'æœﬁﬀﬂﬃﬄ& 1234567890£$ ,.:;-!?’'), (14, 'ABCDEFGHIJKLMNOPQRSTUVWXZ'),
                (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ &')]),
+    'ModernNo20Italic': dict(
+        page=14, scan='1959StephensonBlake_0017.jp2',
+        ink=0.7, kerned=True, slant=16.0,   # degrees: 15.5-17 on its 30 to 14 point lines
+        lines=[(30, 'ABCDEFGHIJKL'), (30, 'abcdefghijklmnopqrs'), (24, 'MNOPQRSTUVWXYZÆ'),
+               (24, 'tuvwxyzæœﬁﬀﬂﬃﬄ1234567'), (18, 'ABCDEFGHIJKLMNOPQRS'), (18, 'abcdefghijklmnopqrstuvwxyzæœ&'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVW'), (14, 'XYZÆŒ& 1234567890£$ ,.:;-!?’('),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
+               (12, None), (12, None), (12, None), (12, None),   # 12 point: not needed
+               # 10 point (its capitals' line, too short for a line of type, isn't found): its $, whose stroke runs
+               # the full height as the roman's does; 14 point's shows only a stub above and below
+               (10, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 1234567890£$')],
+        more=True),           # 10 point's running text, and 8 to 5 point, below, not read
 }

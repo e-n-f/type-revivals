@@ -172,6 +172,11 @@ def read_line(ink, a, b, size, text, kerned=False):
     gs = groups_of(lab, st, keep)
     chars = [c for c in text if c != ' ']
     if kerned: gs = descenders(gs, lab, st, E)
+    # with groups to spare, one too small to be a sort, or a mark on its own, and far from any other, is dust (the
+    # smallest mark, a full stop, is some 0.01 em²)
+    if len(gs) > len(chars):
+        gs = [G for k, G in enumerate(gs) if sum(st[i, 4] for i in G['ids']) >= 0.002 * E * E or
+              min([G['x0'] - H['x1'] for H in gs[:k]] + [H['x0'] - G['x1'] for H in gs[k + 1:]]) < 0.1 * E]
     # a sort printed in pieces (Baskerville Old Face 24 pt y's right arm, Thorowgood 18 pt k's arm): a small group joined to the neighbour it nearly
     # touches, the nearest first
     area = lambda G: sum(st[i, 4] for i in G['ids'])
@@ -182,6 +187,18 @@ def read_line(ink, a, b, size, text, kerned=False):
         if not pairs: break
         gap, k = min(pairs)
         if gap > 0.03 * E: break
+        # (of pieces within reach, the least first, if one is far smaller than any sort: Modern No. 20 Italic's
+        # 14 pt e, light and overlapping its f, is not its æ's scrap)
+        tiny = [(min(area(gs[k]), area(gs[k + 1])), k) for g_, k in pairs if g_ <= 0.03 * E
+                and min(area(gs[k]), area(gs[k + 1])) < 0.05 * med]
+        if tiny: k = min(tiny)[1]
+        A, B = gs[k], gs[k + 1]
+        gs[k:k + 2] = [dict(ids=A['ids'] + B['ids'], x0=min(A['x0'], B['x0']), x1=max(A['x1'], B['x1']))]
+    # a sort broken in two at a hairline, both halves large (Modern No. 20 Italic's 14 pt M): if there are still too
+    # many groups, the two that overlap most (by more than 0.05 em), joined
+    while len(gs) > len(chars):
+        gap, k = min((gs[k + 1]['x0'] - gs[k]['x1'], k) for k in range(len(gs) - 1))
+        if gap > -0.05 * E: break
         A, B = gs[k], gs[k + 1]
         gs[k:k + 2] = [dict(ids=A['ids'] + B['ids'], x0=min(A['x0'], B['x0']), x1=max(A['x1'], B['x1']))]
     # touching sorts: the widest groups, relative to their height, cut until the counts agree
@@ -219,6 +236,7 @@ def read(face):
     F = S.FACES[face]
     g, shear = page(face); ink = g < F.get('ink', 0.5)
     bs = bands(ink)
+    if F.get('more'): bs = bs[:len(F['lines'])]     # the page's smaller sizes, below the lines read, left out
     if len(bs) != len(F['lines']):
         raise SystemExit(f'{face}: {len(bs)} lines of type found, {len(F["lines"])} expected: {bs}')
     occ, lines = [], []

@@ -10,9 +10,10 @@ no longer casts type.
 | SB Thorowgood | 12 point | 86 |
 | SB Thorowgood Italic | 12 point | 87 |
 | SB Modern No. 20 | 24 point, with 30, 18 and 14 | 12 |
+| SB Modern No. 20 Italic | 18 point, with 14 and 10 | 14 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
-(quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for SB Thorowgood Italic. Each face's version is given in
+(quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
 `VERSIONS` in [`tools/build.py`](tools/build.py). The source is described in [`scans/README.md`](scans/README.md).
 
 <!-- downloads -->
@@ -29,6 +30,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Modern No. 20**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo20-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo20-Regular.ttf)  
 ![SB Modern No. 20](specimen/fonts/SBModernNo20-Regular.png)
+
+**SB Modern No. 20 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo20-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo20-Italic.ttf)  
+![SB Modern No. 20 Italic](specimen/fonts/SBModernNo20-Italic.png)
 
 <!-- /downloads -->
 
@@ -57,7 +61,12 @@ character from the first of 24, 30, 18 and 14 point that shows it (the figures a
 size scaled to 18 point's body by the median ratio of the heights of the characters the sizes share, and to 24
 point's proportions by the ratio of their widths. 30 point prints its V to Z some 10 units short of its R to U
 (its 14 point Z stands full height), so flat-topped capitals from the other sizes are stretched up to 24 point's
-cap height: T, X, Z and Æ by 8 to 16 units. 24 and 30 point, at about 390 and 490 pixels to the em, are
+cap height: T, X, Z and Æ by 8 to 16 units.
+
+Its italic's page is complete at 14 point, but its 18 point, cut alike (within 1 or 2 per cent), shows the capitals
+A–S, the lower case, æ œ and & on more pixels, so SB Modern No. 20 Italic is drawn from 18 point, with 14 point
+for the rest. Its 14 point $ shows the stroke only as a stub above and below the S; its 10 point $, like the
+roman's, has the stroke the full height, so the font's $ is taken from 10 point. 24 and 30 point, at about 390 and 490 pixels to the em, are
 preferred to the smaller sizes: a Didone's hairlines are thin.
 
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
@@ -85,6 +94,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Thorowgood | 78 | 2.3 units | 831 |
 | SB Thorowgood Italic | 83 | 4.8 units | 826 |
 | SB Modern No. 20 | 166 | 12.3 units (half within 4.9) | 496 |
+| SB Modern No. 20 Italic | 167 | 21.4 units (half within 5.6) | 484 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
@@ -104,12 +114,14 @@ weight.
   and broken, so its ink is taken at a lighter grey (0.7 rather than 0.5). Its touching sorts are cut along a
   path through the least ink rather than a straight column. A kerned f's ball that printed apart from its
   stroke goes to the sort whose descender it ends. Its 18 point lower case isn't read: it prints too broken, and
-  isn't needed. Modern No. 20's hairlines are read at the same lighter grey. The binding edge of a left-hand
+  isn't needed. Modern No. 20's hairlines, and its italic's (read upright at 16°), are read at the same lighter grey. A
+  sort broken in two large halves at a hairline (the italic's 14 point M) is joined, and a speck far from any
+  sort is left out. The binding edge of a left-hand
   page, where the scan shows the tabs of the next leaves, is left out.
 - [`tools/build.py`](tools/build.py) traces each character's print at the chosen size, sets the letters and
   figures level on their lines, solves the spacing and writes the fonts. An italic's outlines are turned back
   to its slant. Thorowgood Italic's grey hairlines are strengthened before tracing (its ink raised to the power
-  0.5, Modern No. 20's to 0.7, which keeps its stems within a few per cent of the print's), and their prints' edges
+  0.5, Modern No. 20's to 0.7 and its italic's to 0.85, which keeps its stems within a few per cent of the print's), and their prints' edges
   stop short of their neighbours' ink.
 - [`tools/specimen.py`](tools/specimen.py) draws [`specimen/compare-<Face>.png`](specimen/), the page's lines
   as scanned with the font set beneath each from the same left edge (each size at its scale), and `specimen/text-<Face>.png`.
