@@ -60,6 +60,7 @@ no longer casts type.
 | SB Granby | 30 point, with 24 down to 12 | 103 |
 | SB Granby Condensed | 48 point, with 42, 36, 30, 24, 18, 14, 12 and 10 | 105 |
 | SB Granby Bold | 30 point, with 24, 18, 14 and 12 | 107 |
+| SB Granby Bold Condensed | 30 point, with 24, 18, 14 and 12 | 109 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -229,6 +230,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Granby Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranby-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranby-Bold.ttf)  
 ![SB Granby Bold](specimen/fonts/SBGranby-Bold.png)
+
+**SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
+![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
 
 <!-- /downloads -->
 
@@ -514,6 +518,8 @@ Granby Condensed's 3 and 4 touch at 10 point, beside a hyphen; the reader now ne
 
 Granby Bold's 72 to 36 point are on page 106, not read; its 12 point capitals' bracket reaches into the lower case below, and the two lines are parted.
 
+Granby Bold Condensed's 72 to 36 point are on page 108, not read.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -589,6 +595,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Granby | 258 | 9.2 units (half within 4.6) | 502 |
 | SB Granby Condensed | 304 | 9.8 units (half within 4.5) | 448 |
 | SB Granby Bold | 256 | 9.3 units (half within 4.4) | 507 |
+| SB Granby Bold Condensed | 273 | 7.9 units (half within 4.2) | 441 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

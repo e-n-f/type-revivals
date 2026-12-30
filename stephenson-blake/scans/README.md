@@ -60,6 +60,7 @@ from the Internet Archive's scan of Stephenson Blake & Co., *Printing Types* (Sh
 | `1959StephensonBlake_0108.jp2` | 103 | Granby |
 | `1959StephensonBlake_0110.jp2` | 105 | Granby Condensed |
 | `1959StephensonBlake_0112.jp2` | 107 | Granby Bold |
+| `1959StephensonBlake_0114.jp2` | 109 | Granby Bold Condensed |
 
 The pages are scanned at 1200 pixels to the inch, about 6100 × 9600. The scan's leaf is the catalogue's page plus
 3 for pages 3–55; leaves 59–61 are an inset (pages 56 and 56b); then the page plus 5 to about page 212, and plus
