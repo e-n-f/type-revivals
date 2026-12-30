@@ -444,6 +444,12 @@ FACES = {
                (12, 'Œ& 1234567890£$ ,.:;-!?’('), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ' + CT + 'ﬆ')],
         touching=(2,), part=True,   # its 18 point capitals' Q and punctuation reach into the lower case below
         more=True),           # 12 to 8 point, and Verona Bold Extended, below
+    'VibiaTitling': dict(
+        page=24, scan='1959StephensonBlake_0027.jp2',
+        ink=0.6, erase=[(1515, 8355, 1545, 8385)],  # (a speck between its 18 point 3 and 4)
+        lines=[(48, 'ABCDEF'), (48, 'GHIJKLM'), (42, 'NOPQRST'), (42, 'UVWXYZ'), (36, 'ABCDEFGHIJ'),
+               (36, 'KLMNOPQRS'), (30, 'TUVWXYZÆŒ'), (24, 'ABCDEFGHIJKLMNO'), (18, 'ABCDEFGHIJKLMNOPQRS'),
+               (18, 'TUVWXYZÆŒ& ,.:;-!?’'), (18, '1234567890£$')]),
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

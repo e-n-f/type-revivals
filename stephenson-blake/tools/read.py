@@ -276,6 +276,9 @@ def read_line(ink, a, b, size, text, kerned=False, oldstyle=False):
 def read(face):
     F = S.FACES[face]
     g, shear = page(face); ink = g < F.get('ink', 0.5)
+    # specks of the page too close to a sort to tell from one, cleared by hand (x0, y0, x1, y1): Vibia Titling's,
+    # between its 18 point 3 and 4
+    for x0, y0, x1, y1 in F.get('erase', ()): ink[y0:y1, x0:x1] = False
     bs = bands(ink)
     # two lines of type touching (Old Style No. 5 Italic's Q and J reaching down into the ascenders below): the band
     # cut at its emptiest row between 30 and 70 per cent of its height
