@@ -635,6 +635,18 @@ FACES = {
                (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ£$1234567890ABCDEFGHIJ'),
                (12, 'abcdefghijklmnopqrstuvwxyzæœ&,.:;-?!abcdefghijklmnopqrstuvwxyzæ')],
         more=True),           # its 10 and 8 point in two columns, below
+    'CondensedSansSerifsItalic': dict(
+        page=121, scan='1959StephensonBlake_0126.jp2',
+        ink=0.6, slant=14.0,  # degrees: 14-14.25 on its capitals' lines
+        # (its 12 and 10 point text not read)
+        lines=[(36, 'ABCDEFGHIJKLM'), (36, 'abcdefghijklmnop'), (24, 'NOPQRSTUVWXYZÆŒ&£$'),
+               (24, 'qrstuvwxyzæœﬁﬀﬂﬃﬄ12345'), (18, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'),
+               (18, 'ÆŒ& 1234567890£$ ,.:;-!?’ ('), (18, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& 1234567£'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
+               (12, None), (10, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& 1234567890£$'),
+               (10, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ ,.:;-!?’ (')],
+        erase=[(5250, 4810, 5275, 4835)],   # (a speck below its 18 point ﬄ)
+        more=True),           # its 10 point text, and 8 and 6 point in two columns, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
