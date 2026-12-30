@@ -163,6 +163,17 @@ FACES = {
                (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
                (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆ'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ123456')],
         more=True),           # 12 point text, and 10 to 6 point, below
+    'OldStyleNo2Italic': dict(
+        page=7, scan='1959StephensonBlake_0010.jp2',
+        ink=0.7, kerned=True, oldstyle=True, slant=17.0,     # degrees: 16.5-18 on its lines; ink 0.7 holds its hairlines
+        touching=(6,), drop_cut=True,      # its 14 point capitals' Q reaches the line below, its tail's foot over the $
+        lines=[(30, 'ABCDEFGHIJKLM'), (30, 'abcdefghijklmnopqrstuv'), (24, 'NOPQRSTUVWXYZÆ'),
+               (24, 'wxyzæœﬁﬀﬂﬃﬄ& 1234678£'),       # (its 24 point shows no 5)
+               (18, 'ABCDEFGHIJKLMNOPQRST'), (18, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂ'),
+               (14, 'ABCDEFGHIJKLMNOPQRSTUVWX'), (14, 'YZÆŒ& 1234567890£$ ,.:;-!?’('),
+               (14, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ'),
+               (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆ&'), (12, 'abcdefghijklmnopqrstuvwxyzæœﬁﬀﬂﬃﬄ 12345678')],
+        more=True),           # 12 point text, and 10 to 6 point, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,

@@ -29,16 +29,19 @@ VERSIONS = {'BaskervilleOldFace': '1.000', 'ThorowgoodRoman': '1.000', 'Thorowgo
             'CaslonOldFaceItalic': '1.000', 'ModernNo17': '1.000', 'ModernNo17Italic': '1.000',
             'OldStyleNo5': '1.000', 'OldStyleNo5Italic': '1.000', 'CheltenhamItalic': '1.000',
             'Cheltenham': '1.000',
-    'OldStyleNo2': '1.000'}
+    'OldStyleNo2': '1.000',
+    'OldStyleNo2Italic': '1.000'}
 NAMES = {'BaskervilleOldFace': 'Baskerville Old Face', 'ThorowgoodRoman': 'Thorowgood', 'ThorowgoodItalic': 'Thorowgood',
          'ModernNo20': 'Modern No. 20', 'ModernNo20Italic': 'Modern No. 20',
          'Bodoni': 'Bodoni', 'BodoniItalic': 'Bodoni', 'CaslonOldFace': 'Caslon Old Face',
          'CaslonOldFaceItalic': 'Caslon Old Face', 'ModernNo17': 'Modern No. 17',
          'ModernNo17Italic': 'Modern No. 17', 'OldStyleNo5': 'Old Style No. 5',
          'OldStyleNo5Italic': 'Old Style No. 5', 'Cheltenham': 'Cheltenham', 'CheltenhamItalic': 'Cheltenham',
-    'OldStyleNo2': 'Old Style No. 2'}
+    'OldStyleNo2': 'Old Style No. 2',
+    'OldStyleNo2Italic': 'Old Style No. 2'}
 STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItalic': 'Italic',
-         'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic'}               # (Regular otherwise)
+         'CaslonOldFaceItalic': 'Italic', 'ModernNo17Italic': 'Italic', 'OldStyleNo5Italic': 'Italic', 'CheltenhamItalic': 'Italic',
+    'OldStyleNo2Italic': 'Italic'}               # (Regular otherwise)
 # The size each face is drawn from: the largest that shows every character.  The page's larger sizes are cut
 # differently (Baskerville Old Face's capitals 750 units high on their body at 30-72 point, 679 at 24; its lower
 # case wider for its height), so one size is used throughout.
@@ -46,7 +49,8 @@ STYLE = {'ThorowgoodItalic': 'Italic', 'ModernNo20Italic': 'Italic', 'BodoniItal
 # its 12 point 923; only 12 point shows every character.
 SIZE = {'BaskervilleOldFace': 24, 'ThorowgoodRoman': 12, 'ThorowgoodItalic': 12, 'ModernNo20': 24, 'ModernNo20Italic': 18, 'Bodoni': 36, 'BodoniItalic': 24,
         'CaslonOldFace': 14, 'CaslonOldFaceItalic': 14, 'ModernNo17': 12, 'ModernNo17Italic': 12, 'OldStyleNo5': 30, 'OldStyleNo5Italic': 36, 'Cheltenham': 36, 'CheltenhamItalic': 36,
-    'OldStyleNo2': 30}
+    'OldStyleNo2': 30,
+    'OldStyleNo2Italic': 30}
 # A face no one of whose sizes shows every character: the sizes it is drawn from, each character from the first
 # that shows it, and the size whose body its units are measured on.  Modern No. 20's 14, 18 and 30 point agree in
 # their proportions to within a few hundredths; its 24 point is the same design, 14 per cent smaller on its body
@@ -56,7 +60,8 @@ SOURCES = {'ModernNo20': [24, 30, 18, 14], 'ModernNo20Italic': [18, 14, 10], 'Bo
            'BodoniItalic': [24, 18, 12], 'OldStyleNo5': [30, 24, 18, 14],
            'OldStyleNo5Italic': [36, 30, 24, 18, 14, 12], 'Cheltenham': [36, 30, 24, 18, 14, 12],
            'CheltenhamItalic': [36, 30, 24, 18, 14, 12],
-    'OldStyleNo2': [30, 24, 18, 14, 12]}
+    'OldStyleNo2': [30, 24, 18, 14, 12],
+    'OldStyleNo2Italic': [30, 24, 18, 14, 12]}
 # a character taken from a given size, whatever comes first: Modern No. 20 Italic's 14 point $ has a stub of a
 # stroke above and below its S, its 10 point one a stroke the full height, as the roman's
 PREFER = {'ModernNo20Italic': {'$': 10}}
@@ -68,12 +73,15 @@ PREFER_LINE = {'ModernNo17Italic': {'u': 5, 'b': 7}}
 TOGETHER = {'ModernNo20': ['1234567890'], 'ModernNo20Italic': ['1234567890'], 'Bodoni': ['1234567890'], 'BodoniItalic': ['1234567890'],
             'OldStyleNo5': ['1234567890'], 'OldStyleNo5Italic': ['1234567890'],
             'Cheltenham': ['1234567890'], 'CheltenhamItalic': ['1234567890'],
-    'OldStyleNo2': ['1234567890']}
+    'OldStyleNo2': ['1234567890'],
+    'OldStyleNo2Italic': ['1234567890']}
 BODY = {'ModernNo20': 18, 'ModernNo20Italic': 14, 'Bodoni': 30, 'BodoniItalic': 18, 'OldStyleNo5': 18, 'OldStyleNo5Italic': 18, 'Cheltenham': 18, 'CheltenhamItalic': 18,
-    'OldStyleNo2': 18}
+    'OldStyleNo2': 18,
+    'OldStyleNo2Italic': 18}
 # the smoothing of the traced ink, in font units: about a pixel of the scan at the size drawn from
 SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 5.0, 'ModernNo20': 3.0, 'ModernNo20Italic': 4.0, 'Bodoni': 2.5, 'BodoniItalic': 2.5, 'CaslonOldFace': 4.0, 'CaslonOldFaceItalic': 5.0, 'ModernNo17': 3.0, 'ModernNo17Italic': 4.0, 'OldStyleNo5': 2.5, 'OldStyleNo5Italic': 2.5, 'Cheltenham': 2.5, 'CheltenhamItalic': 2.5,
-    'OldStyleNo2': 2.5}
+    'OldStyleNo2': 2.5,
+    'OldStyleNo2Italic': 2.5}
 # the prints' ink raised to this power before tracing: Thorowgood Italic's and Modern No. 20's hairlines (serifs,
 # the hooks of terminals) print grey, about 0.3 of solid ink, and would trace broken; on a solid stroke's soft edge
 # this moves the traced edge out by under half a pixel
@@ -103,14 +111,18 @@ RIGHT = {'stem': 'HIMNUadhilmnqu' + 'ﬁﬂﬃﬄ' + S.QU + S.Qu + ''.join(S.LON
 FREE_SWASH = {'CaslonOldFaceItalic'}
 # marks whose two sides are alike, where the page sets each once in a row of punctuation that can't tell one's right
 # side from the next one's left (Old Style No. 5 Italic's)
+# lines whose sorts are letterspaced on the page, each fitted with a tracking of its own (Old Style No. 2 Italic's
+# 14 and 12 point capitals)
+OWN_TRACKING = {'OldStyleNo2Italic': (6, 7, 9)}
 SYMMETRIC_MORE = {'OldStyleNo5Italic': '.:-!', 'Cheltenham': '.:-!', 'CheltenhamItalic': '.:-!',
-    'OldStyleNo2': '.:-!'}
+    'OldStyleNo2': '.:-!',
+    'OldStyleNo2Italic': '.:-!'}
 # a sort spaced as another: Caslon Old Face Italic's apostrophe, its comma raised, set once on its page (before a
 # parenthesis)
 SAME_SIDES = {'CaslonOldFaceItalic': {'’': ','},
               # Old Style No. 5 Italic's swashes, set apart by spaces: their plain letters' sides
               'OldStyleNo5Italic': {S.SW[c]: c for c in 'ADEMNPRST'}}
-UNLEVELLED = {'CaslonOldFace': '1234567890', 'CaslonOldFaceItalic': '1234567890',
+UNLEVELLED = {'OldStyleNo2Italic': '1234567890', 'CaslonOldFace': '1234567890', 'CaslonOldFaceItalic': '1234567890',
               'OldStyleNo5': '2'}     # (its 14 point 2's spur dips below its flat foot)
 SQUARED = {'CaslonOldFace': '12068', 'CaslonOldFaceItalic': '12068'}
 SYMMETRIC = set('AHIMNOTUVWXYovwx')
@@ -220,12 +232,13 @@ def turned(contours, cx, cy):
     return [[(s[0],) + tuple((2 * cx - q[0], 2 * cy - q[1]) for q in s[1:]) for s in c] for c in contours]
 
 
-def spacing(occ, widths, sc, primary, free=(), symmetric=''):
+def spacing(occ, widths, sc, primary, free=(), symmetric='', own=()):
     """side bearings for every character, by least squares: each gap between two sorts set together is the first's
     right side bearing plus the second's left; sides of a class are drawn towards the class's own value, a
     symmetric letter's two sides towards each other, the figures to one width (cast on one set).  With prints of
     several sizes, each size but the primary one has a tracking of its own added to its gaps (a small size is
-    fitted looser on its body than a large one), so that the bearings are the primary size's."""
+    fitted looser on its body than a large one), so that the bearings are the primary size's.  Lines in own (a page's
+    letterspaced capitals) each have a tracking of their own."""
     chars = sorted(widths)
     ix = {}
     for c in chars: ix[('L', c)] = len(ix); ix[('R', c)] = len(ix)
@@ -236,6 +249,7 @@ def spacing(occ, widths, sc, primary, free=(), symmetric=''):
     if len(sizes) > 1:
         for s_ in sizes:
             if s_ != primary: ix[('track', s_)] = len(ix)
+    for li in own: ix[('track', 'line', li)] = len(ix)
     rows, rhs, wts = [], [], []
     def eq(terms, v, w):
         r = np.zeros(len(ix))
@@ -250,6 +264,7 @@ def spacing(occ, widths, sc, primary, free=(), symmetric=''):
             if a['word'] != b['word'] or a['ch'] not in widths or b['ch'] not in widths: continue
             k = UPM / R.em_px(a['size']) * sc[a['size']][0]
             track = [(('track', a['size']), 1)] if ('track', a['size']) in ix else []
+            if li in own: track = [(('track', 'line', li), 1)]
             eq([(('R', a['ch']), 1), (('L', b['ch']), 1)] + track, (b['x0'] - a['x1']) * k, 1.0); n += 1
     for side, cls in (('L', LEFT), ('R', RIGHT)):
         member = {c: name for name, cs in cls.items() for c in cs}
@@ -271,7 +286,8 @@ def spacing(occ, widths, sc, primary, free=(), symmetric=''):
             res = (np.array(rows) @ x - np.array(rhs))[:n]
         print(f'   spacing: half the gaps fitted to within {np.median(np.abs(res)):.1f} units')
     print(f'   spacing: {n} gaps, residual {np.sqrt(np.mean(res ** 2)):.1f} units rms; figures {x[ix["fig"]]:.0f} wide'
-          + ''.join(f'; {s_} pt tracked {x[ix[("track", s_)]]:+.0f}' for s_ in sizes if ('track', s_) in ix))
+          + ''.join(f'; {s_} pt tracked {x[ix[("track", s_)]]:+.0f}' for s_ in sizes if ('track', s_) in ix)
+          + ''.join(f'; line {li} tracked {x[ix[("track", "line", li)]]:+.0f}' for li in own))
     return {c: (x[ix[('L', c)]], x[ix[('R', c)]]) for c in chars}
 
 
@@ -340,7 +356,7 @@ def build(face):
     # (Caslon Old Face Italic's swashes, each set between plain letters, their sides their own gaps': a swash R's
     # tail, reaching under the S after it, is the R's and not the S's)
     sb = spacing(occ + also, ink_w, sc, srcs[0], free=set(SWASH) if face in FREE_SWASH else (),
-                 symmetric=SYMMETRIC_MORE.get(face, ''))
+                 symmetric=SYMMETRIC_MORE.get(face, ''), own=OWN_TRACKING.get(face, ()))
     for a, b in SAME_SIDES.get(face, {}).items():
         if a in sb and b in sb: sb[a] = sb[b]
     adv = {}

@@ -283,6 +283,13 @@ def read(face):
         a_, b_ = bs[k]; rows = ink[a_:b_, LEFT:].sum(1); lo, hi = int(0.3 * (b_ - a_)), int(0.7 * (b_ - a_))
         cut = a_ + lo + int(np.argmin(rows[lo:hi]))
         bs[k:k + 1] = [(a_, cut), (cut, b_)]
+        # (the foot of a tail cut off at the parting, short and starting at its row, left with the line above, for a
+        # face that asks: Old Style No. 2 Italic's Q over the $ below)
+        if not F.get('drop_cut'): continue
+        n, lab, st, _ = cv2.connectedComponentsWithStats(ink[cut:b_].astype(np.uint8), connectivity=8)
+        for i in range(1, n):
+            if st[i, cv2.CC_STAT_TOP] == 0 and st[i, cv2.CC_STAT_HEIGHT] < 0.25 * (b_ - cut):
+                ink[cut:b_][lab == i] = False
     if F.get('more'): bs = bs[:len(F['lines'])]     # the page's smaller sizes, below the lines read, left out
     if len(bs) != len(F['lines']):
         raise SystemExit(f'{face}: {len(bs)} lines of type found, {len(F["lines"])} expected: {bs}')

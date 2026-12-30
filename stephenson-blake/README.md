@@ -22,6 +22,7 @@ no longer casts type.
 | SB Cheltenham | 36 point, with 30, 24, 18, 14 and 12 | 40 |
 | SB Cheltenham Italic | 36 point, with 30, 24, 18, 14 and 12 | 41 |
 | SB Old Style No. 2 | 30 point, with 24, 18, 14 and 12 | 6 |
+| SB Old Style No. 2 Italic | 30 point, with 24, 18, 14 and 12 | 7 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -77,6 +78,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Old Style No. 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo2-Regular.ttf)  
 ![SB Old Style No. 2](specimen/fonts/SBOldStyleNo2-Regular.png)
+
+**SB Old Style No. 2 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo2-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo2-Italic.ttf)  
+![SB Old Style No. 2 Italic](specimen/fonts/SBOldStyleNo2-Italic.png)
 
 <!-- /downloads -->
 
@@ -176,6 +180,14 @@ SB Old Style No. 2 is drawn from page 6's 30 point (A–M, a–u), then 24, 18, 
 figures from 14 point, the first size to show all ten. Its 14 point capitals' Q reaches the figures below, so that
 line is parted at its emptiest row. ﬁ ﬀ ﬂ ﬃ ﬄ are in `liga`; . : - ! are spaced alike on both sides.
 
+SB Old Style No. 2 Italic is drawn from page 7's 30 point (A–M, a–v), then 24, 18, 14 and 12 point for the rest.
+Its 24 point figures are old-style, but show no 5; its 14 and 12 point figures are lining, and the font's are those
+of 14 point, left where they print. Its hairlines hold together only at a lighter threshold (0.7). Its 14 point
+capitals' Q reaches the figures below: the line is parted at its emptiest row, and the foot of the Q's tail, left
+below the parting, is dropped. Its 14 and 12 point capitals are letterspaced on the page, so those lines are fitted
+with a tracking of their own. Its gaps fit loosely (the page sets it loosely, and its kerned sorts overhang), and
+its spacing is worth a look in use. . : - ! are spaced alike on both sides.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -213,6 +225,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Cheltenham | 275 | 15.9 units (half within 5.7) | 496 |
 | SB Cheltenham Italic | 271 | 14.1 units (half within 5.3) | 560 |
 | SB Old Style No. 2 | 257 | 15.8 units (half within 6.7) | 485 |
+| SB Old Style No. 2 Italic | 257 | 25.1 units (half within 9.2) | 497 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where
