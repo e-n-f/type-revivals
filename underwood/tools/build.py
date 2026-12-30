@@ -36,7 +36,7 @@ NAMES.update(EliteGothicHeavyFace10='Elite Gothic Heavy Face 10', PicaGothicShif
 VERSIONS = {f: '1.000' for group in (S.AVS, S.FACES) for f in sorted(group, key=lambda f: NAMES[f].lower())}
 # (the AVS faces' sign lines read again: they had been read a character out of step)
 VERSIONS.update(dict.fromkeys(S.AVS, '1.001'))
-VERSIONS['CondensedMicrotype'] = '1.001'           # (its P, B and j turned upright)
+VERSIONS['CondensedMicrotype'] = '1.002'           # (its P, B and j turned upright; its line spacing restored)
 ITALIC = {'Italic': -12.0, 'EliteItalic': -12.0, 'MonzaScript': -10.0, 'OxfordScript': -10.0, 'Baudin': -12.0,
           'Raphael': -12.0}
 CAPS_ONLY = S.CAPS_ONLY               # the lower-case keys type the capitals (or there are none)
@@ -241,7 +241,8 @@ def build(face):
     print(f'{face}: {len(by)} characters, {"unit" if units else "pitch"} {p:.2f} px; cap height {cap:.0f};'
           f' seen once: {"".join(sorted(rare))}')
     return glyphs, adv, cmap, dict(pitch=pitch, cap=cap, xh=xh, counts=counts,
-                                       line=int(round(6000 / S.LPI[face])), proportional=units is not None)
+                                       line=int(round((6000 if units else ADV * pitch) / S.LPI[face])),
+                                       proportional=units is not None)
 
 
 def font(face, otf=True, data=None):
@@ -274,8 +275,8 @@ def font(face, otf=True, data=None):
             ymin = min(ymin, bp.bounds[1]); ymax = max(ymax, bp.bounds[3])
             if len(n) == 1 and n.isalpha(): lmin = min(lmin, bp.bounds[1])
     fb.setupHorizontalMetrics({n: (adv[n], lsb[n]) for n in order})
-    # the face's own line spacing, as the catalogue gives it: an inch is 6000 units (600 times the pitch, 40
-    # AVS units)
+    # the face's own line spacing, as the catalogue gives it: an inch is 600 units times the pitch (6000 for an
+    # AVS face: 40 units of 150)
     line = info['line']
     desc = int(np.floor(lmin)); asc = line + desc
     fb.setupHorizontalHeader(ascent=asc, descent=desc, lineGap=0)
