@@ -62,6 +62,7 @@ no longer casts type.
 | SB Granby Bold | 30 point, with 24, 18, 14 and 12 | 107 |
 | SB Granby Bold Condensed | 30 point, with 24, 18, 14 and 12 | 109 |
 | SB Granby Extra Bold | 30 point, with 24, 18, 14, 12 and 10 | 111 |
+| SB Granby Elephant | 36 point, with 30, 24, 18, 14 and 12 | 113 |
 
 The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SB<Face>-Regular.ttf`
 (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for the italics. Each face's version is given in
@@ -234,6 +235,9 @@ The files are `fonts/otf/SB<Face>-Regular.otf` (cubic outlines, unhinted) and `f
 
 **SB Granby Extra Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyExtraBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyExtraBold-Regular.ttf)  
 ![SB Granby Extra Bold](specimen/fonts/SBGranbyExtraBold-Regular.png)
+
+**SB Granby Elephant**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyElephant-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyElephant-Regular.ttf)  
+![SB Granby Elephant](specimen/fonts/SBGranbyElephant-Regular.png)
 
 **SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
 ![SB Granby Condensed Bold](specimen/fonts/SBGranbyCondensed-Bold.png)
@@ -526,6 +530,8 @@ Granby Bold Condensed's 72 to 36 point are on page 108, not read.
 
 Granby Extra Bold's 72 to 42 point are on page 110, not read; its double quotes, at 10 point, are pairs of singles. Its figures are cast on one width, so the 1 stands a little apart.
 
+Granby Elephant's 72 to 48 point are on page 112, not read. A speck of the page below its 36 point d's bowl traced as a contour of its own; for this face contours under 400 square units are dropped.
+
 Thorowgood Italic's page also shows six swash capitals, A M N V W Y with ball terminals, each beside its plain
 form at 12 point. They are in the font as `A.swsh` and so on, reached by the `swsh` and `salt` features.
 
@@ -603,6 +609,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Granby Bold | 256 | 9.3 units (half within 4.4) | 507 |
 | SB Granby Bold Condensed | 273 | 7.9 units (half within 4.2) | 441 |
 | SB Granby Extra Bold | 324 | 11.6 units (half within 5.6) | 498 |
+| SB Granby Elephant | 236 | 12.3 units (half within 6.5) | 577 |
 
 The italic's gaps fit less closely: its sorts are kerned, and overhang one another. Modern No. 20's gaps come
 from four sizes, each with a tracking of its own (a small size sits looser on its body: 3 to 6 units here); where

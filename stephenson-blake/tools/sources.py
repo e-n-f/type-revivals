@@ -561,6 +561,17 @@ FACES = {
                (12, None), (10, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ& ,.:;-!? ’ ‘ ‘ ’ ’ ( ['),
                (10, 'abcdefghijklmnopqrstuvwxyzæœ 1234567890£$')],
         more=True),           # its 10 point text, below
+    'GranbyElephant': dict(
+        page=113, scan='1959StephensonBlake_0118.jp2',
+        ink=0.6,
+        # (its 72 to 48 point on page 112, not read; its 24 point Small Face, the smaller face on the same body, not
+        # read)
+        lines=[(36, 'ABCDEFGHI'), (36, 'abcdefghijkl'), (30, 'JKLMNOPQRS'), (30, 'mnopqrstuvwx'),
+               (24, 'TUVWXYZÆŒ& ,.:;'), (24, 'yz&123456789£$'), (24, None), (24, None),
+               (18, 'ABCDEFGHIJKLMNOPQRST'), (18, 'abcdefghijklmnopqrstuvwxy'), (14, 'ABCDEFGHIJKLMNOPQRSTUVWXY'),
+               (14, 'abcdefghijklmnopqrstuvwxyz123456£'), (12, 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ&'),
+               (12, '1234567890£$ ,.:;-!?’ ( ['), (12, 'abcdefghijklmnopqrstuvwxyzæœ')],
+        more=True),           # its 12 point text, below
     'Cheltenham': dict(
         page=40, scan='1959StephensonBlake_0043.jp2',
         ink=0.6,
