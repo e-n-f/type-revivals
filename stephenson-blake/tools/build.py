@@ -424,7 +424,7 @@ PREFER = {
           # point)
           'GrotesqueNo8': {c: 14 for c in 'abcdefghijklmnopqrstuvwxyz'},
           'Vibia': {c: 14 for c in '123'}, 'TimeBold': {'f': 24}, 'ConsortBoldCondensed': {'f': 18},
-          'ModernNo20Italic': {'$': 10, 'T': 24, 'r': 14, 'n': 14, 'u': 24},
+          'ModernNo20Italic': {'$': 10, 'T': 14, 'r': 14, 'n': 14, 'u': 14},
           # (Modern No. 20's 24 point a, r and D, and its italic's 18 point u, broken at a joint or notched)
           'ModernNo20': {'a': 48, 'r': 36, 'D': 48},
           'WinchesterMediumItalic': {'m': 14}, 'WinchesterMedium': {'n': 18}, 'BaskervilleOldFace': {'D': 60, 'y': 30},
@@ -705,10 +705,10 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
 # this moves the traced edge out by under half a pixel
 # single characters whose one print has a hairline too faint to trace whole, raised further (Caslon Old Face's B
 # and its italic's o and z, Modern No. 17's Z: the page shows them only once)
-# (and Baskerville Old Face's y, Modern No. 20 Italic's ffi and u, Ancient Black's 10 point figures
+# (and Baskerville Old Face's y, Modern No. 20 Italic's ffi and 14 point u, Saxon Black's m (its arches' hairlines), Ancient Black's 10 point figures
 # and Sans Serifs Shaded's E and I, whose hairlines broke at the face's own)
 CHAR_GAMMA = {'ModernNo17Italic': {c: 0.6 for c in 'dhr'}, 'VibiaItalic': {c: 0.6 for c in 'Hkl'}, 'CaslonOldFace': {'B': 0.6}, 'CaslonOldFaceItalic': {'o': 0.4, 'z': 0.6}, 'ModernNo17': {'Z': 0.45},
-              'BaskervilleOldFace': {'y': 0.4}, 'ModernNo20Italic': {'ﬃ': 0.6, 'u': 0.6},
+              'BaskervilleOldFace': {'y': 0.4}, 'ModernNo20Italic': {'ﬃ': 0.6, 'u': 0.65}, 'SaxonBlack': {'m': 0.5},
               'AncientBlack': {c: 0.5 for c in '1234567890'},
               'SansSerifsShaded': {'E': 0.25, 'I': 0.25}}
 # characters printed heavier than the rest, their strokes thinned by so many units more: Granby Light Italic's ?, shown
@@ -1004,6 +1004,18 @@ FIT_HEIGHT = {'Typewriter': {'G': 672, 'O': 672, 'Z': 'E', 'X': 'E'}, 'VeronaBol
               'Vibia': {'x': 'v', 'z': 'v'}}
 
 
+# a print turned on the page, turned back by so many degrees anticlockwise about its middle: Union Pearl's s,
+# leaning some 10 degrees past its neighbours
+ROTATE = {'UnionPearl': {'s': 8}}
+
+
+def rotated(contours, deg):
+    x0, y0, x1, y1 = bounds(contours); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    c, s_ = np.cos(np.radians(deg)), np.sin(np.radians(deg))
+    return [[(s[0],) + tuple((cx + (q[0] - cx) * c - (q[1] - cy) * s_, cy + (q[0] - cx) * s_ + (q[1] - cy) * c)
+                            for q in s[1:]) for s in c_] for c_ in contours]
+
+
 def stretched(contours, k):
     """the outline scaled upward by k from the baseline"""
     return [[(s[0],) + tuple((q[0], q[1] * k) for q in s[1:]) for s in c] for c in contours]
@@ -1139,6 +1151,8 @@ def build(face):
         thinned[ch] = t_ if t_ >= 1 else 0.0
         glyphs[gname(ch)] = outline(o, paper, solid, face, sc[o['size']], thinned[ch])
         ink_w[ch] = (o['x1'] - o['x0']) * UPM / R.em_px(o['size']) * sc[o['size']][0]
+    for ch, deg in ROTATE.get(face, {}).items():
+        if gname(ch) in glyphs: glyphs[gname(ch)] = rotated(glyphs[gname(ch)], deg)
     if len(srcs) > 1:
         print('   from:', ', '.join(f"{s_} pt {''.join(c for c, o in pick.items() if o['size'] == s_)}" for s_ in srcs))
     # levelled: each letter and figure onto its class's line (the prints sit a unit or two off)
