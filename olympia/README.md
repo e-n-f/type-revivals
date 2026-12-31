@@ -56,3 +56,81 @@ The brochure justifies its paragraphs with half-space steps between words, so th
 own grid of cells.
 
 <!-- downloads -->
+## Download
+
+**Olympia Diamant**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaDiamant-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaDiamant-Regular.ttf)  
+![Olympia Diamant](specimen/fonts/OlympiaDiamant-Regular.png)
+
+**Olympia Kleine Raumspar**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaKleineRaumspar-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaKleineRaumspar-Regular.ttf)  
+![Olympia Kleine Raumspar](specimen/fonts/OlympiaKleineRaumspar-Regular.png)
+
+**Olympia Schmale Diamant**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaSchmaleDiamant-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaSchmaleDiamant-Regular.ttf)  
+![Olympia Schmale Diamant](specimen/fonts/OlympiaSchmaleDiamant-Regular.png)
+
+**Olympia Raumspar**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaRaumspar-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaRaumspar-Regular.ttf)  
+![Olympia Raumspar](specimen/fonts/OlympiaRaumspar-Regular.png)
+
+**Olympia Perl**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaPerl-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaPerl-Regular.ttf)  
+![Olympia Perl](specimen/fonts/OlympiaPerl-Regular.png)
+
+**Olympia Klein-Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaKleinPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaKleinPica-Regular.ttf)  
+![Olympia Klein-Pica](specimen/fonts/OlympiaKleinPica-Regular.png)
+
+**Olympia Groß Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaGrossPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaGrossPica-Regular.ttf)  
+![Olympia Groß Pica](specimen/fonts/OlympiaGrossPica-Regular.png)
+
+**Olympia Plakatschrift**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaPlakatschrift-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaPlakatschrift-Regular.ttf)  
+![Olympia Plakatschrift](specimen/fonts/OlympiaPlakatschrift-Regular.png)
+
+**Olympia Versalien-Perl**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaVersalienPerl-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaVersalienPerl-Regular.ttf)  
+![Olympia Versalien-Perl](specimen/fonts/OlympiaVersalienPerl-Regular.png)
+
+**Olympia Klein-Cursiv Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaKleinCursiv-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaKleinCursiv-Italic.ttf)  
+![Olympia Klein-Cursiv Italic](specimen/fonts/OlympiaKleinCursiv-Italic.png)
+
+**Olympia Versalien-Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaVersalienPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaVersalienPica-Regular.ttf)  
+![Olympia Versalien-Pica](specimen/fonts/OlympiaVersalienPica-Regular.png)
+
+**Olympia Normen-Feinlinie**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaNormenFeinlinie-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaNormenFeinlinie-Regular.ttf)  
+![Olympia Normen-Feinlinie](specimen/fonts/OlympiaNormenFeinlinie-Regular.png)
+
+**Olympia Normen-Perl**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaNormenPerl-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaNormenPerl-Regular.ttf)  
+![Olympia Normen-Perl](specimen/fonts/OlympiaNormenPerl-Regular.png)
+
+**Olympia Normen Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaNormenPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaNormenPica-Regular.ttf)  
+![Olympia Normen Pica](specimen/fonts/OlympiaNormenPica-Regular.png)
+
+**Olympia Congress-Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaCongressPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaCongressPica-Regular.ttf)  
+![Olympia Congress-Pica](specimen/fonts/OlympiaCongressPica-Regular.png)
+
+**Olympia Congress-Perl**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaCongressPerl-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaCongressPerl-Regular.ttf)  
+![Olympia Congress-Perl](specimen/fonts/OlympiaCongressPerl-Regular.png)
+
+**Olympia Schmale Perl**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaSchmalePerl-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaSchmalePerl-Regular.ttf)  
+![Olympia Schmale Perl](specimen/fonts/OlympiaSchmalePerl-Regular.png)
+
+**Olympia Schmale Cursiv Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaSchmaleCursiv-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaSchmaleCursiv-Italic.ttf)  
+![Olympia Schmale Cursiv Italic](specimen/fonts/OlympiaSchmaleCursiv-Italic.png)
+
+**Olympia Normen Diamant**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaNormenDiamant-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaNormenDiamant-Regular.ttf)  
+![Olympia Normen Diamant](specimen/fonts/OlympiaNormenDiamant-Regular.png)
+
+**Olympia Congress-Modern-Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaCongressModernPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaCongressModernPica-Regular.ttf)  
+![Olympia Congress-Modern-Pica](specimen/fonts/OlympiaCongressModernPica-Regular.png)
+
+**Olympia Cursiv-Congress-Pica Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaCursivCongressPica-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaCursivCongressPica-Italic.ttf)  
+![Olympia Cursiv-Congress-Pica Italic](specimen/fonts/OlympiaCursivCongressPica-Italic.png)
+
+**Olympia Telegraphie**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaTelegraphie-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaTelegraphie-Regular.ttf)  
+![Olympia Telegraphie](specimen/fonts/OlympiaTelegraphie-Regular.png)
+
+**Olympia Telegraphie-Doppelalphabet**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaTelegraphieDoppelalphabet-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaTelegraphieDoppelalphabet-Regular.ttf)  
+![Olympia Telegraphie-Doppelalphabet](specimen/fonts/OlympiaTelegraphieDoppelalphabet-Regular.png)
+
+**Olympia Pica Spezial**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaPicaSpezial-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaPicaSpezial-Regular.ttf)  
+![Olympia Pica Spezial](specimen/fonts/OlympiaPicaSpezial-Regular.png)
+
+**Olympia Congress-Modern-Perl**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaCongressModernPerl-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaCongressModernPerl-Regular.ttf)  
+![Olympia Congress-Modern-Perl](specimen/fonts/OlympiaCongressModernPerl-Regular.png)
+
+<!-- /downloads -->
