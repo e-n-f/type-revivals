@@ -14,7 +14,7 @@ notes on its sources.
 | [`selectric-ps/`](selectric-ps/) | Selectric PS Arcadia, Boldface, Boldface Italic, Essay, Essay Italic, Modern, Thesis, Title, on their 1/60-inch widths | The proportional-spacing elements of the Mag Card Executive, Electronic 50 and Selectric System/2000 (IBM, about 1980) |
 | [`composer/`](composer/) | Composer Aldine Roman, Baskerville, Bodoni Book, Century, Classified News, Copperplate Gothic, Journal Roman, Press Roman, Pyramid, Theme, Univers and Univers Condensed, in their Composer styles (36 fonts) | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
 | [`underwood/`](underwood/) | Underwood Bulletin, Giant Primer, Distinctive Pica, Esteem Elite, Microtype, Elite Gothic, Pica Victoria, Monza Script, Condensed Microtype and 26 more, monospaced; Avon, Baudin, Kent, Pintori, Raphael and Windsor, proportional (AVS) | Olivetti Underwood's typewriter type-style catalogue (about 1970) |
-| [`stephenson-blake/`](stephenson-blake/) | SB Baskerville Old Face, Thorowgood, Thorowgood Italic, Modern No. 20, Modern No. 20 Italic, Bodoni, Bodoni Italic, Caslon Old Face, Caslon Old Face Italic, Modern No. 17, Modern No. 17 Italic, Old Style No. 5, Old Style No. 5 Italic, Cheltenham, Cheltenham Italic, Old Style No. 2, Old Style No. 2 Italic, Westminster Old Style, Verona, Caslon Old Face Heavy, Consort Bold Condensed, Consort Bold, Windsor Elongated, Bold Latin, Keyboard Light, Keyboard, Elongated Sans Serifs, Granby Light, Plantin, Plantin Italic, Times Roman, Times Italic, Times Bold, Winchester Medium, Winchester Medium Italic, Cheltenham Bold, Cheltenham Bold Italic, Perpetua, Verona Bold Condensed, Perpetua Italic, Clearface Bold, Clearface Bold Italic, Clearface Extra Bold, Verona Extra Bold, Verona Italic, Verona Bold, Verona Bold Italic, Perpetua Titling, Granby Light Italic, Granby Light Condensed, Granby Italic, Granby, Granby Condensed, Granby Bold, Granby Bold Condensed, Granby Extra Bold, Granby Elephant, Granby Shadow, Granby Inlined, Condensed Sans Serifs No. 5, Grotesque No. 6, Grotesque No. 10, Condensed Sans Serifs No. 10, Condensed Sans Serifs Italic, Condensed Sans Serifs No. 7, Condensed Sans Serifs No. 12, Narrow Sans Italic, Grotesque No. 18, Condensed Sans Serifs No. 6, Grotesque No. 9, Grotesque No. 9 Italic, Grotesque No. 8, Wide Sans, Doric No. 1 Italic, Condensed Sans Serifs No. 1, Condensed Sans Serifs No. 8, Grotesque No. 7, Condensed Sans Serifs No. 4, Grotesque No. 4, Grotesque No. 3, Condensed Sans Serifs No. 37, Echo, Chisel, Chisel Expanded, Fry's Ornamented, Sans Serifs Shaded, Old Face Open, Thorne Shaded, Dominus, Recherché, London Script, Saxon Black, Tudor Black, Festival Text, Ancient Black, Bologna, Typewriters (10 point, 12 point No. 2 and No. 3), Union Pearl | Stephenson Blake's foundry type catalogue *Printing Types* (Sheffield, 1959) |
+| [`stephenson-blake/`](stephenson-blake/) | SB Ancient Black, Baskerville Old Face, Bodoni, Bodoni Italic, Bold Latin, Bologna, Caslon Old Face, Caslon Old Face Heavy, Caslon Old Face Italic, Cheltenham, Cheltenham Bold, Cheltenham Bold Italic, Cheltenham Italic, Chisel, Chisel Expanded, Clearface Bold, Clearface Bold Italic, Clearface Extra Bold, Condensed Sans Serifs Italic, Condensed Sans Serifs No. 1, Condensed Sans Serifs No. 4, Condensed Sans Serifs No. 5, Condensed Sans Serifs No. 6, Condensed Sans Serifs No. 7, Condensed Sans Serifs No. 8, Condensed Sans Serifs No. 10, Condensed Sans Serifs No. 12, Condensed Sans Serifs No. 37, Consort Bold, Consort Bold Condensed, Dominus, Doric No. 1 Italic, Echo, Elongated Sans Serifs, Festival Text, Fry's Ornamented, Granby, Granby Bold, Granby Bold Condensed, Granby Condensed, Granby Elephant, Granby Extra Bold, Granby Inlined, Granby Italic, Granby Light, Granby Light Condensed, Granby Light Italic, Granby Shadow, Grotesque No. 3, Grotesque No. 4, Grotesque No. 6, Grotesque No. 7, Grotesque No. 8, Grotesque No. 9, Grotesque No. 9 Italic, Grotesque No. 10, Grotesque No. 18, Keyboard, Keyboard Light, London Script, Modern No. 17, Modern No. 17 Italic, Modern No. 20, Modern No. 20 Italic, Narrow Sans Italic, Old Face Open, Old Style No. 2, Old Style No. 2 Italic, Old Style No. 5, Old Style No. 5 Italic, Perpetua, Perpetua Italic, Perpetua Titling, Plantin, Plantin Italic, Recherché, Sans Serifs Shaded, Saxon Black, Thorne Shaded, Thorowgood, Thorowgood Italic, Times Bold, Times Italic, Times Roman, Tudor Black, Typewriters (10 point, 12 point No. 2 and No. 3), Union Pearl, Verona, Verona Bold, Verona Bold Condensed, Verona Bold Italic, Verona Extra Bold, Verona Italic, Westminster Old Style, Wide Sans, Winchester Medium, Winchester Medium Italic, Windsor Elongated | Stephenson Blake's foundry type catalogue *Printing Types* (Sheffield, 1959) |
 | [`classic-mac/`](classic-mac/) | Athens HD, Chicago HD, Geneva HD, Monaco HD, New York 12 HD, New York 18 HD and three more | High-resolution recreations of the early Macintosh's bitmap fonts, on their metrics |
 | [`x11/`](x11/) | Fixed HD | A high-resolution recreation of the X Window System's bitmap font Fixed 6x13, on its metrics |
 
@@ -488,20 +488,11 @@ notes on its sources.
 
 ### Stephenson Blake
 
+**SB Ancient Black**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBAncientBlack-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBAncientBlack-Regular.ttf)  
+![SB Ancient Black](stephenson-blake/specimen/fonts/SBAncientBlack-Regular.png)
+
 **SB Baskerville Old Face**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBaskervilleOldFace-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBaskervilleOldFace-Regular.ttf)  
 ![SB Baskerville Old Face](stephenson-blake/specimen/fonts/SBBaskervilleOldFace-Regular.png)
-
-**SB Thorowgood**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBThorowgood-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBThorowgood-Regular.ttf)  
-![SB Thorowgood](stephenson-blake/specimen/fonts/SBThorowgood-Regular.png)
-
-**SB Thorowgood Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBThorowgood-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBThorowgood-Italic.ttf)  
-![SB Thorowgood Italic](stephenson-blake/specimen/fonts/SBThorowgood-Italic.png)
-
-**SB Modern No. 20**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo20-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo20-Regular.ttf)  
-![SB Modern No. 20](stephenson-blake/specimen/fonts/SBModernNo20-Regular.png)
-
-**SB Modern No. 20 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo20-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo20-Italic.ttf)  
-![SB Modern No. 20 Italic](stephenson-blake/specimen/fonts/SBModernNo20-Italic.png)
 
 **SB Bodoni**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBodoni-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBodoni-Regular.ttf)  
 ![SB Bodoni](stephenson-blake/specimen/fonts/SBBodoni-Regular.png)
@@ -509,92 +500,23 @@ notes on its sources.
 **SB Bodoni Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBodoni-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBodoni-Italic.ttf)  
 ![SB Bodoni Italic](stephenson-blake/specimen/fonts/SBBodoni-Italic.png)
 
+**SB Bold Latin**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBoldLatin-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBoldLatin-Regular.ttf)  
+![SB Bold Latin](stephenson-blake/specimen/fonts/SBBoldLatin-Regular.png)
+
+**SB Bologna**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBologna-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBologna-Regular.ttf)  
+![SB Bologna](stephenson-blake/specimen/fonts/SBBologna-Regular.png)
+
 **SB Caslon Old Face**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCaslonOldFace-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCaslonOldFace-Regular.ttf)  
 ![SB Caslon Old Face](stephenson-blake/specimen/fonts/SBCaslonOldFace-Regular.png)
-
-**SB Caslon Old Face Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCaslonOldFace-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCaslonOldFace-Italic.ttf)  
-![SB Caslon Old Face Italic](stephenson-blake/specimen/fonts/SBCaslonOldFace-Italic.png)
-
-**SB Modern No. 17**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo17-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo17-Regular.ttf)  
-![SB Modern No. 17](stephenson-blake/specimen/fonts/SBModernNo17-Regular.png)
-
-**SB Modern No. 17 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo17-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo17-Italic.ttf)  
-![SB Modern No. 17 Italic](stephenson-blake/specimen/fonts/SBModernNo17-Italic.png)
-
-**SB Old Style No. 5**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo5-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo5-Regular.ttf)  
-![SB Old Style No. 5](stephenson-blake/specimen/fonts/SBOldStyleNo5-Regular.png)
-
-**SB Old Style No. 5 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo5-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo5-Italic.ttf)  
-![SB Old Style No. 5 Italic](stephenson-blake/specimen/fonts/SBOldStyleNo5-Italic.png)
-
-**SB Cheltenham**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCheltenham-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCheltenham-Regular.ttf)  
-![SB Cheltenham](stephenson-blake/specimen/fonts/SBCheltenham-Regular.png)
-
-**SB Cheltenham Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCheltenham-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCheltenham-Italic.ttf)  
-![SB Cheltenham Italic](stephenson-blake/specimen/fonts/SBCheltenham-Italic.png)
-
-**SB Old Style No. 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo2-Regular.ttf)  
-![SB Old Style No. 2](stephenson-blake/specimen/fonts/SBOldStyleNo2-Regular.png)
-
-**SB Old Style No. 2 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo2-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo2-Italic.ttf)  
-![SB Old Style No. 2 Italic](stephenson-blake/specimen/fonts/SBOldStyleNo2-Italic.png)
-
-**SB Westminster Old Style**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWestminsterOldStyle-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWestminsterOldStyle-Regular.ttf)  
-![SB Westminster Old Style](stephenson-blake/specimen/fonts/SBWestminsterOldStyle-Regular.png)
-
-**SB Verona**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVerona-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVerona-Regular.ttf)  
-![SB Verona](stephenson-blake/specimen/fonts/SBVerona-Regular.png)
 
 **SB Caslon Old Face Heavy**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCaslonOldFaceHeavy-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCaslonOldFaceHeavy-Regular.ttf)  
 ![SB Caslon Old Face Heavy](stephenson-blake/specimen/fonts/SBCaslonOldFaceHeavy-Regular.png)
 
-**SB Consort Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBConsortBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBConsortBold-Regular.ttf)  
-![SB Consort Bold](stephenson-blake/specimen/fonts/SBConsortBold-Regular.png)
+**SB Caslon Old Face Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCaslonOldFace-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCaslonOldFace-Italic.ttf)  
+![SB Caslon Old Face Italic](stephenson-blake/specimen/fonts/SBCaslonOldFace-Italic.png)
 
-**SB Consort Bold Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBConsortBoldCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBConsortBoldCondensed-Regular.ttf)  
-![SB Consort Bold Condensed](stephenson-blake/specimen/fonts/SBConsortBoldCondensed-Regular.png)
-
-**SB Windsor Elongated**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWindsorElongated-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWindsorElongated-Regular.ttf)  
-![SB Windsor Elongated](stephenson-blake/specimen/fonts/SBWindsorElongated-Regular.png)
-
-**SB Bold Latin**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBoldLatin-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBoldLatin-Regular.ttf)  
-![SB Bold Latin](stephenson-blake/specimen/fonts/SBBoldLatin-Regular.png)
-
-**SB Keyboard**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBKeyboard-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBKeyboard-Regular.ttf)  
-![SB Keyboard](stephenson-blake/specimen/fonts/SBKeyboard-Regular.png)
-
-**SB Keyboard Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBKeyboardLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBKeyboardLight-Regular.ttf)  
-![SB Keyboard Light](stephenson-blake/specimen/fonts/SBKeyboardLight-Regular.png)
-
-**SB Elongated Sans Serifs**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBElongatedSansSerifs-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBElongatedSansSerifs-Regular.ttf)  
-![SB Elongated Sans Serifs](stephenson-blake/specimen/fonts/SBElongatedSansSerifs-Regular.png)
-
-**SB Granby**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranby-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranby-Regular.ttf)  
-![SB Granby](stephenson-blake/specimen/fonts/SBGranby-Regular.png)
-
-**SB Granby Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyLight-Regular.ttf)  
-![SB Granby Light](stephenson-blake/specimen/fonts/SBGranbyLight-Regular.png)
-
-**SB Planting**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBPlanting-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBPlanting-Regular.ttf)  
-![SB Planting](stephenson-blake/specimen/fonts/SBPlanting-Regular.png)
-
-**SB Planting Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBPlanting-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBPlanting-Italic.ttf)  
-![SB Planting Italic](stephenson-blake/specimen/fonts/SBPlanting-Italic.png)
-
-**SB Time**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Regular.ttf)  
-![SB Time](stephenson-blake/specimen/fonts/SBTime-Regular.png)
-
-**SB Time Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Italic.ttf)  
-![SB Time Italic](stephenson-blake/specimen/fonts/SBTime-Italic.png)
-
-**SB Time Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Bold.ttf)  
-![SB Time Bold](stephenson-blake/specimen/fonts/SBTime-Bold.png)
-
-**SB Winchester Medium**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWinchesterMedium-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWinchesterMedium-Regular.ttf)  
-![SB Winchester Medium](stephenson-blake/specimen/fonts/SBWinchesterMedium-Regular.png)
-
-**SB Winchester Medium Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWinchesterMedium-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWinchesterMedium-Italic.ttf)  
-![SB Winchester Medium Italic](stephenson-blake/specimen/fonts/SBWinchesterMedium-Italic.png)
+**SB Cheltenham**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCheltenham-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCheltenham-Regular.ttf)  
+![SB Cheltenham](stephenson-blake/specimen/fonts/SBCheltenham-Regular.png)
 
 **SB Cheltenham Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCheltenham-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCheltenham-Bold.ttf)  
 ![SB Cheltenham Bold](stephenson-blake/specimen/fonts/SBCheltenham-Bold.png)
@@ -602,17 +524,14 @@ notes on its sources.
 **SB Cheltenham Bold Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCheltenham-BoldItalic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCheltenham-BoldItalic.ttf)  
 ![SB Cheltenham Bold Italic](stephenson-blake/specimen/fonts/SBCheltenham-BoldItalic.png)
 
-**SB Vibia**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVibia-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVibia-Regular.ttf)  
-![SB Vibia](stephenson-blake/specimen/fonts/SBVibia-Regular.png)
+**SB Cheltenham Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCheltenham-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCheltenham-Italic.ttf)  
+![SB Cheltenham Italic](stephenson-blake/specimen/fonts/SBCheltenham-Italic.png)
 
-**SB Verona Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVerona-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVerona-Bold.ttf)  
-![SB Verona Bold](stephenson-blake/specimen/fonts/SBVerona-Bold.png)
+**SB Chisel**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBChisel-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBChisel-Regular.ttf)  
+![SB Chisel](stephenson-blake/specimen/fonts/SBChisel-Regular.png)
 
-**SB Verona Bold Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVeronaBoldCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVeronaBoldCondensed-Regular.ttf)  
-![SB Verona Bold Condensed](stephenson-blake/specimen/fonts/SBVeronaBoldCondensed-Regular.png)
-
-**SB Vibia Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVibia-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVibia-Italic.ttf)  
-![SB Vibia Italic](stephenson-blake/specimen/fonts/SBVibia-Italic.png)
+**SB Chisel Expanded**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBChiselExpanded-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBChiselExpanded-Regular.ttf)  
+![SB Chisel Expanded](stephenson-blake/specimen/fonts/SBChiselExpanded-Regular.png)
 
 **SB Clear Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBClear-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBClear-Bold.ttf)  
 ![SB Clear Bold](stephenson-blake/specimen/fonts/SBClear-Bold.png)
@@ -623,77 +542,110 @@ notes on its sources.
 **SB Clear Extra Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBClearExtraBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBClearExtraBold-Regular.ttf)  
 ![SB Clear Extra Bold](stephenson-blake/specimen/fonts/SBClearExtraBold-Regular.png)
 
-**SB Verona Extra Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVeronaExtraBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVeronaExtraBold-Regular.ttf)  
-![SB Verona Extra Bold](stephenson-blake/specimen/fonts/SBVeronaExtraBold-Regular.png)
-
-**SB Verona Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVerona-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVerona-Italic.ttf)  
-![SB Verona Italic](stephenson-blake/specimen/fonts/SBVerona-Italic.png)
-
-**SB Verona Bold Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVerona-BoldItalic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVerona-BoldItalic.ttf)  
-![SB Verona Bold Italic](stephenson-blake/specimen/fonts/SBVerona-BoldItalic.png)
-
-**SB Vibia Titling**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVibiaTitling-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVibiaTitling-Regular.ttf)  
-![SB Vibia Titling](stephenson-blake/specimen/fonts/SBVibiaTitling-Regular.png)
-
-**SB Granby Light Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyLight-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyLight-Italic.ttf)  
-![SB Granby Light Italic](stephenson-blake/specimen/fonts/SBGranbyLight-Italic.png)
-
-**SB Granby Light Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyLightCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyLightCondensed-Regular.ttf)  
-![SB Granby Light Condensed](stephenson-blake/specimen/fonts/SBGranbyLightCondensed-Regular.png)
-
-**SB Granby Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranby-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranby-Italic.ttf)  
-![SB Granby Italic](stephenson-blake/specimen/fonts/SBGranby-Italic.png)
-
-**SB Granby Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Regular.ttf)  
-![SB Granby Condensed](stephenson-blake/specimen/fonts/SBGranbyCondensed-Regular.png)
-
-**SB Granby Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranby-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranby-Bold.ttf)  
-![SB Granby Bold](stephenson-blake/specimen/fonts/SBGranby-Bold.png)
-
-**SB Granby Extra Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyExtraBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyExtraBold-Regular.ttf)  
-![SB Granby Extra Bold](stephenson-blake/specimen/fonts/SBGranbyExtraBold-Regular.png)
-
-**SB Granby Elephant**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyElephant-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyElephant-Regular.ttf)  
-![SB Granby Elephant](stephenson-blake/specimen/fonts/SBGranbyElephant-Regular.png)
-
-**SB Granby Shadow**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyShadow-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyShadow-Regular.ttf)  
-![SB Granby Shadow](stephenson-blake/specimen/fonts/SBGranbyShadow-Regular.png)
-
-**SB Granby Inlined**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyInlined-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyInlined-Regular.ttf)  
-![SB Granby Inlined](stephenson-blake/specimen/fonts/SBGranbyInlined-Regular.png)
-
-**SB Condensed Sans Serifs No. 5**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo5-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo5-Regular.ttf)  
-![SB Condensed Sans Serifs No. 5](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo5-Regular.png)
-
-**SB Grotesque No. 6**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo6-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo6-Regular.ttf)  
-![SB Grotesque No. 6](stephenson-blake/specimen/fonts/SBGrotesqueNo6-Regular.png)
-
-**SB Grotesque No. 10**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo10-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo10-Regular.ttf)  
-![SB Grotesque No. 10](stephenson-blake/specimen/fonts/SBGrotesqueNo10-Regular.png)
+**SB Condensed Sans Serifs Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifs-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifs-Italic.ttf)  
+![SB Condensed Sans Serifs Italic](stephenson-blake/specimen/fonts/SBCondensedSansSerifs-Italic.png)
 
 **SB Condensed Sans Serifs No. 1**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo1-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo1-Regular.ttf)  
 ![SB Condensed Sans Serifs No. 1](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo1-Regular.png)
 
-**SB Condensed Sans Serifs No. 10**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo10-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo10-Regular.ttf)  
-![SB Condensed Sans Serifs No. 10](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo10-Regular.png)
+**SB Condensed Sans Serifs No. 4**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo4-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo4-Regular.ttf)  
+![SB Condensed Sans Serifs No. 4](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo4-Regular.png)
 
-**SB Condensed Sans Serifs Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifs-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifs-Italic.ttf)  
-![SB Condensed Sans Serifs Italic](stephenson-blake/specimen/fonts/SBCondensedSansSerifs-Italic.png)
+**SB Condensed Sans Serifs No. 5**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo5-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo5-Regular.ttf)  
+![SB Condensed Sans Serifs No. 5](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo5-Regular.png)
+
+**SB Condensed Sans Serifs No. 6**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo6-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo6-Regular.ttf)  
+![SB Condensed Sans Serifs No. 6](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo6-Regular.png)
 
 **SB Condensed Sans Serifs No. 7**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo7-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo7-Regular.ttf)  
 ![SB Condensed Sans Serifs No. 7](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo7-Regular.png)
 
+**SB Condensed Sans Serifs No. 8**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo8-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo8-Regular.ttf)  
+![SB Condensed Sans Serifs No. 8](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo8-Regular.png)
+
+**SB Condensed Sans Serifs No. 10**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo10-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo10-Regular.ttf)  
+![SB Condensed Sans Serifs No. 10](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo10-Regular.png)
+
 **SB Condensed Sans Serifs No. 12**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo12-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo12-Regular.ttf)  
 ![SB Condensed Sans Serifs No. 12](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo12-Regular.png)
 
-**SB Narrow Sans Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBNarrowSans-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBNarrowSans-Italic.ttf)  
-![SB Narrow Sans Italic](stephenson-blake/specimen/fonts/SBNarrowSans-Italic.png)
+**SB Condensed Sans Serifs No. 37**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo37-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo37-Regular.ttf)  
+![SB Condensed Sans Serifs No. 37](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo37-Regular.png)
 
-**SB Grotesque No. 18**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo18-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo18-Regular.ttf)  
-![SB Grotesque No. 18](stephenson-blake/specimen/fonts/SBGrotesqueNo18-Regular.png)
+**SB Consort Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBConsortBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBConsortBold-Regular.ttf)  
+![SB Consort Bold](stephenson-blake/specimen/fonts/SBConsortBold-Regular.png)
 
-**SB Condensed Sans Serifs No. 6**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo6-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo6-Regular.ttf)  
-![SB Condensed Sans Serifs No. 6](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo6-Regular.png)
+**SB Consort Bold Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBConsortBoldCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBConsortBoldCondensed-Regular.ttf)  
+![SB Consort Bold Condensed](stephenson-blake/specimen/fonts/SBConsortBoldCondensed-Regular.png)
+
+**SB Dominus**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBDominus-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBDominus-Regular.ttf)  
+![SB Dominus](stephenson-blake/specimen/fonts/SBDominus-Regular.png)
+
+**SB Doric No. 1 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBDoricNo1-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBDoricNo1-Italic.ttf)  
+![SB Doric No. 1 Italic](stephenson-blake/specimen/fonts/SBDoricNo1-Italic.png)
+
+**SB Echo**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBEcho-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBEcho-Regular.ttf)  
+![SB Echo](stephenson-blake/specimen/fonts/SBEcho-Regular.png)
+
+**SB Elongated Sans Serifs**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBElongatedSansSerifs-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBElongatedSansSerifs-Regular.ttf)  
+![SB Elongated Sans Serifs](stephenson-blake/specimen/fonts/SBElongatedSansSerifs-Regular.png)
+
+**SB Festival Text**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBFestivalText-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBFestivalText-Regular.ttf)  
+![SB Festival Text](stephenson-blake/specimen/fonts/SBFestivalText-Regular.png)
+
+**SB Fry's Ornamented**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBFrysOrnamented-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBFrysOrnamented-Regular.ttf)  
+![SB Fry's Ornamented](stephenson-blake/specimen/fonts/SBFrysOrnamented-Regular.png)
+
+**SB Granby**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranby-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranby-Regular.ttf)  
+![SB Granby](stephenson-blake/specimen/fonts/SBGranby-Regular.png)
+
+**SB Granby Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranby-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranby-Bold.ttf)  
+![SB Granby Bold](stephenson-blake/specimen/fonts/SBGranby-Bold.png)
+
+**SB Granby Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Regular.ttf)  
+![SB Granby Condensed](stephenson-blake/specimen/fonts/SBGranbyCondensed-Regular.png)
+
+**SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
+![SB Granby Condensed Bold](stephenson-blake/specimen/fonts/SBGranbyCondensed-Bold.png)
+
+**SB Granby Elephant**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyElephant-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyElephant-Regular.ttf)  
+![SB Granby Elephant](stephenson-blake/specimen/fonts/SBGranbyElephant-Regular.png)
+
+**SB Granby Extra Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyExtraBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyExtraBold-Regular.ttf)  
+![SB Granby Extra Bold](stephenson-blake/specimen/fonts/SBGranbyExtraBold-Regular.png)
+
+**SB Granby Inlined**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyInlined-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyInlined-Regular.ttf)  
+![SB Granby Inlined](stephenson-blake/specimen/fonts/SBGranbyInlined-Regular.png)
+
+**SB Granby Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranby-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranby-Italic.ttf)  
+![SB Granby Italic](stephenson-blake/specimen/fonts/SBGranby-Italic.png)
+
+**SB Granby Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyLight-Regular.ttf)  
+![SB Granby Light](stephenson-blake/specimen/fonts/SBGranbyLight-Regular.png)
+
+**SB Granby Light Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyLightCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyLightCondensed-Regular.ttf)  
+![SB Granby Light Condensed](stephenson-blake/specimen/fonts/SBGranbyLightCondensed-Regular.png)
+
+**SB Granby Light Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyLight-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyLight-Italic.ttf)  
+![SB Granby Light Italic](stephenson-blake/specimen/fonts/SBGranbyLight-Italic.png)
+
+**SB Granby Shadow**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyShadow-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyShadow-Regular.ttf)  
+![SB Granby Shadow](stephenson-blake/specimen/fonts/SBGranbyShadow-Regular.png)
+
+**SB Grotesque No. 3**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo3-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo3-Regular.ttf)  
+![SB Grotesque No. 3](stephenson-blake/specimen/fonts/SBGrotesqueNo3-Regular.png)
+
+**SB Grotesque No. 4**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo4-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo4-Regular.ttf)  
+![SB Grotesque No. 4](stephenson-blake/specimen/fonts/SBGrotesqueNo4-Regular.png)
+
+**SB Grotesque No. 6**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo6-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo6-Regular.ttf)  
+![SB Grotesque No. 6](stephenson-blake/specimen/fonts/SBGrotesqueNo6-Regular.png)
+
+**SB Grotesque No. 7**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo7-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo7-Regular.ttf)  
+![SB Grotesque No. 7](stephenson-blake/specimen/fonts/SBGrotesqueNo7-Regular.png)
+
+**SB Grotesque No. 8**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo8-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo8-Regular.ttf)  
+![SB Grotesque No. 8](stephenson-blake/specimen/fonts/SBGrotesqueNo8-Regular.png)
 
 **SB Grotesque No. 9**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo9-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo9-Regular.ttf)  
 ![SB Grotesque No. 9](stephenson-blake/specimen/fonts/SBGrotesqueNo9-Regular.png)
@@ -701,77 +653,86 @@ notes on its sources.
 **SB Grotesque No. 9 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo9-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo9-Italic.ttf)  
 ![SB Grotesque No. 9 Italic](stephenson-blake/specimen/fonts/SBGrotesqueNo9-Italic.png)
 
-**SB Grotesque No. 8**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo8-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo8-Regular.ttf)  
-![SB Grotesque No. 8](stephenson-blake/specimen/fonts/SBGrotesqueNo8-Regular.png)
+**SB Grotesque No. 10**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo10-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo10-Regular.ttf)  
+![SB Grotesque No. 10](stephenson-blake/specimen/fonts/SBGrotesqueNo10-Regular.png)
 
-**SB Wide Sans**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWideSans-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWideSans-Regular.ttf)  
-![SB Wide Sans](stephenson-blake/specimen/fonts/SBWideSans-Regular.png)
+**SB Grotesque No. 18**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo18-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo18-Regular.ttf)  
+![SB Grotesque No. 18](stephenson-blake/specimen/fonts/SBGrotesqueNo18-Regular.png)
 
-**SB Doric No. 1 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBDoricNo1-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBDoricNo1-Italic.ttf)  
-![SB Doric No. 1 Italic](stephenson-blake/specimen/fonts/SBDoricNo1-Italic.png)
+**SB Keyboard**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBKeyboard-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBKeyboard-Regular.ttf)  
+![SB Keyboard](stephenson-blake/specimen/fonts/SBKeyboard-Regular.png)
 
-**SB Condensed Sans Serifs No. 8**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo8-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo8-Regular.ttf)  
-![SB Condensed Sans Serifs No. 8](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo8-Regular.png)
-
-**SB Grotesque No. 7**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo7-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo7-Regular.ttf)  
-![SB Grotesque No. 7](stephenson-blake/specimen/fonts/SBGrotesqueNo7-Regular.png)
-
-**SB Condensed Sans Serifs No. 4**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo4-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo4-Regular.ttf)  
-![SB Condensed Sans Serifs No. 4](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo4-Regular.png)
-
-**SB Grotesque No. 4**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo4-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo4-Regular.ttf)  
-![SB Grotesque No. 4](stephenson-blake/specimen/fonts/SBGrotesqueNo4-Regular.png)
-
-**SB Grotesque No. 3**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGrotesqueNo3-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGrotesqueNo3-Regular.ttf)  
-![SB Grotesque No. 3](stephenson-blake/specimen/fonts/SBGrotesqueNo3-Regular.png)
-
-**SB Condensed Sans Serifs No. 37**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBCondensedSansSerifsNo37-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBCondensedSansSerifsNo37-Regular.ttf)  
-![SB Condensed Sans Serifs No. 37](stephenson-blake/specimen/fonts/SBCondensedSansSerifsNo37-Regular.png)
-
-**SB Echo**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBEcho-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBEcho-Regular.ttf)  
-![SB Echo](stephenson-blake/specimen/fonts/SBEcho-Regular.png)
-
-**SB Chisel**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBChisel-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBChisel-Regular.ttf)  
-![SB Chisel](stephenson-blake/specimen/fonts/SBChisel-Regular.png)
-
-**SB Chisel Expanded**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBChiselExpanded-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBChiselExpanded-Regular.ttf)  
-![SB Chisel Expanded](stephenson-blake/specimen/fonts/SBChiselExpanded-Regular.png)
-
-**SB Fry's Ornamented**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBFrysOrnamented-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBFrysOrnamented-Regular.ttf)  
-![SB Fry's Ornamented](stephenson-blake/specimen/fonts/SBFrysOrnamented-Regular.png)
-
-**SB Sans Serifs Shaded**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBSansSerifsShaded-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBSansSerifsShaded-Regular.ttf)  
-![SB Sans Serifs Shaded](stephenson-blake/specimen/fonts/SBSansSerifsShaded-Regular.png)
-
-**SB Old Face Open**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldFaceOpen-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldFaceOpen-Regular.ttf)  
-![SB Old Face Open](stephenson-blake/specimen/fonts/SBOldFaceOpen-Regular.png)
-
-**SB Thorne Shaded**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBThorneShaded-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBThorneShaded-Regular.ttf)  
-![SB Thorne Shaded](stephenson-blake/specimen/fonts/SBThorneShaded-Regular.png)
-
-**SB Dominus**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBDominus-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBDominus-Regular.ttf)  
-![SB Dominus](stephenson-blake/specimen/fonts/SBDominus-Regular.png)
-
-**SB Recherché**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBRecherche-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBRecherche-Regular.ttf)  
-![SB Recherché](stephenson-blake/specimen/fonts/SBRecherche-Regular.png)
+**SB Keyboard Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBKeyboardLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBKeyboardLight-Regular.ttf)  
+![SB Keyboard Light](stephenson-blake/specimen/fonts/SBKeyboardLight-Regular.png)
 
 **SB London Script**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBLondonScript-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBLondonScript-Regular.ttf)  
 ![SB London Script](stephenson-blake/specimen/fonts/SBLondonScript-Regular.png)
 
+**SB Modern No. 17**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo17-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo17-Regular.ttf)  
+![SB Modern No. 17](stephenson-blake/specimen/fonts/SBModernNo17-Regular.png)
+
+**SB Modern No. 17 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo17-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo17-Italic.ttf)  
+![SB Modern No. 17 Italic](stephenson-blake/specimen/fonts/SBModernNo17-Italic.png)
+
+**SB Modern No. 20**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo20-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo20-Regular.ttf)  
+![SB Modern No. 20](stephenson-blake/specimen/fonts/SBModernNo20-Regular.png)
+
+**SB Modern No. 20 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBModernNo20-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBModernNo20-Italic.ttf)  
+![SB Modern No. 20 Italic](stephenson-blake/specimen/fonts/SBModernNo20-Italic.png)
+
+**SB Narrow Sans Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBNarrowSans-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBNarrowSans-Italic.ttf)  
+![SB Narrow Sans Italic](stephenson-blake/specimen/fonts/SBNarrowSans-Italic.png)
+
+**SB Old Face Open**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldFaceOpen-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldFaceOpen-Regular.ttf)  
+![SB Old Face Open](stephenson-blake/specimen/fonts/SBOldFaceOpen-Regular.png)
+
+**SB Old Style No. 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo2-Regular.ttf)  
+![SB Old Style No. 2](stephenson-blake/specimen/fonts/SBOldStyleNo2-Regular.png)
+
+**SB Old Style No. 2 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo2-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo2-Italic.ttf)  
+![SB Old Style No. 2 Italic](stephenson-blake/specimen/fonts/SBOldStyleNo2-Italic.png)
+
+**SB Old Style No. 5**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo5-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo5-Regular.ttf)  
+![SB Old Style No. 5](stephenson-blake/specimen/fonts/SBOldStyleNo5-Regular.png)
+
+**SB Old Style No. 5 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBOldStyleNo5-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBOldStyleNo5-Italic.ttf)  
+![SB Old Style No. 5 Italic](stephenson-blake/specimen/fonts/SBOldStyleNo5-Italic.png)
+
+**SB Planting**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBPlanting-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBPlanting-Regular.ttf)  
+![SB Planting](stephenson-blake/specimen/fonts/SBPlanting-Regular.png)
+
+**SB Planting Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBPlanting-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBPlanting-Italic.ttf)  
+![SB Planting Italic](stephenson-blake/specimen/fonts/SBPlanting-Italic.png)
+
+**SB Recherché**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBRecherche-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBRecherche-Regular.ttf)  
+![SB Recherché](stephenson-blake/specimen/fonts/SBRecherche-Regular.png)
+
+**SB Sans Serifs Shaded**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBSansSerifsShaded-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBSansSerifsShaded-Regular.ttf)  
+![SB Sans Serifs Shaded](stephenson-blake/specimen/fonts/SBSansSerifsShaded-Regular.png)
+
 **SB Saxon Black**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBSaxonBlack-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBSaxonBlack-Regular.ttf)  
 ![SB Saxon Black](stephenson-blake/specimen/fonts/SBSaxonBlack-Regular.png)
 
+**SB Thorne Shaded**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBThorneShaded-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBThorneShaded-Regular.ttf)  
+![SB Thorne Shaded](stephenson-blake/specimen/fonts/SBThorneShaded-Regular.png)
+
+**SB Thorowgood**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBThorowgood-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBThorowgood-Regular.ttf)  
+![SB Thorowgood](stephenson-blake/specimen/fonts/SBThorowgood-Regular.png)
+
+**SB Thorowgood Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBThorowgood-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBThorowgood-Italic.ttf)  
+![SB Thorowgood Italic](stephenson-blake/specimen/fonts/SBThorowgood-Italic.png)
+
+**SB Time**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Regular.ttf)  
+![SB Time](stephenson-blake/specimen/fonts/SBTime-Regular.png)
+
+**SB Time Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Bold.ttf)  
+![SB Time Bold](stephenson-blake/specimen/fonts/SBTime-Bold.png)
+
+**SB Time Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTime-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTime-Italic.ttf)  
+![SB Time Italic](stephenson-blake/specimen/fonts/SBTime-Italic.png)
+
 **SB Tudor Black**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTudorBlack-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTudorBlack-Regular.ttf)  
 ![SB Tudor Black](stephenson-blake/specimen/fonts/SBTudorBlack-Regular.png)
-
-**SB Festival Text**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBFestivalText-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBFestivalText-Regular.ttf)  
-![SB Festival Text](stephenson-blake/specimen/fonts/SBFestivalText-Regular.png)
-
-**SB Ancient Black**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBAncientBlack-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBAncientBlack-Regular.ttf)  
-![SB Ancient Black](stephenson-blake/specimen/fonts/SBAncientBlack-Regular.png)
-
-**SB Bologna**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBBologna-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBBologna-Regular.ttf)  
-![SB Bologna](stephenson-blake/specimen/fonts/SBBologna-Regular.png)
 
 **SB Typewriter**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBTypewriter-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBTypewriter-Regular.ttf)  
 ![SB Typewriter](stephenson-blake/specimen/fonts/SBTypewriter-Regular.png)
@@ -785,8 +746,47 @@ notes on its sources.
 **SB Union Pearl Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBUnionPearl-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBUnionPearl-Italic.ttf)  
 ![SB Union Pearl Italic](stephenson-blake/specimen/fonts/SBUnionPearl-Italic.png)
 
-**SB Granby Condensed Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBGranbyCondensed-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBGranbyCondensed-Bold.ttf)  
-![SB Granby Condensed Bold](stephenson-blake/specimen/fonts/SBGranbyCondensed-Bold.png)
+**SB Verona**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVerona-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVerona-Regular.ttf)  
+![SB Verona](stephenson-blake/specimen/fonts/SBVerona-Regular.png)
+
+**SB Verona Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVerona-Bold.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVerona-Bold.ttf)  
+![SB Verona Bold](stephenson-blake/specimen/fonts/SBVerona-Bold.png)
+
+**SB Verona Bold Condensed**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVeronaBoldCondensed-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVeronaBoldCondensed-Regular.ttf)  
+![SB Verona Bold Condensed](stephenson-blake/specimen/fonts/SBVeronaBoldCondensed-Regular.png)
+
+**SB Verona Bold Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVerona-BoldItalic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVerona-BoldItalic.ttf)  
+![SB Verona Bold Italic](stephenson-blake/specimen/fonts/SBVerona-BoldItalic.png)
+
+**SB Verona Extra Bold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVeronaExtraBold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVeronaExtraBold-Regular.ttf)  
+![SB Verona Extra Bold](stephenson-blake/specimen/fonts/SBVeronaExtraBold-Regular.png)
+
+**SB Verona Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVerona-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVerona-Italic.ttf)  
+![SB Verona Italic](stephenson-blake/specimen/fonts/SBVerona-Italic.png)
+
+**SB Vibia**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVibia-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVibia-Regular.ttf)  
+![SB Vibia](stephenson-blake/specimen/fonts/SBVibia-Regular.png)
+
+**SB Vibia Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVibia-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVibia-Italic.ttf)  
+![SB Vibia Italic](stephenson-blake/specimen/fonts/SBVibia-Italic.png)
+
+**SB Vibia Titling**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBVibiaTitling-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBVibiaTitling-Regular.ttf)  
+![SB Vibia Titling](stephenson-blake/specimen/fonts/SBVibiaTitling-Regular.png)
+
+**SB Westminster Old Style**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWestminsterOldStyle-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWestminsterOldStyle-Regular.ttf)  
+![SB Westminster Old Style](stephenson-blake/specimen/fonts/SBWestminsterOldStyle-Regular.png)
+
+**SB Wide Sans**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWideSans-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWideSans-Regular.ttf)  
+![SB Wide Sans](stephenson-blake/specimen/fonts/SBWideSans-Regular.png)
+
+**SB Winchester Medium**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWinchesterMedium-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWinchesterMedium-Regular.ttf)  
+![SB Winchester Medium](stephenson-blake/specimen/fonts/SBWinchesterMedium-Regular.png)
+
+**SB Winchester Medium Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWinchesterMedium-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWinchesterMedium-Italic.ttf)  
+![SB Winchester Medium Italic](stephenson-blake/specimen/fonts/SBWinchesterMedium-Italic.png)
+
+**SB Windsor Elongated**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBWindsorElongated-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBWindsorElongated-Regular.ttf)  
+![SB Windsor Elongated](stephenson-blake/specimen/fonts/SBWindsorElongated-Regular.png)
 
 ### Classic Mac
 
