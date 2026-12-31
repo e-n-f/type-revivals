@@ -424,10 +424,14 @@ PREFER = {
           # point)
           'GrotesqueNo8': {c: 14 for c in 'abcdefghijklmnopqrstuvwxyz'},
           'Vibia': {c: 14 for c in '123'}, 'TimeBold': {'f': 24}, 'ConsortBoldCondensed': {'f': 18},
-          'ModernNo20Italic': {'$': 10, 'T': 24, 'r': 14, 'n': 14},
+          'ModernNo20Italic': {'$': 10, 'T': 24, 'r': 14, 'n': 14, 'u': 24},
+          # (Modern No. 20's 24 point a, r and D, and its italic's 18 point u, broken at a joint or notched)
+          'ModernNo20': {'a': 48, 'r': 36, 'D': 48},
           'WinchesterMediumItalic': {'m': 14}, 'WinchesterMedium': {'n': 18}, 'BaskervilleOldFace': {'D': 60, 'y': 30},
-          'OldStyleNo2Italic': {'E': 18, 'G': 14}, 'ThorowgoodItalic': {'x': 30},
-          'ThorowgoodRoman': {'c': 18}}   # (its 12 point c's top hairline broken)
+          'OldStyleNo2Italic': {'E': 18, 'G': 14}, 'ThorowgoodItalic': {'x': 30, 'w': 30},
+          'GranbyBoldCondensed': {'Q': 18},   # (its 24 point Q's top flat, cornered at the left)
+          'ThorowgoodRoman': {'c': 18, 'g': 18, 'w': 30, '5': 18}}   # (its 12 point c's top hairline, g's loop, w's arm and
+          # 5's ball broken)
 # a character taken from a given line (counted from 0) instead: Modern No. 17 Italic's alphabet sets u against the
 # v, which takes the end of its last stroke, and b against the a, which leaves a sliver on it; its text shows both clear
 ALIGN_TOP = {'Cheltenham': {'j': 'i'}}
@@ -701,13 +705,17 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
 # this moves the traced edge out by under half a pixel
 # single characters whose one print has a hairline too faint to trace whole, raised further (Caslon Old Face's B
 # and its italic's o and z, Modern No. 17's Z: the page shows them only once)
-# (and Baskerville Old Face's y, Modern No. 20 Italic's ffi and Sans Serifs Shaded's E and I, whose
-# hairlines broke at the face's own)
+# (and Baskerville Old Face's y, Modern No. 20 Italic's ffi and u, Ancient Black's 10 point figures
+# and Sans Serifs Shaded's E and I, whose hairlines broke at the face's own)
 CHAR_GAMMA = {'ModernNo17Italic': {c: 0.6 for c in 'dhr'}, 'VibiaItalic': {c: 0.6 for c in 'Hkl'}, 'CaslonOldFace': {'B': 0.6}, 'CaslonOldFaceItalic': {'o': 0.4, 'z': 0.6}, 'ModernNo17': {'Z': 0.45},
-              'BaskervilleOldFace': {'y': 0.4}, 'ModernNo20Italic': {'ﬃ': 0.6},
+              'BaskervilleOldFace': {'y': 0.4}, 'ModernNo20Italic': {'ﬃ': 0.6, 'u': 0.6},
+              'AncientBlack': {c: 0.5 for c in '1234567890'},
               'SansSerifsShaded': {'E': 0.25, 'I': 0.25}}
 # characters printed heavier than the rest, their strokes thinned by so many units more: Granby Light Italic's ?, shown
 # only at 8 point (and thinned, as a point, by half its size's amount), and Typewriter No. 3's m, n, p and z
+# characters whose one print breaks a horizontal hairline, its ink closed across a gap under so many pixels wide:
+# Modern No. 17's Z, its top bar broken on the page
+CHAR_CLOSE = {'ModernNo17': {'Z': 9}}
 CHAR_THIN = {'GranbyLightItalic': {'?': 14}, 'TypewriterNo3': {c: 12 for c in 'mnpz'}}
 GAMMA = {'SansSerifsShaded': 0.4, 'ThorowgoodItalic': 0.5, 'ModernNo20': 0.7, 'ModernNo20Italic': 0.85}
 # faces whose prints' grown edges stop short of a neighbour's ink: Thorowgood Italic's serif tips and balls come
@@ -886,6 +894,9 @@ def ink_of(o, paper, solid, face):
         other = (o['gray'] < S.FACES[face].get('ink', 0.5)) & ~o['mask']
         m &= ~cv2.dilate(other.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
     a = np.clip((paper - o['gray']) / (paper - solid), 0, 1) ** CHAR_GAMMA.get(face, {}).get(o['ch'], GAMMA.get(face, 1.0)) * m
+    if o['ch'] in CHAR_CLOSE.get(face, {}):
+        w = CHAR_CLOSE[face][o['ch']]
+        a = cv2.morphologyEx(a.astype(np.float32), cv2.MORPH_CLOSE, np.ones((1, w), np.uint8)).astype(a.dtype)
     return a
 
 
@@ -928,6 +939,12 @@ def stems(occ, sc):
     return {s_: float(np.median(v)) if len(v) >= 4 else float(np.interp(s_, *zip(*good))) for s_, v in out.items()}
 
 
+# a size's height scale set by hand where it shares too few characters with the others to fit: Vibia's 30 point
+# line (S to Z, v to z, the figures 1 2 3), fitted some 5 per cent short, set so its capitals stand as tall as the
+# 48 point's
+SCALE_Y = {'Vibia': {30: 1.055}}
+
+
 def scales(face, occ, srcs):
     """each size's scale (sx, sy) onto the face's units.  One size: none.  Several (Modern No. 20's 24 point is a
     smaller face on its body than its 14, 18 and 30): heights and widths are compared between sizes over the
@@ -954,6 +971,7 @@ def scales(face, occ, srcs):
         fit.append(np.exp(np.linalg.lstsq(np.array(rows), np.array(rhs), rcond=None)[0]))
     wx, hy = fit; P = sizes.index(srcs[0])
     out = {s_: (wx[i] * hy[P] / wx[P], hy[i]) for i, s_ in enumerate(sizes) if s_ in srcs}
+    for s_, y in SCALE_Y.get(face, {}).items(): out[s_] = (out[s_][0], y)
     print('   scales:', ', '.join(f'{s_} pt x{v[0]:.3f} y{v[1]:.3f}' for s_, v in out.items()))
     return out
 
@@ -977,6 +995,13 @@ def outline(o, paper, solid, face, sc=(1.0, 1.0), thin=0.0):
 
 # capitals whose tops are serifs or flat strokes on the cap line
 FLAT_CAPS = 'BDEFHIKLMNPRTUVWXYZÆŒ'
+
+
+# characters fitted to a height (see build): the Typewriter's G and O, levelled up by their feet's overshoot to
+# stand some 40 units over its capitals, its Z some 25 over and its X 30 under; Verona Bold's x and Vibia's x and
+# z, levelled down by some 15 units to stand short of their v
+FIT_HEIGHT = {'Typewriter': {'G': 672, 'O': 672, 'Z': 'E', 'X': 'E'}, 'VeronaBold': {'x': 'v'},
+              'Vibia': {'x': 'v', 'z': 'v'}}
 
 
 def stretched(contours, k):
@@ -1142,6 +1167,14 @@ def build(face):
                     if 0.95 * cap < top < cap - 3:
                         glyphs[n] = stretched(glyphs[n], cap / top); grown.append(f'{c}+{cap - top:.0f}')
             if grown: print('   to the capitals\' height:', ' '.join(grown))
+    # a character scaled upward (or down) from the baseline to a set top: another character's, or so many units
+    fit = []
+    for c, to in FIT_HEIGHT.get(face, {}).items():
+        if gname(c) in glyphs:
+            top = bounds(glyphs[gname(c)])[3]
+            want = bounds(glyphs[gname(to)])[3] if isinstance(to, str) else to
+            glyphs[gname(c)] = stretched(glyphs[gname(c)], want / top); fit.append(f'{c}{want - top:+.0f}')
+    if fit: print('   fitted to height:', ' '.join(fit))
     # (Caslon Old Face Italic's swashes, each set between plain letters, their sides their own gaps': a swash R's
     # tail, reaching under the S after it, is the R's and not the S's)
     sb = spacing(occ + also, ink_w, sc, TRACK_FROM.get(face, srcs[0]), free=set(SWASH) if face in FREE_SWASH else (),
