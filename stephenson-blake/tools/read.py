@@ -373,6 +373,32 @@ def read(face):
             icpt = float(np.median([o['y0'] - slope * (o['x0'] + o['x1']) / 2 for o in mine if caps(o)])) + r * em_px(L['size'])
             L['fit'] = (slope, icpt)
             for o in mine: o['base'] = icpt + slope * (o['x0'] + o['x1']) / 2
+    # a face whose capitals stand at their own depths, some curling below the line and some standing above it
+    # (Saxon Black's): its capitals left out of every line's fit (in its notflat), each capital's depth below the line
+    # learned from the lines with a baseline of their own (its figures', or its lower case's), and each line of
+    # capitals alone set by the depths of those it shows, line by line as more capitals' depths are known
+    if F.get('capfit'):
+        flat = lambda L: [c for c in L['text'] or '' if c in FLAT and c not in F.get('notflat', '')]
+        # (or, given as a list, the lines whose own fit already stands, its capitals among their feet)
+        cf = F['capfit']
+        done = set(cf) if isinstance(cf, list) else {li for li, L in enumerate(lines) if len(flat(L)) >= 3}
+        todo = [li for li, L in enumerate(lines) if li not in done and any(c.isupper() for c in L['text'] or '')]
+        slope = float(np.median(slopes)) if slopes else 0.0
+        while todo:
+            depth = {}
+            for o in occ:
+                if o['line'] in done and (o['ch'].isupper() or o['ch'].isdigit()):   # (and figures, where shown)
+                    depth.setdefault(o['ch'], []).append((o['y1'] - o['base']) / em_px(o['size']))
+            depth = {c: float(np.median(v)) for c, v in depth.items()}
+            known = lambda li: [o for o in occ if o['line'] == li and o['ch'] in depth]
+            li = max(todo, key=lambda li: len(known(li)))
+            if len(known(li)) < 2: raise SystemExit(f'{face}: line {li}: too few capitals of known depth to set it by')
+            icpt = float(np.median([o['y1'] - depth[o['ch']] * em_px(o['size']) - slope * (o['x0'] + o['x1']) / 2
+                                    for o in known(li)]))
+            lines[li]['fit'] = (slope, icpt)
+            for o in occ:
+                if o['line'] == li: o['base'] = icpt + slope * (o['x0'] + o['x1']) / 2
+            done.add(li); todo.remove(li)
     return dict(occ=occ, lines=lines, scan=F['scan'], shear=shear)
 
 

@@ -951,7 +951,8 @@ FACES = {
         touching=[5], part=True),   # (its 48 point y's tail reaching down beside the ligatures below)
     'SaxonBlack': dict(
         page=177, scan='1959StephensonBlake_0182.jp2',
-        ink=0.6,
+        ink=0.6, capfit=True,
+        notflat='ABCDEFGHIJKLMNOPQRSTUVWXYZ',   # (its capitals at their own depths: set by capfit)
         # (its 30 and 24 point measuring as 27 and 22; its 12 point text, and its 10 and 8 point in two columns, not
         # read; its 72, 60 and 48 point on page 176)
         lines=[(36, 'STUVWXYZ&$'), (36, 'abcdefghijklmnopqr'), (27, 'ABCDEFGHIJKLM'),
@@ -962,7 +963,8 @@ FACES = {
         more=True),
     'TudorBlack': dict(
         page=178, scan='1959StephensonBlake_0183.jp2',
-        ink=0.6,
+        ink=0.6, capfit=[0, 1, 2, 6, 8, 10, 13],   # (its 24 point U to Z and 12 point N to Z set by these lines'
+        # capitals and figures)
         # (its 14 point measuring as 15, against the same letters in its other sizes)
         lines=[(48, 'ABCDabcde'), (36, 'EFGHIfghijklmn'), (30, 'JKLMNOPQRST'), (30, 'opqrstuvwxyzﬁﬀﬂﬃﬄ'),
                (24, 'UVWXYZ& 123456789£'), (24, 'abcdefghijklmnopqrstuvwx'), (18, 'ABCDEFGHIJKLMNOPQR'),
@@ -992,7 +994,7 @@ FACES = {
         more=True),
     'AncientBlack': dict(
         page=180, scan='1959StephensonBlake_0185.jp2',
-        ink=0.6,
+        ink=0.6, capfit=[0, 7, 14],   # (its lines of capitals alone set by the depths of those on lines 0, 7 and 14)
         # (its 30 point measuring as 27, and its 12 point lower case as 13, against the same letters in its other
         # sizes; its alternate t, with a long hairline curl, erased: on its 24 and 10 point lines)
         lines=[(48, 'ABCDabcdef'), (36, 'EFGHIJKLM'), (36, 'ghijklmnopqrstuvx'), (27, 'NOPQRSTUVWX'),

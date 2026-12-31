@@ -824,6 +824,9 @@ SAME_SIDES = {'CondensedSansSerifsNo10': {'’': ','},  # (its ’ shown once, a
               'CaslonOldFaceItalic': {'’': ','},
               # Old Style No. 5 Italic's swashes, set apart by spaces: their plain letters' sides
               'OldStyleNo5Italic': {S.SW[c]: c for c in 'ADEMNPRST'}}
+# a side's bearing moved by so many units, where a kerned sort's overhang hid its gap on the page: Clear Bold
+# Italic's J and j, their tails under the letter before, and f, its hook over the letter after
+SIDE_ADJUST = {'ClearBoldItalic': {('L', 'J'): -80, ('L', 'j'): -60, ('R', 'f'): -50}}
 UNLEVELLED = {'Planting': '1234567890', 'PlantingItalic': '1234567890', 'OldStyleNo2Italic': '1234567890', 'CaslonOldFace': '1234567890', 'CaslonOldFaceItalic': '1234567890',
               'OldStyleNo5': '2',     # (its 14 point 2's spur dips below its flat foot)
               'FestivalText': 'v'}    # (its v's flag curling up above the x-height)
@@ -946,8 +949,8 @@ def scales(face, occ, srcs):
 
 # faces whose prints carry specks of the page traced as contours of their own (Granby Elephant's 36 point d, a dot
 # below its bowl): contours of less than 400 square units, a tenth of the least full stop's, passed over
-DESPECK = {'GranbyElephant': 400, 'SansSerifsShaded': 3000}   # (each face's least area kept, in square units: Sans Serifs
-# Shaded's broken hairline outline leaving bits)
+DESPECK = {'GranbyElephant': 400, 'SansSerifsShaded': 3000, 'Typewriter': 2000}   # (each face's least area kept, in square units: Sans Serifs
+# Shaded's broken hairline outline leaving bits; specks in the Typewriter's E and W)
 
 
 def outline(o, paper, solid, face, sc=(1.0, 1.0), thin=0.0):
@@ -1133,6 +1136,8 @@ def build(face):
                  symmetric=SYMMETRIC_MORE.get(face, ''), own=OWN_TRACKING.get(face, ()))
     for a, b in SAME_SIDES.get(face, {}).items():
         if a in sb and b in sb: sb[a] = sb[b]
+    for (side, c), d in SIDE_ADJUST.get(face, {}).items():
+        if c in sb: sb[c] = (sb[c][0] + d, sb[c][1]) if side == 'L' else (sb[c][0], sb[c][1] + d)
     adv = {}
     for n, ch in chars.items():
         x0 = bounds(glyphs[n])[0]
@@ -1263,6 +1268,9 @@ def font(face, otf=True, data=None):
     # (a face of capitals only: the Q's tail and the comma, its lowest)
     desc = int(np.floor(min(bounds(glyphs[gname(c)])[1] for c in ('gjpqy' if gname('g') in glyphs else 'Q,;') if gname(c) in glyphs))) - 10
     asc = UPM + desc
+    # (or, where a glyph rises higher, its top: an app clips a glyph at the ascent, and Grotesque No. 7's capitals, cast
+    # on nearly the whole body, rise above an em over its Q's tail)
+    asc = max(asc, int(np.ceil(ymax)))
     fb.setupHorizontalHeader(ascent=asc, descent=desc, lineGap=0)
     fb.setupNameTable({
         'familyName': family, 'styleName': style,
