@@ -1,0 +1,38 @@
+# Teletype
+
+A digital font traced from the printouts of the **Teletype** Model 33 and 35 printing terminals, the
+time-sharing terminals of the 1960s and 70s. Their type box holds one face of 64 characters: capitals, digits
+and signs, with a slashed zero and ASCII-1963's up arrow (↑) where later ASCII has the circumflex. It prints
+10 characters to the inch and 6 lines to the inch. The font is monospaced to match: set at 12 pt, it prints at
+the Teletype's own size.
+
+| Font | Pitch | Lines to the inch | Line, in font units |
+|---|---|---|---|
+| Teletype | 10 | 6 | 1000 |
+
+The source is the Teletype listings and runs reproduced in John G. Kemeny and Thomas E. Kurtz's *BASIC
+Programming*, from Dartmouth's time-sharing system. Each character is the average of its prints there: about 300 of
+the zero, but only one apostrophe, two each of ↑ and %, and three of >, so those few are rougher than the rest.
+
+Some things to know about the font:
+
+- **Capitals only.** The Teletype has no lower case, and prints capitals for the lower-case codes; so does the
+  font.
+- **Up arrow.** The ↑ is at both its own code (U+2191) and the circumflex's (`^`), where a Teletype has it.
+- **Not yet made.** The book's printouts never show `!`, `&`, `@`, `[`, `\`, `]`, `_` (the Teletype's ←), so
+  the font has no glyph for them yet.
+- **Levelled.** A Teletype prints each character a little above or below the line, by its slot in the type box
+  and by chance. The font sets the characters on one line, as the other revivals here do.
+
+The files are `fonts/otf/Teletype-Regular.otf` (cubic outlines, unhinted) and
+`fonts/ttf/Teletype-Regular.ttf` (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)). The
+font is at version 1.000, given in `VERSIONS` in [`tools/build.py`](tools/build.py). The source is described in
+[`scans/README.md`](scans/README.md).
+
+<!-- downloads -->
+## Download
+
+**Teletype**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/otf/Teletype-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/ttf/Teletype-Regular.ttf)  
+![Teletype](specimen/fonts/Teletype-Regular.png)
+
+<!-- /downloads -->
