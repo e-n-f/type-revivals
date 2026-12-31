@@ -122,7 +122,7 @@ FACES = {
         'ABCDEFGHIJKLMNOPQRSTUVWXYZ  !@#$%¢&*() +[¼:"?.,',
         "abcdefghijklmnopqrstuvwxyz  1234567890-=]½;'/.,",
         '£ ¨ ^ ç é ` ´ ñ Ñ | ¿ ¡',
-    ], {'ref': 'all', 'one': '-', 'despeck': 't'})],
+    ], {'ref': 'all', 'one': '-', 'despeck': 't', 'slant': 0.18, 'cuts': 'Roma', 'cut': 'BCDELMPQ'})],
     'Italico1': [(P[2], (1500, 5000, 5874, 6378), 12, [
         'This is a sample of Italico 1 type face.',
         'ABCDEFGHIJKLMNOPQRSTUVWXYZ  !@#$%¢&*()_+[¼:"?.,',

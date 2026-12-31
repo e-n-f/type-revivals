@@ -122,9 +122,37 @@ def phase(L, p):
     z = np.exp(2j * np.pi * xs / p).mean()
     return float(np.angle(z) / (2 * np.pi) * p)        # a cell's centre is at phase + k p
 
-def cells(L, p, lab, ink):
+def sloped_parts(c, ks, c0, p, lab, base, slant):
+    """a piece of ink spanning cells ks (touching letters of a sloped face) cut into the cells' parts, along the
+    slope (at height h above the baseline, h * slant further right).  A sloped script's letters overlap their
+    cells' edges, so a cut leaves a letter with a scrap of its neighbour (the tip of Roma's A's leg in the B's
+    cell): a part's small pieces (under a third of its largest), each touching the next cell's part, go to it"""
+    box = lab[c['y']:c['y'] + c['h'], c['x']:c['x'] + c['w']] == c['id']
+    ys = np.arange(c['y'], c['y'] + c['h'])[:, None]; xs = np.arange(c['x'], c['x'] + c['w'])[None, :]
+    sx = xs - (base - ys) * slant
+    parts = {k: box & (sx >= c0 + (k - 0.5) * p) & (sx < c0 + (k + 0.5) * p) for k in ks}
+    # (the ends: what lies beyond the first and last cells along the slope)
+    parts[ks[0]] |= box & (sx < c0 + (ks[0] - 0.5) * p); parts[ks[-1]] |= box & (sx >= c0 + (ks[-1] + 0.5) * p)
+    moves = []
+    for k in ks:
+        n, lb, st, _ = cv2.connectedComponentsWithStats(parts[k].astype(np.uint8), 8)
+        if n <= 2: continue
+        big = st[1:, 4].max()
+        for i in range(1, n):
+            if st[i, 4] >= big / 3: continue
+            piece = lb == i
+            near = cv2.dilate(piece.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+            for j in (k - 1, k + 1):
+                if j in parts and (near & parts[j]).any(): moves.append((k, j, piece)); break
+    for k, j, piece in moves:
+        parts[k] &= ~piece; parts[j] |= piece
+    return parts
+
+
+def cells(L, p, lab, ink, slant=0.0):
     """{cell number: ink of that cell (in line-block coordinates)}: each component in the cell of its centre;
-    one spanning more than a cell (touching characters) is cut at the cells' edges"""
+    one spanning more than a cell (touching characters) is cut at the cells' edges: upright, or for a sloped
+    face (slant, the tangent of its slope), along the slope from the baseline, where its letters' sides are"""
     c0 = phase(L, p); out = {}
     # the line's own pitch and phase, fitted to its characters' centres: the block's pitch is a little off for
     # some lines, and over fifty cells a fifth of a pixel adds up to ten
@@ -151,13 +179,22 @@ def cells(L, p, lab, ink):
         ks = [int(round((c['cx'] - c0) / p))]
         if c['w'] > 1.35 * p:
             ks = list(range(int(round((c['x'] - c0) / p)), int(round((c['x'] + c['w'] - c0) / p)) + 1))
+        if slant and len(ks) > 1:
+            # (the cells it covers by more than a third of a cell: not the cell before, where a run of touching
+            # capitals starts a hair over its edge, Roma's BC giving the A a sliver of its B)
+            ks = list(range(int(round((c['x'] - c0) / p + 0.33)), int(round((c['x'] + c['w'] - c0) / p - 0.33)) + 1))
+            parts = sloped_parts(c, ks, c0, p, lab, L['base'], slant)
         for k in ks:
             lo = c0 + (k - 0.5) * p; hi = c0 + (k + 0.5) * p
             x0 = c['x'] if len(ks) == 1 else max(c['x'], int(np.floor(lo)))
             x1 = c['x'] + c['w'] if len(ks) == 1 else min(c['x'] + c['w'], int(np.ceil(hi)))
             if x1 <= x0: continue
             m = np.zeros_like(lab, dtype=bool)
-            m[c['y']:c['y'] + c['h'], x0:x1] = lab[c['y']:c['y'] + c['h'], x0:x1] == c['id']
+            if slant and len(ks) > 1:
+                m[c['y']:c['y'] + c['h'], c['x']:c['x'] + c['w']] = parts[k]
+                if not m.any(): continue
+            else:
+                m[c['y']:c['y'] + c['h'], x0:x1] = lab[c['y']:c['y'] + c['h'], x0:x1] == c['id']
             # a slice of a wide piece is a character of that cell only if it has a fair share of ink: not the
             # tail of a script letter's stroke reaching into the space beside it
             if len(ks) > 1 and m.sum() < 0.3 * typical:
@@ -226,6 +263,39 @@ def on_line(chs, feet, H, where=''):
         return [f for ch, f in zip(chs, feet) if ch not in '34579']
     return feet
 
+CUTS = os.path.join(ROOT, 'cuts')
+CUT_SCALE = 4
+
+
+def hand_cut(face, ch, li, x, base, H, pl, gray8, shape):
+    """a character cut out by hand, where it is fused with its neighbours (Roma's capitals: the B's bowl and
+    the C's back one stroke): cuts/<Face>-line<li>-U+<code>.png, the scan around the character's cell, 4 times
+    enlarged, with the neighbours' ink painted out in white.  The character is what is left dark.  (opts: cuts,
+    the face's name; cut, its characters cut so, from its capitals' line.)  A cell without one has its template
+    written to build/cuts/ (the same picture, untouched), and is read as usual"""
+    if not face: return None
+    x0, x1 = int(round(x - 1.25 * pl)), int(round(x + 1.25 * pl))
+    y0, y1 = int(round(base - 1.6 * H)), int(round(base + 0.7 * H))
+    x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(shape[1], x1), min(shape[0], y1)
+    name = f'{face}-line{li}-U+{ord(ch):04X}.png'
+    path = os.path.join(CUTS, name)
+    if not os.path.exists(path):
+        os.makedirs(os.path.join(BUILD, 'cuts'), exist_ok=True)
+        g = gray8[y0:y1, x0:x1]
+        g = g if g.dtype == np.uint8 else (np.clip(g, 0, 1) * 255).astype(np.uint8)
+        big = cv2.resize(g, ((x1 - x0) * CUT_SCALE, (y1 - y0) * CUT_SCALE), interpolation=cv2.INTER_NEAREST)
+        cv2.imwrite(os.path.join(BUILD, 'cuts', name), big)
+        return None
+    im = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+    if im is None or im.shape != ((y1 - y0) * CUT_SCALE, (x1 - x0) * CUT_SCALE):
+        raise SystemExit(f'{path}: not the template\'s size ({(x1 - x0) * CUT_SCALE} x {(y1 - y0) * CUT_SCALE})')
+    small = cv2.resize(im, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+    m = np.zeros(shape, bool)
+    # (kept: what is still as dark as the scan's ink there; what was painted out is white)
+    m[y0:y1, x0:x1] = small < 200
+    return m
+
+
 def read_block(scan, box, pitch, texts, opts={}):
     """opts: ref, which lines are reference prints for their characters ('last2', the default: the alphabet
     lines; 'all'; 'none'); hi, False for a print too coarse to use where the character has finer ones; scale,
@@ -234,7 +304,7 @@ def read_block(scan, box, pitch, texts, opts={}):
     whose ink below the baseline is a neighbour's; struck, characters with a separate mark above them that is
     the line above's underscore; despeck, characters (seen once) whose small separate specks
     are the scan's; one, characters of one mark whose cell also holds another line's (a hyphen under the line
-    above's underscore)"""
+    above's underscore); slant, the tangent of a sloped face's slope, along which touching letters are cut"""
     x0, x1, y0, y1 = box
     factor = S.RESAMPLE.get(scan)
     if factor:
@@ -242,7 +312,7 @@ def read_block(scan, box, pitch, texts, opts={}):
         # every block's cells come out at 60 or 50 px, as the 600-dpi scans' do
         target = 600 / pitch * opts.get('scale', 1.0)
         for _ in range(3):
-            ink = ink_of(block_gray(scan, box, factor, opts.get('blur', 0.0)))
+            g8 = block_gray(scan, box, factor, opts.get('blur', 0.0)); ink = ink_of(g8)
             comps, lab = components(ink); lines, H = lines_of(comps, opts.get('tall', 0.75), opts.get('H'))
             if len(lines) != len(texts): break
             p = fit_pitch(lines, target)
@@ -250,7 +320,7 @@ def read_block(scan, box, pitch, texts, opts={}):
             factor *= target / p
     else:
         factor = 1.0
-        ink = ink_of(block_gray(scan, box)); comps, lab = components(ink); lines, H = lines_of(comps, opts.get('tall', 0.75), opts.get('H'))
+        g8 = block_gray(scan, box); ink = ink_of(g8); comps, lab = components(ink); lines, H = lines_of(comps, opts.get('tall', 0.75), opts.get('H'))
     if len(lines) != len(texts):
         raise SystemExit(f'{scan} {box}: found {len(lines)} lines, expected {len(texts)}')
     dpi = 600 * opts.get('scale', 1.0) if S.RESAMPLE.get(scan) else gray(scan).shape[1] / 8.5
@@ -261,7 +331,7 @@ def read_block(scan, box, pitch, texts, opts={}):
     # face's line spacing
     lead = float(np.median(np.diff([M['base'] for M in lines[:4]])))
     for li, (L, text) in enumerate(zip(lines, texts)):
-        cs, c0, pl, drift = cells(L, p, lab, ink)
+        cs, c0, pl, drift = cells(L, p, lab, ink, opts.get('slant', 0.0))
         runs = runs_of(cs)
         pairs, cost = align(text.split(), runs)
         # the baseline: a straight line through the feet of the characters that sit on it (the scans are a
@@ -307,11 +377,14 @@ def read_block(scan, box, pitch, texts, opts={}):
                     big = st[1:, 4].max()
                     for i in range(1, n):
                         if st[i, 4] < 0.15 * big: m[lab1 == i] = False
-            # with the faint ink around the strokes (a light print's edges, below the threshold), within the cell
-            lo, hi = int(np.floor(c0 + (k - 0.6) * pl)), int(np.ceil(c0 + (k + 0.6) * pl))
-            grown = cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
-            cols = np.arange(m.shape[1]); grown[:, (cols < lo) | (cols >= hi)] = False
-            m = m | grown
+            cut = hand_cut(opts.get('cuts') if ch in opts.get('cut', '') and li == 1 else None, ch, li, c0 + k * pl, base_at(c0 + k * pl), H, pl, g8, m.shape)
+            if cut is not None: m = cut
+            else:
+                # with the faint ink around the strokes (a light print's edges, below the threshold), within the cell
+                lo, hi = int(np.floor(c0 + (k - 0.6) * pl)), int(np.ceil(c0 + (k + 0.6) * pl))
+                grown = cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+                cols = np.arange(m.shape[1]); grown[:, (cols < lo) | (cols >= hi)] = False
+                m = m | grown
             ys, xs = np.nonzero(m)
             Y0, Y1 = max(0, ys.min() - 4), min(ink.shape[0], ys.max() + 5)
             X0, X1 = max(0, xs.min() - 4), min(ink.shape[1], xs.max() + 5)
