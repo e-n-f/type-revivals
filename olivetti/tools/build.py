@@ -180,9 +180,11 @@ def unspecked(im):
 # leans than its line's others.  Condensed Microtype's P and B lean 0.8 and 1.1 degrees to the right of its
 # capitals (themselves 0.5), its j 1.1 to the right of its lower case
 TURNED = {}
-# Characters taken from one line's print alone (by the line's place in the face's sample): Roma's T, whose two
-# prints' detached stems, averaged out of step, faded away
-ONLY = {'Roma': {'T': 1}}
+# Characters taken from some of their prints alone: from one line's (by the line's place in the face's sample),
+# or from those of the (line, cell)s given.  Roma's T, whose two prints' detached stems, averaged out of step,
+# faded away; its l, from "sample" (the alphabet's took the leading stroke of the m it touches), and its m from
+# "Roma" and the alphabet ("sample"'s lost its first arch to the p)
+ONLY = {'Roma': {'T': 1, 'l': 0, 'm': {(0, 24), (2, 14)}}}
 # Faces whose sample has no hyphen (Universal Elite's cell is blank under the line above's underscore): theirs
 # is the underscore's bar, 0.55 as long, centred on half the x-height
 HYPHEN = {'UniversalElite'}
@@ -263,7 +265,9 @@ def build(face):
     ims = {}
     kept = {}
     for ch, occs in by.items():
-        if ch in ONLY.get(face, {}): occs = [o for o in occs if o['line'][2] == ONLY[face][ch]]
+        if ch in ONLY.get(face, {}):
+            want = ONLY[face][ch]
+            occs = [o for o in occs if (o['line'][2] == want if isinstance(want, int) else (o['line'][2], o['cell']) in want)]
         occs = register(clean(occs), k); counts[ch] = len(occs); kept[ch] = occs
         ims[ch] = average(occs, k)
     # (then, for a character seen once or twice, its neighbours' ink taken out: nothing outvotes it.  Not in the
