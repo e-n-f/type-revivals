@@ -7,14 +7,14 @@ recreation lines up as the bitmap font set it.
 | Font | Recreates | Version | Files |
 |---|---|---|---|
 | Athens HD | Athens 18 (Susan Kare, 1984) | 1.004 | `fonts/otf/AthensHD-Regular.otf`, `fonts/ttf/AthensHD-Regular.ttf` |
+| Boston HD | Boston 20 (Charles Maurer, 1984–1985) | 1.000 | `fonts/otf/BostonHD-Regular.otf`, `fonts/ttf/BostonHD-Regular.ttf` |
 | Chicago HD | Chicago 12 (Susan Kare, 1984) | 1.004 | `fonts/otf/ChicagoHD-Regular.otf`, `fonts/ttf/ChicagoHD-Regular.ttf` |
 | Geneva HD | Geneva 12 (Susan Kare, 1984) | 1.003 | `fonts/otf/GenevaHD-Regular.otf`, `fonts/ttf/GenevaHD-Regular.ttf` |
-| Monaco HD | Monaco 12 (Susan Kare, 1984) | 1.005 | `fonts/otf/MonacoHD-Regular.otf`, `fonts/ttf/MonacoHD-Regular.ttf` |
 | London HD | London 18 (Susan Kare, 1984) | 1.000 | `fonts/otf/LondonHD-Regular.otf`, `fonts/ttf/LondonHD-Regular.ttf` |
-| Boston HD | Boston 20 (Charles Maurer, 1984–1985) | 1.000 | `fonts/otf/BostonHD-Regular.otf`, `fonts/ttf/BostonHD-Regular.ttf` |
-| Toronto HD | Toronto 12 (Susan Kare, 1984) | 1.000 | `fonts/otf/TorontoHD-Regular.otf`, `fonts/ttf/TorontoHD-Regular.ttf` |
+| Monaco HD | Monaco 12 (Susan Kare, 1984) | 1.005 | `fonts/otf/MonacoHD-Regular.otf`, `fonts/ttf/MonacoHD-Regular.ttf` |
 | New York 12 HD | New York 12 (Susan Kare, 1984) | 1.006 | `fonts/otf/NewYork12HD-Regular.otf`, `fonts/ttf/NewYork12HD-Regular.ttf` |
 | New York 18 HD | New York 18 (Susan Kare, 1984) | 1.000 | `fonts/otf/NewYork18HD-Regular.otf`, `fonts/ttf/NewYork18HD-Regular.ttf` |
+| Toronto HD | Toronto 12 (Susan Kare, 1984) | 1.000 | `fonts/otf/TorontoHD-Regular.otf`, `fonts/ttf/TorontoHD-Regular.ttf` |
 
 Each font is in `fonts/otf/` (cubic outlines, unhinted) and `fonts/ttf/` (quadratic, hinted with
 [ttfautohint](https://freetype.org/ttfautohint/) at 8–50 px).
@@ -40,14 +40,14 @@ Each font is in `fonts/otf/` (cubic outlines, unhinted) and `fonts/ttf/` (quadra
 **Monaco HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/MonacoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/MonacoHD-Regular.ttf)  
 ![Monaco HD](specimen/fonts/MonacoHD-Regular.png)
 
-**Toronto HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/TorontoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/TorontoHD-Regular.ttf)  
-![Toronto HD](specimen/fonts/TorontoHD-Regular.png)
-
 **New York 12 HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/NewYork12HD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/NewYork12HD-Regular.ttf)  
 ![New York 12 HD](specimen/fonts/NewYork12HD-Regular.png)
 
 **New York 18 HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/NewYork18HD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/NewYork18HD-Regular.ttf)  
 ![New York 18 HD](specimen/fonts/NewYork18HD-Regular.png)
+
+**Toronto HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/TorontoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/TorontoHD-Regular.ttf)  
+![Toronto HD](specimen/fonts/TorontoHD-Regular.png)
 
 <!-- /downloads -->
 
@@ -59,14 +59,14 @@ its bitmap's point size is the bitmap's size on a 72-dpi Mac screen:
 | Font | Set at | Em | Ascender | Descender | Lines apart |
 |---|---|---|---|---|---|
 | Athens HD | 18 pt | 18 px, 900 units | 18 px, 900 units | 4 px, 200 units | 22 px |
+| Boston HD | 20 pt | 20 px, 1000 units | 16 px, 800 units | 4 px, 200 units | 20 px |
 | Chicago HD | 12 pt | 12 px, 600 units | 12 px, 600 units | 3 px, 150 units | 15 px |
 | Geneva HD | 12 pt | 12 px, 600 units | 12 px, 600 units | 3 px, 150 units | 15 px |
-| Monaco HD | 12 pt | 12 px, 600 units | 12 px, 600 units | 3 px, 150 units | 15 px |
 | London HD | 18 pt | 18 px, 900 units | 17 px, 850 units | 3 px, 150 units | 20 px |
-| Boston HD | 20 pt | 20 px, 1000 units | 16 px, 800 units | 4 px, 200 units | 20 px |
-| Toronto HD | 12 pt | 12 px, 600 units | 12 px, 600 units | 3 px, 150 units | 15 px |
+| Monaco HD | 12 pt | 12 px, 600 units | 12 px, 600 units | 3 px, 150 units | 15 px |
 | New York 12 HD | 12 pt | 12 px, 600 units | 12 px, 600 units | 3 px, 150 units | 15 px |
 | New York 18 HD | 18 pt | 18 px, 900 units | 17 px, 850 units | 4 px, 200 units | 21 px |
+| Toronto HD | 12 pt | 12 px, 600 units | 12 px, 600 units | 3 px, 150 units | 15 px |
 
 Every advance width is the bitmap's, in whole pixels, and the line gap is none. There is no kerning, as the bitmaps
 had none. Monaco HD is monospaced, and marked so: every character advances 7 pixels, 350 units. (The bitmap's `©` and `®`

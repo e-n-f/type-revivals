@@ -808,14 +808,14 @@ notes on its sources.
 **Monaco HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/MonacoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/MonacoHD-Regular.ttf)  
 ![Monaco HD](classic-mac/specimen/fonts/MonacoHD-Regular.png)
 
-**Toronto HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/TorontoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/TorontoHD-Regular.ttf)  
-![Toronto HD](classic-mac/specimen/fonts/TorontoHD-Regular.png)
-
 **New York 12 HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/NewYork12HD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/NewYork12HD-Regular.ttf)  
 ![New York 12 HD](classic-mac/specimen/fonts/NewYork12HD-Regular.png)
 
 **New York 18 HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/NewYork18HD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/NewYork18HD-Regular.ttf)  
 ![New York 18 HD](classic-mac/specimen/fonts/NewYork18HD-Regular.png)
+
+**Toronto HD**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/otf/TorontoHD-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/classic-mac/fonts/ttf/TorontoHD-Regular.ttf)  
+![Toronto HD](classic-mac/specimen/fonts/TorontoHD-Regular.png)
 
 ### X11
 

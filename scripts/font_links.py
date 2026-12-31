@@ -50,8 +50,10 @@ def fonts(family):
     for p in paths:
         stem = os.path.splitext(os.path.basename(p))[0]
         name = fams[p][0]
-        # (by its file's name, its own name, or its name without the family's: "Courier 72" for Selectric's)
-        found = [i for i in (readme.find(stem), readme.find(name), readme.find(name.split(' ', 1)[-1])) if i >= 0]
+        # (by its file's name, its own name, or its name without the family's: "Courier 72" for Selectric's; but
+        # not a single word left, as "HD" of "Toronto HD", found wherever the README first says it)
+        short = name.split(' ', 1)[-1]
+        found = [i for i in (readme.find(stem), readme.find(name), readme.find(short) if ' ' in short else -1) if i >= 0]
         out.append((min(found) if found else len(readme), stem, name))
     return [(name, stem) for _, stem, name in sorted(out)]
 
