@@ -841,8 +841,15 @@ SAME_SIDES = {'CondensedSansSerifsNo10': {'’': ','},  # (its ’ shown once, a
               'OldStyleNo5Italic': {S.SW[c]: c for c in 'ADEMNPRST'}}
 # a side's bearing moved by so many units, where a kerned sort's overhang hid its gap on the page: Clear Bold
 # Italic's J and j, their tails under the letter before, and f, its hook over the letter after
+# pairs kerned, by so many units: Clear Bold Italic's f before the round lower case, its crossbar standing some
+# 100 units further from an o, e or g than other letters stand from them (its side can't come in further, its hook
+# then striking the ascenders after it)
+KERN = {'ClearBoldItalic': {('f', 'acdegoq'): -70}}
 SIDE_ADJUST = {'ClearBoldItalic': {('L', 'J'): -80, ('L', 'j'): -60, ('R', 'f'): -50},
-               'VeronaItalic': {('R', 'f'): -50}}
+               'VeronaItalic': {('R', 'f'): -50},
+               # Recherché's Q, read from its Qu sort without the u: its bowl spaced as the O, its tail under the
+               # letter after, as under the u
+               'Recherche': {('R', 'Q'): -385}}
 # faces whose figures' ink is centred in their common width: Grotesque No. 10's, fitted against its points, sat to the
 # left, a wide gap before its comma and full stop and a narrow one after
 CENTRED_FIGURES = {'GrotesqueNo10'}
@@ -1297,6 +1304,7 @@ feature dlig {{ {dlig} }} dlig;
 feature lnum {{ {lnum} }} lnum;
 feature swsh {{ {swsh} }} swsh;
 feature salt {{ {swsh} }} salt;
+feature kern {{ {kern} }} kern;
 """
 
 
@@ -1359,7 +1367,9 @@ def font(face, otf=True, data=None):
                     if gname(next(k for k, v in LIGATURE.items() if v == s)) in have) + ' ' + liga
     lnum = ' '.join(f'sub {gname(d)} by {gname(v)};' for d, v in S.LINING.items() if gname(v) in have)
     swsh = ' '.join(f'sub {n[:-5]} by {n};' for n in sorted(have) if n.endswith('.swsh'))
-    addOpenTypeFeaturesFromString(fb.font, FEA.format(liga=liga, dlig=dlig, swsh=swsh, lnum=lnum))
+    kern = ' '.join(f'pos {gname(a)} [{" ".join(gname(c) for c in bs if gname(c) in have)}] {v};'
+                    for (a, bs), v in KERN.get(face, {}).items() if gname(a) in have)
+    addOpenTypeFeaturesFromString(fb.font, FEA.format(liga=liga, dlig=dlig, swsh=swsh, lnum=lnum, kern=kern))
     d = os.path.join(ROOT, 'fonts', 'otf' if otf else 'ttf')
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, f'{psname}.{"otf" if otf else "ttf"}')
