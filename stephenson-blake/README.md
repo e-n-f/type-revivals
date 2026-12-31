@@ -906,7 +906,7 @@ as the stems of H I M N, alike; a symmetric letter's sides equal; the figures on
 | SB Chisel | 135 | 9.1 units (half within 4.4) | 536 |
 | SB Chisel Expanded | 104 | 16.2 units (half within 2.2) | 1186 |
 | SB Fry's Ornamented | 22 | 1.0 units (half within 0.6) | 0 |
-| SB Sans Serifs Shaded | 66 | 10.6 units (half within 3.2) | 677 |
+| SB Sans Serifs Shaded | 66 | 10.3 units (half within 2.7) | 678 |
 | SB Old Face Open | 143 | 13.8 units (half within 6.4) | 654 |
 | SB Thorne Shaded | 81 | 11.7 units (half within 4.2) | 930 |
 | SB Dominus | 244 | 7.9 units (half within 4.5) | 631 |

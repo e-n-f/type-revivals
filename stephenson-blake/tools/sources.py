@@ -888,7 +888,7 @@ FACES = {
                (36, None), (30, None), (14, None), (14, None)]),
     'SansSerifsShaded': dict(
         page=156, scan='1959StephensonBlake_0161.jp2',
-        ink=0.6,
+        ink=0.75,   # (its hairline outlines broken at a darker reading)
         # (capitals, figures and points only; Fry's Ornamented above)
         lines=[(60, None), (48, None), (36, None), (30, None),
                (36, 'ABCDEFGHIJ'), (30, 'KLMNOPQRSTUVW'), (14, 'ABCDEFGHIJKLMNOPQRSTUVWXY'),

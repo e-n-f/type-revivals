@@ -426,7 +426,8 @@ PREFER = {
           'Vibia': {c: 14 for c in '123'}, 'TimeBold': {'f': 24}, 'ConsortBoldCondensed': {'f': 18},
           'ModernNo20Italic': {'$': 10, 'T': 24, 'r': 14, 'n': 14},
           'WinchesterMediumItalic': {'m': 14}, 'WinchesterMedium': {'n': 18}, 'BaskervilleOldFace': {'D': 60, 'y': 30},
-          'OldStyleNo2Italic': {'E': 18, 'G': 14}, 'ThorowgoodItalic': {'x': 30}}
+          'OldStyleNo2Italic': {'E': 18, 'G': 14}, 'ThorowgoodItalic': {'x': 30},
+          'ThorowgoodRoman': {'c': 18}}   # (its 12 point c's top hairline broken)
 # a character taken from a given line (counted from 0) instead: Modern No. 17 Italic's alphabet sets u against the
 # v, which takes the end of its last stroke, and b against the a, which leaves a sliver on it; its text shows both clear
 ALIGN_TOP = {'Cheltenham': {'j': 'i'}}
@@ -680,7 +681,7 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
     'Chisel': 2.5,
     'ChiselExpanded': 2.5,
     'FrysOrnamented': 2.5,
-    'SansSerifsShaded': 2.5,
+    'SansSerifsShaded': 1.5,   # (its hairline outlines lost at 2.5)
     'OldFaceOpen': 2.5,
     'ThorneShaded': 2.5,
     'Dominus': 2.5,
@@ -700,8 +701,14 @@ SIGMA = {'BaskervilleOldFace': 2.5, 'ThorowgoodRoman': 5.0, 'ThorowgoodItalic': 
 # this moves the traced edge out by under half a pixel
 # single characters whose one print has a hairline too faint to trace whole, raised further (Caslon Old Face's B
 # and its italic's o and z, Modern No. 17's Z: the page shows them only once)
-CHAR_GAMMA = {'ModernNo17Italic': {c: 0.6 for c in 'dhr'}, 'VibiaItalic': {c: 0.6 for c in 'Hkl'}, 'CaslonOldFace': {'B': 0.6}, 'CaslonOldFaceItalic': {'o': 0.6, 'z': 0.6}, 'ModernNo17': {'Z': 0.45},
-              'BaskervilleOldFace': {'y': 0.6}}
+# (and Baskerville Old Face's y, Modern No. 20 Italic's ffi and Sans Serifs Shaded's E and I, whose
+# hairlines broke at the face's own)
+CHAR_GAMMA = {'ModernNo17Italic': {c: 0.6 for c in 'dhr'}, 'VibiaItalic': {c: 0.6 for c in 'Hkl'}, 'CaslonOldFace': {'B': 0.6}, 'CaslonOldFaceItalic': {'o': 0.4, 'z': 0.6}, 'ModernNo17': {'Z': 0.45},
+              'BaskervilleOldFace': {'y': 0.4}, 'ModernNo20Italic': {'ﬃ': 0.6},
+              'SansSerifsShaded': {'E': 0.25, 'I': 0.25}}
+# characters printed heavier than the rest, their strokes thinned by so many units more: Granby Light Italic's ?, shown
+# only at 8 point (and thinned, as a point, by half its size's amount), and Typewriter No. 3's m, n, p and z
+CHAR_THIN = {'GranbyLightItalic': {'?': 14}, 'TypewriterNo3': {c: 12 for c in 'mnpz'}}
 GAMMA = {'SansSerifsShaded': 0.4, 'ThorowgoodItalic': 0.5, 'ModernNo20': 0.7, 'ModernNo20Italic': 0.85}
 # faces whose prints' grown edges stop short of a neighbour's ink: Thorowgood Italic's serif tips and balls come
 # within 3 px of the next letter's
@@ -826,7 +833,11 @@ SAME_SIDES = {'CondensedSansSerifsNo10': {'’': ','},  # (its ’ shown once, a
               'OldStyleNo5Italic': {S.SW[c]: c for c in 'ADEMNPRST'}}
 # a side's bearing moved by so many units, where a kerned sort's overhang hid its gap on the page: Clear Bold
 # Italic's J and j, their tails under the letter before, and f, its hook over the letter after
-SIDE_ADJUST = {'ClearBoldItalic': {('L', 'J'): -80, ('L', 'j'): -60, ('R', 'f'): -50}}
+SIDE_ADJUST = {'ClearBoldItalic': {('L', 'J'): -80, ('L', 'j'): -60, ('R', 'f'): -50},
+               'VeronaItalic': {('R', 'f'): -50}}
+# faces whose figures' ink is centred in their common width: Grotesque No. 10's, fitted against its points, sat to the
+# left, a wide gap before its comma and full stop and a narrow one after
+CENTRED_FIGURES = {'GrotesqueNo10'}
 UNLEVELLED = {'Planting': '1234567890', 'PlantingItalic': '1234567890', 'OldStyleNo2Italic': '1234567890', 'CaslonOldFace': '1234567890', 'CaslonOldFaceItalic': '1234567890',
               'OldStyleNo5': '2',     # (its 14 point 2's spur dips below its flat foot)
               'FestivalText': 'v'}    # (its v's flag curling up above the x-height)
@@ -1099,6 +1110,7 @@ def build(face):
     for ch, o in pick.items():
         # (punctuation by half: a dot thinned as much as a stem would shrink to a speck)
         t_ = thin.get(o['size'], 0.0) * (0.5 if ch in ',.:;-!?’' else 1.0)
+        t_ += CHAR_THIN.get(face, {}).get(ch, 0)
         thinned[ch] = t_ if t_ >= 1 else 0.0
         glyphs[gname(ch)] = outline(o, paper, solid, face, sc[o['size']], thinned[ch])
         ink_w[ch] = (o['x1'] - o['x0']) * UPM / R.em_px(o['size']) * sc[o['size']][0]
@@ -1138,6 +1150,9 @@ def build(face):
         if a in sb and b in sb: sb[a] = sb[b]
     for (side, c), d in SIDE_ADJUST.get(face, {}).items():
         if c in sb: sb[c] = (sb[c][0] + d, sb[c][1]) if side == 'L' else (sb[c][0], sb[c][1] + d)
+    if face in CENTRED_FIGURES:
+        for c in '1234567890':
+            if c in sb: sb[c] = ((sb[c][0] + sb[c][1]) / 2,) * 2
     adv = {}
     for n, ch in chars.items():
         x0 = bounds(glyphs[n])[0]
