@@ -286,7 +286,10 @@ def hand_cut(face, ch, li, x, base, H, pl, gray8, shape):
         big = cv2.resize(g, ((x1 - x0) * CUT_SCALE, (y1 - y0) * CUT_SCALE), interpolation=cv2.INTER_NEAREST)
         cv2.imwrite(os.path.join(BUILD, 'cuts', name), big)
         return None
-    im = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+    im = cv2.imread(path, cv2.IMREAD_UNCHANGED)
+    if im is not None and im.ndim == 3:          # (colour, and what's painted out may be transparent: on white)
+        a = im[..., 3:4] / 255.0 if im.shape[2] == 4 else 1.0
+        im = cv2.cvtColor(np.uint8(im[..., :3] * a + 255 * (1 - a)), cv2.COLOR_BGR2GRAY)
     if im is None or im.shape != ((y1 - y0) * CUT_SCALE, (x1 - x0) * CUT_SCALE):
         raise SystemExit(f'{path}: not the template\'s size ({(x1 - x0) * CUT_SCALE} x {(y1 - y0) * CUT_SCALE})')
     small = cv2.resize(im, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)

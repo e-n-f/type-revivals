@@ -222,7 +222,12 @@ python3 ../scripts/font_links.py   # the download lists and their specimen lines
 2. **Averaging, tracing and levelling** (`build.py`, `common/glyphs.py`, `common/trace.py`, `common/level.py`), as
    for the Underwood faces: every occurrence of a character, measured from the centre of its cell, is scaled to font
    units, aligned to the others, averaged, traced into Bézier curves, and levelled onto its class's line. Roma's `T`,
-   whose two prints' detached stems averaged out of step, is taken from its keyboard-line print alone.
+   whose two prints' detached stems averaged out of step, is taken from its keyboard-line print alone. Roma's
+   capitals touch, and lean over their cells' edges: touching ones are cut along the face's slope, a scrap left
+   with the wrong letter going back to the neighbour it broke from. Where two are one fused stroke (the `B`'s bowl
+   and the `C`'s back, the `D`'s side and the `E`'s), they are cut by hand: `cuts/Roma-line1-U+<code>.png`, the
+   scan around the letter's cell, 4 times enlarged, with its neighbours painted out (`B C D E L M P Q`).
+   `read.py` writes the template for each such letter that has no cut to `build/cuts/`.
 3. **The proportional faces** (`avs.py`). Their characters aren't in cells, so each line of Kent's and Venezia's is
    cut into characters instead: its pieces of ink, those that overlap sideways taken together, matched to the
    line's text in order, as for Underwood's AVS faces. Their widths come from the distances between neighbours in a
