@@ -12,21 +12,26 @@ the Teletype's own size.
 
 The source is the Teletype listings and runs reproduced in John G. Kemeny and Thomas E. Kurtz's *BASIC
 Programming*, from Dartmouth's time-sharing system. Each character is the average of its prints there: about 300 of
-the zero, but only one apostrophe, two each of ↑ and %, and three of >, so those few are rougher than the rest.
+the zero, but only two each of ↑ and %, and three of >, so those few are rougher than the rest. The book never
+prints `!` or `&` and prints the apostrophe once, so those three come from other Teletypes' printouts, in the
+newsletters *People's Computer Company* (1972–73) and *Dr. Dobb's Journal* (1976): 18 prints of `!`, 67 of the
+apostrophe, and a single `&`, which is the roughest character in the font. Those printouts' capitals are shorter
+and wider than the book's, and some are heavily inked, so the newsletters' prints are scaled and thinned to the
+book's before they are averaged, and the font takes nothing else from them.
 
 Some things to know about the font:
 
 - **Capitals only.** The Teletype has no lower case, and prints capitals for the lower-case codes; so does the
   font.
 - **Up arrow.** The ↑ is at both its own code (U+2191) and the circumflex's (`^`), where a Teletype has it.
-- **Not yet made.** The book's printouts never show `!`, `&`, `@`, `[`, `\`, `]`, `_` (the Teletype's ←), so
-  the font has no glyph for them yet.
+- **Not yet made.** No printout used here shows `@`, `[`, `\`, `]`, `_` (the Teletype's ←), so the font has no
+  glyph for them yet.
 - **Levelled.** A Teletype prints each character a little above or below the line, by its slot in the type box
   and by chance. The font sets the characters on one line, as the other revivals here do.
 
 The files are `fonts/otf/Teletype-Regular.otf` (cubic outlines, unhinted) and
 `fonts/ttf/Teletype-Regular.ttf` (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)). The
-font is at version 1.000, given in `VERSIONS` in [`tools/build.py`](tools/build.py). The source is described in
+font is at version 1.001, given in `VERSIONS` in [`tools/build.py`](tools/build.py). The sources are described in
 [`scans/README.md`](scans/README.md).
 
 <!-- downloads -->

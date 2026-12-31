@@ -30,7 +30,7 @@ NAMES = {'Teletype': 'Teletype'}
 PSNAMES = {'Teletype': 'Teletype'}
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
-VERSIONS = {'Teletype': '1.000'}
+VERSIONS = {'Teletype': '1.001'}
 ITALIC = set(); SLANT = {}
 CAPS_ONLY = S.CAPS_ONLY               # the lower-case codes print the capitals
 # Faces not levelled on their lines (common/level.py)
@@ -240,6 +240,71 @@ def foot(contours):
     bp = BoundsPen(None); draw(bp, contours); return bp.bounds[1]
 
 
+# The newsletters' pages are other Teletypes' printouts, reproduced otherwise: their capitals are shorter and
+# wider than the book's (61-65 px by 47-53 at its pitch, where the book's are 69 by 44), and some were printed
+# with more ink (PCC's March 1973 issue's strokes are half again as wide).  Averaged in, they make the book's
+# characters bolder and squatter, and some of their signs are cut otherwise (their semicolon's tail curls back
+# under it).  So a character the book shows more than once is the book's alone, and the newsletters' prints
+# serve the others (those it shows fewer than BOOK times): each page's prints thinned or thickened to the book's
+# stroke, then scaled to its capitals' height and width
+BOOK = 2
+STEMMED = 'EFHILT'
+
+def stroke(occs):
+    """the median stroke of the plain-stemmed capitals: ink over the centreline's length"""
+    from skimage.morphology import skeletonize
+    w = [float(m.sum()) / n for o in occs if o['ch'] in STEMMED
+         for m in [o['ink'] > 0.5] for n in [int(skeletonize(m).sum())] if n > 10]
+    return float(np.median(w)) if w else None
+
+def extent(occs):
+    """the plain-stemmed capitals' median ink height and width"""
+    hw = [(ys.max() - ys.min() + 1, xs.max() - xs.min() + 1) for o in occs if o['ch'] in STEMMED
+          for m in [o['ink'] > 0.5] for ys in [np.nonzero(m.any(1))[0]] for xs in [np.nonzero(m.any(0))[0]]]
+    return tuple(np.median(np.array(hw), 0)) if hw else None
+
+def reweighted(o, d):
+    """o's ink with its edge moved in (d > 0) or out by d px, along a signed distance from the edge, so that
+    the edge stays smooth"""
+    m = (o['ink'] > 0.5).astype(np.uint8)
+    pad = int(np.ceil(abs(d))) + 2; mp = np.pad(m, pad)
+    sdf = cv2.distanceTransform(mp, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - mp, cv2.DIST_L2, 5)
+    ink = np.clip(sdf - d + 0.5, 0, 1).astype(np.float32)
+    # (thickened, the image keeps its margin: its corner moves up and left by it in the scan)
+    return dict(o, ink=ink[pad:-pad, pad:-pad]) if d > 0 else dict(o, ink=ink, X0=o['X0'] - pad, Y0=o['Y0'] - pad)
+
+def rescaled(o, sx, sy):
+    """o's ink scaled about its image's corner, and its measures with it"""
+    h, w = o['ink'].shape
+    ink = np.clip(cv2.resize(o['ink'], (max(1, round(w * sx)), max(1, round(h * sy))),
+                             interpolation=cv2.INTER_CUBIC), 0, 1).astype(np.float32)
+    X = lambda v: o['X0'] + (v - o['X0']) * sx; Y = lambda v: o['Y0'] + (v - o['Y0']) * sy
+    return dict(o, ink=ink, x0=X(o['x0']), base=Y(o['base']), top=Y(o['top']), bottom=Y(o['bottom']),
+                w=o['w'] * sx)
+
+def matched(occs):
+    pages = getattr(S, 'PAGES', {})
+    if not pages: return occs
+    book = [o for o in occs if o['scan'] not in pages]
+    seen = {}
+    for o in book: seen[o['ch']] = seen.get(o['ch'], 0) + 1
+    w0 = stroke(book); (h0, x0) = extent(book)
+    by = {}
+    for o in occs:
+        if o['scan'] in pages: by.setdefault(o['scan'], []).append(o)
+    out = book
+    for scan, os_ in by.items():
+        d = (stroke(os_) - w0) / 2
+        os_ = [reweighted(o, d) for o in os_] if abs(d) >= 0.25 else os_
+        os_ = [o for o in os_ if (o['ink'] > 0.5).sum() >= 4]    # (a fleck thinned away)
+        (h, x) = extent(os_); sx, sy = x0 / x, h0 / h
+        used = [rescaled(o, sx, sy) for o in os_ if seen.get(o['ch'], 0) < BOOK]
+        print(f'   {scan}: stroke {"thinned" if d > 0 else "thickened"} {abs(d):.1f} px a side, scaled'
+              f' {sx:.2f} x {sy:.2f}; {len(used)} prints used ({"".join(sorted(set(o["ch"] for o in used)))})')
+        out = out + used
+    return out
+
+
 def build(face):
     data = pickle.load(open(os.path.join(BUILD, f'occ-{face}.pkl'), 'rb'))
     p = float(np.median([q for q, _ in data['pitches']])); pitch = data['pitches'][0][1]
@@ -247,8 +312,9 @@ def build(face):
     units = None
     def width(ch): return ADV
     by = {}
-    for o in data['occ']:
+    for o in matched(data['occ']):
         by.setdefault(o['ch'], []).append(o)
+    apart = {ch: by.pop(ch) for ch in getattr(S, 'APART', ()) if ch in by}    # (kept out of the font)
     glyphs, adv, counts = {}, {}, {}
     ims = {}
     kept = {}
