@@ -11,8 +11,9 @@ The sources for the Teletype revivals, kept here so that the font can be rebuilt
 | `ddj-1976-03-p17.jpg` … `-p19.jpg` | *Dr. Dobb's Journal* vol. 1 no. 3 (March 1976), pages 17 to 19: a breakpoint routine for the 6502 | The same |
 | `ddj-1976-08-p20.jpg`, `ddj-1976-08-p21.jpg` | *Dr. Dobb's Journal* vol. 1 no. 7 (August 1976), pages 20 and 21: a monitor for the 6502 | The same |
 | `ddj-1976-09-p28.jpg` | *Dr. Dobb's Journal* vol. 1 no. 8 (September 1976), page 28: an 8080 program's assembled bytes and its source | Teletype Fresh Ribbon |
-| `bemer-1966-09.jpg` | R. W. Bemer's typed summary of the X3 meeting of 13 September 1966 (Smithsonian National Museum of American History, NMAH 310/6), from the Internet Archive | Teletype Light |
-| `interface-1976-05-p25.jpg`, `-p26.jpg` | *Interface* (Southern California Computer Society) vol. 1 no. 6 (May 1976), pages 25 and 26: an 8080 assembler listing | Teletype Light's `5 $ + / : ; ? 9` |
+| `tss8-p0033.jpg` … `tss8-p0079.jpg` | DEC, *TSS/8 Time-Sharing System User's Guide* (1970), from the Internet Archive's page images (numbered as the files are, 0033 to 0079): the Teletype sessions, cropped | Teletype Light |
+| `bemer-1966-09.jpg` | R. W. Bemer's typed summary of the X3 meeting of 13 September 1966 (Smithsonian National Museum of American History, NMAH 310/6), from the Internet Archive | Teletype Light's apostrophe |
+| `interface-1976-05-p25.jpg`, `-p26.jpg` | *Interface* (Southern California Computer Society) vol. 1 no. 6 (May 1976), pages 25 and 26: an 8080 assembler listing | Teletype Light's `$` and apostrophe |
 | `asr33-photo.jpg` | A photograph of a Teletype Model 33 printing a bulletin board's messages, February 2019 (its printout names /u/inguz on Reddit) | Teletype Fresh Ribbon, by way of the next |
 | `asr33-photo-flat.png` | Its lines, flattened by [`tools/flatten.py`](../tools/flatten.py) | Teletype Fresh Ribbon |
 
@@ -52,15 +53,21 @@ journal's and the photograph's strokes agree: their capitals' stems are 10 to 11
 
 ## Teletype Light's sources
 
+The TSS/8 guide's pages are the Internet Archive's page images, a character 50.5 px wide, cropped to their
+Teletype sessions; each crop's corner in its page image is in [`tools/sources.py`](../tools/sources.py). Its
+Teletype prints the book's design lightly, with the book's slashed zero and plain O. The sessions' blocks are read
+one by one; statement labels and comment letters standing alone in their columns are left out, as is one pair of
+INPUT and OUTPUT lines the reader can't find apart.
+
 Bemer's memo is the Internet Archive's scan of the page, in grey, a character 28.4 px wide. Its Teletype prints
-the same design as the book's, lightly, with the letter O slashed and the zero plain; each paragraph is read as a
-block, and a few characters marked in the transcription are skipped (an M underlined by hand, a T, an E, an S and
-a T with pen marks across them, and a comma under a pen stroke). The title line, under a hand-drawn brace, is
-left out.
+the same design, with the letter O slashed and the zero plain. Each paragraph is read as a block, and a few
+characters marked in the transcription are skipped (an M underlined by hand, a T, an E, an S and a T with pen marks
+across them, and a comma under a pen stroke). The title line, under a hand-drawn brace, is left out.
 
 *Interface*'s pages are the Internet Archive's scans, a character 60 px wide. Their Teletype prints the same
-design more heavily, its capitals shorter by a sixth, and the O slashed as well. Each line is read in its own box,
-its fields at the listing's columns (0, 5, 14, 22 and 38); the lines of a lone semicolon are left out. Its prints
-are thinned to the memo's stroke and scaled to its capitals, and the font takes from them only what the memo
-never prints, and the 9: the memo's two 9's, averaged, blur. Its Z is taller and higher than the memo's, so the
-memo's single Z is kept.
+design more heavily, with the O slashed as well. Each line is read in its own box, with its fields at the listing's
+columns (0, 5, 14, 22 and 38), and the lines of a lone semicolon are left out.
+
+Both are used as the newsletters are for Teletype: each page's prints thinned to the guide's stroke and scaled to
+its capitals, and only for what the guide shows fewer than twice. Their slashed O and plain zero are read apart,
+as Ø and ◯, and left out.

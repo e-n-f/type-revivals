@@ -12,7 +12,7 @@ There are three fonts, of two type designs:
 |---|---|---|---|---|
 | Teletype | 10 | 6 | 1000 | A sans, serifs only on I and J, with a slashed zero, as heavily inked printouts in a book and newsletters show it |
 | Teletype Fresh Ribbon | 10 | 6 | 1000 | A light slab serif with a plain zero, another type box's design, as a fresh ribbon prints it |
-| Teletype Light | 10 | 6 | 1000 | Teletype's design, printed light and sharp, with its letter O slashed and its zero plain |
+| Teletype Light | 10 | 6 | 1000 | Teletype's design, printed light and sharp |
 
 ## Teletype
 
@@ -39,14 +39,15 @@ It has only what those two printouts show: the capitals but Q, the digits, and `
 
 ## Teletype Light
 
-The Teletype font's design, a sans with serifs only on I and J, printed light and sharp on a Teletype whose type
-box swaps the slash: its letter O is slashed and its zero plain. Both are kept as printed. The font is traced from
-a single typed page, R. W. Bemer's summary of the X3 committee's meeting of September 1966 (about 2,700
-prints). It has every capital, the digits but 5, and `" ' ( ) , - . =`. Some characters come from two pages of
-an 8080 listing in *Interface* (May 1976), printed in the same design but more heavily, thinned to the memo's stroke
-and scaled to its capitals. Those are the characters the memo never prints (`5 $ + / : ; ?`), and the 9, whose
-two prints in the memo average badly. The `;` and `:` are that Teletype's own, a curled semicolon and a colon of
-two hooked dots. `'`, `4`, `7`, `Z` and `?` are printed once each.
+The Teletype font's design, a sans with serifs only on I and J, printed light and sharp, with the slashed zero
+and plain O of the book's machine. It is traced from the Teletype sessions reproduced in DEC's *TSS/8
+Time-Sharing System User's Guide* (1970): listings and runs of FORTRAN, BASIC, FOCAL and PAL-D programs, and
+Monitor commands, about 2,560 prints on nine pages. It has every capital, the digits, ↑ (at U+2191 and `^`), and
+`! " $ ' ( ) * + , - . / : ; = ?`. The guide never prints `$` and prints no apostrophe, so those come from two
+other printouts of the design, thinned to the guide's stroke and scaled to its capitals, as the newsletters' are
+for Teletype: R. W. Bemer's typed summary of the X3 committee's meeting of September 1966, and an 8080 listing in
+*Interface* (May 1976). Their Teletypes slash the letter O and print the zero plain, so those two aren't taken
+from them. `!` is printed once, and `Q`, `;` and `?` four times each, so those are the roughest.
 
 ## All three fonts
 

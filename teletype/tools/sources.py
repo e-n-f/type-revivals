@@ -670,11 +670,107 @@ FRESH = crop('ddj-1976-09-p28.jpg', (0, 680), DDJ_1976_09_P28) + [
     for i, (_, _, _, _, t, *_) in enumerate(flatten.LINES)]
 
 
-# Teletype Light: the book's design (a sans, serifs only on I and J) printed light and sharp, from a single
-# typed page, R. W. Bemer's memo on the X3 committee's meeting of September 1966 (Smithsonian National Museum
-# of American History, NMAH 310/6)
-# R. W. Bemer's summary of the X3 meeting of 13 September 1966, typed on a Teletype whose letter O is slashed and
-# whose zero is plain: the letter written O, the zero 0, as printed.  Page coordinates of the scan.
+# Teletype Light: the book's design (a sans, serifs only on I and J) printed light and sharp.  Its source is the
+# Teletype sessions shown in DEC's TSS/8 user's guide, whose Teletype slashes its zero and prints its O plain, as
+# the book's does; each page image cropped to its sessions (tss8-p<image>.jpg, its corner in the page image below)
+# DEC, TSS/8 Time-Sharing System User's Guide (DEC-T8-MRFA-D, 1970): the Teletype's sessions shown in it, in
+# the scans' pixels (page images 5117 x 6601, a character 50.5 px wide).  Its Teletype slashes its zero and
+# prints its O plain, as the book's does.  Statement labels and comment letters alone in their columns are left out.
+def L8(*f): return ''.join(f'{x:<8}' for x in f[:-1]) + f[-1]
+def PAL(a, c, l='', op='', cm=''): return f'{a:<8}{c:<8}{l:<8}{op:<16}{cm}'.rstrip()
+TSS8 = {
+  '0048': [
+    ((1560, 4300, 3380, 5310), [
+        'FORTRAN PROGRAM TO READ 10 VALUES FROM A DISK FILE,',
+        'COMPUTE THEIR SQUARES, AND WRITE THE SQUARES OUT TO',
+        'A SECOND DISK FILE.',
+        'DEFINE DISK', 'DIMENSION A(10)', 'DO 20 I=1,10', 'READ 3,10,A(I)', 'FORMAT (E)', 'CONTINUE',
+        'DO 30 I=1,10', 'A(I)=A(I)**2', 'CONTINUE', 'DO 40 I=1,10', 'WRITE 3,10,A(I)', 'CONTINUE',
+        'STOP', 'END']),
+    ((1100, 1700, 5370, 5460), ['.R FORT']),
+    ((1150, 1950, 5540, 5710), ['INPUT:SQUARE', 'OUTPUT:'])],
+  '0049': [
+    ((1080, 1800, 460, 630), ['INPUT:DATA1', 'OUTPUT:DATA2']),
+    ((1100, 1320, 800, 880), ['↑BS']),
+    ((1090, 1500, 1475, 1560), ['.R EDIT']),     # (its INPUT and OUTPUT lines aren't found apart)
+    ((1380, 3000, 2320, 5630), [
+        'MATRIX MULTIPLIER', 'DIMENSION A(36), B(36), C(36)', 'TYPE 200', 'TYPE 201', 'READ 1,1,I',
+        'FORMAT (I)', 'TYPE 202', 'DO 10 M=1,I', 'DO 10 N=1,I', 'INDX=M+I*(N-1)', 'READ 1,2,A(INDX)',
+        'FORMAT (E)', 'CONTINUE', 'TYPE 15', 'FORMAT (/)', 'TYPE 202', 'DO 20 M=1,I', 'DO 20 N=1,I',
+        'INDX=M+I*(N-1)', 'READ 1,2,B(INDX)', 'C(INDX)=0', 'CONTINUE', 'DO 30 M=1,I', 'DO 30 N=1,I',
+        'DO 30 K=1,I', 'IC=N+I*(M-1)', 'IA=M+I*(K-1)', 'IB=K+I*(N-1)', 'C(IC)=C(IC)+A(IA)*B(IB)', 'CONTINUE',
+        'TYPE 15', 'DO 40 M=1,I', 'TYPE 21', 'DO 40 N=1,I', 'INDX=N+I*(M-1)', 'TYPE 2, C(INDX)', 'CONTINUE',
+        'FORMAT (/)', 'TYPE 15'])],
+  '0050': [
+    ((1480, 3300, 540, 880), ['FORMAT (/,"MATRIX MULTIPLIER",/)', 'FORMAT ("DIMENSION IS:")',
+                              'FORMAT (/,"ENTER MATRIX",/)', 'END']),
+    ((1100, 1360, 540, 800), ['200', '201', '202']),
+    ((1100, 1320, 1030, 1110), ['↑BS']),
+    ((1100, 1520, 1275, 1360), ['.R FORT']),
+    ((1480, 2500, 1440, 2630), ['INPUT:MTRIX*', 'OUTPUT:', 'MATRIX MULTIPLIER', 'DIMENSION IS:3', 'ENTER MATRIX',
+                                '12 23 34', '11 21 13', '10 20 30', 'ENTER MATRIX', '1.2 1.2 3.1', '.01 121 12.',
+                                '111 1.2 343']),
+    ((1480, 3850, 2680, 2950), ['0.378863E+4      0.283820E+4      0.119751E+5',
+                                '0.145641E+4      0.256979E+4      0.474510E+4',
+                                '0.334219E+4      0.246800E+4      0.105610E+5']),
+    ((1540, 1760, 3030, 3110), ['↑BS'])],
+  '0055': [
+    ((1090, 1500, 1555, 1645), ['.R PALD']),
+    ((1090, 1760, 1725, 1975), ['INPUT:TYPE2', 'OUTPUT:BIN2', 'OPTION:']),
+    ((1060, 1720, 2060, 2560), [L8('COUNT', '0415'), L8('CRLF', '0417'), L8('LCCP', '0406'), L8('OUT', '0425'),
+                                L8('REG', '0416'), L8('START', '0400')]),
+    ((1040, 4500, 2650, 5700), [
+        ' ' * 16 + '/PROGRAM TO TYPE OUT "0123456789"', ' ' * 16 + '*0400',
+        PAL('0400', '7200', 'START,', 'CLA'), PAL('0401', '4217', '', 'JMS CRLF'), PAL('0402', '1377', '', 'TAD (-12)'),
+        PAL('0403', '3215', '', 'DCA COUNT'), PAL('0404', '1376', '', 'TAD (260)', '/ASCII CODE FOR ZERO (0)'),
+        PAL('0405', '3216', '', 'DCA REG'), PAL('0406', '1216', 'LOOP,', 'TAD REG'), PAL('0407', '4225', '', 'JMS OUT'),
+        PAL('0410', '2216', '', 'ISZ REG'), PAL('0411', '2215', '', 'ISZ COUNT'), PAL('0412', '5206', '', 'JMP LOOP'),
+        PAL('0413', '4217', '', 'JMS CRLF'), PAL('0414', '7402', '', 'HLT'), PAL('0415', '0000', 'COUNT,', '0'),
+        PAL('0416', '0000', 'REG,', '0'), PAL('0417', '0000', 'CRLF,', '0'),
+        PAL('0420', '1375', '', 'TAD (215)', '/ASCII FOR CARRIAGE RETURN'), PAL('0421', '4225', '', 'JMS OUT'),
+        PAL('0422', '1374', '', 'TAD (212)', '/LINE FEED'), PAL('0423', '4225', '', 'JMS OUT'),
+        PAL('0424', '5617', '', 'JMP I CRLF'), PAL('0425', '0000', 'OUT,', '0'), PAL('0426', '6046', '', 'TLS'),
+        PAL('0427', '6041', '', 'TSF'), PAL('0430', '5227', '', 'JMP .-1'), PAL('0431', '7200', '', 'CLA'),
+        PAL('0432', '5625', '', 'JMP I OUT'), PAL('0574', '0212'), PAL('0575', '0215'), PAL('0576', '0260'),
+        PAL('0577', '7766'), '↑BS'])],
+  '0033': [
+    ((1100, 1400, 3400, 3490), ['LIST']),
+    ((1120, 3650, 3505, 4930), [
+        ' 10 REM - PROGRAM TO COMPUTE INTEREST ON A LOAN', ' 20 PRINT "INTEREST IN PERCENT";', ' 30 INPUT J',
+        ' 40 LET J=J/100', ' 50 PRINT "AMOUNT OF LOAN";', ' 60 INPUT A', ' 70 PRINT "NUMBER OF YEARS";', ' 80 INPUT N',
+        ' 90 PRINT "NUMBER OF PAYMENTS PER YEAR";', '100 INPUT M', '110 LET N=N*M', '120 LET I=J/M', '130 LET B=1+I',
+        '140 LET R=A*I/(1-1/B↑N)', '150 PRINT "MONTHLY PAYMENT ="R', '160 PRINT "TOTAL INTEREST ="R*N-A', '170 END'])],
+  '0079': [
+    ((1030, 2900, 510, 2800), [
+        'OPTION - LIST', 'DEVICE -', 'DISK FILES FOR USER 5440 ON 13-OCT-69.', L8('NAME', 'SIZE', 'PROT', 'DATE'),
+        'TOTAL DISK SEGMENTS: 0', 'OPTION- COPY', 'INPUT- D5:SOLVE', 'OUTPUT- ABCD', 'OPTION- LIST', 'DEVICE-',
+        'DISK FILES FOR USER 5440 ON 13-OCT-69.', L8('NAME', 'SIZE', 'PROT') + '   DATE',
+        'ABCD       1    12      13-OCT-69', 'TOTAL DISK SEGMENTS: 1', 'OPTION- ↑BS', '.RELEASE D 5'])],
+  '0068': [
+    ((1030, 2500, 650, 1850), [
+        'BUSY DEVICES', L8('DEVICE', 'JOB', 'WHY'), L8('R', '1', 'AS+INIT'), L8('P', '3', 'AS'), L8('D0', '3', 'AS'),
+        L8('D5', '2', 'AS+INIT'), '412 FREE DISC SEGMENTS', '↑BS'])],
+  '0044': [
+    ((1070, 1750, 2370, 2545), ['*ERASE ALL', '*↑BUNDUPLEX']),
+    ((1460, 2000, 3295, 3385), ['*↑BDUPLEX']),
+    ((1070, 1750, 3545, 3725), ['*WRITE ALL', 'C-FOCAL,1969']),
+    ((1070, 3650, 3780, 4315), ['01.05 C PROGRAM TO CALCULATE THE HYPOTENUSE OF A',
+                                '01.06 C RIGHT TRIANGLE GIVEN THE TWO SIDES', '01.10 ASK "SIDES OF TRIANGLE ARE" A,B',
+                                '01.20 SET C=FSQT(A↑2+B↑2)', '01.30 TYPE "HYPOTENUSE IS" C,!', '01.40 GOTO 1.1'])],
+  '0034': [
+    ((1080, 2850, 560, 1440), ['READY', 'RUN', 'INTEREST IN PERCENT? 8', 'AMOUNT OF LOAN? 25000', 'NUMBER OF YEARS? 20',
+                               'NUMBER OF PAYMENTS PER YEAR? 12', 'MONTHLY PAYMENT = 209.1103',
+                               'TOTAL INTEREST = 25186.46'])],
+}
+TSS8_CORNER = {'0048': (1040, 3320), '0049': (1020, 400), '0050': (1040, 480), '0055': (980, 1495),
+               '0033': (1040, 3340), '0079': (970, 450), '0068': (970, 590),
+               '0044': (1010, 2310), '0034': (1020, 500)}
+LIGHT = [b for n, blocks in TSS8.items() for b in page(f'tss8-p{n}.jpg', TSS8_CORNER[n], 50.5, blocks)]
+for n in TSS8: del PAGES[f'tss8-p{n}.jpg']      # (the face's main source, not a newsletter's: see build.py)
+
+# What the guide shows fewer than twice comes from two other printouts of the design, each page's prints thinned
+# or thickened to the guide's stroke and scaled to its capitals (build.py's matched()).  Their Teletypes slash the
+# letter O and print the zero plain: those two are read apart, as Ø and ◯, and left out, as the newsletters' are.
 BEMER_1966_09 = [
     ((452, 2400, 236, 950), [
         'REVISED ASCII THRU ACCELERATED PROCEDURES IN ORDER TO REPLACE',
@@ -740,14 +836,11 @@ BEMER_1966_09 = [
         'OR DANGEROUS TO US.']),
     ((1250, 1600, 3140, 3195), ['R.W.BEMER']),
 ]
-RESAMPLE['bemer-1966-09.jpg'] = 60 / 28.4
-LIGHT = crop('bemer-1966-09.jpg', (0, 0), BEMER_1966_09)
+LIGHT += page('bemer-1966-09.jpg', (0, 0), 28.4, [(b, OS(t)) for b, t in BEMER_1966_09])
 
-# and, for what the memo shows fewer than three times, two pages of the same design printed more heavily, whose
-# Teletype also slashes its letter O: build.py's matched() thins their prints to the memo's stroke
 # Interface (Southern California Computer Society) vol. 1 no. 6 (May 1976), page 25: an ISIS 8080 assembler
-# listing printed on a Teletype whose letter O is slashed and whose zero is plain (the letter written O, the zero
-# 0, as printed).  Its fields at columns 0, 5, 14, 22 and 38; its lines 99.5 px apart in the scan, the first at
+# listing printed more heavily, on a Teletype whose letter O is slashed and whose zero is plain (read apart by
+# OS()).  Its fields at columns 0, 5, 14, 22 and 38; its lines 99.5 px apart in the scan, the first at
 # y 788; each line read in its own box.  (Lines of a semicolon alone are left out: the reader needs two prints.)
 def F(a, c, l, op, cm=''): return f'{a:<5}{c:<9}{l:<8}{op:<16}{cm}'.rstrip()
 def C(cm): return ' ' * 14 + cm
@@ -852,7 +945,7 @@ INTERFACE_1976_05_P26_LINES = [
     (49, F('00B0', '79', '', 'MOV A,C', ';GET BYTE')),
 ]
 INTERFACE_1976_05_P26 = rows(INTERFACE_1976_05_P26_LINES, 802, 99.6, 300, 4700)
-LIGHT += (page('interface-1976-05-p25.jpg', (0, 0), 59.5, INTERFACE_1976_05_P25)
-          + page('interface-1976-05-p26.jpg', (0, 0), 60.6, INTERFACE_1976_05_P26))
+LIGHT += (page('interface-1976-05-p25.jpg', (0, 0), 59.5, [(b, OS(t)) for b, t in INTERFACE_1976_05_P25])
+          + page('interface-1976-05-p26.jpg', (0, 0), 60.6, [(b, OS(t)) for b, t in INTERFACE_1976_05_P26]))
 
 FACES = {'Teletype': TELETYPE, 'TeletypeFreshRibbon': FRESH, 'TeletypeLight': LIGHT}

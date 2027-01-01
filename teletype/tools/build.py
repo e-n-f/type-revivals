@@ -245,12 +245,10 @@ def foot(contours):
 # with more ink (PCC's March 1973 issue's strokes are half again as wide).  Averaged in, they make the book's
 # characters bolder and squatter, and some of their signs are cut otherwise (their semicolon's tail curls back
 # under it).  So a character the book shows more than once is the book's alone, and the newsletters' prints
-# serve the others (those it shows fewer than BOOK[face] times; for Teletype Light, the memo and Interface): each page's prints thinned or thickened to the book's
-# stroke, then scaled to its capitals' height and width
-BOOK = {'Teletype': 2, 'TeletypeLight': 1}
-# and these, though the book shows them: the memo's two 9's, averaged, blur (Interface's Teletype prints its Z
-# taller and higher than the memo's, so the memo's one Z serves)
-ALSO = {'TeletypeLight': '9'}
+# serve the others (those it shows fewer than BOOK times): each page's prints thinned or thickened to the book's
+# stroke, then scaled to its capitals' height and width.  (Teletype Light's "book" is the TSS/8 guide; its
+# "newsletters" Bemer's memo and Interface.)
+BOOK = 2
 STEMMED = 'EFHILT'
 
 def stroke(occs):
@@ -301,7 +299,7 @@ def matched(occs, face):
         os_ = [reweighted(o, d) for o in os_] if abs(d) >= 0.25 else os_
         os_ = [o for o in os_ if (o['ink'] > 0.5).sum() >= 4]    # (a fleck thinned away)
         (h, x) = extent(os_); sx, sy = x0 / x, h0 / h
-        used = [rescaled(o, sx, sy) for o in os_ if (seen.get(o['ch'], 0) < BOOK.get(face, 2) or o['ch'] in ALSO.get(face, ''))]
+        used = [rescaled(o, sx, sy) for o in os_ if seen.get(o['ch'], 0) < BOOK]
         print(f'   {scan}: stroke {"thinned" if d > 0 else "thickened"} {abs(d):.1f} px a side, scaled'
               f' {sx:.2f} x {sy:.2f}; {len(used)} prints used ({"".join(sorted(set(o["ch"] for o in used)))})')
         out = out + used
