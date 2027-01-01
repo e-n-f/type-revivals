@@ -370,7 +370,9 @@ def build(face):
     adv['.notdef'] = ADV
     cmap = {ord(ch): gname(ch) for ch in by}
     # (the type box's up arrow is ASCII-1963's, at the code of ASCII-1967's circumflex)
+    # ASCII 1963's arrows, where 1967's put ^ and _
     if '↑' in by: cmap[ord('^')] = gname('↑')
+    if '←' in by: cmap[ord('_')] = gname('←')
     if face in CAPS_ONLY:
         for c in S.LC:
             if c.upper() in by: cmap[ord(c)] = gname(c.upper())   # (a capital not yet seen leaves its small letter unmapped too)
