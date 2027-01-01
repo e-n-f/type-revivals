@@ -36,6 +36,7 @@ VERSIONS.update(Courier12Italic='1.005', LightItalic='1.005')   # full names wit
 NEW = ['AutoElite', 'OCRB', 'OratorLA', 'Presentor', 'PrintingPublishing3', 'Artisan10', 'Courier15', 'Gothic15',
        'Prestige15', 'Micro', 'OldeWorld', 'Rhetoric']
 VERSIONS.update({f: '1.001' for f in NEW}, OldeWorld='1.000')       # from the later catalogues
+VERSIONS['Gothic15'] = '1.002'                                       # (its signs set down on the line)
 NAMES = {'Advocate': 'Advocate', 'BookfaceAcademic72': 'Bookface Academic 72', 'Courier72': 'Courier 72',
          'Delegate': 'Delegate', 'Pica72': 'Pica 72', 'PrestigePica72': 'Prestige Pica 72', 'Adjutant': 'Adjutant',
          'Artisan12': 'Artisan 12', 'Courier12': 'Courier 12', 'Courier12Italic': 'Courier 12 Italic',
@@ -236,6 +237,9 @@ SHIFT = {('AN3360', 'j'): -45, ('PrestigeElite72', 't'): 65}
 # stands off the baseline and whose tail ends on it, as its prints show, had been levelled by its top to 26
 # units over the line
 DROP = {('OCRB', 'Q'): 26}
+# and Gothic 15's signs, typed 3-6 px (about 50 units) above its capitals' line in the specimen: its ! and its Z
+# beside it stand 3 px apart, and its . : ? stood 49-64 units off the font's line, its - above the x-height
+DROP.update({('Gothic15', c): 50 for c in S.SIGNS15})
 # Polygo Elite's = of the element print: its bars thinner and closer than the catalogue's clear print's, the two
 # averaged into a faint pair
 NOT_FROM = {('PolygoPica', '-'): 'selectric-f-polygo-pica.jpg', ('PolygoElite', '='): 'selectric-f-polygo-elite.jpg'}
