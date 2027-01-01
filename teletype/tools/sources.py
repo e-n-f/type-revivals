@@ -761,10 +761,13 @@ TSS8 = {
     ((1080, 2850, 560, 1440), ['READY', 'RUN', 'INTEREST IN PERCENT? 8', 'AMOUNT OF LOAN? 25000', 'NUMBER OF YEARS? 20',
                                'NUMBER OF PAYMENTS PER YEAR? 12', 'MONTHLY PAYMENT = 209.1103',
                                'TOTAL INTEREST = 25186.46'])],
+  '0067': [
+    ((1080, 4000, 4215, 4400), ['STATUS OF TSS/8.19 DEC PDP-8 #1 AT 10:27:33 ON 13 OCT 69', 'UPTIME 84:12:33']),
+    ((1070, 2600, 5640, 5770), ['SWAPPING  28K  FREE CORE=238'])],
 }
 TSS8_CORNER = {'0048': (1040, 3320), '0049': (1020, 400), '0050': (1040, 480), '0055': (980, 1495),
                '0033': (1040, 3340), '0079': (970, 450), '0068': (970, 590),
-               '0044': (1010, 2310), '0034': (1020, 500)}
+               '0044': (1010, 2310), '0034': (1020, 500), '0067': (1010, 4155)}
 LIGHT = [b for n, blocks in TSS8.items() for b in page(f'tss8-p{n}.jpg', TSS8_CORNER[n], 50.5, blocks)]
 for n in TSS8: del PAGES[f'tss8-p{n}.jpg']      # (the face's main source, not a newsletter's: see build.py)
 
