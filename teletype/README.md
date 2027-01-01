@@ -42,13 +42,16 @@ It has only what those two printouts show: the capitals but Q, the digits, and `
 The Teletype font's design, a sans with serifs only on I and J, printed light and sharp, with the slashed zero
 and plain O of the book's machine. It is traced from the Teletype sessions reproduced in DEC's *TSS/8
 Time-Sharing System User's Guide* (1970): listings and runs of FORTRAN, BASIC, FOCAL and PAL-D programs, and
-Monitor commands, about 2,640 prints on ten pages. It has every capital, the digits, ↑ and ← (see below), and
-`! " # $ ' ( ) * + , - . / : ; = ?`. The guide prints no `$` and no apostrophe, so those come from two other
-printouts of the design, thinned to the guide's stroke and scaled to its capitals, as the newsletters' are for
-Teletype: R. W. Bemer's typed summary of the X3 committee's meeting of September 1966, and an 8080 listing in
-*Interface* (May 1976). Their Teletypes slash the letter O and print the zero plain, so those two aren't taken
-from them. `!` and `#` are printed once, and `Q`, `;` and `?` four times each, so those are the roughest. None of
-the three sources prints `% & < > @ [ \ ]`, so the font lacks them. Its period and comma stand above the line, as
+Monitor commands, about 2,640 prints on ten pages. It has the whole of ASCII 1963 as a Teletype prints it: every
+capital, the digits, ↑ and ←, and `! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \ ]`. What the guide shows
+fewer than twice comes from three other printouts of the design, thinned to the guide's stroke and scaled to its
+capitals, as the newsletters' are for Teletype. The code sheets printed by the `-ASCII` program in HP's *2000
+Contributed Library* (vol. 1, August 1976), crisp but small, give `% & < > @ [ \ ] ←`, `!` and the apostrophe;
+their `#` and `$` are clogged, so the guide's one `#` serves, and the `$` and apostrophe also come from R. W.
+Bemer's typed summary of the X3 committee's meeting of September 1966 and an 8080 listing in *Interface* (May
+1976). Those two Teletypes slash the letter O and print the zero plain, so those two aren't taken from them. `#`
+is printed once, and `Q`, `;` and `?` four times each, so those are the roughest; `%` and `@`, whose small
+counters nearly close at the code sheets' size, are heavy. Its period and comma stand above the line, as
 the guide's Teletype prints them (its comma's tail ends at the baseline); the book's are lower.
 
 ## All three fonts
@@ -56,9 +59,10 @@ the guide's Teletype prints them (its comma's tail ends at the baseline); the bo
 - **Capitals only.** The Teletype has no lower case, and prints capitals for the lower-case codes; so does the
   font.
 - **Arrows.** The Teletype's code is ASCII 1963's, with ↑ and ← where ASCII 1967 has `^` and `_`. Teletype and
-  Teletype Light put them at both their own codes (U+2191, U+2190) and those. No printout used shows a ← clearly
-  enough to trace, but a Model 33 test pattern, photographed with the two side by side, shows them one shape: so
-  each font's ← is its own ↑ turned a quarter to the left, centred at half its capitals' height.
+  Teletype Light put them at both their own codes (U+2191, U+2190) and those. Teletype Light's ← is traced from
+  HP's code sheets. No printout used for Teletype shows one clearly enough to trace, but a Model 33 test pattern,
+  photographed with the two side by side, shows them one shape: so its ← is its own ↑ turned a quarter to the
+  left, centred at half its capitals' height.
 - **Not yet made.** No printout used for Teletype shows `@`, `[`, `\`, `]`, so that font
   has no glyph for them yet; Teletype Fresh Ribbon and Teletype Light lack those their sections list.
 - **Levelled.** A Teletype prints each character a little above or below the line, by its slot in the type box

@@ -14,6 +14,7 @@ The sources for the Teletype revivals, kept here so that the font can be rebuilt
 | `tss8-p0033.jpg` … `tss8-p0079.jpg` | DEC, *TSS/8 Time-Sharing System User's Guide* (1970), from the Internet Archive's page images (numbered as the files are, 0033 to 0079): the Teletype sessions, cropped | Teletype Light |
 | `bemer-1966-09.jpg` | R. W. Bemer's typed summary of the X3 meeting of 13 September 1966 (Smithsonian National Museum of American History, NMAH 310/6), from the Internet Archive | Teletype Light's apostrophe |
 | `interface-1976-05-p25.jpg`, `-p26.jpg` | *Interface* (Southern California Computer Society) vol. 1 no. 6 (May 1976), pages 25 and 26: an 8080 assembler listing | Teletype Light's `$` and apostrophe |
+| `hp2000-p0016.png` … `-p0018.png` | Hewlett-Packard, *2000 Contributed Library*, vol. 1 (August 1976), page images 0016 to 0018 from bitsavers at the Internet Archive: the `-ASCII` program's code sheets, cropped | Teletype Light's `% & < > @ [ \ ] ←`, `!` and apostrophe |
 | `asr33-photo.jpg` | A photograph of a Teletype Model 33 printing a bulletin board's messages, February 2019 (its printout names /u/inguz on Reddit) | Teletype Fresh Ribbon, by way of the next |
 | `asr33-photo-flat.png` | Its lines, flattened by [`tools/flatten.py`](../tools/flatten.py) | Teletype Fresh Ribbon |
 
@@ -68,6 +69,11 @@ across them, and a comma under a pen stroke). The title line, under a hand-drawn
 design more heavily, with the O slashed as well. Each line is read in its own box, with its fields at the listing's
 columns (0, 5, 14, 22 and 38), and the lines of a lone semicolon are left out.
 
-Both are used as the newsletters are for Teletype: each page's prints thinned to the guide's stroke and scaled to
-its capitals, and only for what the guide shows fewer than twice. Their slashed O and plain zero are read apart,
-as Ø and ◯, and left out.
+HP's code sheets are the Internet Archive's page images, in black and white, a character 29.2 px wide. Their
+Teletype prints the guide's design with its slashed zero and plain O. Each sheet's column of characters and its
+labels (`CTRL [  W.O. PARITY`, `%  W. PARITY` and so on) is read as a block; the overstruck bit patterns beside
+them are left out, as are one line with a speck beside it and one read short. Their `#` and `$` are skipped.
+
+All three are used as the newsletters are for Teletype: each page's prints thinned to the guide's stroke and scaled to
+its capitals, and only for what the guide shows fewer than twice. The memo's and Interface's slashed O and plain
+zero are read apart, as Ø and ◯, and left out.

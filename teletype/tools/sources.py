@@ -951,4 +951,37 @@ INTERFACE_1976_05_P26 = rows(INTERFACE_1976_05_P26_LINES, 802, 99.6, 300, 4700)
 LIGHT += (page('interface-1976-05-p25.jpg', (0, 0), 59.5, [(b, OS(t)) for b, t in INTERFACE_1976_05_P25])
           + page('interface-1976-05-p26.jpg', (0, 0), 60.6, [(b, OS(t)) for b, t in INTERFACE_1976_05_P26]))
 
+# and three pages of code sheets, the design printed crisply (the scan in black and white), with the guide's slashed
+# zero and plain O: all of ASCII 1963's signs.  Each page image cropped to its sheets (hp2000-p<image>.png)
+# HP 2000 Contributed Library, vol. 1 (Aug 1976), images 0016-0018: the -ASCII program's code sheets, printed on a
+# Teletype whose zero is slashed and O plain (zero written 0).  Page coordinates of the page images.
+UP1, UP2 = '@ABCDEFGHIJKLMNOPQRSTUVW', 'XYZ[\\]↑←'
+PUNCT = '!"#$%&\'()*+,-./0123456789:;<=>?'
+# (their # and $ skipped: the type's small counters fill in on these sheets; the guide's # and Interface's $ serve)
+PUNCT = PUNCT.replace('#', X).replace('$', X)
+CTRL = '@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]↑←'
+def sheet(x0, x1, y0, y1, fmt, chars, first=None):
+    return ((x0, x1, y0, y1), ([first] if first else []) + [fmt.format(c) for c in chars])
+HP = {
+  '0016': [
+    sheet(990, 1600, 1040, 2680, 'CTRL {}  W.O. PARITY', CTRL),
+    sheet(2030, 2720, 1040, 2680, '{}  W.O. PARITY', PUNCT, ' [SPACE]  W.O. PARITY'),
+    sheet(990, 1460, 3035, 4030, '{}  W.O. PARITY', UP1[:19]),          # (the S's line, a speck beside it, left out)
+    sheet(990, 1460, 4078, 4275, '{}  W.O. PARITY', UP1[20:]),
+    sheet(2030, 2830, 3035, 4275, 'LOWER CASE {}  W.O. PARITY', UP1)],
+  '0017': [
+    sheet(1240, 1720, 400, 810, '{}  W.O. PARITY', UP2),
+    sheet(2280, 3070, 400, 810, 'LOWER CASE {}  W.O. PARITY', UP2),
+    sheet(1240, 1800, 1125, 2508, 'CTRL {}  W. PARITY', CTRL[:27]),      # (CTRL ['s line, read short, left out)
+    sheet(1240, 1800, 2556, 2760, 'CTRL {}  W. PARITY', CTRL[28:]),
+    sheet(2270, 2920, 1125, 2760, '{}  W. PARITY', PUNCT, ' [SPACE]  W. PARITY'),
+    sheet(1240, 1620, 3040, 4260, '{}  W. PARITY', UP1),
+    sheet(2280, 3030, 3040, 4260, 'LOWER CASE {}  W. PARITY', UP1)],
+  '0018': [
+    sheet(1000, 1390, 400, 790, '{}  W. PARITY', UP2),
+    sheet(2050, 2780, 400, 790, 'LOWER CASE {}  W. PARITY', UP2)],
+}
+HP_CORNER = {'0016': (950, 1000), '0017': (1200, 360), '0018': (960, 360)}
+LIGHT += [b for n, blocks in HP.items() for b in page(f'hp2000-p{n}.png', HP_CORNER[n], 29.2, blocks)]
+
 FACES = {'Teletype': TELETYPE, 'TeletypeFreshRibbon': FRESH, 'TeletypeLight': LIGHT}
