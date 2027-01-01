@@ -43,11 +43,12 @@ The Teletype font's design, a sans with serifs only on I and J, printed light an
 and plain O of the book's machine. It is traced from the Teletype sessions reproduced in DEC's *TSS/8
 Time-Sharing System User's Guide* (1970): listings and runs of FORTRAN, BASIC, FOCAL and PAL-D programs, and
 Monitor commands, about 2,640 prints on ten pages. It has every capital, the digits, ↑ (at U+2191 and `^`), and
-`! " # $ ' ( ) * + , - . / : ; = ?`. The guide prints no `$` and no apostrophe, and none of `% & < > @ [ \ ] _`, which the font lacks, so those come from two
-other printouts of the design, thinned to the guide's stroke and scaled to its capitals, as the newsletters' are
-for Teletype: R. W. Bemer's typed summary of the X3 committee's meeting of September 1966, and an 8080 listing in
+`! " # $ ' ( ) * + , - . / : ; = ?`. The guide prints no `$` and no apostrophe, so those come from two other
+printouts of the design, thinned to the guide's stroke and scaled to its capitals, as the newsletters' are for
+Teletype: R. W. Bemer's typed summary of the X3 committee's meeting of September 1966, and an 8080 listing in
 *Interface* (May 1976). Their Teletypes slash the letter O and print the zero plain, so those two aren't taken
-from them. `!` and `#` are printed once, and `Q`, `;` and `?` four times each, so those are the roughest.
+from them. `!` and `#` are printed once, and `Q`, `;` and `?` four times each, so those are the roughest. None of
+the three sources prints `% & < > @ [ \ ] _`, so the font lacks them.
 
 ## All three fonts
 
