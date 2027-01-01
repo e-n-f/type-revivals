@@ -46,7 +46,7 @@ inch, at 12 pt; Elite, 12 to the inch, at 10 pt) and it prints at the typewriter
 the one each page states: 9 lines to the inch for the micro types, 3 for the two 5-pitch bulletin types, and 6
 for the rest. The files are `fonts/otf/SmithCorona<Face>-Regular.otf` (cubic outlines, unhinted) and
 `fonts/ttf/SmithCorona<Face>-Regular.ttf` (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)),
-with `-Italic` for Pica Italic and Large Italic. The faces are at version 1.000, each given in `VERSIONS` in
+with `-Italic` for Pica Italic and Large Italic. The faces are at version 1.000 (Ultra Micro Elite and Book Type at 1.001), each given in `VERSIONS` in
 [`tools/build.py`](tools/build.py). The source is described in [`scans/README.md`](scans/README.md).
 
 Some things to know about the faces:

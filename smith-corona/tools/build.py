@@ -43,6 +43,7 @@ PSNAMES = {f: f for f in S.FACES}
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
 # (in the README's order: by the faces' numbers)
 VERSIONS = {f: '1.000' for f in sorted(S.FACES, key=lambda f: NUMBERS[f])}
+VERSIONS.update(UltraMicroElite='1.001', Book='1.001')       # (their W's left serif, no longer cut off)
 # The italics, and their slant
 ITALIC = {'PicaItalic', 'LargeItalic'}
 SLANT = {'PicaItalic': -12.0, 'LargeItalic': -12.0}
@@ -254,6 +255,10 @@ def unjoined(o, k, ims, counts, line, italic=False):
 
 
 
+# Capitals whose outer serifs reach past their cells and over their neighbours' (Ultra Micro Elite's and Book
+# Type's W, over the alphabet's V): kept whole, as printed, since taking the neighbours' ink out would cut them off
+OVERHANG = {'UltraMicroElite': 'W', 'Book': 'W'}
+
 # letters whose two sides mirror each other (only the x: the capitals touch in the alphabet lines, and their
 # serifs aren't always alike)
 SYMMETRIC = {'x'}
@@ -294,7 +299,7 @@ def build(face):
         lines = {}
         for o in data['occ']: lines.setdefault(o['line'], []).append(o)
         for ch, occs in kept.items():
-            if len(occs) >= 3: continue
+            if len(occs) >= 3 or ch in OVERHANG.get(face, ''): continue
             placed = [unjoined(o, k, ims, counts, lines[o['line']], face in ITALIC) for o in occs]
             if any(not np.array_equal(a.ink, place(o, k).ink) for a, o in zip(placed, occs)):
                 print(f'   {ch}: a neighbour\'s ink taken out')
