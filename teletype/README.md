@@ -42,21 +42,23 @@ It has only what those two printouts show: the capitals but Q, the digits, and `
 The Teletype font's design, a sans with serifs only on I and J, printed light and sharp, with the slashed zero
 and plain O of the book's machine. It is traced from the Teletype sessions reproduced in DEC's *TSS/8
 Time-Sharing System User's Guide* (1970): listings and runs of FORTRAN, BASIC, FOCAL and PAL-D programs, and
-Monitor commands, about 2,640 prints on ten pages. It has every capital, the digits, ↑ (at U+2191 and `^`), and
+Monitor commands, about 2,640 prints on ten pages. It has every capital, the digits, ↑ and ← (see below), and
 `! " # $ ' ( ) * + , - . / : ; = ?`. The guide prints no `$` and no apostrophe, so those come from two other
 printouts of the design, thinned to the guide's stroke and scaled to its capitals, as the newsletters' are for
 Teletype: R. W. Bemer's typed summary of the X3 committee's meeting of September 1966, and an 8080 listing in
 *Interface* (May 1976). Their Teletypes slash the letter O and print the zero plain, so those two aren't taken
 from them. `!` and `#` are printed once, and `Q`, `;` and `?` four times each, so those are the roughest. None of
-the three sources prints `% & < > @ [ \ ]`, or the ← that ASCII 1963 has where `_` is now (the guide shows
-it only in its typeset text), so the font lacks them.
+the three sources prints `% & < > @ [ \ ]`, so the font lacks them.
 
 ## All three fonts
 
 - **Capitals only.** The Teletype has no lower case, and prints capitals for the lower-case codes; so does the
   font.
-- **Up arrow.** Teletype's ↑ is at both its own code (U+2191) and the circumflex's (`^`), where a Teletype has it.
-- **Not yet made.** No printout used for Teletype shows `@`, `[`, `\`, `]`, `_` (the Teletype's ←), so that font
+- **Arrows.** The Teletype's code is ASCII 1963's, with ↑ and ← where ASCII 1967 has `^` and `_`. Teletype and
+  Teletype Light put them at both their own codes (U+2191, U+2190) and those. No printout used shows a ← clearly
+  enough to trace, but a Model 33 test pattern, photographed with the two side by side, shows them one shape: so
+  each font's ← is its own ↑ turned a quarter to the left, centred at half its capitals' height.
+- **Not yet made.** No printout used for Teletype shows `@`, `[`, `\`, `]`, so that font
   has no glyph for them yet; Teletype Fresh Ribbon and Teletype Light lack those their sections list.
 - **Levelled.** A Teletype prints each character a little above or below the line, by its slot in the type box
   and by chance. The font sets the characters on one line, as the other revivals here do.

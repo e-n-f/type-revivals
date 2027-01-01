@@ -364,6 +364,16 @@ def build(face):
         f = lambda q: ((q[0] - 300) * 0.55 + 300, q[1] + dy)
         glyphs['hyphen'] = [[(s[0],) + tuple(f(q) for q in s[1:]) for s in c] for c in glyphs['underscore']]
         adv['hyphen'] = ADV; by.setdefault('-', []); print('   -: from the underscore')
+    # The left arrow: no printout of a face's shows it clearly enough to trace (BASIC Computer Games' Super Star
+    # Trek run prints three, 11 px long), but a Model 33 test pattern photographed with its ↑ and ← side by side shows
+    # them one shape, the ← the ↑ turned a quarter to the left, as long, its middle at half the capitals' height
+    if '↑' in by and '←' not in by:
+        bp = BoundsPen(None); draw(bp, glyphs[gname('↑')]); x0, y0, x1, y1 = bp.bounds
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        bp = BoundsPen(None); draw(bp, glyphs[gname('H')]); mid = bp.bounds[3] / 2
+        f = lambda q: (ADV / 2 - (q[1] - cy), mid + (q[0] - cx))
+        glyphs[gname('←')] = [[(s[0],) + tuple(f(q) for q in s[1:]) for s in c] for c in glyphs[gname('↑')]]
+        adv[gname('←')] = ADV; by.setdefault('←', []); print('   ←: the ↑ turned')
     glyphs['space'] = []; adv['space'] = ADV
     glyphs['.notdef'] = [[('L', (100, 0), (100, 600)), ('L', (100, 600), (500, 600)), ('L', (500, 600), (500, 0)),
                           ('L', (500, 0), (100, 0))]]
