@@ -581,6 +581,106 @@ FACES = {
         'double spaced.']),
                    page(102, (130, 1190, 1545, 2095), 8, [UC[:13], LC[:13], UC[13:], LC[13:]] + S1020, dict(scale=1.5))],
 }
+
+# The later guide's faces: blocks (x0, x1, y0, y1) in its 1200-dpi page images, each a paragraph and two lines of
+# alphabets, signs and figures
+G = {n: f'smith-corona-guide-{n:04d}.jp2' for n in range(4)}
+RESAMPLE.update({s: 600 / 1200 for s in G.values()})
+# (its signs and figures: the standard keyboard's, the figures spaced out; Classic Elite's and Tempo Elite's
+# rearranged, with the fractions after the figures; the underscore, typed low, over the 6 or the 8 below it)
+GSIGNS = ['!@#$%¢&*()_+¼:",.?-=½;\',./', '1 2 3 4 5 6 7 8 9 0']
+GSIGNS2 = ['!@#$%¢&*()+=?/_- :;"\',.', '1 2 3 4 5 6 7 8 9 0 ¼ ½']
+
+
+# (Artistic Calligraphic's capitals: its R's tail in a cell of its own before the S)
+CAPS = UC[:18] + X + UC[18:]
+
+
+def guide(n, y0, y1, pitch, paragraph, signs=GSIGNS, opts=None):
+    under = '8' if signs is GSIGNS2 else '6'   # (Artistic Calligraphic's: the standard's, its ( ) apart)
+    if signs is None: lines, under = paragraph, ''
+    else: lines = paragraph + [(CAPS if signs[0].startswith('!@#$%¢&*( )') else UC) + ' ' + signs[0], LC + ' ' + signs[1]]
+    return (G[n], (2530, 9860, y0, y1), pitch, lines, dict(ref='all', join=1.0, struck=under, lowbar=True, **(opts or {})))
+
+
+FACES.update({
+    'PresidentialPica': [guide(0, 11170, 12730, 10, [
+        'Presidential Pica offers the ultimate in distinctiveness',
+        'for executive correspondence. The large shaded letters',
+        'are easy to read and lend an air of differentness and',
+        'importance to all correspondence. This distinctive',
+        'type is highly recommended for preparing offset masters.'])],
+    'PresidentialElite': [guide(1, 530, 2070, 12, [
+        'Presidential Elite is a new type style designed especially to',
+        'please the most discriminating users. It is ideal for distinctive',
+        'executive correspondence, and is also very satisfactory for most',
+        'other office requirements. This distinctive type is highly',
+        'recommended for preparing offset masters.'])],
+    'ClassicPica': [guide(1, 2670, 4180, 10, [
+        'Classic Pica is a distinctive and very legible type',
+        'face. It is ideal for executive correspondence and',
+        'preparing offset masters as well as multiple copies.',
+        'Its clean, precise appearance and unique styling',
+        'will add individuality to executive correspondence.'])],
+    'ClassicElite': [guide(1, 4760, 6300, 12, [
+        'Classic Elite has elegance, precision and style, while still',
+        'retaining the warmness desired in business correspondence.',
+        'It is a sans-serif style especially engraved for Smith-Corona',
+        'Office Typewriters. This type has distinctiveness for executive',
+        'correspondence and flexibility for all office applications.'], GSIGNS2)],
+    'TempoPica': [guide(1, 6820, 8570, 10, [
+        'Tempo Pica was specifically designed to give the',
+        'best possible results when photocopied or used',
+        'for offset or other modern reproduction methods.',
+        'This new type face features bold line, uniform',
+        'stroke characters. Character heights were',
+        'adjusted for better balance.'])],
+    'TempoElite': [guide(1, 9030, 10570, 12, [
+        'Tempo Elite combines modernity with space economy and provides',
+        'a type face with pleasing uniqueness. Featuring characters with',
+        'bold - uniform strokes, this type style is easy to read and',
+        'copies well using modern reproduction methods. A fine choice',
+        'for those chosing a typewriter for business and personal use.'], GSIGNS2)],
+    'RegencyPica': [guide(1, 11100, 12790, 10, [
+        'Regency is a handsome semi-shaded type well suited',
+        'to executive and personal correspondence. It meets',
+        'the demand for a type style of outstanding attractiveness',
+        'and appeal while still economizing on vertical space.',
+        'It makes excellent carbon copies and offset masters.',
+        'It photocopies beautifully.'])],
+    'ArtisticCalligraphic': [guide(2, 370, 2200, 12, [
+        'Artistic Calligraphic (Script) is one of the most distinctive of',
+        'all type styles. It is an excellent choice for those who wish to',
+        'add a pleasing personal touch to their correspondence, where the',
+        'informality and uniqueness of a script type are desirable.'],
+        ['!@#$%¢&*( )_+¼:",.?-=½;\',./', GSIGNS[1]], dict(tall=0.5))],
+    'EmpireElite': [guide(2, 4740, 6290, 12, [
+        'A new, more readable, more reproducible type face. The full',
+        'open design of the interior portions of this thoroughly',
+        "modern face assures optimum clarity when used under today's",
+        'reproduction methods - photocopy, mimeo, spirit transfer or',
+        'other manifolding applications.'])],
+    'JudicialPica': [guide(2, 11150, 12710, 10, [
+        'Judicial Pica No. 87 is a new attractive type style,',
+        'ideally suited for general correspondence. This shaded',
+        'type is excellent for a wide range of applications. It',
+        'meets the demand for a type face of outstanding legibility',
+        'and distinctiveness.'])],
+    'CorporateOblique': [guide(3, 8960, 10670, 10, [
+        'Smith-Corona Corporate Oblique No. 91 is a distinctive',
+        'new Semi-Script type designed to combine the grace of',
+        'script with gothic simplicity. Its beauty and clarity',
+        'recommend it for both personal and business use. This',
+        'sans-serif type is appropriate for reproduction as well',
+        'as executive correspondence.'])],
+    # (a 44-key keyboard: its signs and figures in one line)
+    'MacrotypeGothic': [guide(3, 11000, 12900, 6, [
+        'MACROTYPE GOTHIC - features a 44',
+        'key/88 character keyboard - great',
+        'for presentations of all kinds.', UC, LC,
+        '(@#$%¢&*+=)1234567890¼½.,:;"\'!?/_-'], None)],
+})
+
 # Faces of capitals only (their keyboard No. 247's, or a single-case alphabet of capitals typed on No. 1020)
 CAPS_ONLY = {'Bulletin', 'RadioGothic', 'LargeBulletin'}
 CAPS_ONLY |= {'MicroGothic'}

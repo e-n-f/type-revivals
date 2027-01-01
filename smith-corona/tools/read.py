@@ -33,8 +33,9 @@ def block_gray(scan, box, factor=1.0, blur=0.0):
     x0, x1, y0, y1 = box; g = gray(scan)[y0:y1, x0:x1]
     if blur: g = cv2.GaussianBlur(g, (0, 0), blur)
     if factor == 1.0: return g
+    # (a finer scan, such as the guide's 1200 dpi, averaged down)
     return cv2.resize(g, (int(round(g.shape[1] * factor)), int(round(g.shape[0] * factor))),
-                      interpolation=cv2.INTER_CUBIC)
+                      interpolation=cv2.INTER_CUBIC if factor > 1 else cv2.INTER_AREA)
 
 def ink_of(region):
     """ink 0..1: paper (its median) -> 0, the darkest ink -> 1"""
@@ -429,7 +430,18 @@ def read_block(scan, box, pitch, texts, opts={}):
             if ch in opts.get('struck', ''):    # a separate mark wholly above the capitals: the line above's underscore
                 n, lab1, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), 8)
                 for i in range(1, n):
-                    if st[i, 1] + st[i, 3] < base_at(centre[k]) - 1.05 * H: m[lab1 == i] = False
+                    if st[i, 1] + st[i, 3] < base_at(centre[k]) - 1.05 * H:
+                        # (kept as that underscore, where the line above lost its own to this line: the guide's)
+                        if opts.get("lowbar") and st[i, 2] > 0.5 * p:
+                            bar = lab1 == i; ys, xs = np.nonzero(bar)
+                            Y0, Y1 = max(0, ys.min() - 4), min(ink.shape[0], ys.max() + 5)
+                            X0, X1 = max(0, xs.min() - 4), min(ink.shape[1], xs.max() + 5)
+                            occ.append(dict(ch='_', ink=np.where(bar[Y0:Y1, X0:X1], ink[Y0:Y1, X0:X1], 0).astype(np.float32),
+                                            ref=ref == 'all', hi=opts.get('hi', True), factor=factor, X0=X0, Y0=Y0,
+                                            x0=centre[k] + drift(k), base=float(base_at(centre[k]) - gap),
+                                            w=int(xs.max() - xs.min() + 1), top=int(ys.min()), bottom=int(ys.max() + 1),
+                                            line=(scan, box, li - 1), cell=k, first=False, scan=scan, off=(x0, y0)))
+                        m[lab1 == i] = False
             if ch in opts.get('one', ''):       # one mark only: the piece nearest half the x-height (a hyphen
                 # with the line above's underscore over it)
                 n, lab1, st, cen = cv2.connectedComponentsWithStats(m.astype(np.uint8), 8)
@@ -451,6 +463,7 @@ def read_block(scan, box, pitch, texts, opts={}):
                 grown = cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
                 cols = np.arange(m.shape[1]); grown[:, (cols < lo) | (cols >= hi)] = False
                 m = m | grown
+            if not m.any(): print(f'   {scan} line {li}: no ink left for {ch} in cell {k}'); continue
             ys, xs = np.nonzero(m)
             Y0, Y1 = max(0, ys.min() - 4), min(ink.shape[0], ys.max() + 5)
             X0, X1 = max(0, xs.min() - 4), min(ink.shape[1], xs.max() + 5)

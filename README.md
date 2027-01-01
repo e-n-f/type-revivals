@@ -15,7 +15,7 @@ notes on its sources.
 | [`composer/`](composer/) | Composer Aldine Roman, Baskerville, Bodoni Book, Century, Classified News, Copperplate Gothic, Journal Roman, Press Roman, Pyramid, Theme, Univers and Univers Condensed, in their Composer styles (36 fonts) | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
 | [`underwood/`](underwood/) | Underwood Bulletin, Giant Primer, Distinctive Pica, Esteem Elite, Microtype, Elite Gothic, Pica Victoria, Monza Script, Condensed Microtype and 26 more, monospaced; Avon, Baudin, Kent, Pintori, Raphael and Windsor, proportional (AVS) | Olivetti Underwood's typewriter type-style catalogue (about 1970) |
 | [`olivetti/`](olivetti/) | Olivetti Courier 10, Letter Gothic, Orator, Tiber, Victoria, Roma, Italico 1, Mikron, OCR-A, OCR-B and 15 more, monospaced; Kent, Venezia and Italic, proportional | Olivetti USA's printwheel brochure "Typestyles" for its electronic typewriters (1980s) |
-| [`smith-corona/`](smith-corona/) | Smith-Corona Pica, Elite, Pica Gothic, Elite Gothic, Micro, Ultra Micro Elite, Secretariat Elite, Bulletin, Sight Saver, Old English and 22 more, monospaced | Smith-Corona's book "Type Styles and Keyboards for Smith-Corona Office Typewriters" (1954) |
+| [`smith-corona/`](smith-corona/) | Smith-Corona Pica, Elite, Pica Gothic, Micro, Bulletin, Old English, Presidential Pica, Classic Elite, Tempo Pica, Artistic Calligraphic and 34 more, monospaced | Smith-Corona's book "Type Styles and Keyboards for Smith-Corona Office Typewriters" (1954) and its later "Type Styles Selection Guide" |
 | [`stephenson-blake/`](stephenson-blake/) | SB Ancient Black, Baskerville Old Face, Bodoni, Bodoni Italic, Bold Latin, Bologna, Caslon Old Face, Caslon Old Face Heavy, Caslon Old Face Italic, Cheltenham, Cheltenham Bold, Cheltenham Bold Italic, Cheltenham Italic, Chisel, Chisel Expanded, Clearface Bold, Clearface Bold Italic, Clearface Extra Bold, Condensed Sans Serifs Italic, Condensed Sans Serifs No. 1, Condensed Sans Serifs No. 4, Condensed Sans Serifs No. 5, Condensed Sans Serifs No. 6, Condensed Sans Serifs No. 7, Condensed Sans Serifs No. 8, Condensed Sans Serifs No. 10, Condensed Sans Serifs No. 12, Condensed Sans Serifs No. 37, Consort Bold, Consort Bold Condensed, Dominus, Doric No. 1 Italic, Echo, Elongated Sans Serifs, Festival Text, Fry's Ornamented, Granby, Granby Bold, Granby Bold Condensed, Granby Condensed, Granby Elephant, Granby Extra Bold, Granby Inlined, Granby Italic, Granby Light, Granby Light Condensed, Granby Light Italic, Granby Shadow, Grotesque No. 3, Grotesque No. 4, Grotesque No. 6, Grotesque No. 7, Grotesque No. 8, Grotesque No. 9, Grotesque No. 9 Italic, Grotesque No. 10, Grotesque No. 18, Keyboard, Keyboard Light, London Script, Modern No. 17, Modern No. 17 Italic, Modern No. 20, Modern No. 20 Italic, Narrow Sans Italic, Old Face Open, Old Style No. 2, Old Style No. 2 Italic, Old Style No. 5, Old Style No. 5 Italic, Perpetua, Perpetua Italic, Perpetua Titling, Plantin, Plantin Italic, Recherché, Sans Serifs Shaded, Saxon Black, Thorne Shaded, Thorowgood, Thorowgood Italic, Times Bold, Times Italic, Times Roman, Tudor Black, Typewriters (10 point, 12 point No. 2 and No. 3), Union Pearl, Verona, Verona Bold, Verona Bold Condensed, Verona Bold Italic, Verona Extra Bold, Verona Italic, Westminster Old Style, Wide Sans, Winchester Medium, Winchester Medium Italic, Windsor Elongated | Stephenson Blake's foundry type catalogue *Printing Types* (Sheffield, 1959) |
 | [`classic-mac/`](classic-mac/) | Athens HD, Chicago HD, Geneva HD, Monaco HD, New York 12 HD, New York 18 HD and three more | High-resolution recreations of the early Macintosh's bitmap fonts, on their metrics |
 | [`x11/`](x11/) | Fixed HD | A high-resolution recreation of the X Window System's bitmap font Fixed 6x13, on its metrics |
@@ -603,9 +603,6 @@ notes on its sources.
 **Smith-Corona Large Book**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaLargeBook-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaLargeBook-Regular.ttf)  
 ![Smith-Corona Large Book](smith-corona/specimen/fonts/SmithCoronaLargeBook-Regular.png)
 
-**Smith-Corona Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaElite-Regular.ttf)  
-![Smith-Corona Elite](smith-corona/specimen/fonts/SmithCoronaElite-Regular.png)
-
 **Smith-Corona Elite Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaEliteGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaEliteGothic-Regular.ttf)  
 ![Smith-Corona Elite Gothic](smith-corona/specimen/fonts/SmithCoronaEliteGothic-Regular.png)
 
@@ -666,11 +663,50 @@ notes on its sources.
 **Smith-Corona Empire Type**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaEmpire-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaEmpire-Regular.ttf)  
 ![Smith-Corona Empire Type](smith-corona/specimen/fonts/SmithCoronaEmpire-Regular.png)
 
+**Smith-Corona Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaElite-Regular.ttf)  
+![Smith-Corona Elite](smith-corona/specimen/fonts/SmithCoronaElite-Regular.png)
+
 **Smith-Corona Basic Writing**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaBasicWriting-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaBasicWriting-Regular.ttf)  
 ![Smith-Corona Basic Writing](smith-corona/specimen/fonts/SmithCoronaBasicWriting-Regular.png)
 
 **Smith-Corona Secretariat Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaSecretariatElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaSecretariatElite-Regular.ttf)  
 ![Smith-Corona Secretariat Elite](smith-corona/specimen/fonts/SmithCoronaSecretariatElite-Regular.png)
+
+**Smith-Corona Artistic Calligraphic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaArtisticCalligraphic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaArtisticCalligraphic-Regular.ttf)  
+![Smith-Corona Artistic Calligraphic](smith-corona/specimen/fonts/SmithCoronaArtisticCalligraphic-Regular.png)
+
+**Smith-Corona Presidential Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaPresidentialElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaPresidentialElite-Regular.ttf)  
+![Smith-Corona Presidential Elite](smith-corona/specimen/fonts/SmithCoronaPresidentialElite-Regular.png)
+
+**Smith-Corona Presidential Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaPresidentialPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaPresidentialPica-Regular.ttf)  
+![Smith-Corona Presidential Pica](smith-corona/specimen/fonts/SmithCoronaPresidentialPica-Regular.png)
+
+**Smith-Corona Regency Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaRegencyPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaRegencyPica-Regular.ttf)  
+![Smith-Corona Regency Pica](smith-corona/specimen/fonts/SmithCoronaRegencyPica-Regular.png)
+
+**Smith-Corona Tempo Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaTempoElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaTempoElite-Regular.ttf)  
+![Smith-Corona Tempo Elite](smith-corona/specimen/fonts/SmithCoronaTempoElite-Regular.png)
+
+**Smith-Corona Classic Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaClassicPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaClassicPica-Regular.ttf)  
+![Smith-Corona Classic Pica](smith-corona/specimen/fonts/SmithCoronaClassicPica-Regular.png)
+
+**Smith-Corona Classic Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaClassicElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaClassicElite-Regular.ttf)  
+![Smith-Corona Classic Elite](smith-corona/specimen/fonts/SmithCoronaClassicElite-Regular.png)
+
+**Smith-Corona Judicial Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaJudicialPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaJudicialPica-Regular.ttf)  
+![Smith-Corona Judicial Pica](smith-corona/specimen/fonts/SmithCoronaJudicialPica-Regular.png)
+
+**Smith-Corona Corporate Oblique Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaCorporateOblique-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaCorporateOblique-Italic.ttf)  
+![Smith-Corona Corporate Oblique Italic](smith-corona/specimen/fonts/SmithCoronaCorporateOblique-Italic.png)
+
+**Smith-Corona Tempo Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaTempoPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaTempoPica-Regular.ttf)  
+![Smith-Corona Tempo Pica](smith-corona/specimen/fonts/SmithCoronaTempoPica-Regular.png)
+
+**Smith-Corona Macrotype Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaMacrotypeGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaMacrotypeGothic-Regular.ttf)  
+![Smith-Corona Macrotype Gothic](smith-corona/specimen/fonts/SmithCoronaMacrotypeGothic-Regular.png)
+
+**Smith-Corona Empire Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaEmpireElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaEmpireElite-Regular.ttf)  
+![Smith-Corona Empire Elite](smith-corona/specimen/fonts/SmithCoronaEmpireElite-Regular.png)
 
 ### Stephenson Blake
 

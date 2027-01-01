@@ -34,19 +34,29 @@ NUMBERS = dict(Pica=1, PicaItalic=2, MediumRoman=3, PicaGothic=4, Elite=66, Larg
                Print=21, Bulletin=22, Micro=23, MultigraphElite=24, MultigraphPica=25, RadioGothic=26,
                CaslonBulletin=27, MicroGothic=28, BulletinGothic=29, SightSaver=30, UltraMicroElite=31,
                MediumRomanScript=32, UltraMicroGothic=33, LargeElite=44, Script=46, SightEase=47,
-               PicaPride=58, ElitePride=59, Empire=65, BasicWriting=67, SecretariatElite=75)
+               PicaPride=58, ElitePride=59, Empire=65, BasicWriting=67, SecretariatElite=75,
+               # (the later guide's: its No. 75 is another face than the book's)
+               ArtisticCalligraphic=75, PresidentialElite=77, PresidentialPica=78, RegencyPica=80, TempoElite=83,
+               ClassicPica=85, ClassicElite=86, JudicialPica=87, CorporateOblique=91, TempoPica=93,
+               MacrotypeGothic=94, EmpireElite=95)
 NUMBERS = {f: n for f, n in NUMBERS.items() if f in S.FACES}
 LABELS = dict(LargeElite='44A')          # (the book's number, where it isn't just the number)
 # (the PostScript names, in ASCII)
 PSNAMES = {f: f for f in S.FACES}
+# Where each face was traced from
+GUIDE = {f for f in S.FACES if S.FACES[f][0][0].startswith('smith-corona-guide')}
+SOURCE = {f: 'Traced from Smith-Corona\'s "Type Styles Selection Guide" (SCM Corporation).' if f in GUIDE else
+             'Traced from Smith-Corona\'s book "Type Styles and Keyboards for Smith-Corona Office Typewriters" (1954).'
+          for f in S.FACES}
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
 # (in the README's order: by the faces' numbers)
 VERSIONS = {f: '1.000' for f in sorted(S.FACES, key=lambda f: NUMBERS[f])}
 VERSIONS.update(UltraMicroElite='1.001', Book='1.001')       # (their W's left serif, no longer cut off)
 # The italics, and their slant
-ITALIC = {'PicaItalic', 'LargeItalic'}
-SLANT = {'PicaItalic': -12.0, 'LargeItalic': -12.0}
+ITALIC = {'PicaItalic', 'LargeItalic', 'CorporateOblique'}
+# (measured on their l, I, d and h stems: the italics about 12 degrees, Corporate Oblique 14, the script 20)
+SLANT = {'PicaItalic': -12.0, 'LargeItalic': -12.0, 'CorporateOblique': -14.0, 'ArtisticCalligraphic': -20.0}
 CAPS_ONLY = S.CAPS_ONLY               # the lower-case keys type the capitals (or there are none)
 # Faces not levelled on their lines (common/level.py)
 UNLEVELLED = set()
@@ -55,6 +65,7 @@ SMALL_CAPS = S.SMALL_CAPS | CAPS_ONLY
 # The book's line spacing: 9 lines to the inch for the micro types, 3 for the 5-pitch bulletins (whose capitals
 # are taller than a sixth of an inch), 6 for the others (the larger types' pages say 3, double spaced)
 LPI = {f: 9 if 'Micro' in f else 3 if S.FACES[f][0][2] == 5 else 6 for f in S.FACES}
+LPI.update(ArtisticCalligraphic=4, MacrotypeGothic=4)          # (the later guide's: 4 lines to the inch)
 UPM, ADV = 1000, 600
 SIGMA = 0.6                           # smoothing of the traced ink, in pixels of the scan
 MAXSHIFT = 120                        # the largest correction registration may make, in font units
@@ -204,7 +215,7 @@ ONLY = {'UltraMicroElite': {c: ('page', 1) for c in '"#$%&*+:@'}, 'LargeGothic':
 HYPHEN = set()
 # Faces whose keyboard has an underscore that the page's signs line loses to the line below it: theirs is the
 # hyphen's bar, lengthened across the cell (-30 to 630) with its top at -120, where the other faces' sit
-UNDERSCORE = {'Elite', 'MediumRoman', 'Print', 'SightEase', 'SightSaver'}
+UNDERSCORE = {'Elite', 'MediumRoman', 'Print', 'SightEase', 'SightSaver', 'ArtisticCalligraphic'}
 
 
 def turned(im, deg):
@@ -400,11 +411,10 @@ def font(face, otf=True, data=None):
         'familyName': family, 'styleName': style,
         'uniqueFontIdentifier': f'{psname};{VERSION}', 'fullName': full,
         'psName': psname, 'version': f'Version {VERSION}',
-        'copyright': 'Traced from Smith-Corona\'s book "Type Styles and Keyboards for Smith-Corona Office '
-                     'Typewriters" (1954).',
+        'copyright': SOURCE[face],
         'description': f'A revival of the Smith-Corona office typewriter type style No. '
                        f'{LABELS.get(face, NUMBERS[face])}, {NAMES[face]} ({info["pitch"]:g} to the inch), traced from '
-                       f'its specimen page.',
+                       f'its specimen{"" if face in GUIDE else " page"}.',
     })
     italic = style == 'Italic'
     from fontTools.ttLib.tables.O_S_2f_2 import Panose

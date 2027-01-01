@@ -1,52 +1,72 @@
 # Smith-Corona
 
-Digital fonts traced from the type styles of **Smith-Corona**'s office typewriters, as Smith-Corona's salesmen's
-book "Type Styles and Keyboards for Smith-Corona Office Typewriters" (1954) shows them. Each of its pages is typed
-in one type style, with a paragraph about it, its alphabets and its keyboard's signs. Every character of a
-typewriter face is the same width, its pitch, so these fonts are monospaced to match, and text set in them lines
-up as it did on the machine.
+Digital fonts traced from the type styles of **Smith-Corona**'s office typewriters, from two of Smith-Corona's
+catalogues:
 
-| Font | Style No. | Pitch | Lines to the inch | Line, in font units |
-|---|---|---|---|---|
-| Smith-Corona Pica | 1 | 10 to the inch | 6 | 1000 |
-| Smith-Corona Pica Italic | 2 | 10 to the inch | 6 | 1000 |
-| Smith-Corona Medium Roman | 3 | 9 to the inch | 6 | 900 |
-| Smith-Corona Pica Gothic | 4 | 10 to the inch | 6 | 1000 |
-| Smith-Corona Large Gothic | 7 | 10 to the inch | 6 | 1000 |
-| Smith-Corona Large Pica | 8 | 10 to the inch | 6 | 1000 |
-| Smith-Corona Large Italic | 10 | 8 to the inch | 6 | 800 |
-| Smith-Corona Book Type | 14 | 10 to the inch | 6 | 1000 |
-| Smith-Corona Large Book | 15 | 9 to the inch | 6 | 900 |
-| Smith-Corona Elite Gothic | 16 | 12 to the inch | 6 | 1200 |
-| Smith-Corona Large Bulletin | 17 | 5 to the inch | 6 | 500 |
-| Smith-Corona Old English | 18 | 8 to the inch | 6 | 800 |
-| Smith-Corona Print Type | 21 | 8 to the inch | 6 | 800 |
-| Smith-Corona Bulletin | 22 | 6 to the inch | 6 | 600 |
-| Smith-Corona Micro | 23 | 12 to the inch | 9 | 800 |
-| Smith-Corona Multigraph Elite | 24 | 12 to the inch | 6 | 1200 |
-| Smith-Corona Multigraph Pica | 25 | 10 to the inch | 6 | 1000 |
-| Smith-Corona Radio Gothic | 26 | 8 to the inch | 6 | 800 |
-| Smith-Corona Caslon Bulletin | 27 | 5 to the inch | 6 | 500 |
-| Smith-Corona Micro Gothic | 28 | 14 to the inch | 9 | 933 |
-| Smith-Corona Bulletin Gothic | 29 | 6 to the inch | 6 | 600 |
-| Smith-Corona Sight Saver | 30 | 6 to the inch | 6 | 600 |
-| Smith-Corona Ultra Micro Elite | 31 | 16 to the inch | 9 | 1067 |
-| Smith-Corona Ultra Micro Gothic | 33 | 16 to the inch | 9 | 1067 |
-| Smith-Corona Large Elite | 44A | 12 to the inch | 6 | 1200 |
-| Smith-Corona Sight Ease | 47 | 6 to the inch | 6 | 600 |
-| Smith-Corona Pica Pride | 58 | 10 to the inch | 6 | 1000 |
-| Smith-Corona Elite Pride | 59 | 12 to the inch | 6 | 1200 |
-| Smith-Corona Empire Type | 65 | 10 to the inch | 6 | 1000 |
-| Smith-Corona Elite | 66 | 12 to the inch | 6 | 1200 |
-| Smith-Corona Basic Writing | 67 | 6 to the inch | 6 | 600 |
-| Smith-Corona Secretariat Elite | 75 | 12 to the inch | 6 | 1200 |
+- **The book**: "Type Styles and Keyboards for Smith-Corona Office Typewriters" (1954), a salesmen's book. Each of
+  its pages is typed in one type style, with a paragraph about it, its alphabets and its keyboard's signs.
+- **The guide**: the later "Type Styles Selection Guide" (SCM), which shows a paragraph, the alphabets and the
+  signs of 21 faces. The twelve that aren't in the book are made from it; the other nine (Pica, Elite, Empire,
+  Pica Pride, Elite Pride, Pica Gothic, Elite Gothic, Large Gothic and Large Elite) are made from the book.
+
+Every character of a typewriter face is the same width, its pitch, so these fonts are monospaced to match, and text
+set in them lines up as it did on the machine.
+
+| Font | Style No. | Pitch | Lines to the inch | Line, in font units | Source |
+|---|---|---|---|---|---|
+| Smith-Corona Pica | 1 | 10 to the inch | 6 | 1000 | book |
+| Smith-Corona Pica Italic | 2 | 10 to the inch | 6 | 1000 | book |
+| Smith-Corona Medium Roman | 3 | 9 to the inch | 6 | 900 | book |
+| Smith-Corona Pica Gothic | 4 | 10 to the inch | 6 | 1000 | book |
+| Smith-Corona Large Gothic | 7 | 10 to the inch | 6 | 1000 | book |
+| Smith-Corona Large Pica | 8 | 10 to the inch | 6 | 1000 | book |
+| Smith-Corona Large Italic | 10 | 8 to the inch | 6 | 800 | book |
+| Smith-Corona Book Type | 14 | 10 to the inch | 6 | 1000 | book |
+| Smith-Corona Large Book | 15 | 9 to the inch | 6 | 900 | book |
+| Smith-Corona Elite Gothic | 16 | 12 to the inch | 6 | 1200 | book |
+| Smith-Corona Large Bulletin | 17 | 5 to the inch | 3 | 1000 | book |
+| Smith-Corona Old English | 18 | 8 to the inch | 6 | 800 | book |
+| Smith-Corona Print Type | 21 | 8 to the inch | 6 | 800 | book |
+| Smith-Corona Bulletin | 22 | 6 to the inch | 6 | 600 | book |
+| Smith-Corona Micro | 23 | 12 to the inch | 9 | 800 | book |
+| Smith-Corona Multigraph Elite | 24 | 12 to the inch | 6 | 1200 | book |
+| Smith-Corona Multigraph Pica | 25 | 10 to the inch | 6 | 1000 | book |
+| Smith-Corona Radio Gothic | 26 | 8 to the inch | 6 | 800 | book |
+| Smith-Corona Caslon Bulletin | 27 | 5 to the inch | 3 | 1000 | book |
+| Smith-Corona Micro Gothic | 28 | 14 to the inch | 9 | 933 | book |
+| Smith-Corona Bulletin Gothic | 29 | 6 to the inch | 6 | 600 | book |
+| Smith-Corona Sight Saver | 30 | 6 to the inch | 6 | 600 | book |
+| Smith-Corona Ultra Micro Elite | 31 | 16 to the inch | 9 | 1067 | book |
+| Smith-Corona Ultra Micro Gothic | 33 | 16 to the inch | 9 | 1067 | book |
+| Smith-Corona Large Elite | 44A | 12 to the inch | 6 | 1200 | book |
+| Smith-Corona Sight Ease | 47 | 6 to the inch | 6 | 600 | book |
+| Smith-Corona Pica Pride | 58 | 10 to the inch | 6 | 1000 | book |
+| Smith-Corona Elite Pride | 59 | 12 to the inch | 6 | 1200 | book |
+| Smith-Corona Empire Type | 65 | 10 to the inch | 6 | 1000 | book |
+| Smith-Corona Elite | 66 | 12 to the inch | 6 | 1200 | book |
+| Smith-Corona Basic Writing | 67 | 6 to the inch | 6 | 600 | book |
+| Smith-Corona Secretariat Elite | 75 | 12 to the inch | 6 | 1200 | book |
+| Smith-Corona Artistic Calligraphic | 75 | 12 to the inch | 4 | 1800 | guide |
+| Smith-Corona Presidential Elite | 77 | 12 to the inch | 6 | 1200 | guide |
+| Smith-Corona Presidential Pica | 78 | 10 to the inch | 6 | 1000 | guide |
+| Smith-Corona Regency Pica | 80 | 10 to the inch | 6 | 1000 | guide |
+| Smith-Corona Tempo Elite | 83 | 12 to the inch | 6 | 1200 | guide |
+| Smith-Corona Classic Pica | 85 | 10 to the inch | 6 | 1000 | guide |
+| Smith-Corona Classic Elite | 86 | 12 to the inch | 6 | 1200 | guide |
+| Smith-Corona Judicial Pica | 87 | 10 to the inch | 6 | 1000 | guide |
+| Smith-Corona Corporate Oblique | 91 | 10 to the inch | 6 | 1000 | guide |
+| Smith-Corona Tempo Pica | 93 | 10 to the inch | 6 | 1000 | guide |
+| Smith-Corona Macrotype Gothic | 94 | 6 to the inch | 4 | 900 | guide |
+| Smith-Corona Empire Elite | 95 | 12 to the inch | 6 | 1200 | guide |
 
 Every character is 600 font units wide. Set a face of p characters to the inch at 120/p points (Pica, 10 to the
 inch, at 12 pt; Elite, 12 to the inch, at 10 pt) and it prints at the typewriter's own size. The line spacing is
-the one each page states: 9 lines to the inch for the micro types, 3 for the two 5-pitch bulletin types, and 6
-for the rest. The files are `fonts/otf/SmithCorona<Face>-Regular.otf` (cubic outlines, unhinted) and
-`fonts/ttf/SmithCorona<Face>-Regular.ttf` (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)),
-with `-Italic` for Pica Italic and Large Italic. The faces are at version 1.000 (Ultra Micro Elite and Book Type at 1.001), each given in `VERSIONS` in
+the one each specimen states: 9 lines to the inch for the micro types, 3 for the two 5-pitch bulletin types, 4
+for Artistic Calligraphic and Macrotype Gothic, and 6 for the rest. The files are
+`fonts/otf/SmithCorona<Face>-Regular.otf` (cubic outlines, unhinted) and `fonts/ttf/SmithCorona<Face>-Regular.ttf`
+(quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)), with `-Italic` for Pica Italic, Large
+Italic and Corporate Oblique. Artistic Calligraphic, a script, is Regular with a 20° italic angle. The faces are at
+version 1.000 (Ultra Micro Elite and Book Type at 1.001), each given in `VERSIONS` in
 [`tools/build.py`](tools/build.py). The source is described in [`scans/README.md`](scans/README.md).
 
 Some things to know about the faces:
@@ -61,9 +81,14 @@ Some things to know about the faces:
   No. 217, has a ÷ and no 1, !, #, %, & or *. On both, the typist used a lower-case l for the 1, and the fonts do
   the same.
   Bulletin and Large Bulletin, on No. 247, have only the capitals, the figures and $ - & / . ,
-- **Underscores.** On the pages of Elite, Medium Roman, Print, Sight Ease and Sight Saver, the underscore runs
-  into the line below and can't be read apart from it. Their fonts make one from the face's own hyphen, drawn
-  across the cell at the depth of the other faces' underscores.
+- **Underscores.** On the pages of Elite, Medium Roman, Print, Sight Ease and Sight Saver, and in Artistic
+  Calligraphic's specimen, the underscore runs into the line below and can't be read apart from it. Their fonts
+  make one from the face's own hyphen, drawn across the cell at the depth of the other faces' underscores. In the
+  guide's other specimens the underscore sits over the 6 (or the 8) below it, and the reader takes it from there.
+- **Style numbers.** The guide gives No. 75 to Artistic Calligraphic, a number the book gave to Secretariat
+  Elite.
+- **Classic Pica's @ and #** were typed overlapping in the guide's only print of each. Each font glyph carries a
+  piece of the other.
 - **Old English** capitals are wider than their cells, as they were on the typewriter: the page spaces its
   alphabet out so that they don't touch.
 - **Not made.** The book's two scripts (Script and Medium Roman Script), whose joined letters the reader can't
@@ -99,9 +124,6 @@ Some things to know about the faces:
 
 **Smith-Corona Large Book**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaLargeBook-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaLargeBook-Regular.ttf)  
 ![Smith-Corona Large Book](specimen/fonts/SmithCoronaLargeBook-Regular.png)
-
-**Smith-Corona Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaElite-Regular.ttf)  
-![Smith-Corona Elite](specimen/fonts/SmithCoronaElite-Regular.png)
 
 **Smith-Corona Elite Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaEliteGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaEliteGothic-Regular.ttf)  
 ![Smith-Corona Elite Gothic](specimen/fonts/SmithCoronaEliteGothic-Regular.png)
@@ -163,10 +185,49 @@ Some things to know about the faces:
 **Smith-Corona Empire Type**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaEmpire-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaEmpire-Regular.ttf)  
 ![Smith-Corona Empire Type](specimen/fonts/SmithCoronaEmpire-Regular.png)
 
+**Smith-Corona Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaElite-Regular.ttf)  
+![Smith-Corona Elite](specimen/fonts/SmithCoronaElite-Regular.png)
+
 **Smith-Corona Basic Writing**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaBasicWriting-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaBasicWriting-Regular.ttf)  
 ![Smith-Corona Basic Writing](specimen/fonts/SmithCoronaBasicWriting-Regular.png)
 
 **Smith-Corona Secretariat Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaSecretariatElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaSecretariatElite-Regular.ttf)  
 ![Smith-Corona Secretariat Elite](specimen/fonts/SmithCoronaSecretariatElite-Regular.png)
+
+**Smith-Corona Artistic Calligraphic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaArtisticCalligraphic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaArtisticCalligraphic-Regular.ttf)  
+![Smith-Corona Artistic Calligraphic](specimen/fonts/SmithCoronaArtisticCalligraphic-Regular.png)
+
+**Smith-Corona Presidential Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaPresidentialElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaPresidentialElite-Regular.ttf)  
+![Smith-Corona Presidential Elite](specimen/fonts/SmithCoronaPresidentialElite-Regular.png)
+
+**Smith-Corona Presidential Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaPresidentialPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaPresidentialPica-Regular.ttf)  
+![Smith-Corona Presidential Pica](specimen/fonts/SmithCoronaPresidentialPica-Regular.png)
+
+**Smith-Corona Regency Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaRegencyPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaRegencyPica-Regular.ttf)  
+![Smith-Corona Regency Pica](specimen/fonts/SmithCoronaRegencyPica-Regular.png)
+
+**Smith-Corona Tempo Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaTempoElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaTempoElite-Regular.ttf)  
+![Smith-Corona Tempo Elite](specimen/fonts/SmithCoronaTempoElite-Regular.png)
+
+**Smith-Corona Classic Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaClassicPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaClassicPica-Regular.ttf)  
+![Smith-Corona Classic Pica](specimen/fonts/SmithCoronaClassicPica-Regular.png)
+
+**Smith-Corona Classic Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaClassicElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaClassicElite-Regular.ttf)  
+![Smith-Corona Classic Elite](specimen/fonts/SmithCoronaClassicElite-Regular.png)
+
+**Smith-Corona Judicial Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaJudicialPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaJudicialPica-Regular.ttf)  
+![Smith-Corona Judicial Pica](specimen/fonts/SmithCoronaJudicialPica-Regular.png)
+
+**Smith-Corona Corporate Oblique Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaCorporateOblique-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaCorporateOblique-Italic.ttf)  
+![Smith-Corona Corporate Oblique Italic](specimen/fonts/SmithCoronaCorporateOblique-Italic.png)
+
+**Smith-Corona Tempo Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaTempoPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaTempoPica-Regular.ttf)  
+![Smith-Corona Tempo Pica](specimen/fonts/SmithCoronaTempoPica-Regular.png)
+
+**Smith-Corona Macrotype Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaMacrotypeGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaMacrotypeGothic-Regular.ttf)  
+![Smith-Corona Macrotype Gothic](specimen/fonts/SmithCoronaMacrotypeGothic-Regular.png)
+
+**Smith-Corona Empire Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/otf/SmithCoronaEmpireElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/smith-corona/fonts/ttf/SmithCoronaEmpireElite-Regular.ttf)  
+![Smith-Corona Empire Elite](specimen/fonts/SmithCoronaEmpireElite-Regular.png)
 
 <!-- /downloads -->
