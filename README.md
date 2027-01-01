@@ -14,6 +14,7 @@ notes on its sources.
 | [`selectric-ps/`](selectric-ps/) | Selectric PS Arcadia, Boldface, Boldface Italic, Essay, Essay Italic, Modern, Thesis, Title, on their 1/60-inch widths | The proportional-spacing elements of the Mag Card Executive, Electronic 50 and Selectric System/2000 (IBM, about 1980) |
 | [`composer/`](composer/) | Composer Aldine Roman, Baskerville, Bodoni Book, Century, Classified News, Copperplate Gothic, Journal Roman, Press Roman, Pyramid, Theme, Univers and Univers Condensed, in their Composer styles (36 fonts) | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
 | [`underwood/`](underwood/) | Underwood Bulletin, Giant Primer, Distinctive Pica, Esteem Elite, Microtype, Elite Gothic, Pica Victoria, Monza Script, Condensed Microtype and 26 more, monospaced; Avon, Baudin, Kent, Pintori, Raphael and Windsor, proportional (AVS) | Olivetti Underwood's typewriter type-style catalogue (about 1970) |
+| [`teletype/`](teletype/) | Teletype, monospaced, capitals only | The printouts of the Teletype Model 33 and 35 terminals, from Kemeny and Kurtz's *BASIC Programming* |
 | [`stephenson-blake/`](stephenson-blake/) | SB Ancient Black, Baskerville Old Face, Bodoni, Bodoni Italic, Bold Latin, Bologna, Caslon Old Face, Caslon Old Face Heavy, Caslon Old Face Italic, Cheltenham, Cheltenham Bold, Cheltenham Bold Italic, Cheltenham Italic, Chisel, Chisel Expanded, Clearface Bold, Clearface Bold Italic, Clearface Extra Bold, Condensed Sans Serifs Italic, Condensed Sans Serifs No. 1, Condensed Sans Serifs No. 4, Condensed Sans Serifs No. 5, Condensed Sans Serifs No. 6, Condensed Sans Serifs No. 7, Condensed Sans Serifs No. 8, Condensed Sans Serifs No. 10, Condensed Sans Serifs No. 12, Condensed Sans Serifs No. 37, Consort Bold, Consort Bold Condensed, Dominus, Doric No. 1 Italic, Echo, Elongated Sans Serifs, Festival Text, Fry's Ornamented, Granby, Granby Bold, Granby Bold Condensed, Granby Condensed, Granby Elephant, Granby Extra Bold, Granby Inlined, Granby Italic, Granby Light, Granby Light Condensed, Granby Light Italic, Granby Shadow, Grotesque No. 3, Grotesque No. 4, Grotesque No. 6, Grotesque No. 7, Grotesque No. 8, Grotesque No. 9, Grotesque No. 9 Italic, Grotesque No. 10, Grotesque No. 18, Keyboard, Keyboard Light, London Script, Modern No. 17, Modern No. 17 Italic, Modern No. 20, Modern No. 20 Italic, Narrow Sans Italic, Old Face Open, Old Style No. 2, Old Style No. 2 Italic, Old Style No. 5, Old Style No. 5 Italic, Perpetua, Perpetua Italic, Perpetua Titling, Plantin, Plantin Italic, Recherché, Sans Serifs Shaded, Saxon Black, Thorne Shaded, Thorowgood, Thorowgood Italic, Times Bold, Times Italic, Times Roman, Tudor Black, Typewriters (10 point, 12 point No. 2 and No. 3), Union Pearl, Verona, Verona Bold, Verona Bold Condensed, Verona Bold Italic, Verona Extra Bold, Verona Italic, Westminster Old Style, Wide Sans, Winchester Medium, Winchester Medium Italic, Windsor Elongated | Stephenson Blake's foundry type catalogue *Printing Types* (Sheffield, 1959) |
 | [`classic-mac/`](classic-mac/) | Athens HD, Chicago HD, Geneva HD, Monaco HD, New York 12 HD, New York 18 HD and three more | High-resolution recreations of the early Macintosh's bitmap fonts, on their metrics |
 | [`x11/`](x11/) | Fixed HD | A high-resolution recreation of the X Window System's bitmap font Fixed 6x13, on its metrics |
@@ -485,6 +486,17 @@ notes on its sources.
 
 **Underwood Wide Elite Victoria**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodWideEliteVictoria-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodWideEliteVictoria-Regular.ttf)  
 ![Underwood Wide Elite Victoria](underwood/specimen/fonts/UnderwoodWideEliteVictoria-Regular.png)
+
+### Teletype
+
+**Teletype**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/otf/Teletype-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/ttf/Teletype-Regular.ttf)  
+![Teletype](teletype/specimen/fonts/Teletype-Regular.png)
+
+**Teletype Fresh Ribbon**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/otf/TeletypeFreshRibbon-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/ttf/TeletypeFreshRibbon-Regular.ttf)  
+![Teletype Fresh Ribbon](teletype/specimen/fonts/TeletypeFreshRibbon-Regular.png)
+
+**Teletype Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/otf/TeletypeLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/ttf/TeletypeLight-Regular.ttf)  
+![Teletype Light](teletype/specimen/fonts/TeletypeLight-Regular.png)
 
 ### Stephenson Blake
 
