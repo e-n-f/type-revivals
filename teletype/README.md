@@ -6,9 +6,14 @@ and signs, with a slashed zero and ASCII-1963's up arrow (↑) where later ASCII
 10 characters to the inch and 6 lines to the inch. The font is monospaced to match: set at 12 pt, it prints at
 the Teletype's own size.
 
-| Font | Pitch | Lines to the inch | Line, in font units |
-|---|---|---|---|
-| Teletype | 10 | 6 | 1000 |
+There are two fonts, from two kinds of printout:
+
+| Font | Pitch | Lines to the inch | Line, in font units | Looks like |
+|---|---|---|---|---|
+| Teletype | 10 | 6 | 1000 | The Teletype's printouts as books and newsletters reproduced them: heavily inked, the type's serifs rounded away |
+| Teletype Fresh Ribbon | 10 | 6 | 1000 | The Teletype's type itself, a light slab serif, as a fresh ribbon prints it |
+
+## Teletype
 
 The source is the Teletype listings and runs reproduced in John G. Kemeny and Thomas E. Kurtz's *BASIC
 Programming*, from Dartmouth's time-sharing system. Each character is the average of its prints there: about 300 of
@@ -19,19 +24,31 @@ apostrophe, and a single `&`, which is the roughest character in the font. Those
 and wider than the book's, and some are heavily inked, so the newsletters' prints are scaled and thinned to the
 book's before they are averaged, and the font takes nothing else from them.
 
-Some things to know about the font:
+## Teletype Fresh Ribbon
+
+The Model 33's type is a monoline slab serif with a plain zero, which the printouts above, heavily inked and
+photographically reproduced, round into a bold sans with a slashed zero. This font is traced from two crisper
+printouts: a Teletype listing of an 8080 program reproduced in *Dr. Dobb's Journal* (September 1976), and a
+photograph of a Model 33 printing a bulletin board's messages in 2019. The photograph is flattened first, line by
+line, with [`tools/flatten.py`](tools/flatten.py): see [`scans/README.md`](scans/README.md).
+
+It has only what those two printouts show: the capitals but Q, the digits, and `! # ( ) + , - / : ; = [ ]`.
+`(`, `+`, `;` and `Y` are printed once each, so those four are the roughest. The rest of ASCII is not yet made.
+
+## Both fonts
 
 - **Capitals only.** The Teletype has no lower case, and prints capitals for the lower-case codes; so does the
   font.
-- **Up arrow.** The ↑ is at both its own code (U+2191) and the circumflex's (`^`), where a Teletype has it.
-- **Not yet made.** No printout used here shows `@`, `[`, `\`, `]`, `_` (the Teletype's ←), so the font has no
-  glyph for them yet.
+- **Up arrow.** Teletype's ↑ is at both its own code (U+2191) and the circumflex's (`^`), where a Teletype has it.
+- **Not yet made.** No printout used for Teletype shows `@`, `[`, `\`, `]`, `_` (the Teletype's ←), so that font
+  has no glyph for them yet; Teletype Fresh Ribbon lacks those listed above.
 - **Levelled.** A Teletype prints each character a little above or below the line, by its slot in the type box
   and by chance. The font sets the characters on one line, as the other revivals here do.
 
-The files are `fonts/otf/Teletype-Regular.otf` (cubic outlines, unhinted) and
-`fonts/ttf/Teletype-Regular.ttf` (quadratic, hinted with [ttfautohint](https://freetype.org/ttfautohint/)). The
-font is at version 1.001, given in `VERSIONS` in [`tools/build.py`](tools/build.py). The sources are described in
+The files are `fonts/otf/Teletype-Regular.otf` and `fonts/otf/TeletypeFreshRibbon-Regular.otf` (cubic outlines,
+unhinted), and the same names in `fonts/ttf/` (quadratic, hinted with
+[ttfautohint](https://freetype.org/ttfautohint/)). Teletype is at version 1.001 and Teletype Fresh Ribbon at
+1.000, given in `VERSIONS` in [`tools/build.py`](tools/build.py). The sources are described in
 [`scans/README.md`](scans/README.md).
 
 <!-- downloads -->
@@ -39,5 +56,8 @@ font is at version 1.001, given in `VERSIONS` in [`tools/build.py`](tools/build.
 
 **Teletype**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/otf/Teletype-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/ttf/Teletype-Regular.ttf)  
 ![Teletype](specimen/fonts/Teletype-Regular.png)
+
+**Teletype Fresh Ribbon**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/otf/TeletypeFreshRibbon-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/ttf/TeletypeFreshRibbon-Regular.ttf)  
+![Teletype Fresh Ribbon](specimen/fonts/TeletypeFreshRibbon-Regular.png)
 
 <!-- /downloads -->

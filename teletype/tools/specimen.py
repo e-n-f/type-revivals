@@ -15,7 +15,8 @@ from build import VERSIONS, NAMES, PSNAMES, ITALIC
 ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'specimen')
 LABEL = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-COMPARE = ('basic-01.png', 'basic-10.png')          # the scans shown in compare-<face>.png
+COMPARE = ('basic-01.png', 'basic-10.png',      # the scans shown in compare-<face>.png
+           'ddj-1976-09-p28.jpg', 'asr33-photo-flat.png')
 
 def fontpath(face):
     return os.path.join(ROOT, 'fonts', 'otf', f'{PSNAMES[face]}-{"Italic" if face in ITALIC else "Regular"}.otf')

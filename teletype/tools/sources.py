@@ -12,7 +12,7 @@ written X is not read (one printed over its neighbour, or crossed by a pen strok
 X = '◊'
 UC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 LC = 'abcdefghijklmnopqrstuvwxyz'
-SMALL_CAPS = set(); CAPS_ONLY = {'Teletype'}
+SMALL_CAPS = set(); CAPS_ONLY = {'Teletype', 'TeletypeFreshRibbon'}
 WORD_PHASE = False          # no half spaces: every character on the line's own grid
 
 def P(n): return f'basic-{n:02d}.png'
@@ -624,4 +624,50 @@ TELETYPE += (page('pcc-1972-10-p7.jpg', (3050, 1300), 58, PCC_1972_10_P7)
              + page('ddj-1976-08-p21.jpg', (20, 100), 30.8, DDJ_1976_08_P21))
 
 
-FACES = {'Teletype': TELETYPE}
+# Teletype Fresh Ribbon: the Model 33's type as it prints with a fresh ribbon, a light slab serif, which the
+# book's and PCC's heavily inked and photographically reproduced printouts round into a bold sans.  Its
+# sources are a Teletype's printout reproduced crisply in Dr. Dobb's Journal (September 1976), and a
+# photograph of a Model 33 printing a bulletin board's messages in 2019, flattened by tools/flatten.py
+# Dr. Dobb's Journal vol. 1 no. 8 (September 1976), page 28: The Bouncing Beastie's listing, page coordinates
+DDJ_LEFT = ['0000 31 A1 00', '0003 3E 00', '0005 D3 8C', '0007 21 00 88', '000A 36 20', '000C 23', '000D 7C',
+        '000E FE 8C', '0010 C2 0A 00', '0013 21 20 8A', '0016 36 07', '0018 78', '0019 E6 03', '001B CA 24 00',
+        '001E 01 FF 1F', '0021 C3 27 00', '0024 01 FF 0F', '0027 0B', '0028 78', '0029 FE 07', '002B C2 27 00',
+        '002E 36 2A', '0030 CD 72 00', '0033 47', '0034 E6 01', '0036 C4 5E 00', '0039 78', '003A E6 02',
+        '003C C4 69 00', '003F 78', '0040 E6 40', '0042 C4 4E 00', '0045 78', '0046 E6 80', '0048 C4 56 00',
+        '004B C3 16 00', '004E 23', '004F 7C', '0050 FE 8C', '0052 C0', '0053 26 88', '0055 C9']
+# the source beside it, each line in its own box: braces, arrows and asterisks are drawn beside its lines.
+# (number, label, statement, where it ends in the page's x)
+DDJ_RIGHT = [('0900', '', 'LXI 6,AR+6', 1250), ('1000', '', 'MVI A,0', 1185), ('1010', '', 'OUT 8CH', 1175),
+         ('1020', 'AG', 'LXI H,8800H', 1352), ('1030', 'ST', 'MVI M,20H', 1290), ('1040', '', 'INX H', 1115),
+         ('1050', '', 'MOV A,H', 1175), ('1060', '', 'CPI 8CH', 1175), ('1070', '', 'JNZ ST', 1135),
+         ('2000', 'N1', f'LXI H,8A20{X}', 1352), ('2010', 'N2', 'MVI M,7', 1230), ('2020', 'N4', 'MOV A,B', 1235),
+         ('2023', '', 'ANI 3', 1085), ('2025', '', 'JZ N5', 1105), ('2027', '', 'LXI B,1FFFH', 1290),
+         ('2030', '', 'JMP N3', 1135), ('2033', 'N5', 'LXI B,0FFFH', 1352), ('2040', 'N3', 'DCX B', 1170),
+         ('2050', '', 'MOV A,B', 1175), ('2055', '', 'CPI A,0', 1175), ('2060', '', 'JNZ N3', 1135),
+         ('2900', '', 'MVI M,2AH', 1235), ('3000', '', 'CALL RND', 1205), ('3010', '', 'MOV B,A', 1178),
+         ('3020', '', 'ANI 1', 1085), ('3025', '', 'CNZ UP', 1140), ('3030', '', 'MOV A,B', 1175),
+         ('3035', '', 'ANI 2', 1110), ('3036', '', 'CNZ DN', 1140), ('3040', '', 'MOV A,B', 1175),
+         ('3050', '', f'ANI 40{X}', 1185), ('3055', '', 'CNZ RT', 1140), ('3060', '', 'MOV A,B', 1175),
+         ('3065', '', f'ANI 80{X}', 1185), ('3070', '', 'CNZ LF', 1140), ('5000', '', 'JMP N2', 1140),
+         ('8100', 'RT', 'INX H', 1178), ('8110', '', 'MOV A,H', 1175), ('8120', '', 'CPI 8CH', 1175),
+         ('8130', '', 'RNZ', 1065), ('8140', '', 'MVI H,88H', 1235), ('8190', '', 'RET', 1080)]
+def ddj_row(k): return 737 + 50 * k
+DDJ_1976_09_P28 = [((20, 460, ddj_row(0) - 28, ddj_row(41) + 28), DDJ_LEFT)] + [
+    ((765, x1, ddj_row(k) - 26, ddj_row(k) + 26), [f'{n} {lab:<2} {s}' if lab else f'{n}  {s}'])
+    for k, (n, lab, s, x1) in enumerate(DDJ_RIGHT)]
+
+RESAMPLE['ddj-1976-09-p28.jpg'] = 60 / 30.5; RESAMPLE['asr33-photo-flat.png'] = 1.0
+
+def crop(scan, off, blocks):
+    (ox, oy) = off
+    return [(scan, (x0 - ox, x1 - ox, y0 - oy, y1 - oy), 10, texts, dict(ref='all')) for (x0, x1, y0, y1), texts in blocks]
+
+import flatten
+FRESH = crop('ddj-1976-09-p28.jpg', (0, 680), DDJ_1976_09_P28) + [
+    ('asr33-photo-flat.png', (0, 4400, 100 * (i + 1) - 50, 100 * (i + 1) + 40), 10, [t],
+     # (the row of equals signs: its baseline where the photograph's other lines' fall in their blocks)
+     dict(ref='all', base=71, H=61) if set(t) == {'='} else dict(ref='all'))
+    for i, (_, _, _, _, t, *_) in enumerate(flatten.LINES)]
+
+
+FACES = {'Teletype': TELETYPE, 'TeletypeFreshRibbon': FRESH}

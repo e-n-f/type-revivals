@@ -26,11 +26,11 @@ from fontTools.agl import UV2AGL
 
 ROOT = os.path.join(HERE, '..')
 BUILD = os.path.join(ROOT, 'build')
-NAMES = {'Teletype': 'Teletype'}
-PSNAMES = {'Teletype': 'Teletype'}
+NAMES = {'Teletype': 'Teletype', 'TeletypeFreshRibbon': 'Teletype Fresh Ribbon'}
+PSNAMES = {'Teletype': 'Teletype', 'TeletypeFreshRibbon': 'TeletypeFreshRibbon'}
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
-VERSIONS = {'Teletype': '1.001'}
+VERSIONS = {'Teletype': '1.001', 'TeletypeFreshRibbon': '1.000'}
 ITALIC = set(); SLANT = {}
 CAPS_ONLY = S.CAPS_ONLY               # the lower-case codes print the capitals
 # Faces not levelled on their lines (common/level.py)
@@ -371,7 +371,8 @@ def build(face):
     # (the type box's up arrow is ASCII-1963's, at the code of ASCII-1967's circumflex)
     if '↑' in by: cmap[ord('^')] = gname('↑')
     if face in CAPS_ONLY:
-        for c in S.LC: cmap[ord(c)] = gname(c.upper())
+        for c in S.LC:
+            if c.upper() in by: cmap[ord(c)] = gname(c.upper())   # (a capital not yet seen leaves its small letter unmapped too)
     cmap[0x20] = 'space'
     for u, ch in ALIAS.items():
         if ch == ' ' or ch in by: cmap[u] = 'space' if ch == ' ' else gname(ch)

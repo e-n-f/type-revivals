@@ -54,6 +54,14 @@ def components(ink):
                         cy=float(cen[i][1])))
     return out, lab
 
+def lines_or_signs(comps, opts):
+    """the block's lines; or, for a block of one line of signs with no capital's height among them (a row of
+    equals signs), that line with its baseline given (opts base, in the block's pixels, and H, a capital's
+    height)"""
+    if 'base' not in opts: return lines_of(comps, opts.get('tall', 0.75), opts.get('H'), opts.get('join', 0.6))
+    big = [c for c in comps if c['a'] > 40]
+    return [dict(base=float(opts['base']), top=float(min(c['y'] for c in big)), comps=big)], float(opts['H'])
+
 def lines_of(comps, tall_at=0.75, H=None, join=0.6):
     """the block's lines: the tall components clustered by their feet; then every other one given to a line.
     (tall_at: what counts as tall, as a fraction of the median height: lower for a block with a line of lower
@@ -370,14 +378,14 @@ def read_block(scan, box, pitch, texts, opts={}):
         target = 600 / pitch * opts.get('scale', 1.0)
         for _ in range(3):
             g8 = block_gray(scan, box, factor, opts.get('blur', 0.0)); ink = ink_of(g8)
-            comps, lab = components(ink); lines, H = lines_of(comps, opts.get('tall', 0.75), opts.get('H'), opts.get('join', 0.6))
+            comps, lab = components(ink); lines, H = lines_or_signs(comps, opts)
             if len(lines) != len(texts): break
             p = fit_pitch(lines, target)
             if abs(p - target) < 0.05: break
             factor *= target / p
     else:
         factor = 1.0
-        g8 = block_gray(scan, box); ink = ink_of(g8); comps, lab = components(ink); lines, H = lines_of(comps, opts.get('tall', 0.75), opts.get('H'), opts.get('join', 0.6))
+        g8 = block_gray(scan, box); ink = ink_of(g8); comps, lab = components(ink); lines, H = lines_or_signs(comps, opts)
     if len(lines) != len(texts):
         raise SystemExit(f'{scan} {box}: found {len(lines)} lines, expected {len(texts)}')
     dpi = 600 * opts.get('scale', 1.0) if S.RESAMPLE.get(scan) else gray(scan).shape[1] / 8.5
