@@ -15,6 +15,7 @@ notes on its sources.
 | [`composer/`](composer/) | Composer Aldine Roman, Baskerville, Bodoni Book, Century, Classified News, Copperplate Gothic, Journal Roman, Press Roman, Pyramid, Theme, Univers and Univers Condensed, in their Composer styles (36 fonts) | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
 | [`underwood/`](underwood/) | Underwood Bulletin, Giant Primer, Distinctive Pica, Esteem Elite, Microtype, Elite Gothic, Pica Victoria, Monza Script, Condensed Microtype and 26 more, monospaced; Avon, Baudin, Kent, Pintori, Raphael and Windsor, proportional (AVS) | Olivetti Underwood's typewriter type-style catalogue (about 1970) |
 | [`olivetti/`](olivetti/) | Olivetti Courier 10, Letter Gothic, Orator, Tiber, Victoria, Roma, Italico 1, Mikron, OCR-A, OCR-B and 15 more, monospaced; Kent, Venezia and Italic, proportional | Olivetti USA's printwheel brochure "Typestyles" for its electronic typewriters (1980s) |
+| [`olympia/`](olympia/) | Olympia Diamant, Perl, Klein-Pica, Groß Pica, Plakatschrift, Versalien-Pica, Normen-Feinlinie, Congress-Pica, Cursiv-Congress-Pica, Telegraphie and 15 more, monospaced | Olympia Werke's brochure of its typewriters' type specimens |
 | [`stephenson-blake/`](stephenson-blake/) | SB Ancient Black, Baskerville Old Face, Bodoni, Bodoni Italic, Bold Latin, Bologna, Caslon Old Face, Caslon Old Face Heavy, Caslon Old Face Italic, Cheltenham, Cheltenham Bold, Cheltenham Bold Italic, Cheltenham Italic, Chisel, Chisel Expanded, Clearface Bold, Clearface Bold Italic, Clearface Extra Bold, Condensed Sans Serifs Italic, Condensed Sans Serifs No. 1, Condensed Sans Serifs No. 4, Condensed Sans Serifs No. 5, Condensed Sans Serifs No. 6, Condensed Sans Serifs No. 7, Condensed Sans Serifs No. 8, Condensed Sans Serifs No. 10, Condensed Sans Serifs No. 12, Condensed Sans Serifs No. 37, Consort Bold, Consort Bold Condensed, Dominus, Doric No. 1 Italic, Echo, Elongated Sans Serifs, Festival Text, Fry's Ornamented, Granby, Granby Bold, Granby Bold Condensed, Granby Condensed, Granby Elephant, Granby Extra Bold, Granby Inlined, Granby Italic, Granby Light, Granby Light Condensed, Granby Light Italic, Granby Shadow, Grotesque No. 3, Grotesque No. 4, Grotesque No. 6, Grotesque No. 7, Grotesque No. 8, Grotesque No. 9, Grotesque No. 9 Italic, Grotesque No. 10, Grotesque No. 18, Keyboard, Keyboard Light, London Script, Modern No. 17, Modern No. 17 Italic, Modern No. 20, Modern No. 20 Italic, Narrow Sans Italic, Old Face Open, Old Style No. 2, Old Style No. 2 Italic, Old Style No. 5, Old Style No. 5 Italic, Perpetua, Perpetua Italic, Perpetua Titling, Plantin, Plantin Italic, Recherché, Sans Serifs Shaded, Saxon Black, Thorne Shaded, Thorowgood, Thorowgood Italic, Times Bold, Times Italic, Times Roman, Tudor Black, Typewriters (10 point, 12 point No. 2 and No. 3), Union Pearl, Verona, Verona Bold, Verona Bold Condensed, Verona Bold Italic, Verona Extra Bold, Verona Italic, Westminster Old Style, Wide Sans, Winchester Medium, Winchester Medium Italic, Windsor Elongated | Stephenson Blake's foundry type catalogue *Printing Types* (Sheffield, 1959) |
 | [`classic-mac/`](classic-mac/) | Athens HD, Chicago HD, Geneva HD, Monaco HD, New York 12 HD, New York 18 HD and three more | High-resolution recreations of the early Macintosh's bitmap fonts, on their metrics |
 | [`x11/`](x11/) | Fixed HD | A high-resolution recreation of the X Window System's bitmap font Fixed 6x13, on its metrics |
@@ -572,6 +573,83 @@ notes on its sources.
 
 **Olivetti Victoria 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiVictoria2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiVictoria2-Regular.ttf)  
 ![Olivetti Victoria 2](olivetti/specimen/fonts/OlivettiVictoria2-Regular.png)
+
+### Olympia
+
+**Olympia Diamant**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaDiamant-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaDiamant-Regular.ttf)  
+![Olympia Diamant](olympia/specimen/fonts/OlympiaDiamant-Regular.png)
+
+**Olympia Kleine Raumspar**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaKleineRaumspar-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaKleineRaumspar-Regular.ttf)  
+![Olympia Kleine Raumspar](olympia/specimen/fonts/OlympiaKleineRaumspar-Regular.png)
+
+**Olympia Schmale Diamant**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaSchmaleDiamant-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaSchmaleDiamant-Regular.ttf)  
+![Olympia Schmale Diamant](olympia/specimen/fonts/OlympiaSchmaleDiamant-Regular.png)
+
+**Olympia Raumspar**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaRaumspar-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaRaumspar-Regular.ttf)  
+![Olympia Raumspar](olympia/specimen/fonts/OlympiaRaumspar-Regular.png)
+
+**Olympia Perl**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaPerl-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaPerl-Regular.ttf)  
+![Olympia Perl](olympia/specimen/fonts/OlympiaPerl-Regular.png)
+
+**Olympia Klein-Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaKleinPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaKleinPica-Regular.ttf)  
+![Olympia Klein-Pica](olympia/specimen/fonts/OlympiaKleinPica-Regular.png)
+
+**Olympia Groß Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaGrossPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaGrossPica-Regular.ttf)  
+![Olympia Groß Pica](olympia/specimen/fonts/OlympiaGrossPica-Regular.png)
+
+**Olympia Plakatschrift**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaPlakatschrift-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaPlakatschrift-Regular.ttf)  
+![Olympia Plakatschrift](olympia/specimen/fonts/OlympiaPlakatschrift-Regular.png)
+
+**Olympia Versalien-Perl**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaVersalienPerl-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaVersalienPerl-Regular.ttf)  
+![Olympia Versalien-Perl](olympia/specimen/fonts/OlympiaVersalienPerl-Regular.png)
+
+**Olympia Klein-Cursiv Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaKleinCursiv-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaKleinCursiv-Italic.ttf)  
+![Olympia Klein-Cursiv Italic](olympia/specimen/fonts/OlympiaKleinCursiv-Italic.png)
+
+**Olympia Versalien-Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaVersalienPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaVersalienPica-Regular.ttf)  
+![Olympia Versalien-Pica](olympia/specimen/fonts/OlympiaVersalienPica-Regular.png)
+
+**Olympia Normen-Feinlinie**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaNormenFeinlinie-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaNormenFeinlinie-Regular.ttf)  
+![Olympia Normen-Feinlinie](olympia/specimen/fonts/OlympiaNormenFeinlinie-Regular.png)
+
+**Olympia Normen-Perl**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaNormenPerl-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaNormenPerl-Regular.ttf)  
+![Olympia Normen-Perl](olympia/specimen/fonts/OlympiaNormenPerl-Regular.png)
+
+**Olympia Normen Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaNormenPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaNormenPica-Regular.ttf)  
+![Olympia Normen Pica](olympia/specimen/fonts/OlympiaNormenPica-Regular.png)
+
+**Olympia Congress-Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaCongressPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaCongressPica-Regular.ttf)  
+![Olympia Congress-Pica](olympia/specimen/fonts/OlympiaCongressPica-Regular.png)
+
+**Olympia Congress-Perl**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaCongressPerl-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaCongressPerl-Regular.ttf)  
+![Olympia Congress-Perl](olympia/specimen/fonts/OlympiaCongressPerl-Regular.png)
+
+**Olympia Schmale Perl**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaSchmalePerl-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaSchmalePerl-Regular.ttf)  
+![Olympia Schmale Perl](olympia/specimen/fonts/OlympiaSchmalePerl-Regular.png)
+
+**Olympia Schmale Cursiv Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaSchmaleCursiv-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaSchmaleCursiv-Italic.ttf)  
+![Olympia Schmale Cursiv Italic](olympia/specimen/fonts/OlympiaSchmaleCursiv-Italic.png)
+
+**Olympia Normen Diamant**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaNormenDiamant-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaNormenDiamant-Regular.ttf)  
+![Olympia Normen Diamant](olympia/specimen/fonts/OlympiaNormenDiamant-Regular.png)
+
+**Olympia Congress-Modern-Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaCongressModernPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaCongressModernPica-Regular.ttf)  
+![Olympia Congress-Modern-Pica](olympia/specimen/fonts/OlympiaCongressModernPica-Regular.png)
+
+**Olympia Cursiv-Congress-Pica Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaCursivCongressPica-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaCursivCongressPica-Italic.ttf)  
+![Olympia Cursiv-Congress-Pica Italic](olympia/specimen/fonts/OlympiaCursivCongressPica-Italic.png)
+
+**Olympia Telegraphie**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaTelegraphie-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaTelegraphie-Regular.ttf)  
+![Olympia Telegraphie](olympia/specimen/fonts/OlympiaTelegraphie-Regular.png)
+
+**Olympia Telegraphie-Doppelalphabet**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaTelegraphieDoppelalphabet-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaTelegraphieDoppelalphabet-Regular.ttf)  
+![Olympia Telegraphie-Doppelalphabet](olympia/specimen/fonts/OlympiaTelegraphieDoppelalphabet-Regular.png)
+
+**Olympia Pica Spezial**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaPicaSpezial-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaPicaSpezial-Regular.ttf)  
+![Olympia Pica Spezial](olympia/specimen/fonts/OlympiaPicaSpezial-Regular.png)
+
+**Olympia Congress-Modern-Perl**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/otf/OlympiaCongressModernPerl-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olympia/fonts/ttf/OlympiaCongressModernPerl-Regular.ttf)  
+![Olympia Congress-Modern-Perl](olympia/specimen/fonts/OlympiaCongressModernPerl-Regular.png)
 
 ### Stephenson Blake
 
