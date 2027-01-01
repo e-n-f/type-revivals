@@ -10,8 +10,8 @@ There are two fonts, from two kinds of printout:
 
 | Font | Pitch | Lines to the inch | Line, in font units | Looks like |
 |---|---|---|---|---|
-| Teletype | 10 | 6 | 1000 | The Teletype's printouts as books and newsletters reproduced them: heavily inked, the type's serifs rounded away |
-| Teletype Fresh Ribbon | 10 | 6 | 1000 | The Teletype's type itself, a light slab serif, as a fresh ribbon prints it |
+| Teletype | 10 | 6 | 1000 | A sans, serifs only on I and J, with a slashed zero, as heavily inked printouts in a book and newsletters show it |
+| Teletype Fresh Ribbon | 10 | 6 | 1000 | A light slab serif with a plain zero, another type box's design, as a fresh ribbon prints it |
 
 ## Teletype
 
@@ -26,9 +26,10 @@ book's before they are averaged, and the font takes nothing else from them.
 
 ## Teletype Fresh Ribbon
 
-The Model 33's type is a monoline slab serif with a plain zero, which the printouts above, heavily inked and
-photographically reproduced, round into a bold sans with a slashed zero. This font is traced from two crisper
-printouts: a Teletype listing of an 8080 program reproduced in *Dr. Dobb's Journal* (September 1976), and a
+Not every Teletype's type box holds the same design. The book's is a sans, with serifs only on I and J; some
+other Model 33s print a monoline slab serif, serifs on E, F, H, T and the rest, with a plain zero. This font is
+that slab serif, traced from two crisp printouts: a Teletype listing of an 8080 program reproduced in *Dr.
+Dobb's Journal* (September 1976), and a
 photograph of a Model 33 printing a bulletin board's messages in 2019. The photograph is flattened first, line by
 line, with [`tools/flatten.py`](tools/flatten.py): see [`scans/README.md`](scans/README.md).
 
