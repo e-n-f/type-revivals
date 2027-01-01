@@ -14,6 +14,7 @@ notes on its sources.
 | [`selectric-ps/`](selectric-ps/) | Selectric PS Arcadia, Boldface, Boldface Italic, Essay, Essay Italic, Modern, Thesis, Title, on their 1/60-inch widths | The proportional-spacing elements of the Mag Card Executive, Electronic 50 and Selectric System/2000 (IBM, about 1980) |
 | [`composer/`](composer/) | Composer Aldine Roman, Baskerville, Bodoni Book, Century, Classified News, Copperplate Gothic, Journal Roman, Press Roman, Pyramid, Theme, Univers and Univers Condensed, in their Composer styles (36 fonts) | IBM's Selectric Composer Type Style Portfolio (1960s–70s) |
 | [`underwood/`](underwood/) | Underwood Bulletin, Giant Primer, Distinctive Pica, Esteem Elite, Microtype, Elite Gothic, Pica Victoria, Monza Script, Condensed Microtype and 26 more, monospaced; Avon, Baudin, Kent, Pintori, Raphael and Windsor, proportional (AVS) | Olivetti Underwood's typewriter type-style catalogue (about 1970) |
+| [`olivetti/`](olivetti/) | Olivetti Courier 10, Letter Gothic, Orator, Tiber, Victoria, Roma, Italico 1, Mikron, OCR-A, OCR-B and 15 more, monospaced; Kent, Venezia and Italic, proportional | Olivetti USA's printwheel brochure "Typestyles" for its electronic typewriters (1980s) |
 | [`olympia/`](olympia/) | Olympia Diamant, Perl, Klein-Pica, Groß Pica, Plakatschrift, Versalien-Pica, Normen-Feinlinie, Congress-Pica, Cursiv-Congress-Pica, Telegraphie and 15 more, monospaced | Olympia Werke's brochure of its typewriters' type specimens |
 | [`stephenson-blake/`](stephenson-blake/) | SB Ancient Black, Baskerville Old Face, Bodoni, Bodoni Italic, Bold Latin, Bologna, Caslon Old Face, Caslon Old Face Heavy, Caslon Old Face Italic, Cheltenham, Cheltenham Bold, Cheltenham Bold Italic, Cheltenham Italic, Chisel, Chisel Expanded, Clearface Bold, Clearface Bold Italic, Clearface Extra Bold, Condensed Sans Serifs Italic, Condensed Sans Serifs No. 1, Condensed Sans Serifs No. 4, Condensed Sans Serifs No. 5, Condensed Sans Serifs No. 6, Condensed Sans Serifs No. 7, Condensed Sans Serifs No. 8, Condensed Sans Serifs No. 10, Condensed Sans Serifs No. 12, Condensed Sans Serifs No. 37, Consort Bold, Consort Bold Condensed, Dominus, Doric No. 1 Italic, Echo, Elongated Sans Serifs, Festival Text, Fry's Ornamented, Granby, Granby Bold, Granby Bold Condensed, Granby Condensed, Granby Elephant, Granby Extra Bold, Granby Inlined, Granby Italic, Granby Light, Granby Light Condensed, Granby Light Italic, Granby Shadow, Grotesque No. 3, Grotesque No. 4, Grotesque No. 6, Grotesque No. 7, Grotesque No. 8, Grotesque No. 9, Grotesque No. 9 Italic, Grotesque No. 10, Grotesque No. 18, Keyboard, Keyboard Light, London Script, Modern No. 17, Modern No. 17 Italic, Modern No. 20, Modern No. 20 Italic, Narrow Sans Italic, Old Face Open, Old Style No. 2, Old Style No. 2 Italic, Old Style No. 5, Old Style No. 5 Italic, Perpetua, Perpetua Italic, Perpetua Titling, Plantin, Plantin Italic, Recherché, Sans Serifs Shaded, Saxon Black, Thorne Shaded, Thorowgood, Thorowgood Italic, Times Bold, Times Italic, Times Roman, Tudor Black, Typewriters (10 point, 12 point No. 2 and No. 3), Union Pearl, Verona, Verona Bold, Verona Bold Condensed, Verona Bold Italic, Verona Extra Bold, Verona Italic, Westminster Old Style, Wide Sans, Winchester Medium, Winchester Medium Italic, Windsor Elongated | Stephenson Blake's foundry type catalogue *Printing Types* (Sheffield, 1959) |
 | [`classic-mac/`](classic-mac/) | Athens HD, Chicago HD, Geneva HD, Monaco HD, New York 12 HD, New York 18 HD and three more | High-resolution recreations of the early Macintosh's bitmap fonts, on their metrics |
@@ -486,6 +487,92 @@ notes on its sources.
 
 **Underwood Wide Elite Victoria**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/otf/UnderwoodWideEliteVictoria-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/underwood/fonts/ttf/UnderwoodWideEliteVictoria-Regular.ttf)  
 ![Underwood Wide Elite Victoria](underwood/specimen/fonts/UnderwoodWideEliteVictoria-Regular.png)
+
+### Olivetti
+
+**Olivetti Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiItalic-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiItalic-Italic.ttf)  
+![Olivetti Italic](olivetti/specimen/fonts/OlivettiItalic-Italic.png)
+
+**Olivetti Kent**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiKent-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiKent-Regular.ttf)  
+![Olivetti Kent](olivetti/specimen/fonts/OlivettiKent-Regular.png)
+
+**Olivetti Venezia**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiVenezia-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiVenezia-Regular.ttf)  
+![Olivetti Venezia](olivetti/specimen/fonts/OlivettiVenezia-Regular.png)
+
+**Olivetti Bookface Academic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiBookfaceAcademic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiBookfaceAcademic-Regular.ttf)  
+![Olivetti Bookface Academic](olivetti/specimen/fonts/OlivettiBookfaceAcademic-Regular.png)
+
+**Olivetti Courier 10**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiCourier10-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiCourier10-Regular.ttf)  
+![Olivetti Courier 10](olivetti/specimen/fonts/OlivettiCourier10-Regular.png)
+
+**Olivetti Courier 12**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiCourier12-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiCourier12-Regular.ttf)  
+![Olivetti Courier 12](olivetti/specimen/fonts/OlivettiCourier12-Regular.png)
+
+**Olivetti Courier Legal 10**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiCourierLegal10-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiCourierLegal10-Regular.ttf)  
+![Olivetti Courier Legal 10](olivetti/specimen/fonts/OlivettiCourierLegal10-Regular.png)
+
+**Olivetti Courier Legal 12**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiCourierLegal12-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiCourierLegal12-Regular.ttf)  
+![Olivetti Courier Legal 12](olivetti/specimen/fonts/OlivettiCourierLegal12-Regular.png)
+
+**Olivetti Distinctive Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiDistinctivePica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiDistinctivePica-Regular.ttf)  
+![Olivetti Distinctive Pica](olivetti/specimen/fonts/OlivettiDistinctivePica-Regular.png)
+
+**Olivetti Esteem Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiEsteemElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiEsteemElite-Regular.ttf)  
+![Olivetti Esteem Elite](olivetti/specimen/fonts/OlivettiEsteemElite-Regular.png)
+
+**Olivetti Esteem Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiEsteemPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiEsteemPica-Regular.ttf)  
+![Olivetti Esteem Pica](olivetti/specimen/fonts/OlivettiEsteemPica-Regular.png)
+
+**Olivetti Financial Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiFinancialGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiFinancialGothic-Regular.ttf)  
+![Olivetti Financial Gothic](olivetti/specimen/fonts/OlivettiFinancialGothic-Regular.png)
+
+**Olivetti Italico 1 Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiItalico1-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiItalico1-Italic.ttf)  
+![Olivetti Italico 1 Italic](olivetti/specimen/fonts/OlivettiItalico1-Italic.png)
+
+**Olivetti Letter Gothic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiLetterGothic-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiLetterGothic-Regular.ttf)  
+![Olivetti Letter Gothic](olivetti/specimen/fonts/OlivettiLetterGothic-Regular.png)
+
+**Olivetti Linear**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiLinear-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiLinear-Regular.ttf)  
+![Olivetti Linear](olivetti/specimen/fonts/OlivettiLinear-Regular.png)
+
+**Olivetti Manifold**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiManifold-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiManifold-Regular.ttf)  
+![Olivetti Manifold](olivetti/specimen/fonts/OlivettiManifold-Regular.png)
+
+**Olivetti Mikron**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiMikron-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiMikron-Regular.ttf)  
+![Olivetti Mikron](olivetti/specimen/fonts/OlivettiMikron-Regular.png)
+
+**Olivetti OCR-A 722**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiOCRA722-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiOCRA722-Regular.ttf)  
+![Olivetti OCR-A 722](olivetti/specimen/fonts/OlivettiOCRA722-Regular.png)
+
+**Olivetti OCR-A 724**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiOCRA724-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiOCRA724-Regular.ttf)  
+![Olivetti OCR-A 724](olivetti/specimen/fonts/OlivettiOCRA724-Regular.png)
+
+**Olivetti OCR-B**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiOCRB-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiOCRB-Regular.ttf)  
+![Olivetti OCR-B](olivetti/specimen/fonts/OlivettiOCRB-Regular.png)
+
+**Olivetti Orator**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiOrator-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiOrator-Regular.ttf)  
+![Olivetti Orator](olivetti/specimen/fonts/OlivettiOrator-Regular.png)
+
+**Olivetti Roma Italic**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiRoma-Italic.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiRoma-Italic.ttf)  
+![Olivetti Roma Italic](olivetti/specimen/fonts/OlivettiRoma-Italic.png)
+
+**Olivetti Tiber**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiTiber-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiTiber-Regular.ttf)  
+![Olivetti Tiber](olivetti/specimen/fonts/OlivettiTiber-Regular.png)
+
+**Olivetti Tiber Legal**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiTiberLegal-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiTiberLegal-Regular.ttf)  
+![Olivetti Tiber Legal](olivetti/specimen/fonts/OlivettiTiberLegal-Regular.png)
+
+**Olivetti Universal Elite**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiUniversalElite-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiUniversalElite-Regular.ttf)  
+![Olivetti Universal Elite](olivetti/specimen/fonts/OlivettiUniversalElite-Regular.png)
+
+**Olivetti Universal Pica**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiUniversalPica-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiUniversalPica-Regular.ttf)  
+![Olivetti Universal Pica](olivetti/specimen/fonts/OlivettiUniversalPica-Regular.png)
+
+**Olivetti Victoria**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiVictoria-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiVictoria-Regular.ttf)  
+![Olivetti Victoria](olivetti/specimen/fonts/OlivettiVictoria-Regular.png)
+
+**Olivetti Victoria 2**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/otf/OlivettiVictoria2-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/olivetti/fonts/ttf/OlivettiVictoria2-Regular.ttf)  
+![Olivetti Victoria 2](olivetti/specimen/fonts/OlivettiVictoria2-Regular.png)
 
 ### Olympia
 
