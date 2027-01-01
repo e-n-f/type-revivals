@@ -48,7 +48,8 @@ printouts of the design, thinned to the guide's stroke and scaled to its capital
 Teletype: R. W. Bemer's typed summary of the X3 committee's meeting of September 1966, and an 8080 listing in
 *Interface* (May 1976). Their Teletypes slash the letter O and print the zero plain, so those two aren't taken
 from them. `!` and `#` are printed once, and `Q`, `;` and `?` four times each, so those are the roughest. None of
-the three sources prints `% & < > @ [ \ ]`, so the font lacks them.
+the three sources prints `% & < > @ [ \ ]`, so the font lacks them. Its period and comma stand above the line, as
+the guide's Teletype prints them (its comma's tail ends at the baseline); the book's are lower.
 
 ## All three fonts
 
