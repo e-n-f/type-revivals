@@ -51,8 +51,10 @@ their `#` and `$` are clogged, so the guide's one `#` serves, and the `$` and ap
 Bemer's typed summary of the X3 committee's meeting of September 1966 and an 8080 listing in *Interface* (May
 1976). Those two Teletypes slash the letter O and print the zero plain, so those two aren't taken from them. `#`
 is printed once, and `Q`, `;` and `?` four times each, so those are the roughest; `%` and `@`, whose small
-counters nearly close at the code sheets' size, are heavy. Its period and comma stand above the line, as
-the guide's Teletype prints them (its comma's tail ends at the baseline); the book's are lower.
+counters nearly close at the code sheets' size, are heavy. Its period and comma are set halfway between where
+the guide's Teletype prints them, raised (its period a tenth of the capitals' height above the line, its comma's
+tail ending at it), and where HP's code sheets do, on the line (the comma's tail a little below): their shapes are
+the guide's. The book's are lower still.
 
 ## All three fonts
 

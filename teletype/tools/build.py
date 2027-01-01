@@ -249,6 +249,10 @@ def foot(contours):
 # stroke, then scaled to its capitals' height and width.  (Teletype Light's "book" is the TSS/8 guide; its
 # "newsletters" Bemer's memo and Interface.)
 BOOK = 2
+# and these characters, whose height differs from one Teletype to another (the TSS/8 guide's prints its period and
+# comma higher than HP's code sheets, by a tenth of the capitals' height), are set halfway between the book's
+# prints and those of the pages named: their shape is still the book's alone
+MIDWAY = {'TeletypeLight': ('.,', 'hp2000-')}
 STEMMED = 'EFHILT'
 
 def stroke(occs):
@@ -300,6 +304,9 @@ def matched(occs, face):
         os_ = [o for o in os_ if (o['ink'] > 0.5).sum() >= 4]    # (a fleck thinned away)
         (h, x) = extent(os_); sx, sy = x0 / x, h0 / h
         used = [rescaled(o, sx, sy) for o in os_ if seen.get(o['ch'], 0) < BOOK]
+        mid = MIDWAY.get(face, ('', None))
+        if mid[1] and scan.startswith(mid[1]):
+            used += [dict(rescaled(o, sx, sy), midway=True) for o in os_ if o['ch'] in mid[0] and seen.get(o['ch'], 0) >= BOOK]
         print(f'   {scan}: stroke {"thinned" if d > 0 else "thickened"} {abs(d):.1f} px a side, scaled'
               f' {sx:.2f} x {sy:.2f}; {len(used)} prints used ({"".join(sorted(set(o["ch"] for o in used)))})')
         out = out + used
@@ -313,8 +320,9 @@ def build(face):
     units = None
     def width(ch): return ADV
     by = {}
+    midway = {}
     for o in matched(data['occ'], face):
-        by.setdefault(o['ch'], []).append(o)
+        (midway if o.get('midway') else by).setdefault(o['ch'], []).append(o)
     apart = {ch: by.pop(ch) for ch in getattr(S, 'APART', ()) if ch in by}    # (kept out of the font)
     glyphs, adv, counts = {}, {}, {}
     ims = {}
@@ -325,6 +333,12 @@ def build(face):
             occs = [o for o in occs if (o['line'][2] == want if isinstance(want, int) else (o['line'][2], o['cell']) in want)]
         occs = register(clean(occs), k); counts[ch] = len(occs); kept[ch] = occs
         ims[ch] = average(occs, k)
+        if ch in midway:
+            # each print's foot measured from its own line's baseline (registration moves an average by a few units)
+            feet = lambda os_: float(np.median([o['base'] - o['bottom'] for o in os_])) * k
+            dy = (feet(midway[ch]) - feet(occs)) / 2
+            ims[ch] = Img(ims[ch].ink, ims[ch].x0, ims[ch].top + dy)
+            print(f"   {ch}: set halfway to {len(midway[ch])} other prints, {dy:+.0f}")
     # (then, for a character seen once or twice, its neighbours' ink taken out: nothing outvotes it.  Not in the
     # scripts, whose letters reach into their neighbours' cells by design: Oxford Script's D lost its bowl)
     if units is None and face not in UNLEVELLED:
