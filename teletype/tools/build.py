@@ -26,11 +26,11 @@ from fontTools.agl import UV2AGL
 
 ROOT = os.path.join(HERE, '..')
 BUILD = os.path.join(ROOT, 'build')
-NAMES = {'Teletype': 'Teletype', 'TeletypeFreshRibbon': 'Teletype Fresh Ribbon'}
-PSNAMES = {'Teletype': 'Teletype', 'TeletypeFreshRibbon': 'TeletypeFreshRibbon'}
+NAMES = {'Teletype': 'Teletype', 'TeletypeFreshRibbon': 'Teletype Fresh Ribbon', 'TeletypeLight': 'Teletype Light'}
+PSNAMES = {'Teletype': 'Teletype', 'TeletypeFreshRibbon': 'TeletypeFreshRibbon', 'TeletypeLight': 'TeletypeLight'}
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
-VERSIONS = {'Teletype': '1.001', 'TeletypeFreshRibbon': '1.000'}
+VERSIONS = {'Teletype': '1.001', 'TeletypeFreshRibbon': '1.000', 'TeletypeLight': '1.000'}
 ITALIC = set(); SLANT = {}
 CAPS_ONLY = S.CAPS_ONLY               # the lower-case codes print the capitals
 # Faces not levelled on their lines (common/level.py)
@@ -245,9 +245,12 @@ def foot(contours):
 # with more ink (PCC's March 1973 issue's strokes are half again as wide).  Averaged in, they make the book's
 # characters bolder and squatter, and some of their signs are cut otherwise (their semicolon's tail curls back
 # under it).  So a character the book shows more than once is the book's alone, and the newsletters' prints
-# serve the others (those it shows fewer than BOOK times): each page's prints thinned or thickened to the book's
+# serve the others (those it shows fewer than BOOK[face] times; for Teletype Light, the memo and Interface): each page's prints thinned or thickened to the book's
 # stroke, then scaled to its capitals' height and width
-BOOK = 2
+BOOK = {'Teletype': 2, 'TeletypeLight': 1}
+# and these, though the book shows them: the memo's two 9's, averaged, blur (Interface's Teletype prints its Z
+# taller and higher than the memo's, so the memo's one Z serves)
+ALSO = {'TeletypeLight': '9'}
 STEMMED = 'EFHILT'
 
 def stroke(occs):
@@ -282,7 +285,7 @@ def rescaled(o, sx, sy):
     return dict(o, ink=ink, x0=X(o['x0']), base=Y(o['base']), top=Y(o['top']), bottom=Y(o['bottom']),
                 w=o['w'] * sx)
 
-def matched(occs):
+def matched(occs, face):
     pages = getattr(S, 'PAGES', {})
     if not pages: return occs
     book = [o for o in occs if o['scan'] not in pages]
@@ -298,7 +301,7 @@ def matched(occs):
         os_ = [reweighted(o, d) for o in os_] if abs(d) >= 0.25 else os_
         os_ = [o for o in os_ if (o['ink'] > 0.5).sum() >= 4]    # (a fleck thinned away)
         (h, x) = extent(os_); sx, sy = x0 / x, h0 / h
-        used = [rescaled(o, sx, sy) for o in os_ if seen.get(o['ch'], 0) < BOOK]
+        used = [rescaled(o, sx, sy) for o in os_ if (seen.get(o['ch'], 0) < BOOK.get(face, 2) or o['ch'] in ALSO.get(face, ''))]
         print(f'   {scan}: stroke {"thinned" if d > 0 else "thickened"} {abs(d):.1f} px a side, scaled'
               f' {sx:.2f} x {sy:.2f}; {len(used)} prints used ({"".join(sorted(set(o["ch"] for o in used)))})')
         out = out + used
@@ -312,7 +315,7 @@ def build(face):
     units = None
     def width(ch): return ADV
     by = {}
-    for o in matched(data['occ']):
+    for o in matched(data['occ'], face):
         by.setdefault(o['ch'], []).append(o)
     apart = {ch: by.pop(ch) for ch in getattr(S, 'APART', ()) if ch in by}    # (kept out of the font)
     glyphs, adv, counts = {}, {}, {}

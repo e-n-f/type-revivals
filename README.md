@@ -495,6 +495,9 @@ notes on its sources.
 **Teletype Fresh Ribbon**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/otf/TeletypeFreshRibbon-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/ttf/TeletypeFreshRibbon-Regular.ttf)  
 ![Teletype Fresh Ribbon](teletype/specimen/fonts/TeletypeFreshRibbon-Regular.png)
 
+**Teletype Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/otf/TeletypeLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/ttf/TeletypeLight-Regular.ttf)  
+![Teletype Light](teletype/specimen/fonts/TeletypeLight-Regular.png)
+
 ### Stephenson Blake
 
 **SB Ancient Black**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/otf/SBAncientBlack-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/stephenson-blake/fonts/ttf/SBAncientBlack-Regular.ttf)  

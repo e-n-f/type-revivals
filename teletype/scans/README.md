@@ -11,6 +11,8 @@ The sources for the Teletype revivals, kept here so that the font can be rebuilt
 | `ddj-1976-03-p17.jpg` … `-p19.jpg` | *Dr. Dobb's Journal* vol. 1 no. 3 (March 1976), pages 17 to 19: a breakpoint routine for the 6502 | The same |
 | `ddj-1976-08-p20.jpg`, `ddj-1976-08-p21.jpg` | *Dr. Dobb's Journal* vol. 1 no. 7 (August 1976), pages 20 and 21: a monitor for the 6502 | The same |
 | `ddj-1976-09-p28.jpg` | *Dr. Dobb's Journal* vol. 1 no. 8 (September 1976), page 28: an 8080 program's assembled bytes and its source | Teletype Fresh Ribbon |
+| `bemer-1966-09.jpg` | R. W. Bemer's typed summary of the X3 meeting of 13 September 1966 (Smithsonian National Museum of American History, NMAH 310/6), from the Internet Archive | Teletype Light |
+| `interface-1976-05-p25.jpg`, `-p26.jpg` | *Interface* (Southern California Computer Society) vol. 1 no. 6 (May 1976), pages 25 and 26: an 8080 assembler listing | Teletype Light's `5 $ + / : ; ? 9` |
 | `asr33-photo.jpg` | A photograph of a Teletype Model 33 printing a bulletin board's messages, February 2019 (its printout names /u/inguz on Reddit) | Teletype Fresh Ribbon, by way of the next |
 | `asr33-photo-flat.png` | Its lines, flattened by [`tools/flatten.py`](../tools/flatten.py) | Teletype Fresh Ribbon |
 
@@ -47,3 +49,18 @@ the same pitch). It reads the 18 lines nearest the camera; those further up, whi
 1.6 times, the line half behind the paper bail, the faint line below it, and the rows of dashes are left out.
 The row of equals signs, which has no capital to find its baseline by, is given the other lines' baseline. The
 journal's and the photograph's strokes agree: their capitals' stems are 10 to 11 px wide at the 60 px pitch.
+
+## Teletype Light's sources
+
+Bemer's memo is the Internet Archive's scan of the page, in grey, a character 28.4 px wide. Its Teletype prints
+the same design as the book's, lightly, with the letter O slashed and the zero plain; each paragraph is read as a
+block, and a few characters marked in the transcription are skipped (an M underlined by hand, a T, an E, an S and
+a T with pen marks across them, and a comma under a pen stroke). The title line, under a hand-drawn brace, is
+left out.
+
+*Interface*'s pages are the Internet Archive's scans, a character 60 px wide. Their Teletype prints the same
+design more heavily, its capitals shorter by a sixth, and the O slashed as well. Each line is read in its own box,
+its fields at the listing's columns (0, 5, 14, 22 and 38); the lines of a lone semicolon are left out. Its prints
+are thinned to the memo's stroke and scaled to its capitals, and the font takes from them only what the memo
+never prints, and the 9: the memo's two 9's, averaged, blur. Its Z is taller and higher than the memo's, so the
+memo's single Z is kept.

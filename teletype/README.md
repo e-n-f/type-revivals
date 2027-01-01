@@ -6,12 +6,13 @@ and signs, with a slashed zero and ASCII-1963's up arrow (↑) where later ASCII
 10 characters to the inch and 6 lines to the inch. The font is monospaced to match: set at 12 pt, it prints at
 the Teletype's own size.
 
-There are two fonts, from two kinds of printout:
+There are three fonts, of two type designs:
 
 | Font | Pitch | Lines to the inch | Line, in font units | Looks like |
 |---|---|---|---|---|
 | Teletype | 10 | 6 | 1000 | A sans, serifs only on I and J, with a slashed zero, as heavily inked printouts in a book and newsletters show it |
 | Teletype Fresh Ribbon | 10 | 6 | 1000 | A light slab serif with a plain zero, another type box's design, as a fresh ribbon prints it |
+| Teletype Light | 10 | 6 | 1000 | Teletype's design, printed light and sharp, with its letter O slashed and its zero plain |
 
 ## Teletype
 
@@ -36,20 +37,31 @@ line, with [`tools/flatten.py`](tools/flatten.py): see [`scans/README.md`](scans
 It has only what those two printouts show: the capitals but Q, the digits, and `! # ( ) + , - / : ; = [ ]`.
 `(`, `+`, `;` and `Y` are printed once each, so those four are the roughest. The rest of ASCII is not yet made.
 
-## Both fonts
+## Teletype Light
+
+The Teletype font's design, a sans with serifs only on I and J, printed light and sharp on a Teletype whose type
+box swaps the slash: its letter O is slashed and its zero plain. Both are kept as printed. The font is traced from
+a single typed page, R. W. Bemer's summary of the X3 committee's meeting of September 1966 (about 2,700
+prints). It has every capital, the digits but 5, and `" ' ( ) , - . =`. Some characters come from two pages of
+an 8080 listing in *Interface* (May 1976), printed in the same design but more heavily, thinned to the memo's stroke
+and scaled to its capitals. Those are the characters the memo never prints (`5 $ + / : ; ?`), and the 9, whose
+two prints in the memo average badly. The `;` and `:` are that Teletype's own, a curled semicolon and a colon of
+two hooked dots. `'`, `4`, `7`, `Z` and `?` are printed once each.
+
+## All three fonts
 
 - **Capitals only.** The Teletype has no lower case, and prints capitals for the lower-case codes; so does the
   font.
 - **Up arrow.** Teletype's ↑ is at both its own code (U+2191) and the circumflex's (`^`), where a Teletype has it.
 - **Not yet made.** No printout used for Teletype shows `@`, `[`, `\`, `]`, `_` (the Teletype's ←), so that font
-  has no glyph for them yet; Teletype Fresh Ribbon lacks those listed above.
+  has no glyph for them yet; Teletype Fresh Ribbon and Teletype Light lack those their sections list.
 - **Levelled.** A Teletype prints each character a little above or below the line, by its slot in the type box
   and by chance. The font sets the characters on one line, as the other revivals here do.
 
-The files are `fonts/otf/Teletype-Regular.otf` and `fonts/otf/TeletypeFreshRibbon-Regular.otf` (cubic outlines,
-unhinted), and the same names in `fonts/ttf/` (quadratic, hinted with
-[ttfautohint](https://freetype.org/ttfautohint/)). Teletype is at version 1.001 and Teletype Fresh Ribbon at
-1.000, given in `VERSIONS` in [`tools/build.py`](tools/build.py). The sources are described in
+The files are `fonts/otf/Teletype-Regular.otf`, `TeletypeFreshRibbon-Regular.otf` and
+`TeletypeLight-Regular.otf` (cubic outlines, unhinted), and the same names in `fonts/ttf/` (quadratic, hinted with
+[ttfautohint](https://freetype.org/ttfautohint/)). Teletype is at version 1.001, and Teletype Fresh Ribbon and
+Teletype Light at 1.000, given in `VERSIONS` in [`tools/build.py`](tools/build.py). The sources are described in
 [`scans/README.md`](scans/README.md).
 
 <!-- downloads -->
@@ -60,5 +72,8 @@ unhinted), and the same names in `fonts/ttf/` (quadratic, hinted with
 
 **Teletype Fresh Ribbon**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/otf/TeletypeFreshRibbon-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/ttf/TeletypeFreshRibbon-Regular.ttf)  
 ![Teletype Fresh Ribbon](specimen/fonts/TeletypeFreshRibbon-Regular.png)
+
+**Teletype Light**: [OTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/otf/TeletypeLight-Regular.otf) · [TTF](https://raw.githubusercontent.com/e-n-f/type-revivals/main/teletype/fonts/ttf/TeletypeLight-Regular.ttf)  
+![Teletype Light](specimen/fonts/TeletypeLight-Regular.png)
 
 <!-- /downloads -->
