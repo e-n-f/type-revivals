@@ -1,6 +1,9 @@
 # Scans
 
-The sources for the Teletype revivals, kept here so that the font can be rebuilt from it.
+The sources for the Teletype revivals, kept here so that the fonts can be rebuilt from them.
+
+They show two type designs, described in [the main README](../README.md#the-two-designs). *BASIC Programming* and
+Bemer's memo are in Murray, the Model 28 and 35 typebox's design; all the others are in the Model 33 typewheel's.
 
 | Files | What they are | Used for |
 |---|---|---|
@@ -28,20 +31,21 @@ touch its neighbour or leave a gap ("EC HAIN"). The reader skips a word whose pr
 and a few characters marked in the transcription (two printed over each other, two crossed by a pen stroke).
 
 The newsletters' pages are crops of the Internet Archive's scans of the issues, in grey, a character 30 to 60 px
-wide. Their printouts are other Teletypes', reproduced otherwise than the book's: their capitals are shorter and
-wider (61 to 65 px by 47 to 53 at the book's pitch, where the book's are 69 by 44), and some were printed with
-more ink. So the font takes from them only what the book shows once or never; each page's prints are
-first thinned or thickened to the book's stroke and scaled to its capitals' height and width. Some of the
-newsletters' Teletypes slashed the letter O and printed the digit 0 plain: theirs are read apart, as Ø and ◯,
-and left out of the font. The August 1976 monitor's Teletype often prints its R with a broken leg, so its R's
-aren't read.
+wide. Their printouts are in the Model 33's design, not the book's: their `3` has a round top, their `6` and `9`
+no loop, and their capitals are shorter and wider (61 to 65 px by 47 to 53 at the book's pitch, where the book's
+are 69 by 44), and some were printed with more ink. So the font takes from them only what the book shows once or
+never; each page's prints are first thinned or thickened to the book's stroke and scaled to its capitals' height
+and width. Some of the newsletters' Teletypes slashed the letter O and printed the digit 0 plain: theirs are
+read apart, as Ø and ◯, and left out of the font. The August 1976 monitor's Teletype often prints its R with a
+broken leg, so its R's aren't read.
 
 ## Teletype Fresh Ribbon's sources
 
 *Dr. Dobb's Journal*'s page is a crop of the Internet Archive's scan, in grey, a character 30.5 px wide. Its
-Teletype's print is light and sharp: a slab serif, with a plain zero. Only its left column (the addresses and
-bytes) and its right column's Teletype lines are read; each line of the right column is read alone, short of the
-asterisks, arrows and braces drawn beside them, and three H's touched by the drawn marks are skipped.
+Teletype's print is light and sharp: the Model 33's design, with a plain zero. Only its left column (the
+addresses and bytes) and its right column's Teletype lines are read; each line of the right column is read
+alone, short of the asterisks, arrows and braces drawn beside them, and three H's touched by the drawn marks are
+skipped.
 
 The photograph is of the paper where it curves over the platen. [`tools/flatten.py`](../tools/flatten.py)
 straightens each line, takes out its lean (the letters lean more at the photograph's left), scales it to 60 px
@@ -56,18 +60,19 @@ journal's and the photograph's strokes agree: their capitals' stems are 10 to 11
 
 The TSS/8 guide's pages are the Internet Archive's page images, a character 50.5 px wide, cropped to their
 Teletype sessions; each crop's corner in its page image is in [`tools/sources.py`](../tools/sources.py). Its
-Teletype prints the book's design lightly, with the book's slashed zero and plain O. The sessions' blocks are read
+Teletype prints the Model 33's design lightly, with a slashed zero and plain O. The sessions' blocks are read
 one by one; statement labels and comment letters standing alone in their columns are left out, as is one pair of
 INPUT and OUTPUT lines the reader can't find apart.
 
 Bemer's memo is the Internet Archive's scan of the page, in grey, a character 28.4 px wide. Its Teletype prints
-the same design, with the letter O slashed and the zero plain. Each paragraph is read as a block, and a few
-characters marked in the transcription are skipped (an M underlined by hand, a T, an E, an S and a T with pen marks
-across them, and a comma under a pen stroke). The title line, under a hand-drawn brace, is left out.
+the book's design, Murray, not the guide's (its `3` has a flat top, and its `6` is looped), with the letter O
+slashed and the zero plain. Each paragraph is read as a block, and a few characters marked in the transcription
+are skipped (an M underlined by hand, a T, an E, an S and a T with pen marks across them, and a comma under a
+pen stroke). The title line, under a hand-drawn brace, is left out.
 
-*Interface*'s pages are the Internet Archive's scans, a character 60 px wide. Their Teletype prints the same
-design more heavily, with the O slashed as well. Each line is read in its own box, with its fields at the listing's
-columns (0, 5, 14, 22 and 38), and the lines of a lone semicolon are left out.
+*Interface*'s pages are the Internet Archive's scans, a character 60 px wide. Their Teletype prints the guide's
+design more heavily, with the O slashed as well. Each line is read in its own box, with its fields at the
+listing's columns (0, 5, 14, 22 and 38), and the lines of a lone semicolon are left out.
 
 HP's code sheets are the Internet Archive's page images, in black and white, a character 29.2 px wide. Their
 Teletype prints the guide's design with its slashed zero and plain O. Each sheet's column of characters and its
