@@ -1,9 +1,11 @@
-"""Build the Teletype font: each character of the Teletype's type box averaged over its prints in the
-listings and runs of Kemeny and Kurtz's *BASIC Programming*, traced, and set in the machine's fixed cells.
+"""Build the Teletype fonts: each character averaged over its prints in the scans, traced, and set in the
+machine's fixed cells.  They are of two designs (see README.md): Teletype is Murray, the Model 28 and 35
+typebox's, from Kemeny and Kurtz's *BASIC Programming*; Teletype Fresh Ribbon and Teletype Light are the Model
+33 typewheel's.
 
-    python3 tools/build.py   ->  fonts/otf/Teletype-Regular.otf, fonts/ttf/Teletype-Regular.ttf
+    python3 tools/build.py [Face ...]   ->  fonts/otf/<Face>-Regular.otf, fonts/ttf/<Face>-Regular.ttf
 
-Needs build/occ-Teletype.pkl from tools/read.py.
+Needs build/occ-<Face>.pkl from tools/read.py.
 
 Every character is 600 font units wide, at 1000 to the em: set at 12 pt, the font prints at the Teletype's own
 size, 10 characters to the inch.  A character keeps the place in its cell the prints show on average: x = 0 at
@@ -30,7 +32,15 @@ NAMES = {'Teletype': 'Teletype', 'TeletypeFreshRibbon': 'Teletype Fresh Ribbon',
 PSNAMES = {'Teletype': 'Teletype', 'TeletypeFreshRibbon': 'TeletypeFreshRibbon', 'TeletypeLight': 'TeletypeLight'}
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
 # that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
-VERSIONS = {'Teletype': '1.001', 'TeletypeFreshRibbon': '1.000', 'TeletypeLight': '1.000'}
+VERSIONS = {'Teletype': '1.002', 'TeletypeFreshRibbon': '1.001', 'TeletypeLight': '1.001'}
+# What each font's name table says of it: the design, and the printouts it is traced from
+MURRAY = "Murray, the type design of the Teletype Model 28 and 35 typebox"
+MODEL33 = "the Teletype Model 33 typewheel's type design"
+ABOUT = {
+    'Teletype': (MURRAY, "John G. Kemeny and Thomas E. Kurtz's BASIC Programming"),
+    'TeletypeFreshRibbon': (MODEL33, "Dr. Dobb's Journal, September 1976, and a 2019 photograph of a Model 33"),
+    'TeletypeLight': (MODEL33, "DEC's TSS/8 Time-Sharing System User's Guide (1970)"),
+}
 ITALIC = set(); SLANT = {}
 CAPS_ONLY = S.CAPS_ONLY               # the lower-case codes print the capitals
 # Faces not levelled on their lines (common/level.py)
@@ -240,14 +250,14 @@ def foot(contours):
     bp = BoundsPen(None); draw(bp, contours); return bp.bounds[1]
 
 
-# The newsletters' pages are other Teletypes' printouts, reproduced otherwise: their capitals are shorter and
+# The newsletters' pages are printed in the other design, the Model 33's: their capitals are shorter and
 # wider than the book's (61-65 px by 47-53 at its pitch, where the book's are 69 by 44), and some were printed
 # with more ink (PCC's March 1973 issue's strokes are half again as wide).  Averaged in, they make the book's
 # characters bolder and squatter, and some of their signs are cut otherwise (their semicolon's tail curls back
 # under it).  So a character the book shows more than once is the book's alone, and the newsletters' prints
 # serve the others (those it shows fewer than BOOK times): each page's prints thinned or thickened to the book's
 # stroke, then scaled to its capitals' height and width.  (Teletype Light's "book" is the TSS/8 guide; its
-# "newsletters" Bemer's memo and Interface.)
+# "newsletters" HP's code sheets and Interface, in the guide's design, and Bemer's memo, which is in Murray.)
 BOOK = 2
 # and these characters, whose height differs from one Teletype to another (the TSS/8 guide's prints its period and
 # comma higher than HP's code sheets, by a tenth of the capitals' height), are set halfway between the book's
@@ -393,7 +403,7 @@ def build(face):
                           ('L', (500, 0), (100, 0))]]
     adv['.notdef'] = ADV
     cmap = {ord(ch): gname(ch) for ch in by}
-    # (the type box's up arrow is ASCII-1963's, at the code of ASCII-1967's circumflex)
+    # (the Teletype's up arrow is ASCII-1963's, at the code of ASCII-1967's circumflex)
     # ASCII 1963's arrows, where 1967's put ^ and _
     if '↑' in by: cmap[ord('^')] = gname('↑')
     if '←' in by: cmap[ord('_')] = gname('←')
@@ -454,9 +464,8 @@ def font(face, otf=True, data=None):
         'familyName': family, 'styleName': style,
         'uniqueFontIdentifier': f'{psname};{VERSION}', 'fullName': full,
         'psName': psname, 'version': f'Version {VERSION}',
-        'copyright': 'Traced from the Teletype printouts in John G. Kemeny and Thomas E. Kurtz\'s BASIC Programming.',
-        'description': 'A revival of the Teletype Model 33 and 35 printing terminals\' face (10 characters to '
-                       'the inch), traced from printouts.',
+        'copyright': f'Traced from the Teletype printouts in {ABOUT[face][1]}.',
+        'description': f'A revival of {ABOUT[face][0]} (10 characters to the inch), traced from printouts.',
     })
     italic = style == 'Italic'
     from fontTools.ttLib.tables.O_S_2f_2 import Panose

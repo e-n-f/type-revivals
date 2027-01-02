@@ -98,8 +98,8 @@ below): their shapes are the guide's. The book's are lower still.
 
 The files are `fonts/otf/Teletype-Regular.otf`, `TeletypeFreshRibbon-Regular.otf` and
 `TeletypeLight-Regular.otf` (cubic outlines, unhinted), and the same names in `fonts/ttf/` (quadratic, hinted with
-[ttfautohint](https://freetype.org/ttfautohint/)). Teletype is at version 1.001, and Teletype Fresh Ribbon and
-Teletype Light at 1.000, given in `VERSIONS` in [`tools/build.py`](tools/build.py). The sources are described in
+[ttfautohint](https://freetype.org/ttfautohint/)). Teletype is at version 1.002, and Teletype Fresh Ribbon and
+Teletype Light at 1.001, given in `VERSIONS` in [`tools/build.py`](tools/build.py). The sources are described in
 [`scans/README.md`](scans/README.md).
 
 <!-- downloads -->

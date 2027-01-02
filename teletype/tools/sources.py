@@ -1,9 +1,12 @@
-"""The source lines for the Teletype revival: what each line of each scan says, and where it is.
+"""The source lines for the Teletype revivals: what each line of each scan says, and where it is.
 
-The source is John G. Kemeny and Thomas E. Kurtz's *BASIC Programming*, whose listings and runs are the
+The scans show two type designs (see README.md): *BASIC Programming* and Bemer's memo are in Murray, the Model 28
+and 35 typebox's; all the others are in the Model 33 typewheel's.
+
+Teletype's source is John G. Kemeny and Thomas E. Kurtz's *BASIC Programming*, whose listings and runs are the
 Teletype's own printouts, reproduced photographically: Dartmouth's time-sharing terminals were Teletype Model
-33s and 35s, which print a single fixed-pitch face of capitals, digits and signs, 10 characters to the inch and
-6 lines to the inch. The scans are screenshots of the book's pages at various sizes; the reader resamples each
+33s and 35s, which each print a single fixed-pitch face of capitals, digits and signs, 10 characters to the inch
+and 6 lines to the inch; the book's listings have the 35's letters. The scans are screenshots of the book's pages at various sizes; the reader resamples each
 so that the characters are 60 px apart, as in the other revivals' 600-dpi scans. Each line is transcribed as
 printed, with its spacing (a listing's statements start in the sixth column, or the fifth); a character
 written X is not read (one printed over its neighbour, or crossed by a pen stroke).
@@ -624,10 +627,10 @@ TELETYPE += (page('pcc-1972-10-p7.jpg', (3050, 1300), 58, PCC_1972_10_P7)
              + page('ddj-1976-08-p21.jpg', (20, 100), 30.8, DDJ_1976_08_P21))
 
 
-# Teletype Fresh Ribbon: the Model 33's type as it prints with a fresh ribbon, a light slab serif, which the
-# book's and PCC's heavily inked and photographically reproduced printouts round into a bold sans.  Its
-# sources are a Teletype's printout reproduced crisply in Dr. Dobb's Journal (September 1976), and a
-# photograph of a Model 33 printing a bulletin board's messages in 2019, flattened by tools/flatten.py
+# Teletype Fresh Ribbon: the Model 33's type as it prints with a fresh ribbon, a light slab serif (PCC's
+# heavily inked printouts are of the same design; the book's are of the other, Murray).  Its sources are a
+# Teletype's printout reproduced crisply in Dr. Dobb's Journal (September 1976), and a photograph of a Model 33
+# printing a bulletin board's messages in 2019, flattened by tools/flatten.py
 # Dr. Dobb's Journal vol. 1 no. 8 (September 1976), page 28: The Bouncing Beastie's listing, page coordinates
 DDJ_LEFT = ['0000 31 A1 00', '0003 3E 00', '0005 D3 8C', '0007 21 00 88', '000A 36 20', '000C 23', '000D 7C',
         '000E FE 8C', '0010 C2 0A 00', '0013 21 20 8A', '0016 36 07', '0018 78', '0019 E6 03', '001B CA 24 00',
@@ -670,7 +673,7 @@ FRESH = crop('ddj-1976-09-p28.jpg', (0, 680), DDJ_1976_09_P28) + [
     for i, (_, _, _, _, t, *_) in enumerate(flatten.LINES)]
 
 
-# Teletype Light: the book's design (a sans, serifs only on I and J) printed light and sharp.  Its source is the
+# Teletype Light: the Model 33's design, as Fresh Ribbon's, printed light and sharp.  Its source is the
 # Teletype sessions shown in DEC's TSS/8 user's guide, whose Teletype slashes its zero and prints its O plain, as
 # the book's does; each page image cropped to its sessions (tss8-p<image>.jpg, its corner in the page image below)
 # DEC, TSS/8 Time-Sharing System User's Guide (DEC-T8-MRFA-D, 1970): the Teletype's sessions shown in it, in
@@ -771,9 +774,10 @@ TSS8_CORNER = {'0048': (1040, 3320), '0049': (1020, 400), '0050': (1040, 480), '
 LIGHT = [b for n, blocks in TSS8.items() for b in page(f'tss8-p{n}.jpg', TSS8_CORNER[n], 50.5, blocks)]
 for n in TSS8: del PAGES[f'tss8-p{n}.jpg']      # (the face's main source, not a newsletter's: see build.py)
 
-# What the guide shows fewer than twice comes from two other printouts of the design, each page's prints thinned
-# or thickened to the guide's stroke and scaled to its capitals (build.py's matched()).  Their Teletypes slash the
-# letter O and print the zero plain: those two are read apart, as Ø and ◯, and left out, as the newsletters' are.
+# What the guide shows fewer than twice comes from three other printouts (Bemer's memo is in Murray, the
+# other two in the guide's design), each page's prints thinned or thickened to the guide's stroke and scaled to its
+# capitals (build.py's matched()).  The memo's and Interface's Teletypes slash the letter O and print the zero
+# plain: those two are read apart, as Ø and ◯, and left out, as the newsletters' are.
 BEMER_1966_09 = [
     ((452, 2400, 236, 950), [
         'REVISED ASCII THRU ACCELERATED PROCEDURES IN ORDER TO REPLACE',
