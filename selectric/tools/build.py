@@ -27,7 +27,7 @@ from fontTools.agl import UV2AGL
 ROOT = os.path.join(HERE, '..')
 BUILD = os.path.join(ROOT, 'build')
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
-# that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
+# that font, so that people can tell which build they have installed (see CONTRIBUTING.md).
 # (one version up for the levelling of every face but Script and Olde World: common/level.py)
 VERSIONS = {f: '1.004' for f in S.FACES}
 VERSIONS.update(ANSIOCR='1.004', AN3360='1.003', BookfaceAcademic72='1.005', LargeElite72='1.005',

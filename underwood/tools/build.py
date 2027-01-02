@@ -31,7 +31,7 @@ BUILD = os.path.join(ROOT, 'build')
 NAMES = {f: re.sub(r'(?<=[a-z])(?=[A-Z0-9])', ' ', f) for f in list(S.AVS) + list(S.FACES)}
 NAMES.update(EliteGothicHeavyFace10='Elite Gothic Heavy Face 10', PicaGothicShiftless='Pica Gothic Shiftless')
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
-# that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
+# that font, so that people can tell which build they have installed (see CONTRIBUTING.md).
 # (in the README's order: the AVS faces, then the monospaced ones, each alphabetically by name)
 VERSIONS = {f: '1.000' for group in (S.AVS, S.FACES) for f in sorted(group, key=lambda f: NAMES[f].lower())}
 # (the AVS faces' sign lines read again: they had been read a character out of step)

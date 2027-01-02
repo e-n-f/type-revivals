@@ -28,7 +28,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 ROOT = os.path.join(HERE, '..')
 BUILD = os.path.join(ROOT, 'build')
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
-# that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
+# that font, so that people can tell which build they have installed (see CONTRIBUTING.md).
 VERSIONS = {'Modern': '1.005', 'Documentary': '1.007', 'MidCentury': '1.005', 'Arcadia': '1.007',
             'Doric': '1.006', 'BoldFace1': '1.007', 'BoldFace2': '1.006', 'Charter': '1.006',
             'Secretarial': '1.000', 'Registry': '1.000'}

@@ -41,7 +41,7 @@ NUMBERS = dict(Diamant=1, KleineRaumspar=2, SchmaleDiamant=3, Raumspar=4, Perl=8
 # (the PostScript names, in ASCII)
 PSNAMES = {f: f for f in S.FACES}
 # Each font's version, in the head table and the name table.  Raise a font's version with every change to
-# that font, or font managers treat the new file as a duplicate of the installed one (see CONTRIBUTING.md).
+# that font, so that people can tell which build they have installed (see CONTRIBUTING.md).
 # (in the README's order: by the faces' numbers)
 VERSIONS = {f: '1.000' for f in sorted(S.FACES, key=lambda f: NUMBERS[f])}
 # The italics (Cursiv), and the slant of every sloped face: the Normen faces (DIN's sloped lettering) are
